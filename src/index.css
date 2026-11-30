@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --color-zeolf-blue: #0071e3;
+  --color-zeolf-blue-hover: #0077ed;
+  --color-canvas: #fbfbfd;
+  --color-surface: #f5f5f7;
+  --color-ink: #1d1d1f;
+  --color-coal: #656565;
+  --color-flagstone: #acacac;
+  --color-dim: #424245;
+  --color-hairline: rgba(0, 0, 0, 0.08);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+}
+
+:root {
+  /* Emil Kowalski easing curves — strong ease-out for UI, iOS-like drawer curve */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  scroll-padding-top: 64px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-zeolf-blue);
+  color: #fff;
+}
+
+/* Display type — Apple discipline: tight tracking, balanced headings */
+.display-tight {
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.display-tight-sm {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Emil: buttons must feel responsive — subtle press scale, exact properties only */
+.btn-press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+  will-change: transform;
+}
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Emil: hover motion only on fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition:
+      transform 220ms var(--ease-out),
+      box-shadow 220ms var(--ease-out);
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+  .photo-zoom img {
+    transition: transform 600ms var(--ease-out);
+  }
+  .photo-zoom:hover img {
+    transform: scale(1.03);
+  }
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 220ms var(--ease-out);
+  }
+  .link-draw:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Drawer / sheet motion — interruptible CSS transitions, never keyframes */
+.drawer-panel {
+  transition: transform 480ms var(--ease-drawer);
+}
+.drawer-backdrop {
+  transition: opacity 320ms var(--ease-out);
+}
+
+/* Focus visibility — keyboard ring, never hidden */
+:focus-visible {
+  outline: 2px solid var(--color-zeolf-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Tabular numerals for specs and metrics */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion — fewer, gentler animations; keep opacity for comprehension */
+@media (prefers-reduced-motion: reduce) {
+  .btn-press,
+  .hover-lift,
+  .photo-zoom img,
+  .link-draw,
+  .drawer-panel,
+  .drawer-backdrop {
+    transition-duration: 0.01ms !important;
+  }
+  .btn-press:active {
+    transform: none;
+  }
+  .hover-lift:hover,
+  .photo-zoom:hover img {
+    transform: none;
+  }
+}
+
+/* Thin themed scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-flagstone);
+  border-radius: 8px;
+  border: 2px solid var(--color-surface);
+}
