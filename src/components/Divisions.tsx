@@ -21,6 +21,7 @@ export default function Divisions() {
           {divisions.map((division) => (
             <SpotlightCard
               key={division.id}
+              id={division.id}
               theme={division.dark ? "dark" : "light"}
               spotlightColor={division.dark ? "rgba(0,113,227,0.35)" : "rgba(0,113,227,0.14)"}
               intensity={0.9}

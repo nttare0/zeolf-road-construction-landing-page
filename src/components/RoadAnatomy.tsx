@@ -16,35 +16,54 @@ type Mode = "urban" | "rural";
  */
 export default function RoadAnatomy() {
   const [mode, setMode] = useState<Mode>("urban");
+  const [scrollProgress, setScrollProgress] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const data = roadLayers[mode];
+  const reduced = prefersReducedMotion();
 
   useGSAP(
     () => {
-      if (prefersReducedMotion()) return;
-      const rows = sectionRef.current?.querySelectorAll(".anatomy-row") ?? [];
+      if (reduced) return;
       const bars = sectionRef.current?.querySelectorAll(".anatomy-bar") ?? [];
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "+=160%",
-          pin: true,
-          scrub: 0.6,
-        },
+      const mm = gsap.matchMedia();
+
+      // Desktop: pin the section and drive the layer highlight from the scrub.
+      mm.add("(min-width: 1024px)", () => {
+        gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "+=130%",
+            pin: true,
+            scrub: 0.6,
+            onUpdate: (self) => setScrollProgress(self.progress),
+          },
+        }).fromTo(bars, { opacity: 0.35 }, { opacity: 1, stagger: 0.5, ease: "none" });
       });
-      tl.fromTo(rows, { opacity: 0.35 }, { opacity: 1, stagger: 0.5, ease: "none" }).fromTo(
-        bars,
-        { opacity: 0.35 },
-        { opacity: 1, stagger: 0.5, ease: "none" },
-        0,
-      );
+
+      // Mobile/tablet: no pin (pin-spacers fight short viewports) — the same
+      // highlight tracks the section passing through the viewport instead.
+      mm.add("(max-width: 1023px)", () => {
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: "top 75%",
+          end: "bottom 65%",
+          onUpdate: (self) => setScrollProgress(self.progress),
+        });
+      });
+
+      return () => mm.revert();
     },
-    { scope: sectionRef, dependencies: [mode] },
+    { scope: sectionRef, dependencies: [reduced] },
   );
 
+  // Progress is shared across modes: remap it onto the active cross-section's
+  // layer count during render, so switching Urban/Rural never needs an effect.
+  const progress = Math.min(0.999, Math.max(0, scrollProgress));
+  const isActive = (i: number) => reduced || i === Math.floor(progress * data.layers.length);
+
   return (
-    <section ref={sectionRef} id="anatomy" className="flex min-h-svh items-center bg-[#f5f5f7] px-4 py-20 sm:px-6">
+    <section ref={sectionRef} id="anatomy" className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-20 lg:flex lg:min-h-svh lg:items-center">
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -73,7 +92,7 @@ export default function RoadAnatomy() {
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-8 lg:mt-12 lg:grid-cols-2">
           {/* Cross-section diagram — crisp geometry, heights proportional to layer thickness */}
           <div className="flex flex-col justify-end overflow-hidden rounded-3xl bg-[#1d1d1f] p-6 sm:p-8" aria-hidden="true">
             <p className="mb-5 text-[13px] font-medium text-[#acacac]">{data.title}</p>
@@ -96,17 +115,38 @@ export default function RoadAnatomy() {
           </div>
 
           <ol className="flex flex-col justify-center gap-3">
-            {data.layers.map((layer, i) => (
-              <li key={layer.name} className="anatomy-row rounded-2xl bg-white p-5" style={{ opacity: 0.35 }}>
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="display-tight-sm text-[17px] font-semibold text-[#1d1d1f]">
-                    <span className="tnum mr-2 text-[13px] font-medium text-[#acacac]">0{i + 1}</span>
-                    {layer.name}
-                  </h3>
-                </div>
-                <p className="tnum mt-1 text-[14px] text-[#656565]">{layer.spec}</p>
-              </li>
-            ))}
+            {data.layers.map((layer, i) => {
+              const active = isActive(i);
+              return (
+                <li
+                  key={layer.name}
+                  className={`rounded-2xl border-l-[3px] bg-white p-5 transition-[border-color] duration-300 ${
+                    active ? "border-[#0071e3]" : "border-transparent"
+                  }`}
+                >
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3
+                      className="display-tight-sm text-[17px] font-semibold transition-colors duration-300"
+                      style={{ color: active ? "#1d1d1f" : "#6e6e73" }}
+                    >
+                      <span
+                        className="tnum mr-2 text-[13px] font-medium transition-colors duration-300"
+                        style={{ color: active ? "#0071e3" : "#acacac" }}
+                      >
+                        0{i + 1}
+                      </span>
+                      {layer.name}
+                    </h3>
+                  </div>
+                  <p
+                    className="tnum mt-1 text-[14px] transition-colors duration-300"
+                    style={{ color: active ? "#424245" : "#86868b" }}
+                  >
+                    {layer.spec}
+                  </p>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </div>

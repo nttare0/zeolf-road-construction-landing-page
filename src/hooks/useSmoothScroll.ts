@@ -35,7 +35,14 @@ export function useSmoothScroll() {
       const el = document.querySelector(id);
       if (!el) return;
       event.preventDefault();
-      lenis.scrollTo(el as HTMLElement, { offset: -56, duration: 1.2 });
+
+      // Sections pinned by ScrollTrigger (Anatomy, Projects) sit inside a pin-spacer.
+      // Scrolling to the section itself is fine, but the offset must clear the 48px
+      // fixed nav without pushing the pinned frame off-screen.
+      const pinned: Record<string, number> = { "#anatomy": -8, "#projects": -8 };
+      const offset = pinned[id] ?? -56;
+
+      lenis.scrollTo(el as HTMLElement, { offset, duration: 1.2 });
     };
     document.addEventListener("click", onClick);
 

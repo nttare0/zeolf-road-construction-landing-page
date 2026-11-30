@@ -1,8 +1,8 @@
-import { brand, footerColumns, photoCredits } from "../config/zeolfConfig";
+import { brand, companyLine, footerColumns } from "../config/zeolfConfig";
 
 export default function Footer({ onQuote }: { onQuote: () => void }) {
   return (
-    <footer className="bg-[#f5f5f7] px-4 pb-10 pt-16 sm:px-6">
+    <footer className="bg-[#f5f5f7] px-4 pb-10 pt-12 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-2 gap-10 border-t border-black/8 pt-12 md:grid-cols-4">
           {footerColumns.map((column) => (
@@ -23,7 +23,7 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-black/8 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[13px] text-[#656565]">
-            Copyright © {new Date().getFullYear()} {brand.name}. All rights reserved. · {brand.address}
+            © {new Date().getFullYear()} {brand.name}. All rights reserved.
           </p>
           <button
             type="button"
@@ -33,7 +33,7 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
             Request a Quote
           </button>
         </div>
-        <p className="mt-6 text-[12px] leading-relaxed text-[#acacac]">{photoCredits}</p>
+        <p className="mt-6 max-w-2xl text-[12px] leading-relaxed text-[#656565]">{companyLine}</p>
       </div>
     </footer>
   );

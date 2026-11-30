@@ -75,7 +75,7 @@ export default function Products({
               key={product.id}
               className="product-card hover-lift flex flex-col overflow-hidden rounded-3xl bg-[#f5f5f7]"
             >
-              <div className="photo-zoom aspect-[4/3] overflow-hidden bg-white">
+              <div className="photo-zoom aspect-[4/3] overflow-hidden bg-white ring-1 ring-black/5">
                 <img src={product.image} alt={product.imageAlt} className="h-full w-full object-cover" loading="lazy" />
               </div>
               <div className="flex flex-1 flex-col p-6">

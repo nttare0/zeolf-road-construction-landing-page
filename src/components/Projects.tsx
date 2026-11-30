@@ -44,7 +44,11 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
   );
 
   return (
-    <section ref={sectionRef} id="projects" className="overflow-hidden bg-[#fbfbfd] py-20 sm:py-28">
+    <section
+      ref={sectionRef}
+      id="projects"
+      className="overflow-hidden bg-[#fbfbfd] py-16 sm:py-20 md:flex md:min-h-svh md:flex-col md:justify-center md:py-0"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>

@@ -21,8 +21,8 @@ export const brand = {
 
 export const nav = {
   links: [
-    { label: "Urban Highways", href: "#divisions" },
-    { label: "Rural Feeders", href: "#divisions" },
+    { label: "Urban Highways", href: "#urban-highways" },
+    { label: "Rural Feeders", href: "#rural-feeders" },
     { label: "Products", href: "#products" },
     { label: "Projects", href: "#projects" },
     { label: "Quality & Fleet", href: "#anatomy" },
@@ -131,8 +131,8 @@ export const products: Product[] = [
     badge: "HMA & Polymer-Modified",
     summary:
       "High-rut-resistance wearing course and binder mixes for heavy urban axle loads — Marshall stability engineered for tropical heat.",
-    image: "/images/paver.jpg",
-    imageAlt: "Asphalt paver laying a hot-mix wearing course",
+    image: "/images/hma-asphalt.webp",
+    imageAlt: "Close-up of fresh hot-mix asphalt aggregate texture",
     specs: [
       { label: "Mix grades", value: "AC 14 / AC 20, polymer-modified" },
       { label: "Marshall stability", value: "≥ 12 kN at 60 °C" },
@@ -150,8 +150,8 @@ export const products: Product[] = [
     badge: "CRS-1 / CRS-2 / MC-30",
     summary:
       "Rapid-setting tack coats, prime coats and surface-dressing binders for rural chip-seal roads — sprayed to the litre.",
-    image: "/images/bitumen-tanker.jpg",
-    imageAlt: "Bitumen tanker trailer for emulsion delivery",
+    image: "/images/bitumen-drums.jpg",
+    imageAlt: "Sealed bitumen emulsion drums stacked on pallets",
     specs: [
       { label: "Grades", value: "CRS-1, CRS-2, MC-30" },
       { label: "Residue by distillation", value: "≥ 60% (CRS-2)" },
@@ -169,8 +169,8 @@ export const products: Product[] = [
     badge: "0/20 mm · 0/31.5 mm",
     summary:
       "Washed granite and basalt aggregates graded for sub-base, base course and concrete batching — crushed, screened and stockpiled by gradation.",
-    image: "/images/aggregates.jpg",
-    imageAlt: "Stockpile of washed crushed stone aggregate",
+    image: "/images/aggregates-closeup.jpg",
+    imageAlt: "Close-up of graded crushed stone aggregate",
     specs: [
       { label: "Gradations", value: "0/20 mm, 0/31.5 mm, 20/40 mm" },
       { label: "Los Angeles abrasion", value: "≤ 30%" },
@@ -188,8 +188,8 @@ export const products: Product[] = [
     badge: "Reinforced · Rapid Install",
     summary:
       "High-strength reinforced box culverts, roadside kerbs and stormwater channels for rapid field installation — no in-situ curing wait.",
-    image: "/images/culvert.jpg",
-    imageAlt: "Precast concrete box culvert installed in a road drainage trench",
+    image: "/images/precast-culverts.jpg",
+    imageAlt: "Stacked precast concrete box culverts",
     specs: [
       { label: "Box culverts", value: "600×600 mm to 3000×3000 mm" },
       { label: "Concrete class", value: "C30/37, reinforced" },
@@ -266,8 +266,8 @@ export const projects: Project[] = [
     completion: "Completed 2025",
     summary:
       "Six-lane arterial widening with polymer-modified wearing course, solar LED corridor lighting and precast U-drain stormwater system.",
-    image: "/images/urban-highway.jpg",
-    imageAlt: "Aerial view of a modernised multi-lane urban highway",
+    image: "/images/urban-avenue.jpg",
+    imageAlt: "Multi-lane urban highway corridor with a bridge crossing",
   },
   {
     id: "northern-feeders",
@@ -290,8 +290,8 @@ export const projects: Project[] = [
     completion: "In progress — 2026",
     summary:
       "Grade-separated interchange with 850+ km programme standard compaction — GPS-guided grading and 24/7 hot-mix supply from the Zeolf plant.",
-    image: "/images/hero-aerial.jpg",
-    imageAlt: "Aerial view of a complex highway interchange at golden hour",
+    image: "/images/interchange-aerial.jpg",
+    imageAlt: "Aerial view of a motorway interchange with a curved flyover ramp",
   },
 ];
 
@@ -314,5 +314,5 @@ export const footerColumns = [
   },
 ] as const;
 
-export const photoCredits =
-  "Photography: real road and infrastructure photographs via Brave Image Search (StockCake, Pexels, Getty Images, iStock, Adobe Stock, manufacturer press imagery). No AI-generated imagery is used on this site.";
+export const companyLine =
+  "Zeolf Infrastructure Ltd. — Kigali, Rwanda. Civil Engineering, Feeder Roads & Construction Materials Supply.";
