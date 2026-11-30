@@ -1,8 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { projects } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 
@@ -21,6 +21,7 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export default function Projects({ onQuote }: { onQuote: () => void }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const [counter, setCounter] = useState(1);
   const trackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLSpanElement>(null);
@@ -76,8 +77,12 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
     if (!viewport) return;
     const sync = () => {
       const max = viewport.scrollWidth - viewport.clientWidth;
-      const progress = max > 0 ? viewport.scrollLeft / max : 1;
-      gsap.set(railRef.current, { scaleX: Math.max(0.04, progress) });
+      // At rest the rail is empty and fills only as far as the track has moved.
+      const progress = max > 0 ? viewport.scrollLeft / max : 0;
+      gsap.set(railRef.current, { scaleX: progress });
+      const card = viewport.querySelector<HTMLElement>(".project-card");
+      const step = card ? card.offsetWidth + 20 : viewport.clientWidth;
+      setCounter(Math.min(projects.length, Math.max(1, Math.round(viewport.scrollLeft / step) + 1)));
     };
     sync();
     viewport.addEventListener("scroll", sync, { passive: true });
@@ -130,23 +135,32 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => step(-1)}
-              aria-label="Previous project"
-              className="btn-press hidden h-10 w-10 items-center justify-center rounded-full border border-black/12 text-[#1d1d1f] hover:border-black/20 hover:bg-[#f5f5f7] md:inline-flex"
-            >
-              <ArrowUpRight className="h-4 w-4 -rotate-[135deg]" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => step(1)}
-              aria-label="Next project"
-              className="btn-press hidden h-10 w-10 items-center justify-center rounded-full border border-black/12 text-[#1d1d1f] hover:border-black/20 hover:bg-[#f5f5f7] md:inline-flex"
-            >
-              <ArrowUpRight className="h-4 w-4 rotate-45" aria-hidden="true" />
-            </button>
+          <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-2 md:flex">
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                aria-label="Previous project"
+                className="btn-press inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-[#1d1d1f] transition-colors hover:border-black/25 hover:bg-[#f5f5f7] disabled:opacity-30"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => step(1)}
+                aria-label="Next project"
+                className="btn-press inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-[#1d1d1f] transition-colors hover:border-black/25 hover:bg-[#f5f5f7] disabled:opacity-30"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              {/* One counter that tracks position, instead of a badge repeated
+                  on every card. */}
+              <span className="tnum ml-1 text-[13px] tabular-nums text-[#86868b]">
+                {String(counter).padStart(2, "0")}
+                <span className="mx-0.5 text-[#c7c7cc]">/</span>
+                {String(projects.length).padStart(2, "0")}
+              </span>
+            </div>
             <button
               type="button"
               onClick={onQuote}
@@ -160,22 +174,26 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
 
         {/* Rail: tracks how far through the showcase the scrub has travelled */}
         <div className="project-rail mt-8 h-[3px] w-full overflow-hidden rounded-full bg-black/8 md:mt-10" aria-hidden="true">
-          <span ref={railRef} style={{ transform: "scaleX(0.02)" }} />
+          <span ref={railRef} className="project-rail-fill" style={{ transform: "scaleX(0)" }} />
         </div>
+        <p className="mt-3 flex items-center gap-1.5 text-[12px] text-[#86868b]">
+          <MapPin className="h-3 w-3" aria-hidden="true" />
+          All projects delivered in Rwanda &amp; East Africa
+        </p>
       </div>
 
       <div
         ref={viewportRef}
-        className="mt-8 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-8 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
       >
         <div
           ref={trackRef}
-          className="flex w-max snap-x snap-mandatory gap-5 px-0"
+          className="mx-auto flex w-max max-w-6xl snap-x snap-mandatory gap-5"
         >
-          {projects.map((project, index) => (
+          {projects.map((project) => (
             <article
               key={project.id}
-              className="project-card hover-lift w-[82vw] max-w-md shrink-0 snap-center overflow-hidden rounded-3xl bg-[#f5f5f7] shadow-[0_18px_40px_-28px_rgba(0,0,0,0.4)] sm:w-[430px]"
+              className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[20px] bg-[#f5f5f7] shadow-[0_18px_40px_-28px_rgba(0,0,0,0.35)] sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px] lg:w-[calc(min(72rem,100vw-3rem)-2.5rem)/3]"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
@@ -189,24 +207,19 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                   aria-hidden="true"
                 />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
-                  <div>
-                    <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-white/70">
-                      {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
-                    </p>
-                    <p className="mt-1 text-[13px] font-medium text-white">{project.kind}</p>
-                  </div>
-                  <span className="btn-press inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/30 backdrop-blur-sm">
+                  <p className="text-[13px] font-medium text-white">{project.kind}</p>
+                  <span className="btn-press inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/30">
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
               </div>
 
-              <div className="p-6 sm:p-7">
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
                 <h3 className="display-tight-sm text-[22px] font-semibold leading-snug text-[#1d1d1f]">
                   {project.title}
                 </h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#656565]">{project.summary}</p>
-                <dl className="tnum mt-5 grid grid-cols-3 gap-3 border-t border-black/8 pt-4 text-center">
+                <p className="mt-2 text-[14px] leading-[1.55] text-[#656565]">{project.summary}</p>
+                <dl className="tnum mt-auto grid grid-cols-3 gap-3 border-t border-black/8 pt-4 text-center">
                   <div>
                     <dt className="text-[11px] text-[#acacac]">Length</dt>
                     <dd className="text-[15px] font-semibold text-[#1d1d1f]">{project.length}</dd>
@@ -220,10 +233,6 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                     <dd className="text-[13px] font-semibold text-[#1d1d1f]">{project.completion}</dd>
                   </div>
                 </dl>
-                <p className="mt-4 flex items-center gap-1.5 text-[13px] text-[#656565]">
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  Rwanda &amp; East Africa
-                </p>
               </div>
             </article>
           ))}

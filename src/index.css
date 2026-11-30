@@ -242,7 +242,7 @@ body {
 }
 
 /* Track progress rail */
-.project-rail span {
+.project-rail-fill {
   display: block;
   height: 100%;
   width: 100%;
