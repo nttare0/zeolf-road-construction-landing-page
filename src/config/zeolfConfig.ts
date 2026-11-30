@@ -1,0 +1,318 @@
+/**
+ * Zeolf — single source of truth for all company info, products and metrics.
+ * Edit everything here; components read from this file only.
+ * Region context: Rwanda & East Africa — metric units (km, tons, mm, MPa).
+ */
+
+export const brand = {
+  name: "Zeolf",
+  tagline: "Connecting Every Horizon.",
+  focus: ["Rural Feeder Roads", "Urban Highways", "Road Construction Products"] as const,
+  region: "Rwanda & East Africa",
+  email: "hello@zeolf.example",
+  phoneDisplay: "+250 788 000 000",
+  address: "Kigali, Rwanda",
+  heroHeadline: "Connecting Every Horizon.",
+  heroSub:
+    "Zeolf builds all-weather rural feeder roads that connect agricultural communities — and engineers the high-capacity urban highways that move commerce. One standard of precision, from subgrade to wearing surface.",
+  heroPrimaryCta: { label: "Explore Projects", href: "#projects" },
+  heroSecondaryCta: { label: "Browse Products", href: "#products" },
+} as const;
+
+export const nav = {
+  links: [
+    { label: "Urban Highways", href: "#divisions" },
+    { label: "Rural Feeders", href: "#divisions" },
+    { label: "Products", href: "#products" },
+    { label: "Projects", href: "#projects" },
+    { label: "Quality & Fleet", href: "#anatomy" },
+  ],
+  cta: { label: "Request a Quote" },
+} as const;
+
+export const narrative = {
+  lines: [
+    "From all-weather rural feeder corridors to multi-lane urban arteries.",
+    "Precision-graded foundations.",
+    "High-load asphalt mixes.",
+    "Engineered to connect communities and move commerce.",
+  ],
+  metrics: [
+    { value: 850, suffix: "+ km", label: "Feeder & Urban Roads", decimals: 0 },
+    { value: 99.4, suffix: "%", label: "Compaction Standard", decimals: 1 },
+    { value: 24, suffix: "/7", label: "Asphalt & Quarry Supply", decimals: 0 },
+  ],
+} as const;
+
+export type Division = {
+  id: string;
+  title: string;
+  summary: string;
+  points: string[];
+  image: string;
+  imageAlt: string;
+  dark: boolean;
+  spanLarge?: boolean;
+};
+
+export const divisions: Division[] = [
+  {
+    id: "urban-highways",
+    title: "Urban Highways & Arterials",
+    summary:
+      "Multi-lane expressways, roundabouts and pedestrian-safe streetscapes — built for heavy axle loads and decades of service.",
+    points: [
+      "Multi-lane expressways & interchanges",
+      "Roundabouts & pedestrian-safe streets",
+      "Stormwater drainage & solar LED lighting",
+    ],
+    image: "/images/urban-highway.jpg",
+    imageAlt: "Aerial view of a multi-lane urban highway interchange",
+    dark: true,
+    spanLarge: true,
+  },
+  {
+    id: "rural-feeders",
+    title: "Rural Feeder Roads",
+    summary:
+      "All-weather laterite and chip-seal agricultural corridors for hilly terrain — erosion-resistant drainage, box culverts and slope stabilization.",
+    points: [
+      "All-weather laterite & chip-seal corridors",
+      "Slope stabilization & box culverts",
+      "Erosion-resistant drainage systems",
+    ],
+    image: "/images/rural-feeder.jpg",
+    imageAlt: "Rural feeder road winding through green hills in East Africa",
+    dark: false,
+  },
+  {
+    id: "earthworks",
+    title: "Earthworks & Precision Grading",
+    summary:
+      "GPS-guided motor graders, vibratory rollers and geotechnical soil stabilization — foundations graded to the millimetre.",
+    points: [
+      "GPS-guided motor graders",
+      "Vibratory rollers & compaction control",
+      "Geotechnical soil stabilization",
+    ],
+    image: "/images/grader.webp",
+    imageAlt: "Motor grader precision-grading a road formation",
+    dark: false,
+  },
+];
+
+export type ProductCategory = "All Products" | "Asphalt & Bitumen" | "Aggregates & Base" | "Precast Concrete";
+
+export type Product = {
+  id: string;
+  name: string;
+  category: Exclude<ProductCategory, "All Products">;
+  badge: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+  specs: { label: string; value: string }[];
+  delivery: string[];
+  unit: string;
+};
+
+export const productCategories: ProductCategory[] = [
+  "All Products",
+  "Asphalt & Bitumen",
+  "Aggregates & Base",
+  "Precast Concrete",
+];
+
+export const products: Product[] = [
+  {
+    id: "hma-polymer",
+    name: "Zeolf Hot-Mix Asphalt",
+    category: "Asphalt & Bitumen",
+    badge: "HMA & Polymer-Modified",
+    summary:
+      "High-rut-resistance wearing course and binder mixes for heavy urban axle loads — Marshall stability engineered for tropical heat.",
+    image: "/images/paver.jpg",
+    imageAlt: "Asphalt paver laying a hot-mix wearing course",
+    specs: [
+      { label: "Mix grades", value: "AC 14 / AC 20, polymer-modified" },
+      { label: "Marshall stability", value: "≥ 12 kN at 60 °C" },
+      { label: "Binder content", value: "4.5–5.5% by mass" },
+      { label: "Laydown temperature", value: "150–165 °C" },
+      { label: "Compaction", value: "≥ 97% of Marshall density" },
+    ],
+    delivery: ["Hot-mix truck, 12–20 tons", "Site silo discharge", "Night-shift supply"],
+    unit: "tons",
+  },
+  {
+    id: "bitumen-emulsions",
+    name: "Bitumen Emulsions & Cutbacks",
+    category: "Asphalt & Bitumen",
+    badge: "CRS-1 / CRS-2 / MC-30",
+    summary:
+      "Rapid-setting tack coats, prime coats and surface-dressing binders for rural chip-seal roads — sprayed to the litre.",
+    image: "/images/bitumen-tanker.jpg",
+    imageAlt: "Bitumen tanker trailer for emulsion delivery",
+    specs: [
+      { label: "Grades", value: "CRS-1, CRS-2, MC-30" },
+      { label: "Residue by distillation", value: "≥ 60% (CRS-2)" },
+      { label: "Spray rate", value: "0.8–1.2 L/m² tack coat" },
+      { label: "Storage", value: "Heated bulk tanks, 24/7" },
+      { label: "Shelf life", value: "90 days sealed" },
+    ],
+    delivery: ["Bulk tanker, 10,000–30,000 L", "200 L drums", "IBC containers"],
+    unit: "litres",
+  },
+  {
+    id: "aggregates-base",
+    name: "Crushed Stone Aggregates & Base",
+    category: "Aggregates & Base",
+    badge: "0/20 mm · 0/31.5 mm",
+    summary:
+      "Washed granite and basalt aggregates graded for sub-base, base course and concrete batching — crushed, screened and stockpiled by gradation.",
+    image: "/images/aggregates.jpg",
+    imageAlt: "Stockpile of washed crushed stone aggregate",
+    specs: [
+      { label: "Gradations", value: "0/20 mm, 0/31.5 mm, 20/40 mm" },
+      { label: "Los Angeles abrasion", value: "≤ 30%" },
+      { label: "Flakiness index", value: "≤ 25%" },
+      { label: "CBR (soaked, 96 h)", value: "≥ 80%" },
+      { label: "Moisture", value: "≤ 1.5% washed" },
+    ],
+    delivery: ["Tipper truck, 20–30 tons", "Bulk stockpile ex-quarry", "Site batching supply"],
+    unit: "tons",
+  },
+  {
+    id: "precast-drainage",
+    name: "Precast Culverts, Kerbs & U-Drains",
+    category: "Precast Concrete",
+    badge: "Reinforced · Rapid Install",
+    summary:
+      "High-strength reinforced box culverts, roadside kerbs and stormwater channels for rapid field installation — no in-situ curing wait.",
+    image: "/images/culvert.jpg",
+    imageAlt: "Precast concrete box culvert installed in a road drainage trench",
+    specs: [
+      { label: "Box culverts", value: "600×600 mm to 3000×3000 mm" },
+      { label: "Concrete class", value: "C30/37, reinforced" },
+      { label: "Kerbs", value: "150×250 mm, 1 m units" },
+      { label: "U-drains", value: "300×300 mm, 1 m units" },
+      { label: "Install rate", value: "Up to 120 m/day per crew" },
+    ],
+    delivery: ["Flatbed delivery", "Crane offload on site", "Bulk call-off schedule"],
+    unit: "units",
+  },
+  {
+    id: "cold-mix-marking",
+    name: "Cold-Mix Repair & Road Markings",
+    category: "Asphalt & Bitumen",
+    badge: "Instant-Set · High Retroreflectivity",
+    summary:
+      "Instant-set maintenance patching compounds and high-retroreflectivity thermoplastic road paint — pothole repair in minutes, markings that hold in rain.",
+    image: "/images/road-marking.jpg",
+    imageAlt: "Road line marking machine painting highway lines",
+    specs: [
+      { label: "Cold-mix", value: "Polymer-modified, instant-set" },
+      { label: "Thermoplastic", value: "Hot-applied, 2.5–3 mm" },
+      { label: "Retroreflectivity", value: "≥ 300 mcd/m²/lx (dry)" },
+      { label: "Colours", value: "White, yellow, red, blue" },
+      { label: "Packaging", value: "25 kg bags / 25 kg buckets" },
+    ],
+    delivery: ["Palletised, nationwide", "Same-week dispatch", "Crew application service"],
+    unit: "bags",
+  },
+];
+
+export const roadLayers = {
+  urban: {
+    title: "Urban Highway Cross-Section",
+    layers: [
+      { name: "Wearing Surface", spec: "50 mm AC 14 polymer-modified", height: 18 },
+      { name: "Binder Course", spec: "70 mm AC 20", height: 24 },
+      { name: "Crushed Base", spec: "200 mm 0/31.5 mm, CBR ≥ 80%", height: 42 },
+      { name: "Sub-Base", spec: "150 mm 0/20 mm, CBR ≥ 30%", height: 32 },
+      { name: "Subgrade", spec: "Compacted formation, ≥ 95% MDD", height: 30 },
+    ],
+  },
+  rural: {
+    title: "Rural Feeder Road Cross-Section",
+    layers: [
+      { name: "Chip-Seal Surface", spec: "Double surface dressing, CRS-2", height: 14 },
+      { name: "Prime Coat", spec: "MC-30 at 0.9 L/m²", height: 10 },
+      { name: "Laterite Base", spec: "150 mm, PI ≤ 25", height: 38 },
+      { name: "Sub-Base", spec: "150 mm gravel, CBR ≥ 25%", height: 34 },
+      { name: "Subgrade", spec: "Shaped & compacted, cambered 4%", height: 30 },
+    ],
+  },
+} as const;
+
+export type Project = {
+  id: string;
+  title: string;
+  kind: "Urban Highway Modernization" | "Rural Agricultural Feeder Network";
+  length: string;
+  terrain: string;
+  completion: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+};
+
+export const projects: Project[] = [
+  {
+    id: "kigali-arterial",
+    title: "Kigali Arterial Modernization",
+    kind: "Urban Highway Modernization",
+    length: "42 km",
+    terrain: "Urban corridor, 6 lanes",
+    completion: "Completed 2025",
+    summary:
+      "Six-lane arterial widening with polymer-modified wearing course, solar LED corridor lighting and precast U-drain stormwater system.",
+    image: "/images/urban-highway.jpg",
+    imageAlt: "Aerial view of a modernised multi-lane urban highway",
+  },
+  {
+    id: "northern-feeders",
+    title: "Northern Agricultural Feeder Network",
+    kind: "Rural Agricultural Feeder Network",
+    length: "118 km",
+    terrain: "Hilly terrain, 14 catchments",
+    completion: "Completed 2024",
+    summary:
+      "All-weather chip-seal feeders linking 14 agricultural catchments — box culverts, slope stabilization and erosion-resistant drainage throughout.",
+    image: "/images/rural-corridor.jpg",
+    imageAlt: "Winding rural feeder road through African savanna",
+  },
+  {
+    id: "hero-interchange",
+    title: "Interchange & Expressway Link",
+    kind: "Urban Highway Modernization",
+    length: "18 km",
+    terrain: "Grade-separated interchange",
+    completion: "In progress — 2026",
+    summary:
+      "Grade-separated interchange with 850+ km programme standard compaction — GPS-guided grading and 24/7 hot-mix supply from the Zeolf plant.",
+    image: "/images/hero-aerial.jpg",
+    imageAlt: "Aerial view of a complex highway interchange at golden hour",
+  },
+];
+
+export const footerColumns = [
+  {
+    heading: "Infrastructure",
+    links: ["Urban Highways", "Rural Feeders", "Earthworks & Grading", "Drainage & Culverts"],
+  },
+  {
+    heading: "Construction Products",
+    links: ["Hot-Mix Asphalt", "Bitumen Emulsions", "Aggregates & Base", "Precast Concrete"],
+  },
+  {
+    heading: "Standards & Safety",
+    links: ["Quality & Fleet", "Compaction Standard", "Material Testing", "Site Safety"],
+  },
+  {
+    heading: "Zeolf Company",
+    links: ["About Zeolf", "Projects", "Request a Quote", "Contact"],
+  },
+] as const;
+
+export const photoCredits =
+  "Photography: real road and infrastructure photographs via Brave Image Search (StockCake, Pexels, Getty Images, iStock, Adobe Stock, manufacturer press imagery). No AI-generated imagery is used on this site.";
