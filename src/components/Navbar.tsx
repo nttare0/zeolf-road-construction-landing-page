@@ -34,11 +34,7 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
       <nav className="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Primary">
         <a href="#top" className="btn-press flex items-center gap-2" aria-label="Zeolf home">
           <ZeolfMark className="h-6 w-6" />
-          <span
-            className={`display-tight-sm text-[17px] font-semibold tracking-tight transition-colors duration-300 ${
-              scrolled ? "text-[#1d1d1f]" : "text-white"
-            }`}
-          >
+          <span className="display-tight-sm text-[17px] font-semibold tracking-tight text-[#1d1d1f]">
             {brand.name}
           </span>
         </a>
@@ -48,9 +44,7 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
             <li key={link.href + link.label}>
               <a
                 href={link.href}
-                className={`link-draw text-[13px] font-normal transition-colors duration-300 ${
-                  scrolled ? "text-[#1d1d1f]/80 hover:text-[#1d1d1f]" : "text-white/80 hover:text-white"
-                }`}
+                className="link-draw text-[13px] font-normal text-[#1d1d1f]/80 transition-colors hover:text-[#1d1d1f]"
               >
                 {link.label}
               </a>
@@ -69,9 +63,7 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
           </button>
           <button
             type="button"
-            className={`btn-press inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-300 md:hidden ${
-              scrolled ? "text-[#1d1d1f]" : "text-white"
-            }`}
+            className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-full text-[#1d1d1f] md:hidden"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}

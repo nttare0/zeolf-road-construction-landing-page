@@ -27,98 +27,66 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
 
   useGSAP(
     () => {
-      if (prefersReducedMotion()) {
-        gsap.set(railRef.current, { scaleX: 1 });
-        return;
-      }
+      if (prefersReducedMotion()) return;
+
+      // No pin, no horizontal scrub: the showcase scrolls natively like every
+      // other section (pinning two other sections plus this one made the page
+      // feel stuck). Depth comes from a cheap one-shot reveal plus the CSS
+      // hover lift, and the rail tracks native scroll position.
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 768px)", () => {
-        const track = trackRef.current;
-        if (!track) return;
-        const getAmount = () => Math.max(0, track.scrollWidth - window.innerWidth + 48);
-
-        const tween = gsap.to(track, {
-          x: () => -getAmount(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: () => `+=${getAmount()}`,
-            pin: true,
-            scrub: 0.6,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              // Progress rail: transform only, no layout thrash.
-              gsap.set(railRef.current, { scaleX: Math.max(0.02, self.progress) });
-            },
-          },
-        });
-
-        // Cross-axis parallax: media drifts against the horizontal travel.
-        const media = gsap.utils.toArray<HTMLElement>(".project-media");
         gsap.fromTo(
-          media,
-          { xPercent: -6 },
+          ".project-card",
+          { opacity: 0, y: 28 },
           {
-            xPercent: 6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top top",
-              end: () => `+=${getAmount()}`,
-              scrub: true,
-            },
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            ease: "power2.out",
+            stagger: 0.08,
+            scrollTrigger: { trigger: viewportRef.current, start: "top 85%", once: true },
           },
         );
-
-        // Entrance: each card settles as it arrives (opacity + translate only).
-        gsap.utils.toArray<HTMLElement>(".project-card").forEach((card) => {
-          gsap.fromTo(
-            card,
-            { opacity: 0.4, y: 24 },
-            {
-              opacity: 1,
-              y: 0,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: card,
-                containerAnimation: tween,
-                start: "left 92%",
-                end: "left 55%",
-                scrub: true,
-              },
-            },
-          );
-        });
-
-        return () => {
-          tween.scrollTrigger?.kill();
-          tween.kill();
-        };
       });
 
       mm.add("(max-width: 767px)", () => {
-        gsap.utils.toArray<HTMLElement>(".project-card").forEach((card) => {
-          gsap.fromTo(
-            card,
-            { opacity: 0.55, y: 18 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.6,
-              ease: "power2.out",
-              scrollTrigger: { trigger: card, start: "top 88%", once: true },
-            },
-          );
-        });
+        gsap.fromTo(
+          ".project-card",
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            ease: "power2.out",
+            stagger: 0.06,
+            scrollTrigger: { trigger: viewportRef.current, start: "top 88%", once: true },
+          },
+        );
       });
 
       return () => mm.revert();
     },
     { scope: sectionRef },
   );
+
+  // Rail reflects native horizontal scroll through the track.
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const sync = () => {
+      const max = viewport.scrollWidth - viewport.clientWidth;
+      const progress = max > 0 ? viewport.scrollLeft / max : 1;
+      gsap.set(railRef.current, { scaleX: Math.max(0.04, progress) });
+    };
+    sync();
+    viewport.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    return () => {
+      viewport.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+    };
+  }, []);
 
   // Native paging for the arrow buttons (works with or without the GSAP pin).
   const step = (direction: -1 | 1) => {
@@ -148,9 +116,9 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
     <section
       ref={sectionRef}
       id="projects"
-      className="overflow-hidden bg-[#fbfbfd] py-16 sm:py-20 md:flex md:min-h-svh md:flex-col md:justify-center md:py-0"
+      className="bg-[#fbfbfd] px-4 py-16 sm:px-6 sm:py-24"
     >
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0071e3]">Selected work</p>
@@ -198,11 +166,11 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
 
       <div
         ref={viewportRef}
-        className="mt-8 overflow-x-auto pb-4 [scrollbar-width:none] md:overflow-visible [&::-webkit-scrollbar]:hidden"
+        className="mt-8 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <div
           ref={trackRef}
-          className="flex w-max snap-x snap-mandatory gap-5 px-4 sm:px-6 md:snap-none lg:px-[max(1.5rem,calc((100vw-72rem)/2))]"
+          className="flex w-max snap-x snap-mandatory gap-5 px-0"
         >
           {projects.map((project, index) => (
             <article
@@ -210,9 +178,12 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               className="project-card hover-lift w-[82vw] max-w-md shrink-0 snap-center overflow-hidden rounded-3xl bg-[#f5f5f7] shadow-[0_18px_40px_-28px_rgba(0,0,0,0.4)] sm:w-[430px]"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
-                <div className="project-media">
-                  <img src={project.image} alt={project.imageAlt} className="h-full w-full object-cover" loading="lazy" />
-                </div>
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.02]"
+                  loading="lazy"
+                />
                 <div
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent"
                   aria-hidden="true"

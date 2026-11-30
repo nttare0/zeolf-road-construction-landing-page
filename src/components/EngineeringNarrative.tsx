@@ -23,6 +23,8 @@ export default function EngineeringNarrative() {
         gsap.set(".narrative-line", { color: "#f5f5f7" });
         return;
       }
+      // No pin: the section is read in place. Lines illuminate in sequence as
+      // the block enters the viewport, so scrolling is never hijacked.
       const lines = linesRef.current?.querySelectorAll(".narrative-line") ?? [];
       gsap.fromTo(
         lines,
@@ -30,13 +32,12 @@ export default function EngineeringNarrative() {
         {
           color: "#f5f5f7",
           ease: "none",
-          stagger: 0.6,
+          stagger: 0.18,
           scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "+=100%",
-            pin: true,
-            scrub: 0.6,
+            trigger: linesRef.current,
+            start: "top 78%",
+            end: "bottom 55%",
+            scrub: 0.5,
           },
         },
       );
@@ -45,7 +46,7 @@ export default function EngineeringNarrative() {
   );
 
   return (
-    <section ref={sectionRef} className="flex min-h-svh items-center bg-black px-4 py-24 sm:px-6">
+    <section ref={sectionRef} className="bg-black px-4 py-20 sm:px-6 sm:py-28">
       <div className="mx-auto w-full max-w-4xl">
         <div ref={linesRef}>
           {narrative.lines.map((line, i) => (

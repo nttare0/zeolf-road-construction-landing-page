@@ -241,19 +241,6 @@ body {
   box-shadow: 0 0 18px 2px rgba(0, 113, 227, 0.55);
 }
 
-/* Featured-projects media parallax wrapper */
-.project-media {
-  height: 100%;
-  width: 118%;
-  margin-left: -9%;
-  will-change: transform;
-}
-.project-media img {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-}
-
 /* Track progress rail */
 .project-rail span {
   display: block;
@@ -264,12 +251,6 @@ body {
   border-radius: 999px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .project-media {
-    width: 100%;
-    margin-left: 0;
-  }
-}
 
 /* Reduced motion: show the full strata legibly, no scan sweep */
 @media (prefers-reduced-motion: reduce) {

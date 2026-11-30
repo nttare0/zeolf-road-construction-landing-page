@@ -85,7 +85,7 @@ export default function RoadAnatomy() {
 
       const placeScan = (progress: number) => {
         const y = gsap.utils.clamp(0, 1, progress) * stack.offsetHeight;
-        gsap.set(scan, { top: y });
+        gsap.set(scan, { y });
         const next = boundaries.findIndex((b) => progress <= b);
         setActive(next === -1 ? data.layers.length - 1 : next);
       };
@@ -129,7 +129,7 @@ export default function RoadAnatomy() {
     <section
       ref={sectionRef}
       id="anatomy"
-      className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-20 lg:flex lg:min-h-svh lg:items-center lg:py-16"
+      className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-24"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -186,8 +186,7 @@ export default function RoadAnatomy() {
               >
                 <div
                   ref={scanRef}
-                  className="strata-scan pointer-events-none absolute inset-x-0 z-10 h-px"
-                  style={{ top: 0 }}
+                  className="strata-scan pointer-events-none absolute inset-x-0 top-0 z-10 h-px will-change-transform"
                 />
                 {data.layers.map((layer, i) => (
                   <div
