@@ -1,13 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { animate, stagger } from "animejs";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 
+/** Which cards get the wide slot in the two-up top row. */
+const LEAD_PRODUCTS = ["hma-polymer", "bitumen-emulsions"];
+
 /**
- * Apple product-lineup section. Category pills filter the grid;
- * Anime.js staggers the filtered cards in (transform + opacity only).
- * Specs open in the drawer; Order Bulk opens the quote drawer.
+ * Products.
+ *
+ * Five products have to resolve cleanly, so the grid is deliberately not a
+ * uniform three-column run: two wide cards then three narrow ones fills a
+ * six-column grid exactly. No ragged hole in the bottom right.
+ *
+ * One primary action per card. "View specs" is the action; ordering is a quiet
+ * text link beside it, and the spec drawer already carries "Add to Quote
+ * Inquiry". Ten equally weighted buttons became one primary plus one tertiary.
+ *
+ * Card internals are pinned to a shared rhythm: badge, title, summary, then a
+ * border-separated footer, so the spec line and title sit on the same baseline
+ * across a row no matter how long any summary runs.
  */
 export default function Products({
   onViewSpecs,
@@ -19,10 +32,13 @@ export default function Products({
   const [category, setCategory] = useState<ProductCategory>("All Products");
   const gridRef = useRef<HTMLDivElement>(null);
 
-  const visible = useMemo(
-    () => (category === "All Products" ? products : products.filter((p) => p.category === category)),
-    [category],
-  );
+  const visible = useMemo(() => {
+    if (category !== "All Products") return products.filter((p) => p.category === category);
+    return [
+      ...LEAD_PRODUCTS.map((id) => products.find((p) => p.id === id)).filter(Boolean),
+      ...products.filter((p) => !LEAD_PRODUCTS.includes(p.id)),
+    ] as Product[];
+  }, [category]);
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -31,10 +47,9 @@ export default function Products({
     if (cards.length === 0) return;
     animate(cards, {
       opacity: [0, 1],
-      translateY: [16, 0],
-      scale: [0.97, 1],
-      duration: 420,
-      delay: stagger(60),
+      translateY: [14, 0],
+      duration: 380,
+      delay: stagger(50),
       easing: "outExpo",
     });
   }, [category]);
@@ -45,8 +60,9 @@ export default function Products({
         <h2 className="display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
           Zeolf Road Construction Products
         </h2>
-        <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[#656565]">
-          Asphalt mixes, bitumen, aggregates and precast drainage — graded, tested and delivered in bulk across Rwanda and East Africa.
+        <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#656565]">
+          Asphalt mixes, bitumen, aggregates and precast drainage — graded, tested and delivered in bulk across Rwanda
+          and East Africa.
         </p>
 
         <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Product categories">
@@ -59,8 +75,8 @@ export default function Products({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setCategory(cat)}
-                className={`btn-press rounded-full px-5 py-2 text-[14px] font-medium ${
-                  active ? "bg-[#1d1d1f] text-white" : "bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed]"
+                className={`btn-press rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors ${
+                  active ? "bg-[#1d1d1f] text-white" : "text-[#656565] hover:text-[#1d1d1f]"
                 }`}
               >
                 {cat}
@@ -69,44 +85,94 @@ export default function Products({
           })}
         </div>
 
-        <div ref={gridRef} className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((product) => (
-            <article
-              key={product.id}
-              className="product-card hover-lift flex flex-col overflow-hidden rounded-3xl bg-[#f5f5f7]"
-            >
-              <div className="photo-zoom aspect-[4/3] overflow-hidden bg-white ring-1 ring-black/5">
-                <img src={product.image} alt={product.imageAlt} className="h-full w-full object-cover" loading="lazy" />
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <span className="tnum w-fit rounded-full bg-[#0071e3]/10 px-3 py-1 text-[12px] font-semibold text-[#0071e3]">
-                  {product.badge}
-                </span>
-                <h3 className="display-tight-sm mt-3 text-[20px] font-semibold leading-snug text-[#1d1d1f]">
-                  {product.name}
-                </h3>
-                <p className="mt-2 flex-1 text-[14px] leading-relaxed text-[#656565]">{product.summary}</p>
-                <div className="mt-6 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onViewSpecs(product)}
-                    className="btn-press inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#0071e3] px-4 py-2.5 text-[14px] font-medium text-[#0071e3] hover:bg-[#0071e3]/5"
-                  >
-                    <FileText className="h-4 w-4" aria-hidden="true" />
-                    View Specs
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onOrder(product)}
-                    className="btn-press inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#0071e3] px-4 py-2.5 text-[14px] font-medium text-white hover:bg-[#0077ed]"
-                  >
-                    Order Bulk
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
+        <div ref={gridRef} className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {visible.map((product, index) => {
+            const all = visible.length === products.length;
+            const lead = all && index < 2;
+            // A filtered view leaves one or two cards; give them the full row
+            // rather than a lone third-width tile.
+            const full = !all && visible.length === 1;
+            const span = full
+              ? "sm:col-span-2 lg:col-span-6"
+              : lead
+                ? "sm:col-span-2 lg:col-span-3"
+                : all
+                  ? "lg:col-span-2"
+                  : "lg:col-span-3";
+
+            return (
+              <article
+                key={product.id}
+                className={`product-card hover-lift group flex overflow-hidden rounded-[20px] bg-[#f5f5f7] ${span} ${
+                  full ? "flex-col md:flex-row" : "flex-col"
+                }`}
+              >
+                <div
+                  className={`photo-zoom shrink-0 overflow-hidden ${
+                    full
+                      ? "aspect-[16/10] md:aspect-auto md:w-[46%] md:min-h-[280px]"
+                      : lead
+                        ? "aspect-[16/9]"
+                        : "aspect-[4/3]"
+                  }`}
+                >
+                  <img
+                    src={product.image}
+                    alt={product.imageAlt}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <div className={`flex flex-1 flex-col p-6 ${full ? "md:justify-center md:p-10" : ""}`}>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="tnum text-[11px] font-medium uppercase tracking-[0.1em] text-[#0071e3]">
+                      {product.badge}
+                    </span>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 text-[#86868b] transition-transform duration-200 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0071e3]"
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <h3
+                    className={`display-tight-sm mt-2.5 font-semibold leading-snug text-[#1d1d1f] ${
+                      full ? "text-[24px] sm:text-[30px]" : "text-[19px]"
+                    }`}
+                  >
+                    {product.name}
+                  </h3>
+
+                  {/* Fixed line budget keeps titles and footers on one baseline per row. */}
+                  <p
+                    className={`mt-2 text-[14px] leading-[1.55] text-[#656565] ${
+                      full ? "max-w-[46ch]" : "line-clamp-3"
+                    }`}
+                  >
+                    {product.summary}
+                  </p>
+
+                  <div className="mt-auto flex items-center justify-between gap-4 border-t border-black/8 pt-4">
+                    <button
+                      type="button"
+                      onClick={() => onViewSpecs(product)}
+                      className="btn-press inline-flex items-center gap-1 text-[14px] font-medium text-[#0071e3] hover:text-[#0077ed]"
+                    >
+                      View specs
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onOrder(product)}
+                      className="text-[13px] font-medium text-[#86868b] transition-colors hover:text-[#1d1d1f]"
+                    >
+                      Order bulk
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
