@@ -13,117 +13,69 @@ type Mode = "urban" | "rural";
 /**
  * "Anatomy of a Zeolf Road" — a pavement core sample, not a bar chart.
  *
- * Desktop: the section pins and a scan line travels down the strata in step
- * with the scroll. Layer highlighting is driven by GSAP directly (no React
- * state per frame), and only while ScrollTrigger is enabled. Without pinning
- * (mobile, reduced motion) the same highlight follows the section through the
- * viewport. The active layer's material + purpose is shown beside the stack so
- * the scrub actually teaches something.
+ * The bands are drawn to scale: band height is proportional to the layer's
+ * real thickness in mm, on one shared mm-to-pixel factor across the whole
+ * stack. An earlier version used `sqrt(thickness)` with a 34px floor, which
+ * made 50 mm and 200 mm look almost the same — a diagram for an engineering
+ * firm that misrepresents its own numbers. Layers with no thickness of their
+ * own (prime coat, subgrade) are rendered as hatched interfaces instead of
+ * being given fake bands.
+ *
+ * The only scroll-driven motion is one reveal per layer: each row's opacity,
+ * transform and label colour changes once, when the row crosses the middle of
+ * the viewport. No pin, no scrub, no per-frame work. In the base state every
+ * layer is legible, so with JS or reduced motion the diagram is complete.
+ *
+ * Clicking a row pins that layer; clicking it again returns the stack to
+ * following the scroll position.
  */
 export default function RoadAnatomy() {
   const [mode, setMode] = useState<Mode>("urban");
   const sectionRef = useRef<HTMLElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
-  const scanRef = useRef<HTMLDivElement>(null);
   const data = roadLayers[mode];
   const reduced = prefersReducedMotion();
 
+  const [picked, setPicked] = useState<number | null>(null);
+
+  // One mm-to-pixel factor for the whole stack, so the drawing is to scale.
+  const maxThickness = Math.max(...data.layers.map((layer) => layer.thickness), 1);
+  const scale = 300 / maxThickness;
+  const bound = data.layers.reduce((sum, layer) => sum + layer.thickness, 0);
+  const resting = data.layers[picked ?? 0];
+
   useGSAP(
     () => {
-      const layerRows = gsap.utils.toArray<HTMLElement>(".anatomy-layer");
-      const layerDetails = gsap.utils.toArray<HTMLElement>(".anatomy-step");
-      const scan = scanRef.current;
-      const stack = stackRef.current;
-      if (!scan || !stack) return;
       if (reduced) return;
 
-      // The thin scale is eased so 20 mm of chip seal still gets a readable band.
-      const cum = (() => {
-        let sum = 0;
-        return data.layers.map((layer) => (sum += Math.sqrt(Math.max(layer.thickness, 6))));
-      })();
-      const total = cum[cum.length - 1];
-      const boundaries = cum.map((v) => v / total);
+      const layers = gsap.utils.toArray<HTMLElement>(".anatomy-layer");
+      const steps = gsap.utils.toArray<HTMLElement>(".anatomy-step");
 
-      const setActive = (index: number) => {
-        layerRows.forEach((row, i) => {
-          const on = i === index;
-          gsap.to(row, {
-            opacity: on ? 1 : 0.34,
-            duration: 0.35,
+      // Base state is the finished state: everything visible and readable.
+      // `from` only describes where the reveal starts, so if this never runs
+      // the diagram is still correct.
+      const reveals = layers.map((layer, i) =>
+        gsap.fromTo(
+          layer,
+          { opacity: 0.45, y: 8 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
             ease: "power2.out",
-            overwrite: true,
-          });
-        });
-        layerDetails.forEach((row, i) => {
-          const on = i === index;
-          gsap.to(row.querySelector(".anatomy-step-num"), {
-            color: on ? "#0071e3" : "#acacac",
-            duration: 0.3,
-            overwrite: true,
-          });
-          gsap.to(row.querySelector(".anatomy-step-title"), {
-            color: on ? "#1d1d1f" : "#6e6e73",
-            duration: 0.3,
-            overwrite: true,
-          });
-          gsap.to(row.querySelector(".anatomy-step-spec"), {
-            color: on ? "#424245" : "#86868b",
-            duration: 0.3,
-            overwrite: true,
-          });
-          gsap.to(row, {
-            borderLeftColor: on ? "#0071e3" : "rgba(0, 113, 227, 0)",
-            backgroundColor: on ? "#ffffff" : "rgba(255, 255, 255, 0.6)",
-            duration: 0.3,
-            overwrite: true,
-          });
-        });
-      };
+            scrollTrigger: { trigger: steps[i] ?? layer, start: "top 88%", once: true },
+          },
+        ),
+      );
 
-      setActive(0);
-
-      const placeScan = (progress: number) => {
-        const y = gsap.utils.clamp(0, 1, progress) * stack.offsetHeight;
-        gsap.set(scan, { y });
-        const next = boundaries.findIndex((b) => progress <= b);
-        setActive(next === -1 ? data.layers.length - 1 : next);
-      };
-
-      const mm = gsap.matchMedia();
-
-      mm.add("(min-width: 1024px)", () => {
-        const trigger = ScrollTrigger.create({
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "+=110%",
-          pin: true,
-          scrub: 0.5,
-          anticipatePin: 1,
-          onUpdate: (self) => placeScan(self.progress),
-        });
-        placeScan(0);
-        return () => trigger.kill();
-      });
-
-      mm.add("(max-width: 1023px)", () => {
-        const trigger = ScrollTrigger.create({
-          trigger: sectionRef.current,
-          start: "top 80%",
-          end: "bottom 55%",
-          onUpdate: (self) => placeScan(self.progress),
-        });
-        placeScan(0);
-        return () => trigger.kill();
-      });
-
-      return () => mm.revert();
+      return () => reveals.forEach((tween) => tween.scrollTrigger?.kill());
     },
     { scope: sectionRef, dependencies: [mode, reduced] },
   );
 
-  // The readout is the resting state; the scan line highlights rows directly.
-  const resting = data.layers[0];
+  const scrollToLayer = (index: number) => {
+    setPicked((current) => (current === index ? null : index));
+  };
 
   return (
     <section
@@ -138,9 +90,8 @@ export default function RoadAnatomy() {
             <h2 className="display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
               Anatomy of a Zeolf Road
             </h2>
-            <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#656565]">
-              Every layer graded, compacted and tested — scroll to cut through the pavement from wearing surface to
-              formation.
+            <p className="mt-4 max-w-lg text-[17px] leading-[1.6] text-[#656565]">
+              Every layer graded, compacted and tested. Drawn to scale, from wearing surface down to formation.
             </p>
           </div>
 
@@ -162,7 +113,7 @@ export default function RoadAnatomy() {
               ))}
             </div>
             <p className="tnum text-[12px] text-[#86868b]">
-              {data.total} bound layers · {data.designLife}
+              {bound} mm bound layers · {data.designLife}
             </p>
           </div>
         </div>
@@ -179,47 +130,71 @@ export default function RoadAnatomy() {
                 <span className="tnum text-[11px] text-[#86868b]">{data.title}</span>
               </div>
 
-              <div
-                ref={stackRef}
-                className="relative flex flex-col overflow-hidden rounded-xl ring-1 ring-white/10"
-                aria-hidden="true"
-              >
-                <div
-                  ref={scanRef}
-                  className="strata-scan pointer-events-none absolute inset-x-0 top-0 z-10 h-px will-change-transform"
-                />
-                {data.layers.map((layer, i) => (
-                  <div
-                    key={layer.name}
-                    className={`anatomy-layer strata strata-${layer.texture} relative flex items-end justify-between px-3 pb-1.5 ${
-                      i === 0 ? "rounded-t-xl" : ""
-                    } ${i === data.layers.length - 1 ? "rounded-b-xl" : ""}`}
-                    style={{
-                      height: `${Math.max(34, Math.round(Math.sqrt(Math.max(layer.thickness, 6)) * 8))}px`,
-                      borderTop: i === 0 ? "none" : "1px solid rgba(255,255,255,0.09)",
-                    }}
-                  >
-                    <span className="tnum text-[10px] font-medium tracking-wide text-white/60">{layer.name}</span>
-                    {layer.thickness > 0 && (
-                      <span className="tnum text-[10px] tabular-nums text-white/40">{layer.thickness} mm</span>
-                    )}
-                  </div>
-                ))}
+              <div ref={stackRef} className="relative flex flex-col overflow-hidden rounded-xl ring-1 ring-white/10">
+                {data.layers.map((layer, i) => {
+                  const bare = layer.thickness === 0;
+                  return (
+                    <div
+                      key={layer.name}
+                      className={`anatomy-layer strata strata-${layer.texture} relative flex items-center justify-between gap-2 px-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] ${
+                        i === 0 ? "rounded-t-xl" : ""
+                      } ${i === data.layers.length - 1 ? "rounded-b-xl" : ""}`}
+                      style={{
+                        // Height is proportional to real millimetres, on one
+                        // shared factor. Zero-thickness layers are interfaces,
+                        // drawn as hairlines rather than invented bands.
+                        height: bare ? 14 : Math.max(18, Math.round(layer.thickness * scale)),
+                        borderTop: i === 0 ? "none" : "1px solid rgba(255,255,255,0.14)",
+                        backgroundImage: bare
+                          ? "repeating-linear-gradient(45deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 7px)"
+                          : undefined,
+                      }}
+                    >
+                      <span
+                        className={`truncate text-[11px] font-medium ${
+                          bare ? "text-white/45 italic" : "text-white/90"
+                        } tracking-[0.01em]`}
+                      >
+                        {layer.name}
+                      </span>
+                      <span
+                        className={`tnum shrink-0 text-[11px] tabular-nums ${
+                          bare ? "text-white/35" : "text-white/60"
+                        }`}
+                      >
+                        {bare ? "—" : `${layer.thickness} mm`}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
 
-              <div className="mt-3 flex justify-between text-[10px] uppercase tracking-[0.1em] text-[#6e6e73]">
+              <div className="mt-3 flex items-center justify-between gap-3 text-[10px] uppercase tracking-[0.1em] text-[#6e6e73]">
                 <span>Finished level · 0 mm</span>
+                <span className="flex items-center gap-1.5 normal-case tracking-normal">
+                  <span
+                    className="inline-block h-2.5 w-4 rounded-[2px] border border-black/10"
+                    style={{
+                      backgroundImage:
+                        "repeating-linear-gradient(45deg, rgba(0,0,0,0.28) 0 1px, transparent 1px 6px)",
+                    }}
+                    aria-hidden="true"
+                  />
+                  interface, no thickness
+                </span>
                 <span>Formation</span>
               </div>
             </div>
 
             {/* Live readout for the layer the scan line is cutting */}
-            <div className="mt-4 rounded-2xl border border-black/8 bg-white/70 p-4 backdrop-blur-sm sm:p-5">
+            <div className="mt-4 rounded-2xl border border-black/8 bg-white p-4 sm:p-5">
               <div className="flex items-baseline gap-2">
-                <span className="tnum text-[12px] font-semibold text-[#0071e3]">01</span>
+                <span className="tnum text-[12px] font-semibold text-[#0071e3]">
+                  {String((picked ?? 0) + 1).padStart(2, "0")}
+                </span>
                 <h3 className="display-tight-sm text-[16px] font-semibold text-[#1d1d1f]">{resting.material}</h3>
               </div>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-[#656565]">{resting.purpose}</p>
+              <p className="mt-1.5 text-[13px] leading-[1.55] text-[#656565]">{resting.purpose}</p>
             </div>
           </div>
 
@@ -227,8 +202,16 @@ export default function RoadAnatomy() {
             {data.layers.map((layer, i) => (
               <li
                 key={layer.name}
-                className="anatomy-step rounded-2xl border-l-[3px] border-transparent bg-white/60 px-5 py-4"
+                className={`anatomy-step rounded-2xl border-l-[3px] px-5 py-4 transition-colors ${
+                  picked === i ? "border-[#0071e3] bg-white" : "border-transparent bg-white/60 hover:bg-white/80"
+                }`}
               >
+                <button
+                  type="button"
+                  onClick={() => scrollToLayer(i)}
+                  aria-pressed={picked === i}
+                  className="w-full text-left"
+                >
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="anatomy-step-title display-tight-sm text-[17px] font-semibold text-[#6e6e73]">
                     <span className="anatomy-step-num tnum mr-2 text-[13px] font-medium text-[#acacac]">
@@ -240,12 +223,13 @@ export default function RoadAnatomy() {
                     {layer.thickness > 0 ? `${layer.thickness} mm` : "in situ"}
                   </span>
                 </div>
-                <p className="anatomy-step-spec tnum mt-1 text-[14px] text-[#86868b]">{layer.spec}</p>
+                  <p className="anatomy-step-spec tnum mt-1 text-[14px] text-[#86868b]">{layer.spec}</p>
+                </button>
               </li>
             ))}
             <li className="mt-2 flex items-center gap-2 px-1 text-[13px] text-[#656565]">
               <ArrowRight className="h-3.5 w-3.5 text-[#0071e3]" aria-hidden="true" />
-              Total bound pavement depth {data.total}
+              Total bound pavement depth {bound} mm · {data.designLife}
             </li>
           </ol>
         </div>

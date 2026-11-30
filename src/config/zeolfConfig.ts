@@ -224,7 +224,6 @@ export const products: Product[] = [
 export const roadLayers = {
   urban: {
     title: "Urban Highway Cross-Section",
-    total: "470 mm",
     designLife: "20-year pavement design",
     layers: [
       {
@@ -271,7 +270,6 @@ export const roadLayers = {
   },
   rural: {
     title: "Rural Feeder Road Cross-Section",
-    total: "340 mm",
     designLife: "15-year rural design",
     layers: [
       {
