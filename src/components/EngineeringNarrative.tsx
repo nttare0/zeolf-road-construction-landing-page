@@ -34,7 +34,7 @@ export default function EngineeringNarrative() {
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top top",
-            end: "+=140%",
+            end: "+=100%",
             pin: true,
             scrub: 0.6,
           },

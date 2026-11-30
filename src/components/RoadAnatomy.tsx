@@ -96,7 +96,7 @@ export default function RoadAnatomy() {
         const trigger = ScrollTrigger.create({
           trigger: sectionRef.current,
           start: "top top",
-          end: "+=150%",
+          end: "+=110%",
           pin: true,
           scrub: 0.5,
           anticipatePin: 1,
