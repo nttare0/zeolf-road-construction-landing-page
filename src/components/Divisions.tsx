@@ -25,17 +25,17 @@ export default function Divisions() {
               theme={division.dark ? "dark" : "light"}
               spotlightColor={division.dark ? "rgba(0,113,227,0.35)" : "rgba(0,113,227,0.14)"}
               intensity={0.9}
-              className={`hover-lift overflow-hidden rounded-3xl ${division.dark ? "bg-black text-[#f5f5f7]" : "bg-[#f5f5f7] text-[#1d1d1f]"} ${
+              className={`hover-lift overflow-hidden rounded-[20px] ${division.dark ? "bg-black text-[#f5f5f7]" : "bg-[#f5f5f7] text-[#1d1d1f]"} ${
                 division.spanLarge ? "md:col-span-2" : ""
               }`}
             >
-              <div className={`grid ${division.spanLarge ? "md:grid-cols-2" : "grid-cols-1"}`}>
-                <div className="flex flex-col justify-between p-7 sm:p-10">
+              <div className={`grid md:h-full ${division.spanLarge ? "md:grid-cols-2" : "grid-cols-1"}`}>
+                <div className={`order-2 flex flex-col justify-between p-7 sm:p-10 ${division.spanLarge ? "md:order-1" : ""}`}>
                   <div>
                     <h3 className="display-tight text-[26px] font-semibold leading-tight sm:text-[32px]">
                       {division.title}
                     </h3>
-                    <p className={`mt-3 text-[15px] leading-relaxed ${division.dark ? "text-[#acacac]" : "text-[#656565]"}`}>
+                    <p className={`mt-3 text-[15px] leading-[1.6] ${division.dark ? "text-[#acacac]" : "text-[#656565]"}`}>
                       {division.summary}
                     </p>
                     <ul className="mt-6 space-y-2.5">
@@ -52,17 +52,13 @@ export default function Divisions() {
                   </div>
                   <a
                     href="#products"
-                    className={`btn-press mt-8 inline-flex w-fit items-center gap-1.5 rounded-full px-5 py-2.5 text-[14px] font-medium ${
-                      division.dark
-                        ? "bg-[#0071e3] text-white hover:bg-[#0077ed]"
-                        : "bg-[#1d1d1f] text-white hover:bg-black"
-                    }`}
+                    className="btn-press mt-8 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#0071e3] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0077ed]"
                   >
                     Explore division
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
-                <div className="photo-zoom min-h-56 overflow-hidden">
+                <div className={`photo-zoom order-1 overflow-hidden aspect-[16/10] ${division.spanLarge ? "md:order-2 md:aspect-auto" : "md:aspect-[16/9]"}`}>
                   <img
                     src={division.image}
                     alt={division.imageAlt}
