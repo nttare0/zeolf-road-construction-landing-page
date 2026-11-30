@@ -27,7 +27,7 @@ export default function Hero() {
       if (prefersReducedMotion()) return;
       gsap.fromTo(
         mediaRef.current,
-        { scale: 0.94 },
+        { scale: 1.06 },
         {
           scale: 1,
           ease: "none",
@@ -80,11 +80,11 @@ export default function Hero() {
         </div>
 
         <div className="mt-12 overflow-hidden rounded-3xl bg-[#f5f5f7] sm:mt-14">
-          <div ref={mediaRef} className="will-change-transform">
+          <div ref={mediaRef} className="h-full w-full will-change-transform">
             <img
-              src="/images/hero-aerial.jpg"
-              alt="Aerial view of a complex highway interchange at golden hour"
-              className="aspect-[4/3] w-full object-cover sm:aspect-[21/9]"
+              src="/images/interchange-aerial.jpg"
+              alt="Aerial view of a multi-level highway interchange with sweeping flyovers"
+              className="aspect-[4/3] h-full w-full object-cover sm:aspect-[16/9] lg:aspect-[21/9]"
               loading="eager"
               fetchPriority="high"
             />
