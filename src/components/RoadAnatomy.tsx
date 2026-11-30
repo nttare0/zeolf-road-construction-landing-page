@@ -93,13 +93,14 @@ export default function RoadAnatomy() {
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 1024px)", () => {
+        // Shortened from 110% so the cut-through reads as one deliberate beat
+        // rather than a long stretch of scroll that goes nowhere.
         const trigger = ScrollTrigger.create({
           trigger: sectionRef.current,
           start: "top top",
-          end: "+=110%",
+          end: "+=85%",
           pin: true,
           scrub: 0.5,
-          anticipatePin: 1,
           onUpdate: (self) => placeScan(self.progress),
         });
         placeScan(0);

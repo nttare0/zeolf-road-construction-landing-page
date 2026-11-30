@@ -40,7 +40,7 @@ export function useSmoothScroll() {
       const el = document.querySelector(id);
       if (!el) return;
       event.preventDefault();
-      const pinned: Record<string, number> = { "#anatomy": -8 };
+      const pinned: Record<string, number> = { "#anatomy": -8, "#projects": -8 };
       lenis.scrollTo(el as HTMLElement, { offset: pinned[id] ?? -56, duration: 1.1 });
     };
     document.addEventListener("click", onClick);
