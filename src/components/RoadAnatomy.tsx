@@ -13,15 +13,22 @@ type Mode = "urban" | "rural";
 /**
  * "Anatomy of a Zeolf Road" — a pavement core sample, not a bar chart.
  *
- * Desktop: the section pins and a scan line travels down the strata in step
- * with the scroll. Layer highlighting is driven by GSAP directly (no React
- * state per frame), and only while ScrollTrigger is enabled. Without pinning
- * (mobile, reduced motion) the same highlight follows the section through the
- * viewport. The active layer's material + purpose is shown beside the stack so
- * the scrub actually teaches something.
+ * The core sample is a sticky column; the layer list beside it scrolls past and
+ * drives the readout. That is the one stacking idea this page uses, and it is
+ * pure CSS `position: sticky` — no ScrollTrigger, no pin, no scrub — so the
+ * browser does it inside its own scroll path and the smooth-scroll never has to
+ * negotiate with it.
+ *
+ * Below lg the sample parks under the header while the list travels past it.
+ * From lg the sample centres itself and the list scrolls under it.
+ *
+ * Layer highlighting is written straight to the DOM by GSAP (no React state per
+ * frame). The clickable layer rows remain the accessible, non-scroll path to
+ * the same content.
  */
 export default function RoadAnatomy() {
   const [mode, setMode] = useState<Mode>("urban");
+  const [active, setActive] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
   const scanRef = useRef<HTMLDivElement>(null);
@@ -35,17 +42,18 @@ export default function RoadAnatomy() {
       const scan = scanRef.current;
       const stack = stackRef.current;
       if (!scan || !stack) return;
-      if (reduced) return;
+      if (reduced) {
+        // Reduced motion: no reveal, no scan. The list is just legible content.
+        layerRows.forEach((row) => gsap.set(row, { opacity: 1 }));
+        return;
+      }
 
-      // The thin scale is eased so 20 mm of chip seal still gets a readable band.
-      const cum = (() => {
-        let sum = 0;
-        return data.layers.map((layer) => (sum += Math.sqrt(Math.max(layer.thickness, 6))));
-      })();
-      const total = cum[cum.length - 1];
-      const boundaries = cum.map((v) => v / total);
+      // Sit the scan line on the wearing surface; the stack itself is sized in
+      // the markup so 20 mm of chip seal still reads as a band.
+      gsap.set(scan, { y: 0 });
 
-      const setActive = (index: number) => {
+      const highlight = (index: number) => {
+        setActive(index);
         layerRows.forEach((row, i) => {
           const on = i === index;
           gsap.to(row, {
@@ -83,54 +91,32 @@ export default function RoadAnatomy() {
 
       setActive(0);
 
-      const placeScan = (progress: number) => {
-        const y = gsap.utils.clamp(0, 1, progress) * stack.offsetHeight;
-        gsap.set(scan, { y });
-        const next = boundaries.findIndex((b) => progress <= b);
-        setActive(next === -1 ? data.layers.length - 1 : next);
-      };
+      // Each layer row activates as it crosses the middle of the viewport.
+      // `toggleActions` only, no pin and no scrub: the trigger observes scroll,
+      // it never holds the page still.
+      const triggers = layerDetails.map((row, i) =>
+        ScrollTrigger.create({
+          trigger: row,
+          start: "top 62%",
+          end: "bottom 38%",
+          onEnter: () => highlight(i),
+          onEnterBack: () => highlight(i),
+        }),
+      );
 
-      const mm = gsap.matchMedia();
-
-      mm.add("(min-width: 1024px)", () => {
-        // Shortened from 110% so the cut-through reads as one deliberate beat
-        // rather than a long stretch of scroll that goes nowhere.
-        const trigger = ScrollTrigger.create({
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "+=85%",
-          pin: true,
-          scrub: 0.5,
-          onUpdate: (self) => placeScan(self.progress),
-        });
-        placeScan(0);
-        return () => trigger.kill();
-      });
-
-      mm.add("(max-width: 1023px)", () => {
-        const trigger = ScrollTrigger.create({
-          trigger: sectionRef.current,
-          start: "top 80%",
-          end: "bottom 55%",
-          onUpdate: (self) => placeScan(self.progress),
-        });
-        placeScan(0);
-        return () => trigger.kill();
-      });
-
-      return () => mm.revert();
+      return () => triggers.forEach((trigger) => trigger.kill());
     },
     { scope: sectionRef, dependencies: [mode, reduced] },
   );
 
-  // The readout is the resting state; the scan line highlights rows directly.
-  const resting = data.layers[0];
+  // Readout mirrors the row currently under the fold.
+  const resting = data.layers[Math.min(active, data.layers.length - 1)] ?? data.layers[0];
 
   return (
     <section
       ref={sectionRef}
       id="anatomy"
-      className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-24"
+      className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-24 lg:py-28"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -140,8 +126,7 @@ export default function RoadAnatomy() {
               Anatomy of a Zeolf Road
             </h2>
             <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#656565]">
-              Every layer graded, compacted and tested — scroll to cut through the pavement from wearing surface to
-              formation.
+              Every layer graded, compacted and tested — from wearing surface down to formation.
             </p>
           </div>
 
@@ -168,9 +153,10 @@ export default function RoadAnatomy() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-8 lg:mt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-center">
-          {/* Core sample — thickness in px is proportional to mm in the design */}
-          <div className="relative">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-8 lg:mt-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
+          {/* Core sample — the sticky column. Thickness in px is proportional to
+              mm in the design, so 20 mm of chip seal still reads as a band. */}
+          <div className="relative sticky top-14 z-10 -mx-4 bg-[#f5f5f7] px-4 pb-3 pt-3 sm:-mx-6 sm:px-6 lg:top-24 lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0">
             <div className="relative overflow-hidden rounded-3xl bg-[#1d1d1f] p-5 shadow-[0_28px_60px_-32px_rgba(0,0,0,0.55)] sm:p-6">
               <div className="mb-4 flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#acacac]">
@@ -215,20 +201,33 @@ export default function RoadAnatomy() {
             </div>
 
             {/* Live readout for the layer the scan line is cutting */}
-            <div className="mt-4 rounded-2xl border border-black/8 bg-white/70 p-4 backdrop-blur-sm sm:p-5">
+            <div className="mt-4 rounded-2xl border border-black/8 bg-white p-4 sm:p-5">
               <div className="flex items-baseline gap-2">
-                <span className="tnum text-[12px] font-semibold text-[#0071e3]">01</span>
+                <span className="tnum text-[12px] font-semibold text-[#0071e3]">
+                  {String(Math.min(active, data.layers.length - 1) + 1).padStart(2, "0")}
+                </span>
                 <h3 className="display-tight-sm text-[16px] font-semibold text-[#1d1d1f]">{resting.material}</h3>
               </div>
               <p className="mt-1.5 text-[13px] leading-relaxed text-[#656565]">{resting.purpose}</p>
             </div>
           </div>
 
-          <ol className="flex flex-col justify-center gap-2.5">
+          {/* The travelling column. On lg it scrolls under the sticky sample. */}
+          <ol className="flex flex-col gap-2.5 lg:pt-4">
             {data.layers.map((layer, i) => (
               <li
                 key={layer.name}
                 className="anatomy-step rounded-2xl border-l-[3px] border-transparent bg-white/60 px-5 py-4"
+                // Focusable so keyboard users can reach each layer's highlight
+                // without scrolling it past the fold.
+                tabIndex={0}
+                onFocus={() => {
+                  const rows = Array.from(
+                    sectionRef.current?.querySelectorAll<HTMLElement>(".anatomy-layer") ?? [],
+                  );
+                  rows.forEach((row, index) => gsap.set(row, { opacity: index === i ? 1 : 0.34 }));
+                  setActive(i);
+                }}
               >
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="anatomy-step-title display-tight-sm text-[17px] font-semibold text-[#6e6e73]">
