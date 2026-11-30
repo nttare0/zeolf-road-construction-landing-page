@@ -188,12 +188,12 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
       >
         <div
           ref={trackRef}
-          className="mx-auto flex w-max max-w-6xl snap-x snap-mandatory gap-5"
+          className="mx-auto flex w-max snap-x snap-mandatory gap-5 lg:max-w-6xl"
         >
           {projects.map((project) => (
             <article
               key={project.id}
-              className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[20px] bg-[#f5f5f7] shadow-[0_18px_40px_-28px_rgba(0,0,0,0.35)] sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px] lg:w-[calc(min(72rem,100vw-3rem)-2.5rem)/3]"
+              className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[20px] bg-[#f5f5f7] shadow-[0_18px_40px_-28px_rgba(0,0,0,0.35)] sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px] lg:w-[calc((min(72rem,100vw-3rem)-2.5rem)/3)] lg:max-w-none"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img

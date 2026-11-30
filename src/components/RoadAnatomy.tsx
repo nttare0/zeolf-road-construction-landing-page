@@ -15,7 +15,8 @@ type Mode = "urban" | "rural";
  *
  * The bands are drawn to scale: band height is proportional to the layer's
  * real thickness in mm, on one shared mm-to-pixel factor across the whole
- * stack. An earlier version used `sqrt(thickness)` with a 34px floor, which
+ * stack, normalised so the total stack height is fixed. Scaling from the
+ * deepest single layer instead made the sample 719px tall. An earlier version used `sqrt(thickness)` with a 34px floor, which
  * made 50 mm and 200 mm look almost the same — a diagram for an engineering
  * firm that misrepresents its own numbers. Layers with no thickness of their
  * own (prime coat, subgrade) are rendered as hatched interfaces instead of
@@ -38,10 +39,11 @@ export default function RoadAnatomy() {
 
   const [picked, setPicked] = useState<number | null>(null);
 
-  // One mm-to-pixel factor for the whole stack, so the drawing is to scale.
-  const maxThickness = Math.max(...data.layers.map((layer) => layer.thickness), 1);
-  const scale = 300 / maxThickness;
+  // One mm-to-pixel factor for the whole stack, so the drawing is to scale and
+  // the total height stays inside the column it shares with the layer list.
   const bound = data.layers.reduce((sum, layer) => sum + layer.thickness, 0);
+  const STACK_HEIGHT = 430;
+  const scale = STACK_HEIGHT / Math.max(bound, 1);
   const resting = data.layers[picked ?? 0];
 
   useGSAP(

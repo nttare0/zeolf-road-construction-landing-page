@@ -97,7 +97,7 @@ export default function Hero() {
       </div>
 
       {/* Full-bleed: the horizon runs edge to edge, under the type. */}
-      <div className="relative mt-12 h-[clamp(260px,44svh,540px)] overflow-hidden sm:mt-16">
+      <div className="relative mx-auto mt-12 h-[clamp(260px,44svh,540px)] max-w-[1600px] overflow-hidden sm:mt-16">
         <div ref={mediaRef} className="h-full w-full will-change-transform">
           <img
             src="/images/interchange-aerial.jpg"

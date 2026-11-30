@@ -85,7 +85,7 @@ export default function Products({
           })}
         </div>
 
-        <div ref={gridRef} className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        <div ref={gridRef} className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-6">
           {visible.map((product, index) => {
             const all = visible.length === products.length;
             const lead = all && index < 2;
@@ -93,12 +93,12 @@ export default function Products({
             // rather than a lone third-width tile.
             const full = !all && visible.length === 1;
             const span = full
-              ? "sm:col-span-2 lg:col-span-6"
+              ? "sm:col-span-2 xl:col-span-6"
               : lead
-                ? "sm:col-span-2 lg:col-span-3"
+                ? "sm:col-span-2 xl:col-span-3"
                 : all
-                  ? "lg:col-span-2"
-                  : "lg:col-span-3";
+                  ? "xl:col-span-2"
+                  : "xl:col-span-3";
 
             return (
               <article
