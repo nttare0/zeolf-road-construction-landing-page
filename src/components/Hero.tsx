@@ -9,14 +9,22 @@ import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const stats = [
+  { value: "850+", unit: "km", label: "Roads built" },
+  { value: "99.4", unit: "%", label: "Compaction standard" },
+  { value: "24", unit: "/7", label: "Asphalt plant supply" },
+];
+
 /**
- * Hero — large type, one photograph, nothing else.
+ * Hero.
  *
- * Deliberately minimal: no scrim, no in-image overlays, no scroll cue, no
- * frame that opens on scroll. The only motion is the headline's one-shot
- * BlurText reveal and a single scrubbed `scale()` on the photograph, which is
- * a composite-only property (see animation-performance: never animate
- * padding/margin/border-radius on a scroll-driven element).
+ * The claim leads and the photograph follows, full-bleed, as proof rather than
+ * as the headline. Our photography is licensed aerial work, not commissioned
+ * brand imagery, so it is deliberately kept shorter than the type: the page
+ * opens on what Zeolf says, not on a stock frame occupying most of the screen.
+ *
+ * One photograph, one scrubbed `scale()` (composite only), one one-shot text
+ * reveal. Nothing in the layout tier animates.
  */
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -25,11 +33,13 @@ export default function Hero() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
+      // A slow push-in on the frame: depth without moving the composition. The
+      // image starts oversized so the crop can only tighten, never letterbox.
       gsap.fromTo(
         mediaRef.current,
-        { scale: 1.06 },
+        { scale: 1 },
         {
-          scale: 1,
+          scale: 1.06,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -44,64 +54,72 @@ export default function Hero() {
   );
 
   return (
-    <section ref={sectionRef} id="top" className="bg-[#fbfbfd] px-4 pb-14 pt-16 sm:px-6 sm:pb-20 sm:pt-24">
-      <div className="mx-auto max-w-6xl">
-        <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#86868b]">
+    <section ref={sectionRef} id="top" className="bg-[#fbfbfd] pt-14 sm:pt-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#86868b]">
           {brand.region} · Road infrastructure
         </p>
 
         <BlurText
           text={brand.heroHeadline}
-          className="display-tight mt-5 max-w-4xl text-[44px] font-semibold leading-[0.95] text-[#1d1d1f] sm:text-[72px] lg:text-[88px]"
+          className="display-tight mt-6 max-w-[16ch] text-[52px] font-semibold leading-[0.92] tracking-[-0.035em] text-[#1d1d1f] sm:text-[80px] lg:text-[104px]"
           animateBy="words"
           direction="top"
           trigger="load"
           blur={6}
-          distance={16}
+          distance={18}
           stepDuration={0.38}
         />
 
-        <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#656565] sm:text-[19px]">{brand.heroSub}</p>
+        <p className="mt-7 max-w-[52ch] text-[18px] leading-[1.55] text-[#656565] sm:text-[20px]">
+          {brand.heroSub}
+        </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
           <a
             href={brand.heroPrimaryCta.href}
-            className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0071e3] px-7 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed] sm:w-auto"
+            className="btn-press inline-flex items-center justify-center gap-2 rounded-full bg-[#0071e3] px-7 py-3.5 text-[15px] font-medium text-white hover:bg-[#0077ed]"
           >
             {brand.heroPrimaryCta.label}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
             href={brand.heroSecondaryCta.href}
-            className="btn-press inline-flex w-full items-center justify-center rounded-full border border-black/12 px-7 py-3 text-[15px] font-medium text-[#1d1d1f] hover:bg-[#f5f5f7] sm:w-auto"
+            className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0071e3] hover:text-[#0077ed]"
           >
             {brand.heroSecondaryCta.label}
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </a>
         </div>
+      </div>
 
-        <div className="mt-12 overflow-hidden rounded-3xl bg-[#f5f5f7] sm:mt-14">
-          <div ref={mediaRef} className="h-full w-full will-change-transform">
-            <img
-              src="/images/interchange-aerial.jpg"
-              alt="Aerial view of a multi-level highway interchange with sweeping flyovers"
-              className="aspect-[4/3] h-full w-full object-cover sm:aspect-[16/9] lg:aspect-[21/9]"
-              loading="eager"
-              fetchPriority="high"
-            />
-          </div>
+      {/* Full-bleed: the horizon runs edge to edge, under the type. */}
+      <div className="relative mt-12 h-[clamp(260px,44svh,540px)] overflow-hidden sm:mt-16">
+        <div ref={mediaRef} className="h-full w-full will-change-transform">
+          <img
+            src="/images/interchange-aerial.jpg"
+            alt="Aerial view of a multi-level highway interchange with sweeping flyovers"
+            width={1400}
+            height={875}
+            className="h-full w-full object-cover"
+            loading="eager"
+            fetchPriority="high"
+          />
         </div>
+      </div>
 
-        <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-black/8 pt-6 sm:mt-12">
-          {[
-            { value: "850+ km", label: "Roads built" },
-            { value: "99.4%", label: "Compaction standard" },
-            { value: "24/7", label: "Asphalt plant supply" },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <dd className="tnum display-tight text-[24px] font-semibold leading-none text-[#1d1d1f] sm:text-[32px]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <dl className="mt-10 grid grid-cols-3 divide-x divide-black/8 border-y border-black/8 sm:mt-12">
+          {stats.map((stat, index) => (
+            <div key={stat.label} className={`py-6 ${index === 0 ? "pr-4" : "px-4"} sm:py-7`}>
+              <dd className="tnum display-tight flex items-baseline gap-0.5 text-[26px] font-semibold leading-none text-[#1d1d1f] sm:text-[34px]">
                 {stat.value}
+                <span className="text-[14px] font-medium text-[#86868b] sm:text-[16px]">{stat.unit}</span>
               </dd>
-              <dt className="mt-2 text-[12px] leading-snug text-[#86868b] sm:text-[13px]">{stat.label}</dt>
+              <dt className="mt-2.5 text-[12px] leading-snug text-[#86868b] sm:text-[13px]">{stat.label}</dt>
             </div>
           ))}
         </dl>
