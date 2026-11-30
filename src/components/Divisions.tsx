@@ -36,13 +36,13 @@ export default function Divisions() {
             theme={division.dark ? "dark" : "light"}
             spotlightColor={division.dark ? "rgba(0,113,227,0.35)" : "rgba(0,113,227,0.14)"}
             intensity={0.9}
-            className={`hover-lift flex flex-col overflow-hidden rounded-[20px] ${
+            className={`hover-lift flex flex-col overflow-hidden rounded-[20px] p-0 ${
               division.dark ? "bg-black text-[#f5f5f7]" : "bg-[#f5f5f7] text-[#1d1d1f]"
-            } md:last:col-span-2 xl:last:col-span-1 xl:min-h-[560px]`}
+            } md:last:col-span-2 xl:last:col-span-1 xl:min-h-[520px]`}
           >
             {/* Photograph first and tall: this section leads with evidence,
                 unlike every card-only section above it. */}
-            <div className="photo-zoom order-1 overflow-hidden aspect-[16/10] xl:aspect-auto xl:h-[52%] xl:shrink-0">
+            <div className="photo-zoom order-1 overflow-hidden aspect-[16/10] xl:aspect-auto xl:h-[56%] xl:shrink-0">
               <img
                 src={division.image}
                 alt={division.imageAlt}
@@ -51,8 +51,8 @@ export default function Divisions() {
               />
             </div>
 
-            <div className="order-2 flex flex-1 flex-col p-7 sm:p-9">
-              <h3 className="display-tight text-[26px] font-semibold leading-tight xl:text-[28px]">
+            <div className="order-2 flex flex-1 flex-col p-7 sm:p-9 xl:p-7">
+              <h3 className="display-tight text-[26px] font-semibold leading-tight xl:text-[26px]">
                 {division.title}
               </h3>
               <p
@@ -62,7 +62,7 @@ export default function Divisions() {
               >
                 {division.summary}
               </p>
-              <ul className="mt-5 space-y-2.5">
+              <ul className="mt-4 space-y-2 xl:mt-5 xl:space-y-2.5">
                 {division.points.map((point) => (
                   <li key={point} className="flex items-start gap-2.5 text-[14px]">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0071e3]" aria-hidden="true" />
@@ -72,7 +72,7 @@ export default function Divisions() {
               </ul>
               <a
                 href="#products"
-                className="btn-press mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-[#0071e3] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0077ed] xl:mt-8"
+                className="btn-press mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-[#0071e3] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0077ed] xl:mt-6"
               >
                 Explore division
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
