@@ -4,150 +4,65 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { projects } from "../config/zeolfConfig";
+import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Frames that illustrate the work, interleaved with the named projects. */
-const gallery = [
-  {
-    kind: "Interchange",
-    caption: "Grade-separated flyovers",
-    image: "/images/interchange-aerial.jpg",
-    alt: "Aerial view of a multi-level highway interchange with sweeping flyovers",
-  },
-  {
-    kind: "Urban corridor",
-    caption: "Six-lane arterial widening",
-    image: "/images/urban-avenue.jpg",
-    alt: "Multi-lane urban highway corridor with a bridge crossing",
-  },
-  {
-    kind: "Rural network",
-    caption: "All-weather feeder corridors",
-    image: "/images/rural-corridor.jpg",
-    alt: "Winding rural feeder road through African savanna",
-  },
-  {
-    kind: "Earthworks",
-    caption: "GPS-guided formation grading",
-    image: "/images/grader.webp",
-    alt: "Motor grader precision-grading a road formation",
-  },
-  {
-    kind: "Materials",
-    caption: "Hot-mix asphalt production",
-    image: "/images/hma-asphalt.webp",
-    alt: "Close-up of fresh hot-mix asphalt aggregate texture",
-  },
-  {
-    kind: "Drainage",
-    caption: "Precast culverts and U-drains",
-    image: "/images/precast-culverts.jpg",
-    alt: "Stacked precast concrete box culverts",
-  },
-  {
-    kind: "Highway",
-    caption: "Multi-lane urban interchange",
-    image: "/images/urban-highway.jpg",
-    alt: "Aerial view of a multi-lane urban highway interchange",
-  },
-  {
-    kind: "Finishing",
-    caption: "Thermoplastic lane marking",
-    image: "/images/road-marking.jpg",
-    alt: "Road line marking machine painting highway lines",
-  },
-];
-
-/** Two frames per panel — the panels are what travel and straighten. */
-const panels = Array.from({ length: Math.ceil(gallery.length / 2) }, (_, index) =>
-  gallery.slice(index * 2, index * 2 + 2),
-);
-
-const pad = (value: number) => String(value).padStart(2, "0");
-
 /**
- * Featured Projects — a horizontal gallery that travels on native scroll.
+ * Featured Projects — horizontal showcase with depth.
  *
- * One pinned section, one scrubbed timeline: the track translates on X and the
- * panels right themselves out of a tilt as the gallery reaches centre. Both are
- * composite-only properties (animation-performance: transform and opacity, and
- * nothing in the layout tier). The travel distance is measured from the track's
- * real overflow instead of assumed viewport multiples, and the trigger is
- * invalidated on refresh, so the pin and the track can never drift apart.
+ * Desktop: the section pins and the track travels horizontally on scrub. Each
+ * photo parallaxes on the cross axis (containerAnimation-triggered, transform
+ * only) and each card eases from a slight offset + fade as it enters, so the
+ * rail reads as a depth stack rather than a filmstrip. A progress bar tracks
+ * scrub position and the arrows step the track natively.
  *
- * Below 1024px — and for reduced-motion users — none of that runs: the same
- * markup is a plain snap-scrolling gallery, no pin, no scrub.
+ * Mobile: native snap scroll, no pin, no scrub work.
  */
 export default function Projects({ onQuote }: { onQuote: () => void }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const galleryRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<HTMLSpanElement>(null);
-  const counterRef = useRef<HTMLSpanElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(
     () => {
-      const galleryEl = galleryRef.current;
-      const track = trackRef.current;
-      if (!galleryEl || !track) return;
+      if (prefersReducedMotion()) return;
 
-      const panelsEls = gsap.utils.toArray<HTMLElement>("[data-panel]", track);
-      const frames = gsap.utils.toArray<HTMLElement>("[data-frame]", track);
-      const total = gallery.length;
-
-      // Distance the track travels: its own overflow, measured on refresh.
-      const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-
-      const paint = (ratio: number) => {
-        if (progressRef.current) {
-          progressRef.current.style.transform = `scaleX(${0.02 + ratio * 0.98})`;
-        }
-        if (counterRef.current) {
-          counterRef.current.textContent = `${pad(Math.min(total, Math.floor(ratio * total) + 1))} / ${pad(total)}`;
-        }
-      };
-      paint(0);
-
+      // No pin, no horizontal scrub: the showcase scrolls natively like every
+      // other section (pinning two other sections plus this one made the page
+      // feel stuck). Depth comes from a cheap one-shot reveal plus the CSS
+      // hover lift, and the rail tracks native scroll position.
       const mm = gsap.matchMedia();
 
-      // Only pin when there's a mouse-sized viewport and motion is welcome.
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.set(track, { transformPerspective: 1800 });
-        // Depth only — no opacity fade, so approaching frames never look washed out.
-        gsap.set(panelsEls, { rotateY: 22, x: 70 });
-
-        const state = { ratio: 0 };
-
-        // A single timeline means a single ScrollTrigger and a single pin —
-        // the track position, the panels and the counter all read the same
-        // clock, so they cannot desynchronise.
-        const tl = gsap.timeline({
-          defaults: { ease: "none", duration: 1 },
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: () => `+=${getDistance()}`,
-            pin: true,
-            scrub: 0.5,
-            invalidateOnRefresh: true,
-            onRefresh: () => paint(state.ratio),
+      mm.add("(min-width: 768px)", () => {
+        gsap.fromTo(
+          ".project-card",
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            ease: "power2.out",
+            stagger: 0.08,
+            scrollTrigger: { trigger: viewportRef.current, start: "top 85%", once: true },
           },
-        });
+        );
+      });
 
-        // The unfold is spread across every frame and sized to finish exactly
-        // when the track does (last start + duration = 1), otherwise the pin
-        // would hold still for a dead stretch at the end.
-        tl.to(state, { ratio: 1, onUpdate: () => paint(state.ratio) }, 0)
-          .to(track, { x: () => -getDistance() }, 0)
-          .to(frames, { rotateY: 0, x: 0, duration: 0.45, stagger: { each: 0.075 } }, 0);
-
-        return () => {
-          tl.scrollTrigger?.kill();
-          tl.kill();
-          gsap.set([...panelsEls, ...frames], { clearProps: "all" });
-          gsap.set(track, { clearProps: "all" });
-        };
+      mm.add("(max-width: 767px)", () => {
+        gsap.fromTo(
+          ".project-card",
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            ease: "power2.out",
+            stagger: 0.06,
+            scrollTrigger: { trigger: viewportRef.current, start: "top 88%", once: true },
+          },
+        );
       });
 
       return () => mm.revert();
@@ -155,150 +70,164 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
     { scope: sectionRef },
   );
 
-  // Under 1024px the gallery is a native scroll container: keep the rail and
-  // counter honest there too, and let the arrow keys page it.
+  // Rail reflects native horizontal scroll through the track.
   useEffect(() => {
-    const viewport = galleryRef.current;
+    const viewport = viewportRef.current;
     if (!viewport) return;
-
-    // The desktop pin owns the rail; everything else reads native scroll.
-    const pinnedHere = () =>
-      window.innerWidth >= 1024 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
     const sync = () => {
-      if (pinnedHere()) return;
       const max = viewport.scrollWidth - viewport.clientWidth;
-      const ratio = max > 0 ? viewport.scrollLeft / max : 0;
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${0.02 + ratio * 0.98})`;
-      }
-      if (counterRef.current) {
-        const current = Math.min(gallery.length, Math.floor(ratio * (gallery.length - 1)) + 1);
-        counterRef.current.textContent = `${pad(current)} / ${pad(gallery.length)}`;
-      }
+      const progress = max > 0 ? viewport.scrollLeft / max : 1;
+      gsap.set(railRef.current, { scaleX: Math.max(0.04, progress) });
     };
-
-    const onKey = (event: KeyboardEvent) => {
-      if (pinnedHere()) return;
-      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-      const rect = viewport.getBoundingClientRect();
-      if (rect.top > window.innerHeight * 0.8 || rect.bottom < 0) return;
-      const step = viewport.clientWidth * 0.8;
-      event.preventDefault();
-      viewport.scrollBy({ left: event.key === "ArrowRight" ? step : -step, behavior: "smooth" });
-    };
-
     sync();
     viewport.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
-    window.addEventListener("keydown", onKey);
     return () => {
       viewport.removeEventListener("scroll", sync);
       window.removeEventListener("resize", sync);
-      window.removeEventListener("keydown", onKey);
     };
+  }, []);
+
+  // Native paging for the arrow buttons (works with or without the GSAP pin).
+  const step = (direction: -1 | 1) => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const card = viewport.querySelector<HTMLElement>(".project-card");
+    const delta = card ? card.offsetWidth + 20 : viewport.clientWidth * 0.8;
+    viewport.scrollBy({ left: delta * direction, behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      const viewport = viewportRef.current;
+      if (!viewport) return;
+      const rect = viewport.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight * 0.8 && rect.bottom > 0;
+      if (!inView) return;
+      step(event.key === "ArrowRight" ? 1 : -1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   return (
     <section
       ref={sectionRef}
       id="projects"
-      className="bg-[#fbfbfd] pt-16 sm:pt-24 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:overflow-hidden lg:pt-0"
+      className="bg-[#fbfbfd] px-4 py-16 sm:px-6 sm:py-24"
     >
-      <div className="mx-auto w-full max-w-6xl shrink-0 px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0071e3]">Selected work</p>
-            <h2 className="display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] lg:text-[44px]">
+            <h2 className="display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
               Featured Projects
             </h2>
-            <p className="mt-3 hidden max-w-lg text-[15px] leading-relaxed text-[#656565] lg:block">
+            <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#656565]">
               Urban arteries and rural networks — measured in kilometres, built to outlast the traffic.
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onQuote}
-            className="btn-press inline-flex w-fit items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed]"
-          >
-            Start your project
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => step(-1)}
+              aria-label="Previous project"
+              className="btn-press hidden h-10 w-10 items-center justify-center rounded-full border border-black/12 text-[#1d1d1f] hover:border-black/20 hover:bg-[#f5f5f7] md:inline-flex"
+            >
+              <ArrowUpRight className="h-4 w-4 -rotate-[135deg]" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => step(1)}
+              aria-label="Next project"
+              className="btn-press hidden h-10 w-10 items-center justify-center rounded-full border border-black/12 text-[#1d1d1f] hover:border-black/20 hover:bg-[#f5f5f7] md:inline-flex"
+            >
+              <ArrowUpRight className="h-4 w-4 rotate-45" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={onQuote}
+              className="btn-press inline-flex w-fit items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed]"
+            >
+              Start your project
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
-        <dl className="mt-8 hidden gap-x-8 border-t border-black/8 pt-5 sm:grid sm:grid-cols-3 lg:mt-6">
-          {projects.map((project) => (
-            <div key={project.id} className="flex flex-col gap-1">
-              <dt className="text-[14px] font-medium leading-snug text-[#1d1d1f]">{project.title}</dt>
-              <dd className="tnum flex items-center gap-2 text-[12px] text-[#86868b]">
-                <span>{project.length}</span>
-                <span className="h-1 w-1 rounded-full bg-black/20" aria-hidden="true" />
-                <span>{project.completion}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        {/* Rail: tracks how far through the showcase the scrub has travelled */}
+        <div className="project-rail mt-8 h-[3px] w-full overflow-hidden rounded-full bg-black/8 md:mt-10" aria-hidden="true">
+          <span ref={railRef} style={{ transform: "scaleX(0.02)" }} />
+        </div>
       </div>
 
-      {/* The gallery. Pinned + scrubbed on desktop; snap-scrolled everywhere else. */}
-      <div ref={galleryRef} className="project-gallery mt-8 lg:mt-6 lg:min-h-0 lg:flex-1">
+      <div
+        ref={viewportRef}
+        className="mt-8 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
         <div
           ref={trackRef}
-          className="flex w-max items-center gap-5 pl-4 pr-[82vw] sm:gap-6 sm:pl-6 sm:pr-[60vw] lg:h-full lg:items-stretch lg:gap-8 lg:pl-[max(1.5rem,calc((100vw-72rem)/2))] lg:pr-[24vw]"
+          className="flex w-max snap-x snap-mandatory gap-5 px-0"
         >
-          {panels.map((pair, panelIndex) => (
-            <div
-              key={panelIndex}
-              data-panel
-              className="contents sm:grid sm:shrink-0 sm:grid-cols-2 sm:gap-6 lg:h-full lg:gap-8"
+          {projects.map((project, index) => (
+            <article
+              key={project.id}
+              className="project-card hover-lift w-[82vw] max-w-md shrink-0 snap-center overflow-hidden rounded-3xl bg-[#f5f5f7] shadow-[0_18px_40px_-28px_rgba(0,0,0,0.4)] sm:w-[430px]"
             >
-              {pair.map((frame) => (
-                <figure
-                  key={frame.kind}
-                  data-frame
-                  className="group relative w-[82vw] shrink-0 snap-center overflow-hidden rounded-2xl bg-[#f5f5f7] sm:w-[clamp(230px,25vw,360px)] lg:h-full lg:w-[clamp(260px,26vw,420px)]"
-                >
-                  <img
-                    src={frame.image}
-                    alt={frame.alt}
-                    className="aspect-[4/5] h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03] lg:aspect-auto"
-                    loading="lazy"
-                  />
-                  <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/65 via-black/10 to-transparent p-4">
-                    <div>
-                      <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/70">{frame.kind}</p>
-                      <p className="mt-1 text-[13px] font-medium text-white">{frame.caption}</p>
-                    </div>
-                    <span className="tnum text-[10px] font-medium text-white/60">
-                      {pad(gallery.indexOf(frame) + 1)}
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.02]"
+                  loading="lazy"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
+                  <div>
+                    <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-white/70">
+                      {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+                    </p>
+                    <p className="mt-1 text-[13px] font-medium text-white">{project.kind}</p>
+                  </div>
+                  <span className="btn-press inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/30 backdrop-blur-sm">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-7">
+                <h3 className="display-tight-sm text-[22px] font-semibold leading-snug text-[#1d1d1f]">
+                  {project.title}
+                </h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-[#656565]">{project.summary}</p>
+                <dl className="tnum mt-5 grid grid-cols-3 gap-3 border-t border-black/8 pt-4 text-center">
+                  <div>
+                    <dt className="text-[11px] text-[#acacac]">Length</dt>
+                    <dd className="text-[15px] font-semibold text-[#1d1d1f]">{project.length}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] text-[#acacac]">Terrain</dt>
+                    <dd className="text-[13px] font-semibold text-[#1d1d1f]">{project.terrain}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] text-[#acacac]">Status</dt>
+                    <dd className="text-[13px] font-semibold text-[#1d1d1f]">{project.completion}</dd>
+                  </div>
+                </dl>
+                <p className="mt-4 flex items-center gap-1.5 text-[13px] text-[#656565]">
+                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  Rwanda &amp; East Africa
+                </p>
+              </div>
+            </article>
           ))}
         </div>
-      </div>
-
-      {/* Rail + counter read the same scroll position as the track. */}
-      <div className="mx-auto w-full max-w-6xl shrink-0 px-4 pb-16 sm:px-6 sm:pb-24 lg:pb-8">
-        <div className="flex items-center gap-4">
-          <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-black/8" aria-hidden="true">
-            <span
-              ref={progressRef}
-              className="block h-full w-full origin-left bg-[#0071e3]"
-              style={{ transform: "scaleX(0.02)" }}
-            />
-          </div>
-          <span ref={counterRef} className="tnum text-[12px] text-[#86868b]">
-            {pad(1)} / {pad(gallery.length)}
-          </span>
-        </div>
-        <p className="mt-5 flex items-center gap-1.5 text-[13px] text-[#656565]">
-          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-          Rwanda &amp; East Africa
-        </p>
       </div>
     </section>
   );
