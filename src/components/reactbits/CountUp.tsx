@@ -231,10 +231,16 @@ export default function CountUp({
     return buildRoll(a, b, !!play?.spin, { compact, decimals, places, separator });
   }, [mode, play, startValue, endValue, compact, decimals, places, separator]);
 
-  const [initialText] = useState(() => formatValue(startValue));
+  // Markup carries the final value, not the start: with JS off, or before the
+  // effect runs, the number must already be correct. The count-up animates
+  // *from* zero toward what is already on the page.
+  const initialText = useMemo(() => formatValue(endValue), [formatValue, endValue]);
   const latestRef = useRef<Live | null>(null);
 
   useIsoLayoutEffect(() => {
+    if (mode === 'count' && !runningRef.current && textRef.current) {
+      textRef.current.textContent = formatValue(startValue);
+    }
     latestRef.current = {
       formatValue,
       onStart,
