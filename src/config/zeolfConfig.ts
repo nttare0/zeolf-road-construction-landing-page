@@ -67,7 +67,7 @@ export const divisions: Division[] = [
       "Stormwater drainage & solar LED lighting",
     ],
     image: "/images/urban-highway.jpg",
-    imageAlt: "Aerial view of a multi-lane urban highway interchange",
+    imageAlt: "Roundabout on a wide urban avenue in Kigali, with landscaped island, palms and motorcycles",
     dark: true,
     spanLarge: true,
   },
@@ -82,7 +82,7 @@ export const divisions: Division[] = [
       "Erosion-resistant drainage systems",
     ],
     image: "/images/rural-feeder.jpg",
-    imageAlt: "Rural feeder road winding through green hills in East Africa",
+    imageAlt: "Rural feeder road winding along a ridge through terraced hills in Rwanda, with a motorcycle in the distance",
     dark: false,
   },
   {
@@ -96,7 +96,7 @@ export const divisions: Division[] = [
       "Geotechnical soil stabilisation",
     ],
     image: "/images/grader.webp",
-    imageAlt: "Motor grader precision-grading a road formation",
+    imageAlt: "Motor grader cutting a red laterite road formation through terraced hills in Rwanda",
     dark: false,
   },
 ];
@@ -132,7 +132,7 @@ export const products: Product[] = [
     summary:
       "Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.",
     image: "/images/hma-asphalt.webp",
-    imageAlt: "Close-up of fresh hot-mix asphalt aggregate texture",
+    imageAlt: "Freshly laid hot-mix asphalt surface under a steel drum roller",
     specs: [
       { label: "Mix grades", value: "AC 14 / AC 20, polymer-modified" },
       { label: "Marshall stability", value: "≥ 12 kN at 60 °C" },
@@ -151,7 +151,7 @@ export const products: Product[] = [
     summary:
       "Rapid-setting tack coats, prime coats and surface-dressing binders for chip-seal roads, sprayed to the litre.",
     image: "/images/bitumen-drums.jpg",
-    imageAlt: "Sealed bitumen emulsion drums stacked on pallets",
+    imageAlt: "Bitumen emulsion drums stacked on pallets in a plant yard",
     specs: [
       { label: "Grades", value: "CRS-1, CRS-2, MC-30" },
       { label: "Residue by distillation", value: "≥ 60% (CRS-2)" },
@@ -170,7 +170,7 @@ export const products: Product[] = [
     summary:
       "Washed granite and basalt for sub-base, base course and concrete batching, crushed, screened and stockpiled by gradation.",
     image: "/images/aggregates-closeup.jpg",
-    imageAlt: "Close-up of graded crushed stone aggregate",
+    imageAlt: "Crushed granite aggregate stockpile of mixed gradation",
     specs: [
       { label: "Gradations", value: "0/20 mm, 0/31.5 mm, 20/40 mm" },
       { label: "Los Angeles abrasion", value: "≤ 30%" },
@@ -189,7 +189,7 @@ export const products: Product[] = [
     summary:
       "Reinforced box culverts, roadside kerbs and stormwater channels that go in straight off the truck, with no curing time on site.",
     image: "/images/precast-culverts.jpg",
-    imageAlt: "Stacked precast concrete box culverts",
+    imageAlt: "Precast concrete box culverts and kerb units stacked in a plant yard",
     specs: [
       { label: "Box culverts", value: "600×600 mm to 3000×3000 mm" },
       { label: "Concrete class", value: "C30/37, reinforced" },
@@ -208,7 +208,7 @@ export const products: Product[] = [
     summary:
       "Instant-set patching compound and thermoplastic road paint. A pothole is patched in minutes, and the markings stay visible in rain.",
     image: "/images/road-marking.jpg",
-    imageAlt: "Road line marking machine painting highway lines",
+    imageAlt: "Crew painting thermoplastic road markings on new asphalt",
     specs: [
       { label: "Cold-mix", value: "Polymer-modified, instant-set" },
       { label: "Thermoplastic", value: "Hot-applied, 2.5–3 mm" },
@@ -339,7 +339,7 @@ export const projects: Project[] = [
     summary:
       "Widened to six lanes with a polymer-modified wearing course, solar LED lighting along the corridor, and precast U-drains for stormwater.",
     image: "/images/urban-avenue.jpg",
-    imageAlt: "Multi-lane urban highway corridor with a bridge crossing",
+    imageAlt: "Wide urban avenue in Kigali with a bridge crossing and solar street lighting",
   },
   {
     id: "northern-feeders",
@@ -351,7 +351,7 @@ export const projects: Project[] = [
     summary:
       "All-weather chip-seal feeders linking 14 farming catchments, with box culverts, slope stabilisation and drainage built to take the wet season.",
     image: "/images/rural-corridor.jpg",
-    imageAlt: "Winding rural feeder road through African savanna",
+    imageAlt: "Finished laterite feeder road curving through green Rwandan hills",
   },
   {
     id: "hero-interchange",
@@ -363,7 +363,7 @@ export const projects: Project[] = [
     summary:
       "A grade-separated interchange, graded by GPS and compacted to the same standard as everything else we build, with hot-mix running from our plant around the clock.",
     image: "/images/interchange-aerial.jpg",
-    imageAlt: "Aerial view of a motorway interchange with a curved flyover ramp",
+    imageAlt: "Aerial view of an interchange with a curved flyover ramp in Kigali",
   },
 ];
 

@@ -137,7 +137,7 @@ export default function Hero() {
                     /images/responsive/interchange-aerial-960.webp 960w,
                     /images/responsive/interchange-aerial-1400.webp 1400w"
             sizes="(min-width: 1600px) 1600px, 100vw"
-            alt="Aerial view of a multi-level highway interchange with sweeping flyovers"
+            alt="Aerial view of a multi-level highway interchange north of Kigali, with sweeping flyovers crossing a dual carriageway through green hills"
             width={1400}
             height={875}
             className="h-full w-full object-cover"
