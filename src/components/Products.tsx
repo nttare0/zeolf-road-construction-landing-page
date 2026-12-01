@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 
 const PRODUCTS_REVEAL = [
   { selector: "#products .reveal-heading", y: 20 },
@@ -108,6 +109,14 @@ export default function Products({
                 : all
                   ? "xl:col-span-2"
                   : "xl:col-span-3";
+            // The lead cards run the full row below xl and only become halves
+            // at the 6-column breakpoint, so one sizes value for every card
+            // asked the browser for the wrong file on two of them.
+            const imgSizes = full
+              ? "(min-width: 768px) 46vw, 100vw"
+              : lead
+                ? "(min-width: 1280px) 568px, 100vw"
+                : "(min-width: 1280px) 373px, (min-width: 640px) 50vw, 100vw";
 
             return (
               <article
@@ -126,7 +135,9 @@ export default function Products({
                   }`}
                 >
                   <img
-                    src={product.image}
+                    src={responsiveSrc(product.image)}
+                    srcSet={responsiveSrcSet(product.image)}
+                    sizes={imgSizes}
                     alt={product.imageAlt}
                     className="h-full w-full object-cover"
                     loading="lazy"

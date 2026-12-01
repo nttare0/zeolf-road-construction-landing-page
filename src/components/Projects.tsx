@@ -6,6 +6,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { projects } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
+import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -218,7 +219,9 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
-                  src={project.image}
+                  src={responsiveSrc(project.image)}
+                  srcSet={responsiveSrcSet(project.image)}
+                  sizes="(min-width: 1024px) 373px, (min-width: 768px) 50vw, 82vw"
                   alt={project.imageAlt}
                   className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.02]"
                   loading="lazy"

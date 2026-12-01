@@ -102,7 +102,14 @@ export default function Hero() {
       <div className="relative mx-auto mt-12 h-[clamp(260px,44svh,540px)] max-w-[1600px] overflow-hidden sm:mt-16">
         <div ref={mediaRef} className="h-full w-full will-change-transform">
           <img
-            src="/images/interchange-aerial.jpg"
+            // The band is full-bleed: 390px on a phone, 768 on a tablet, up to
+            // 1526 at the widest breakpoint. The old single 1400px file was
+            // handed to every one of them.
+            src="/images/responsive/interchange-aerial-1400.webp"
+            srcSet="/images/responsive/interchange-aerial-640.webp 640w,
+                    /images/responsive/interchange-aerial-960.webp 960w,
+                    /images/responsive/interchange-aerial-1400.webp 1400w"
+            sizes="(min-width: 1600px) 1600px, 100vw"
             alt="Aerial view of a multi-level highway interchange with sweeping flyovers"
             width={1400}
             height={875}

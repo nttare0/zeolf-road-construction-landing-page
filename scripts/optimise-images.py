@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""
+Generate responsive WebP variants for the photographs in public/images.
+
+Every image on the page is rendered into a fixed aspect box with object-cover,
+so the useful widths are known from the layout: a three-up card is ~453 CSS px
+at the widest breakpoint, a two-up product card ~568, a project card ~373, and
+the hero photograph is full-bleed. We emit 1x and 2x of the largest real need
+rather than keeping 1400px files for 373px slots.
+
+Run from the repo root:  python3 scripts/optimise-images.py
+"""
+from PIL import Image
+import os, json
+
+SRC = "public/images"
+OUT = "public/images/responsive"  # variants never sit next to the sources
+
+# name -> widths to emit (device pixels). Largest slot each image appears in,
+# doubled for retina, capped against the source so nothing is invented.
+PLAN = {
+    # name                widths to emit (device px)   slot it serves
+    "interchange-aerial": [640, 960, 1400],   # hero, full-bleed: 390 / 768 / 1440
+    "urban-highway":      [480, 512],         # division card. Source is only 512px
+    "rural-feeder":       [480, 612],         # division card. Source is only 612px
+    "grader":             [480, 960],
+    "hma-asphalt":        [400, 960, 1200],   # product card: 390 / 720 / 568
+    "bitumen-drums":      [400, 960, 1200],
+    "aggregates-closeup": [400, 800],         # project/product card, ~373 CSS px
+    "precast-culverts":   [400, 800],
+    "urban-avenue":       [400, 800],
+    "road-marking":       [400, 800],
+    "rural-corridor":     [400, 800],
+}
+
+def source_for(name):
+    for ext in (".webp", ".jpg", ".jpeg", ".png"):
+        p = os.path.join(SRC, name + ext)
+        if os.path.exists(p):
+            return p
+    raise FileNotFoundError(name)
+
+report = {}
+for name, widths in PLAN.items():
+    src = source_for(name)
+    im = Image.open(src).convert("RGB")
+    emitted = []
+    for w in widths:
+        if w > im.width:
+            w = im.width
+        h = round(im.height * w / im.width)
+        os.makedirs(OUT, exist_ok=True)
+        out = os.path.join(OUT, f"{name}-{w}.webp")
+        im.resize((w, h), Image.LANCZOS).save(out, "WEBP", quality=82, method=6)
+        emitted.append((w, h, os.path.getsize(out)))
+    # largest variant doubles as the plain src for browsers ignoring srcset
+    biggest = os.path.join(OUT, f"{name}-{widths[-1] if widths[-1] <= im.width else im.width}.webp")
+    report[name] = {
+        "source": (im.width, im.height, os.path.getsize(src)),
+        "variants": emitted,
+        "src": "/images/responsive/" + os.path.basename(biggest),
+    }
+
+for k, v in report.items():
+    sw, sh, ss = v["source"]
+    vs = ", ".join(f"{w}w/{s//1024}K" for w, h, s in v["variants"])
+    print(f"{k:22} src {sw}x{sh} {ss//1024:4d}K  ->  {vs}")
+
+total_old = sum(v["source"][2] for v in report.values())
+total_new = sum(s for v in report.values() for _, _, s in v["variants"])
+print(f"\nsources {total_old/1024:.0f}K -> all variants {total_new/1024:.0f}K")
+json.dump(report, open("/tmp/image-plan.json", "w"), indent=1)

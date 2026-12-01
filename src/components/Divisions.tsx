@@ -2,6 +2,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import SpotlightCard from "./reactbits/SpotlightCard";
 import { divisions } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 
 /**
  * Core Infrastructure Divisions.
@@ -51,7 +52,9 @@ export default function Divisions() {
                 unlike every card-only section above it. */}
             <div className="photo-zoom order-1 overflow-hidden aspect-[16/10] xl:aspect-auto xl:h-[56%] xl:shrink-0">
               <img
-                src={division.image}
+                src={responsiveSrc(division.image)}
+                srcSet={responsiveSrcSet(division.image)}
+                sizes="(min-width: 1280px) 453px, 100vw"
                 alt={division.imageAlt}
                 className="h-full w-full object-cover"
                 loading="lazy"
