@@ -1,0 +1,71 @@
+import { useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export type RevealGroup = {
+  /** Elements that already exist in the markup. Nothing is added to wrap them. */
+  selector: string;
+  /** Vertical distance travelled, in px. Small: this is a settle, not an entrance. */
+  y?: number;
+  /** Delay between siblings. Kept short so a group reads as one gesture. */
+  stagger?: number;
+  /** Cap on the stagger, so twelve cards don't queue for a second. */
+  maxStagger?: number;
+  /**
+   * Re-run when the elements change. Products re-mounts its cards whenever the
+   * filter changes, so without this those new cards would stay at `opacity: 0`
+   * forever — they never existed when the triggers were built.
+   */
+  watch?: unknown;
+};
+
+/**
+ * One scroll entrance for the whole page, applied to elements that already
+ * exist. Nothing is restructured, moved or restyled — each element is picked by
+ * selector, set to `opacity: 0` at the moment its trigger is built, and animated
+ * back to the values the markup already has.
+ *
+ * GSAP supplies start values, never end values. So the finished state is the
+ * document's own state, and no-JS, a blocked script, or a selector that misses
+ * all leave a complete page rather than a half-drawn one.
+ *
+ * Opacity and transform only. Both composite; neither triggers layout, so this
+ * cannot shift the page or cause a reflow mid-scroll.
+ */
+export function useScrollReveal(groups: RevealGroup[], watch?: unknown) {
+  useEffect(() => {
+    // Media-query guarded: one rule, no JS needed, readers who ask for less
+    // motion simply never have anything hidden from them.
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      for (const { selector, y = 16, stagger = 0.05, maxStagger = 0.2 } of groups) {
+        const els = gsap.utils.toArray<HTMLElement>(selector);
+        if (!els.length) continue;
+
+        els.forEach((el, i) => {
+          gsap.fromTo(
+            el,
+            { opacity: 0, y },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              ease: "power2.out",
+              delay: Math.min(i * stagger, maxStagger),
+              scrollTrigger: {
+                trigger: el,
+                start: "top 94%",
+                once: true,
+              },
+            },
+          );
+        });
+      }
+    });
+
+    return () => mm.revert();
+  }, [groups, watch]);
+}

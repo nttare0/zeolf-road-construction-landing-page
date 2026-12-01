@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { projects } from "../config/zeolfConfig";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -19,9 +20,15 @@ gsap.registerPlugin(ScrollTrigger);
  *
  * Mobile: native snap scroll, no pin, no scrub work.
  */
+const PROJECTS_REVEAL = [
+  { selector: "#projects .reveal-heading", y: 20 },
+  { selector: "#projects .project-card", y: 22, stagger: 0.07 },
+];
+
 export default function Projects({ onQuote }: { onQuote: () => void }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [counter, setCounter] = useState(1);
+  useScrollReveal(PROJECTS_REVEAL);
   const trackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLSpanElement>(null);
@@ -127,7 +134,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0071e3]">Selected work</p>
-            <h2 className="display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
               Featured Projects
             </h2>
             <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#656565]">

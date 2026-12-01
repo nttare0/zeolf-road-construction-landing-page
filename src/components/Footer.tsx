@@ -1,4 +1,5 @@
 import { brand, companyLine, footerColumns } from "../config/zeolfConfig";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 /**
  * Footer.
@@ -11,13 +12,16 @@ import { brand, companyLine, footerColumns } from "../config/zeolfConfig";
  * The legal block is a single aligned row instead of two paragraphs straddling
  * a floating button: entity line left, copyright right, on one baseline.
  */
+const REVEAL = [{ selector: "footer .reveal-heading", y: 14, stagger: 0.05 }];
+
 export default function Footer({ onQuote }: { onQuote: () => void }) {
+  useScrollReveal(REVEAL);
   return (
     <footer className="bg-[#f5f5f7] px-4 pb-10 pt-14 sm:px-6">
       <div className="mx-auto max-w-6xl">
         {/* Closing CTA: the last thing on the page earns one clear action. */}
         <div className="flex flex-col gap-5 border-t border-black/8 pt-12 sm:flex-row sm:items-center sm:justify-between">
-          <p className="display-tight max-w-md text-[24px] font-semibold leading-tight text-[#1d1d1f] sm:text-[28px]">
+          <p className="reveal-heading display-tight max-w-md text-[24px] font-semibold leading-tight text-[#1d1d1f] sm:text-[28px]">
             Building the next corridor?
           </p>
           <button
@@ -32,7 +36,7 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
         <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
           {footerColumns.map((column) => (
             <nav key={column.heading} aria-label={column.heading}>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#86868b]">
+              <h3 className="reveal-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-[#86868b]">
                 {column.heading}
               </h3>
               <ul className="mt-4 space-y-2.5">

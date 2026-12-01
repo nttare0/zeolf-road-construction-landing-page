@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import SpotlightCard from "./reactbits/SpotlightCard";
 import { divisions } from "../config/zeolfConfig";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 /**
  * Core Infrastructure Divisions.
@@ -16,11 +17,17 @@ import { divisions } from "../config/zeolfConfig";
  * The heading stays inside the normal measure, so the section reads as a
  * deliberate broadening rather than a mistake in the grid.
  */
+const REVEAL = [
+  { selector: "#divisions .reveal-heading", y: 20 },
+  { selector: "#divisions .spotlight-card", y: 24, stagger: 0.07 },
+];
+
 export default function Divisions() {
+  useScrollReveal(REVEAL);
   return (
     <section id="divisions" className="bg-[#fbfbfd] py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 className="display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+        <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
           Core Infrastructure Divisions
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#656565]">

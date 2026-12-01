@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowRight, Layers } from "lucide-react";
 import { roadLayers } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,6 +31,11 @@ type Mode = "urban" | "rural";
  * Clicking a row pins that layer; clicking it again returns the stack to
  * following the scroll position.
  */
+const ANATOMY_REVEAL = [
+  { selector: "#anatomy .reveal-heading", y: 20 },
+  { selector: "#anatomy .anatomy-step", y: 14, stagger: 0.04 },
+];
+
 export default function RoadAnatomy() {
   const [mode, setMode] = useState<Mode>("urban");
   const sectionRef = useRef<HTMLElement>(null);
@@ -38,6 +44,7 @@ export default function RoadAnatomy() {
   const reduced = prefersReducedMotion();
 
   const [picked, setPicked] = useState<number | null>(null);
+  useScrollReveal(ANATOMY_REVEAL);
 
   // One mm-to-pixel factor for the whole stack, so the drawing is to scale and
   // the total height stays inside the column it shares with the layer list.
@@ -89,7 +96,7 @@ export default function RoadAnatomy() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0071e3]">Pavement design</p>
-            <h2 className="display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
               Anatomy of a Zeolf Road
             </h2>
             <p className="mt-4 max-w-lg text-[17px] leading-[1.6] text-[#656565]">

@@ -3,6 +3,12 @@ import { animate, stagger } from "animejs";
 import { ArrowUpRight } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
+import { useScrollReveal } from "../hooks/useScrollReveal";
+
+const PRODUCTS_REVEAL = [
+  { selector: "#products .reveal-heading", y: 20 },
+  { selector: "#products .product-card", y: 22, stagger: 0.05 },
+];
 
 /** Which cards get the wide slot in the two-up top row. */
 const LEAD_PRODUCTS = ["hma-polymer", "bitumen-emulsions"];
@@ -31,6 +37,9 @@ export default function Products({
 }) {
   const [category, setCategory] = useState<ProductCategory>("All Products");
   const gridRef = useRef<HTMLDivElement>(null);
+  // `category` is passed as the watch value: filtering re-mounts the cards, so
+  // the triggers have to be rebuilt for the ones that just appeared.
+  useScrollReveal(PRODUCTS_REVEAL, category);
 
   const visible = useMemo(() => {
     if (category !== "All Products") return products.filter((p) => p.category === category);
@@ -57,7 +66,7 @@ export default function Products({
   return (
     <section id="products" className="bg-[#fbfbfd] px-4 py-20 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <h2 className="display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+        <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
           Zeolf Road Construction Products
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#656565]">
