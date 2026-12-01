@@ -19,9 +19,18 @@ at 1440×900, 390×844 and 768×844. Screenshots in `/tmp/shots/`, axe-core 4 wi
 > 1440 @1x, and from 1884K to 1054K at 1440 @2x. The hero was additionally
 > being *upscaled* at the widest breakpoint — it drew 1526px from a 1400px file.
 >
-> **Still open, needs your call:** **item 4** (hero stats below the fold — a
-> composition change). Item 6 (four animation libraries) was deliberately left
-> alone; it is engineering tidiness, not a felt improvement.
+> **Item 4 also shipped, in `791d86d`.** The stat row moved above the
+> photograph rather than the photograph shrinking. Trimming the band and
+> spacing alone recovered 158px of the 238px needed and still landed at 946px
+> against a 900px viewport; data ends at 590px now and is fully visible at 800
+> and 900 tall.
+>
+> Promoted to **zeolf-road.vercel.app** the same day, fast-forwarding `main`
+> from `daf8b78`. That project had not received the count-up either — it was
+> still serving `97c6d0c`.
+>
+> **Deliberately left alone:** item 6 (four animation libraries). It is
+> engineering tidiness, not an improvement anyone feels.
 
 ---
 
