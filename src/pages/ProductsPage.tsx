@@ -57,7 +57,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
           <div className="flex items-center gap-4">
             <a
               href={asset("/")}
-              className="inline-flex items-center gap-1.5 text-[13px] text-[#1d1d1f]/80 hover:text-[#1d1d1f]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 text-[13px] text-[#1d1d1f]/80 hover:text-[#1d1d1f]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Back to main site</span>
@@ -66,7 +66,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
             <button
               type="button"
               onClick={onQuote}
-              className="btn-press inline-flex items-center gap-1.5 rounded-full bg-[#0071e3] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#0077ed]"
+              className="btn-press inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#0071e3] px-4 text-[13px] font-medium text-white hover:bg-[#0077ed]"
             >
               Request a Quote
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -95,11 +95,11 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
                     <a
                       key={p.id}
                       href={`#${p.id}`}
-                      className="group flex items-start justify-between gap-3 rounded-lg py-2 text-[13px] leading-snug text-[#1d1d1f]/75 transition-colors hover:text-[#0066cc]"
+                      className="group flex min-h-[44px] items-start justify-between gap-3 rounded-lg py-3 text-[13px] leading-snug text-[#1d1d1f]/75 transition-colors hover:text-[#0066cc]"
                     >
                       <span>{p.name}</span>
                       <ArrowUpRight
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#d2d2d7] transition-colors group-hover:text-[#0066cc]"
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8e8e93] transition-colors group-hover:text-[#0066cc]"
                         aria-hidden="true"
                       />
                     </a>
@@ -112,7 +112,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
                   <button
                     type="button"
                     onClick={onQuote}
-                    className="btn-press mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+                    className="btn-press mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
                   >
                     Ask for pricing
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -157,7 +157,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
         <ClosingCta onQuote={onQuote} />
       </main>
 
-      <SiteFooter onQuote={onQuote} />
+      <SiteFooter onQuote={onQuote} closing={false} />
     </div>
   );
 }
@@ -186,7 +186,7 @@ function FilterBar({
               type="button"
               aria-pressed={active}
               onClick={() => setCategory(c)}
-              className={`shrink-0 rounded-full px-4 text-[13px] font-medium transition-colors ${
+              className={`inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 text-[13px] font-medium transition-colors ${
                 active
                   ? "bg-[#1d1d1f] text-white"
                   : "bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e6e6e8]"
@@ -223,8 +223,8 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
       id={product.id}
       className="catalogue-card group scroll-mt-24 overflow-hidden rounded-[24px] border border-black/8 bg-[#ffffff] transition-colors hover:border-black/15"
     >
-      <div className="md:grid md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f5f5f7] md:aspect-auto md:h-full md:min-h-[260px]">
+      <div className="md:grid md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f5f5f7] md:m-4 md:aspect-[3/4] md:w-[calc(100%-2rem)] md:self-start md:rounded-[20px] xl:aspect-[4/5]">
           <img
             src={responsiveSrc(product.image)}
             srcSet={responsiveSrcSet(product.image)}
@@ -259,7 +259,7 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
                     where it fits; the value is allowed to wrap but never to
                     hyphen-split a number. */}
                 <dt className="shrink-0 whitespace-nowrap text-[13px] text-[#707070]">{spec.label}</dt>
-                <dd className="tnum min-w-0 text-right text-[13px] font-medium leading-snug text-[#1d1d1f]">
+                <dd className="tnum min-w-0 text-[13px] font-medium leading-snug text-[#1d1d1f]">
                   {holdUnits(spec.value)}
                 </dd>
               </div>
@@ -302,14 +302,14 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
             <button
               type="button"
               onClick={onQuote}
-              className="btn-press inline-flex items-center gap-1.5 rounded-full bg-[#0071e3] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0077ed]"
+              className="btn-press inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#0071e3] px-5 text-[14px] font-medium text-white hover:bg-[#0077ed]"
             >
               Order in bulk
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
             <a
               href={asset("/#anatomy")}
-              className="text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+              className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
             >
               See how it is laid
             </a>
@@ -353,26 +353,72 @@ function Hero() {
   );
 }
 
+const NEXT_STEPS = [
+  {
+    step: "01",
+    label: "Send the mix and the site",
+    detail: "Product, volume in tons or litres, and where it is going.",
+  },
+  {
+    step: "02",
+    label: "Priced within a day",
+    detail: "Estimating replies with tonnage, haulage and a rate, in writing.",
+  },
+  {
+    step: "03",
+    label: "On our trucks",
+    detail: "Truck, tanker or flatbed, scheduled around your pour or laydown.",
+  },
+];
+
 function ClosingCta({ onQuote }: { onQuote: () => void }) {
+  // The catalogue ends on white and the site footer already closes on grey with
+  // its own quote button. This block used to copy that footer treatment, which
+  // stacked two grey slabs and two blue buttons a hundred pixels apart, and it
+  // then repeated the "Order in bulk" pair that sits in the last card directly
+  // above it. It now stays on the canvas, inside one hairline card, and answers
+  // the only question left at the bottom of a spec sheet: what happens if I ask.
   return (
-    <section className="border-t border-black/8 bg-[#f5f5f7] px-4 py-14 sm:px-6">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-        <div>
-          <h2 className="display-tight-sm text-[24px] font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-[30px]">
-            Need tonnage pricing?
-          </h2>
-          <p className="mt-2 max-w-[46ch] text-[15px] leading-relaxed text-[#707070]">
-            Tell us the product, the volume and the site. Our estimating team answers within one working day.
-          </p>
+    <section className="px-4 pb-16 pt-4 sm:px-6">
+      <div className="mx-auto max-w-6xl">
+        <div className="rounded-[24px] border border-black/8 px-6 py-8 sm:px-8">
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#707070]">
+                Still deciding
+              </p>
+              <h2 className="display-tight-sm mt-3 text-[24px] font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-[30px]">
+                Send us the mix and the square metres.
+              </h2>
+              <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-[#707070]">
+                Our estimating team prices the tonnage, hauls it to your site and answers within one
+                working day.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onQuote}
+              className="btn-press inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#0071e3] px-6 text-[15px] font-medium text-white hover:bg-[#0077ed]"
+            >
+              Request a Quote
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <ol className="mt-8 grid gap-6 border-t border-black/8 pt-6 sm:grid-cols-3 sm:gap-8">
+            {NEXT_STEPS.map((item) => (
+              <li key={item.step} className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3">
+                <span className="tnum text-[11px] font-semibold tracking-[0.06em] text-[#707070]">
+                  {item.step}
+                </span>
+                <div>
+                  <p className="text-[14px] font-medium text-[#1d1d1f]">{item.label}</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-[#707070]">{item.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-        <button
-          type="button"
-          onClick={onQuote}
-          className="btn-press inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed]"
-        >
-          Request a Quote
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </button>
       </div>
     </section>
   );

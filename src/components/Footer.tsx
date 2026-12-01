@@ -14,7 +14,7 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
  */
 const REVEAL = [{ selector: "footer .reveal-heading", y: 14, stagger: 0.05 }];
 
-export default function Footer({ onQuote }: { onQuote: () => void }) {
+export default function Footer({ onQuote, closing = true }: { onQuote: () => void; closing?: boolean }) {
   useScrollReveal(REVEAL);
   // Every href in footerColumns is absolute from the root ("/#projects",
   // "/products#hma-polymer"), so the same footer works on the homepage and on
@@ -23,19 +23,22 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
   return (
     <footer className="bg-[#f5f5f7] px-4 pb-10 pt-14 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        {/* Closing CTA: the last thing on the page earns one clear action. */}
-        <div className="flex flex-col gap-5 border-t border-black/8 pt-12 sm:flex-row sm:items-center sm:justify-between">
-          <p className="reveal-heading display-tight max-w-md text-[24px] font-semibold leading-tight text-[#1d1d1f] sm:text-[28px]">
-            Building the next corridor?
-          </p>
-          <button
-            type="button"
-            onClick={onQuote}
-            className="btn-press inline-flex w-fit items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed]"
-          >
-            Request a Quote
-          </button>
-        </div>
+        {/* Closing CTA: the last thing on the page earns one clear action,
+            unless the page already asked. */}
+        {closing ? (
+          <div className="flex flex-col gap-5 border-t border-black/8 pt-12 sm:flex-row sm:items-center sm:justify-between">
+            <p className="reveal-heading display-tight max-w-md text-[24px] font-semibold leading-tight text-[#1d1d1f] sm:text-[28px]">
+              Building the next corridor?
+            </p>
+            <button
+              type="button"
+              onClick={onQuote}
+              className="btn-press inline-flex w-fit items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed]"
+            >
+              Request a Quote
+            </button>
+          </div>
+        ) : null}
 
         <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
           {footerColumns.map((column) => (
