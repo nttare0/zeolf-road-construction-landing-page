@@ -100,7 +100,7 @@ export default function RoadAnatomy() {
               Anatomy of a Zeolf Road
             </h2>
             <p className="mt-4 max-w-lg text-[17px] leading-[1.6] text-[#707070]">
-              Every layer graded, compacted and tested. Drawn to scale, from wearing surface down to formation.
+              Every layer graded, compacted and tested. The drawing is to scale, from wearing surface down to formation.
             </p>
           </div>
 

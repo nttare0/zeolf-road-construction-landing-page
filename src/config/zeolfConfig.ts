@@ -14,7 +14,7 @@ export const brand = {
   address: "Kigali, Rwanda",
   heroHeadline: "Connecting Every Horizon.",
   heroSub:
-    "Zeolf builds all-weather rural feeder roads that connect agricultural communities — and engineers the high-capacity urban highways that move commerce. One standard of precision, from subgrade to wearing surface.",
+    "Zeolf builds all-weather rural feeder roads that connect farming communities, and the high-capacity urban highways that move their harvest and freight. The same crews build both, to the same standard, from subgrade to wearing surface.",
   heroPrimaryCta: { label: "Explore Projects", href: "#projects" },
   heroSecondaryCta: { label: "Browse Products", href: "#products" },
 } as const;
@@ -25,7 +25,7 @@ export const nav = {
     { label: "Rural Feeders", href: "#rural-feeders" },
     { label: "Products", href: "#products" },
     { label: "Projects", href: "#projects" },
-    { label: "Quality & Fleet", href: "#anatomy" },
+    { label: "Construction quality", href: "#anatomy" },
   ],
   cta: { label: "Request a Quote" },
 } as const;
@@ -60,7 +60,7 @@ export const divisions: Division[] = [
     id: "urban-highways",
     title: "Urban Highways & Arterials",
     summary:
-      "Multi-lane expressways, roundabouts and pedestrian-safe streetscapes — built for heavy axle loads and decades of service.",
+      "Multi-lane expressways, roundabouts and pedestrian-safe streetscapes, built to carry heavy axle loads for decades.",
     points: [
       "Multi-lane expressways & interchanges",
       "Roundabouts & pedestrian-safe streets",
@@ -75,7 +75,7 @@ export const divisions: Division[] = [
     id: "rural-feeders",
     title: "Rural Feeder Roads",
     summary:
-      "All-weather laterite and chip-seal agricultural corridors for hilly terrain — erosion-resistant drainage, box culverts and slope stabilization.",
+      "All-weather laterite and chip-seal roads through hilly farmland, with drainage, box culverts and slope stabilisation that hold up through the rainy season.",
     points: [
       "All-weather laterite & chip-seal corridors",
       "Slope stabilization & box culverts",
@@ -89,7 +89,7 @@ export const divisions: Division[] = [
     id: "earthworks",
     title: "Earthworks & Precision Grading",
     summary:
-      "GPS-guided motor graders, vibratory rollers and geotechnical soil stabilization — foundations graded to the millimetre.",
+      "GPS-guided graders, vibratory rollers and soil stabilisation. We grade the formation to the millimetre before anything is laid on it.",
     points: [
       "GPS-guided motor graders",
       "Vibratory rollers & compaction control",
@@ -130,7 +130,7 @@ export const products: Product[] = [
     category: "Asphalt & Bitumen",
     badge: "HMA & Polymer-Modified",
     summary:
-      "High-rut-resistance wearing course and binder mixes for heavy urban axle loads — Marshall stability engineered for tropical heat.",
+      "Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.",
     image: "/images/hma-asphalt.webp",
     imageAlt: "Close-up of fresh hot-mix asphalt aggregate texture",
     specs: [
@@ -149,7 +149,7 @@ export const products: Product[] = [
     category: "Asphalt & Bitumen",
     badge: "CRS-1 / CRS-2 / MC-30",
     summary:
-      "Rapid-setting tack coats, prime coats and surface-dressing binders for rural chip-seal roads — sprayed to the litre.",
+      "Rapid-setting tack coats, prime coats and surface-dressing binders for chip-seal roads, sprayed to the litre.",
     image: "/images/bitumen-drums.jpg",
     imageAlt: "Sealed bitumen emulsion drums stacked on pallets",
     specs: [
@@ -168,7 +168,7 @@ export const products: Product[] = [
     category: "Aggregates & Base",
     badge: "0/20 mm · 0/31.5 mm",
     summary:
-      "Washed granite and basalt aggregates graded for sub-base, base course and concrete batching — crushed, screened and stockpiled by gradation.",
+      "Washed granite and basalt for sub-base, base course and concrete batching, crushed, screened and stockpiled by gradation.",
     image: "/images/aggregates-closeup.jpg",
     imageAlt: "Close-up of graded crushed stone aggregate",
     specs: [
@@ -187,7 +187,7 @@ export const products: Product[] = [
     category: "Precast Concrete",
     badge: "Reinforced · Rapid Install",
     summary:
-      "High-strength reinforced box culverts, roadside kerbs and stormwater channels for rapid field installation — no in-situ curing wait.",
+      "Reinforced box culverts, roadside kerbs and stormwater channels that go in straight off the truck, with no curing time on site.",
     image: "/images/precast-culverts.jpg",
     imageAlt: "Stacked precast concrete box culverts",
     specs: [
@@ -206,7 +206,7 @@ export const products: Product[] = [
     category: "Asphalt & Bitumen",
     badge: "Instant-Set · High Retroreflectivity",
     summary:
-      "Instant-set maintenance patching compounds and high-retroreflectivity thermoplastic road paint — pothole repair in minutes, markings that hold in rain.",
+      "Instant-set patching compound and thermoplastic road paint. A pothole is patched in minutes, and the markings stay visible in rain.",
     image: "/images/road-marking.jpg",
     imageAlt: "Road line marking machine painting highway lines",
     specs: [
@@ -247,7 +247,7 @@ export const roadLayers = {
         spec: "200 mm 0/31.5 mm, CBR ≥ 80%",
         thickness: 200,
         material: "Crushed granite base course",
-        purpose: "The structural backbone — graded, rolled and proof-tested to 99.4% compaction.",
+        purpose: "Carries the traffic. Graded, rolled and proof-tested to 99.4% compaction.",
         texture: "base",
       },
       {
@@ -263,7 +263,7 @@ export const roadLayers = {
         spec: "Compacted formation, ≥ 95% MDD",
         thickness: 0,
         material: "In-situ compacted formation",
-        purpose: "The ground itself — stripped, shaped and compacted before anything is laid.",
+        purpose: "The ground itself, stripped, shaped and compacted before anything goes on top.",
         texture: "subgrade",
       },
     ],
@@ -334,10 +334,10 @@ export const projects: Project[] = [
     title: "Kigali Arterial Modernization",
     kind: "Urban Highway Modernization",
     length: "42 km",
-    terrain: "Urban corridor, 6 lanes",
+    terrain: "Urban, 6 lanes",
     completion: "Completed 2025",
     summary:
-      "Six-lane arterial widening with polymer-modified wearing course, solar LED corridor lighting and precast U-drain stormwater system.",
+      "Widened to six lanes with a polymer-modified wearing course, solar LED lighting along the corridor, and precast U-drains for stormwater.",
     image: "/images/urban-avenue.jpg",
     imageAlt: "Multi-lane urban highway corridor with a bridge crossing",
   },
@@ -349,7 +349,7 @@ export const projects: Project[] = [
     terrain: "Hilly terrain, 14 catchments",
     completion: "Completed 2024",
     summary:
-      "All-weather chip-seal feeders linking 14 agricultural catchments — box culverts, slope stabilization and erosion-resistant drainage throughout.",
+      "All-weather chip-seal feeders linking 14 farming catchments, with box culverts, slope stabilisation and drainage built to take the wet season.",
     image: "/images/rural-corridor.jpg",
     imageAlt: "Winding rural feeder road through African savanna",
   },
@@ -358,10 +358,10 @@ export const projects: Project[] = [
     title: "Interchange & Expressway Link",
     kind: "Urban Highway Modernization",
     length: "18 km",
-    terrain: "Grade-separated interchange",
-    completion: "In progress — 2026",
+    terrain: "Interchange",
+    completion: "In progress, 2026",
     summary:
-      "Grade-separated interchange with 850+ km programme standard compaction — GPS-guided grading and 24/7 hot-mix supply from the Zeolf plant.",
+      "A grade-separated interchange, graded by GPS and compacted to the same standard as everything else we build, with hot-mix running from our plant around the clock.",
     image: "/images/interchange-aerial.jpg",
     imageAlt: "Aerial view of a motorway interchange with a curved flyover ramp",
   },
@@ -378,13 +378,13 @@ export const footerColumns = [
   },
   {
     heading: "Standards & Safety",
-    links: ["Quality & Fleet", "Compaction Standard", "Material Testing", "Site Safety"],
+    links: ["Construction quality", "Compaction standard", "Material Testing", "Site Safety"],
   },
   {
     heading: "Zeolf Company",
-    links: ["About Zeolf", "Projects", "Request a Quote", "Contact"],
+    links: ["About Zeolf", "Projects", "Request a quote", "Contact"],
   },
 ] as const;
 
 export const companyLine =
-  "Zeolf Infrastructure Ltd. — Kigali, Rwanda. Civil Engineering, Feeder Roads & Construction Materials Supply.";
+  "Zeolf Infrastructure Ltd., Kigali. Roads, earthworks and construction materials.";

@@ -147,7 +147,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               Featured Projects
             </h2>
             <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#707070]">
-              Urban arteries and rural networks — measured in kilometres, built to outlast the traffic.
+              Urban arteries and rural networks. Some measured in kilometres, all built to outlast the traffic.
             </p>
           </div>
 

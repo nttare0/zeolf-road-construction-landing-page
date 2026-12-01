@@ -71,8 +71,8 @@ export default function Products({
           Zeolf Road Construction Products
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          Asphalt mixes, bitumen, aggregates and precast drainage — graded, tested and delivered in bulk across Rwanda
-          and East Africa.
+          Asphalt mixes, bitumen, aggregates and precast drainage. Graded, tested and delivered in bulk across Rwanda and
+          East Africa.
         </p>
 
         <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Product categories">

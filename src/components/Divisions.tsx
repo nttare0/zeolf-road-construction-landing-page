@@ -32,7 +32,7 @@ export default function Divisions() {
           Core Infrastructure Divisions
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          Three divisions, one engineering standard — from GPS-guided grading to the final wearing surface.
+          Three divisions, one standard. GPS-guided grading at the bottom, the wearing surface at the top.
         </p>
       </div>
 

@@ -207,7 +207,7 @@ export function QuoteDrawer({
             </span>
             <h3 className="display-tight-sm mt-5 text-[22px] font-semibold text-[#1d1d1f]">Inquiry received</h3>
             <p className="mt-2 text-[14px] leading-relaxed text-[#707070]">
-              Our estimating team will reply within one working day with tonnage-based pricing and delivery slots.
+              Our estimating team will come back within one working day with tonnage pricing and delivery slots.
             </p>
             <button
               type="button"
