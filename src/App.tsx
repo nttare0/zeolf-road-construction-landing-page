@@ -1,17 +1,18 @@
 import { useCallback, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Divisions from "./components/Divisions";
+import HorizontalDivisions from "./components/HorizontalDivisions";
 import Products from "./components/Products";
 import RoadAnatomy from "./components/RoadAnatomy";
 import Projects from "./components/Projects";
 import Footer from "./components/Footer";
 import { QuoteDrawer, SpecDrawer } from "./components/Drawers";
-import { useSmoothScroll } from "./hooks/useSmoothScroll";
+import { useScrollTriggerSync, useSmoothScroll } from "./hooks/useSmoothScroll";
 import type { Product } from "./config/zeolfConfig";
 
 export default function App() {
   useSmoothScroll();
+  useScrollTriggerSync();
 
   const [specProduct, setSpecProduct] = useState<Product | null>(null);
   const [quoteOpen, setQuoteOpen] = useState(false);
@@ -43,7 +44,7 @@ export default function App() {
       <Navbar onQuote={openQuote} />
       <main>
         <Hero />
-        <Divisions />
+        <HorizontalDivisions />
         <Products onViewSpecs={setSpecProduct} onOrder={orderProduct} />
         <RoadAnatomy />
         <Projects onQuote={openQuote} />

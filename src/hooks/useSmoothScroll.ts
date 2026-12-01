@@ -60,3 +60,25 @@ export function useSmoothScroll() {
 export function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
+
+/**
+ * Keeps ScrollTrigger fed when Lenis is not running.
+ *
+ * `useSmoothScroll` skips Lenis for reduced-motion users, and Lenis was the
+ * only thing calling `ScrollTrigger.update()`. Every scrubbed or pinned trigger
+ * on the page sat frozen for those users — the section looked static, which is
+ * almost always what "the animation doesn't work" means.
+ */
+export function useScrollTriggerSync() {
+  useEffect(() => {
+    const update = () => ScrollTrigger.update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    const raf = requestAnimationFrame(update);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+}
