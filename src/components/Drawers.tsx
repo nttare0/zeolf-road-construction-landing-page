@@ -80,16 +80,16 @@ export function SpecDrawer({
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-6 py-6" data-lenis-prevent>
-          <span className="tnum rounded-full bg-[#0071e3]/10 px-3 py-1 text-[12px] font-semibold text-[#0071e3]">
+          <span className="tnum rounded-full bg-[#0071e3]/10 px-3 py-1 text-[12px] font-semibold text-[#0066cc]">
             {product.badge}
           </span>
           <h3 className="display-tight-sm mt-3 text-[24px] font-semibold leading-tight text-[#1d1d1f]">{product.name}</h3>
-          <p className="mt-2 text-[14px] leading-relaxed text-[#656565]">{product.summary}</p>
+          <p className="mt-2 text-[14px] leading-relaxed text-[#707070]">{product.summary}</p>
 
           <dl className="mt-6 divide-y divide-black/8 rounded-2xl bg-[#f5f5f7] px-5">
             {product.specs.map((spec) => (
               <div key={spec.label} className="flex items-baseline justify-between gap-6 py-3.5">
-                <dt className="text-[13px] text-[#656565]">{spec.label}</dt>
+                <dt className="text-[13px] text-[#707070]">{spec.label}</dt>
                 <dd className="tnum text-right text-[14px] font-medium text-[#1d1d1f]">{spec.value}</dd>
               </div>
             ))}
@@ -99,7 +99,7 @@ export function SpecDrawer({
           <ul className="mt-3 space-y-2">
             {product.delivery.map((item) => (
               <li key={item} className="flex items-start gap-2.5 text-[14px] text-[#1d1d1f]">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0071e3]" aria-hidden="true" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0066cc]" aria-hidden="true" />
                 {item}
               </li>
             ))}
@@ -203,10 +203,10 @@ export function QuoteDrawer({
         {sent ? (
           <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
             <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#0071e3]/10">
-              <Check className="h-7 w-7 text-[#0071e3]" aria-hidden="true" />
+              <Check className="h-7 w-7 text-[#0066cc]" aria-hidden="true" />
             </span>
             <h3 className="display-tight-sm mt-5 text-[22px] font-semibold text-[#1d1d1f]">Inquiry received</h3>
-            <p className="mt-2 text-[14px] leading-relaxed text-[#656565]">
+            <p className="mt-2 text-[14px] leading-relaxed text-[#707070]">
               Our estimating team will reply within one working day with tonnage-based pricing and delivery slots.
             </p>
             <button
@@ -227,7 +227,7 @@ export function QuoteDrawer({
               id="quote-service"
               value={service}
               onChange={(e) => setService(e.target.value)}
-              className="mt-2 w-full rounded-xl border border-black/12 bg-white px-4 py-3 text-[15px] text-[#1d1d1f]"
+              className="mt-2 w-full rounded-lg border border-[#86868b]/50 bg-white px-4 py-3 text-[15px] text-[#1d1d1f]"
             >
               {services.map((s) => (
                 <option key={s}>{s}</option>
@@ -244,7 +244,7 @@ export function QuoteDrawer({
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
               placeholder="e.g. 2,000 tons"
-              className="tnum mt-2 w-full rounded-xl border border-black/12 bg-white px-4 py-3 text-[15px] text-[#1d1d1f] placeholder:text-[#acacac]"
+              className="tnum mt-2 w-full rounded-lg border border-[#86868b]/50 bg-white px-4 py-3 text-[15px] text-[#1d1d1f] placeholder:text-[#acacac]"
             />
 
             <label className="mt-5 text-[13px] font-medium text-[#1d1d1f]" htmlFor="quote-name">
@@ -257,7 +257,7 @@ export function QuoteDrawer({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Contractor or municipality"
-              className="mt-2 w-full rounded-xl border border-black/12 bg-white px-4 py-3 text-[15px] text-[#1d1d1f] placeholder:text-[#acacac]"
+              className="mt-2 w-full rounded-lg border border-[#86868b]/50 bg-white px-4 py-3 text-[15px] text-[#1d1d1f] placeholder:text-[#acacac]"
             />
 
             <label className="mt-5 text-[13px] font-medium text-[#1d1d1f]" htmlFor="quote-contact">
@@ -270,7 +270,7 @@ export function QuoteDrawer({
               value={contact}
               onChange={(e) => setContact(e.target.value)}
               placeholder="you@example.com"
-              className="mt-2 w-full rounded-xl border border-black/12 bg-white px-4 py-3 text-[15px] text-[#1d1d1f] placeholder:text-[#acacac]"
+              className="mt-2 w-full rounded-lg border border-[#86868b]/50 bg-white px-4 py-3 text-[15px] text-[#1d1d1f] placeholder:text-[#acacac]"
             />
 
             <button
@@ -280,7 +280,7 @@ export function QuoteDrawer({
               Send Inquiry
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
-            <p className="mt-4 text-center text-[12px] text-[#656565]">
+            <p className="mt-4 text-center text-[12px] text-[#707070]">
               {brand.email} · {brand.address} · Bulk tonnage pricing within one working day.
             </p>
           </form>

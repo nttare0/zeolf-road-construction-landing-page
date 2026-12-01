@@ -137,7 +137,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
     <section
       ref={sectionRef}
       id="projects"
-      className="bg-[#fbfbfd] px-4 py-16 sm:px-6 sm:py-24"
+      className="bg-[#ffffff] px-4 py-16 sm:px-6 sm:py-[90px]"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -146,7 +146,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
             <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
               Featured Projects
             </h2>
-            <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#656565]">
+            <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#707070]">
               Urban arteries and rural networks — measured in kilometres, built to outlast the traffic.
             </p>
           </div>
@@ -215,7 +215,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
           {projects.map((project) => (
             <article
               key={project.id}
-              className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[20px] bg-[#f5f5f7] shadow-[0_18px_40px_-28px_rgba(0,0,0,0.35)] sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px] lg:w-[calc((min(72rem,100vw-3rem)-2.5rem)/3)] lg:max-w-none"
+              className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px] lg:w-[calc((min(72rem,100vw-3rem)-2.5rem)/3)] lg:max-w-none"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
@@ -242,7 +242,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                 <h3 className="display-tight-sm text-[22px] font-semibold leading-snug text-[#1d1d1f]">
                   {project.title}
                 </h3>
-                <p className="mt-2 text-[14px] leading-[1.55] text-[#656565]">{project.summary}</p>
+                <p className="mt-2 text-[14px] leading-[1.55] text-[#707070]">{project.summary}</p>
                 <dl className="tnum mt-auto grid grid-cols-3 gap-3 border-t border-black/8 pt-4 text-center">
                   <div>
                     <dt className="text-[11px] text-[#6e6e73]">Length</dt>

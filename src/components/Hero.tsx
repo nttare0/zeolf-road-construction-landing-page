@@ -55,7 +55,7 @@ export default function Hero() {
   );
 
   return (
-    <section ref={sectionRef} id="top" className="bg-[#fbfbfd] pt-14 sm:pt-20">
+    <section ref={sectionRef} id="top" className="bg-[#ffffff] pt-14 sm:pt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6e6e73]">
           {brand.region} · Road infrastructure
@@ -73,7 +73,7 @@ export default function Hero() {
           stepDuration={0.38}
         />
 
-        <p className="mt-7 max-w-[52ch] text-[18px] leading-[1.55] text-[#656565] sm:text-[20px]">
+        <p className="mt-7 max-w-[52ch] text-[18px] leading-[1.55] text-[#707070] sm:text-[20px]">
           {brand.heroSub}
         </p>
 
@@ -87,7 +87,7 @@ export default function Hero() {
           </a>
           <a
             href={brand.heroSecondaryCta.href}
-            className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0071e3] hover:text-[#0077ed]"
+            className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:text-[#0071e3]"
           >
             {brand.heroSecondaryCta.label}
             <ArrowRight

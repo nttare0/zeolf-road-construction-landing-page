@@ -65,12 +65,12 @@ export default function Products({
   }, [category]);
 
   return (
-    <section id="products" className="bg-[#fbfbfd] px-4 py-20 sm:px-6 sm:py-28">
+    <section id="products" className="bg-[#ffffff] px-4 py-16 sm:px-6 sm:py-[90px]">
       <div className="mx-auto max-w-6xl">
         <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
           Zeolf Road Construction Products
         </h2>
-        <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#656565]">
+        <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
           Asphalt mixes, bitumen, aggregates and precast drainage — graded, tested and delivered in bulk across Rwanda
           and East Africa.
         </p>
@@ -86,7 +86,7 @@ export default function Products({
                 aria-selected={active}
                 onClick={() => setCategory(cat)}
                 className={`btn-press rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors ${
-                  active ? "bg-[#1d1d1f] text-white" : "text-[#656565] hover:text-[#1d1d1f]"
+                  active ? "bg-[#1d1d1f] text-white" : "text-[#707070] hover:text-[#1d1d1f]"
                 }`}
               >
                 {cat}
@@ -121,7 +121,7 @@ export default function Products({
             return (
               <article
                 key={product.id}
-                className={`product-card hover-lift group flex overflow-hidden rounded-[20px] bg-[#f5f5f7] ${span} ${
+                className={`product-card hover-lift group flex overflow-hidden rounded-[28px] bg-[#f5f5f7] ${span} ${
                   full ? "flex-col md:flex-row" : "flex-col"
                 }`}
               >
@@ -144,13 +144,13 @@ export default function Products({
                   />
                 </div>
 
-                <div className={`flex flex-1 flex-col p-6 ${full ? "md:justify-center md:p-10" : ""}`}>
+                <div className={`flex flex-1 flex-col p-7 ${full ? "md:justify-center md:p-10" : ""}`}>
                   <div className="flex items-center justify-between gap-3">
                     <span className="tnum text-[11px] font-medium uppercase tracking-[0.1em] text-[#0066cc]">
                       {product.badge}
                     </span>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-[#86868b] transition-transform duration-200 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0071e3]"
+                      className="h-4 w-4 shrink-0 text-[#707070] transition-transform duration-200 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0066cc]"
                       aria-hidden="true"
                     />
                   </div>
@@ -165,7 +165,7 @@ export default function Products({
 
                   {/* Fixed line budget keeps titles and footers on one baseline per row. */}
                   <p
-                    className={`mt-2 text-[14px] leading-[1.55] text-[#656565] ${
+                    className={`mt-2 text-[14px] leading-[1.55] text-[#707070] ${
                       full ? "max-w-[46ch]" : "line-clamp-3"
                     }`}
                   >

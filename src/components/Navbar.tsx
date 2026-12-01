@@ -18,7 +18,7 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
     <header
       className={`fixed inset-x-0 top-0 z-40 h-12 transition-[background-color,border-color,backdrop-filter] duration-300 ${
         scrolled
-          ? "border-b border-black/8 bg-[#fbfbfd]/80 backdrop-blur-xl"
+          ? "border-b border-black/8 bg-[#ffffff]/80 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -66,7 +66,7 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
       </nav>
 
       {open && (
-        <div className="border-b border-black/8 bg-[#fbfbfd]/95 px-4 pb-4 pt-2 backdrop-blur-xl md:hidden">
+        <div className="border-b border-black/8 bg-[#ffffff]/95 px-4 pb-4 pt-2 backdrop-blur-xl md:hidden">
           <ul className="flex flex-col">
             {nav.links.map((link) => (
               <li key={link.href + link.label}>

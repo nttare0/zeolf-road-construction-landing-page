@@ -26,12 +26,12 @@ const REVEAL = [
 export default function Divisions() {
   useScrollReveal(REVEAL);
   return (
-    <section id="divisions" className="bg-[#fbfbfd] py-20 sm:py-28 lg:py-32">
+    <section id="divisions" className="bg-[#ffffff] py-16 sm:py-20 lg:py-[90px]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
           Core Infrastructure Divisions
         </h2>
-        <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#656565]">
+        <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
           Three divisions, one engineering standard — from GPS-guided grading to the final wearing surface.
         </p>
       </div>
@@ -44,7 +44,7 @@ export default function Divisions() {
             theme={division.dark ? "dark" : "light"}
             spotlightColor={division.dark ? "rgba(0,113,227,0.35)" : "rgba(0,113,227,0.14)"}
             intensity={0.9}
-            className={`hover-lift flex flex-col overflow-hidden rounded-[20px] p-0 ${
+            className={`hover-lift flex flex-col overflow-hidden rounded-[28px] p-0 ${
               division.dark ? "bg-black text-[#f5f5f7]" : "bg-[#f5f5f7] text-[#1d1d1f]"
             } md:last:col-span-2 xl:last:col-span-1 xl:min-h-[520px]`}
           >
@@ -61,13 +61,13 @@ export default function Divisions() {
               />
             </div>
 
-            <div className="order-2 flex flex-1 flex-col p-7 sm:p-9 xl:p-7">
+            <div className="order-2 flex flex-1 flex-col p-7 sm:p-9 xl:p-[28px]">
               <h3 className="display-tight text-[26px] font-semibold leading-tight xl:text-[26px]">
                 {division.title}
               </h3>
               <p
                 className={`mt-3 text-[15px] leading-[1.6] ${
-                  division.dark ? "text-[#acacac]" : "text-[#656565]"
+                  division.dark ? "text-[#acacac]" : "text-[#707070]"
                 }`}
               >
                 {division.summary}
@@ -75,7 +75,7 @@ export default function Divisions() {
               <ul className="mt-4 space-y-2 xl:mt-5 xl:space-y-2.5">
                 {division.points.map((point) => (
                   <li key={point} className="flex items-start gap-2.5 text-[14px]">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0071e3]" aria-hidden="true" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0066cc]" aria-hidden="true" />
                     <span className={division.dark ? "text-[#f5f5f7]" : "text-[#1d1d1f]"}>{point}</span>
                   </li>
                 ))}

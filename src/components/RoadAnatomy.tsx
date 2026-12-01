@@ -90,7 +90,7 @@ export default function RoadAnatomy() {
     <section
       ref={sectionRef}
       id="anatomy"
-      className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-24"
+      className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px]"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -99,7 +99,7 @@ export default function RoadAnatomy() {
             <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
               Anatomy of a Zeolf Road
             </h2>
-            <p className="mt-4 max-w-lg text-[17px] leading-[1.6] text-[#656565]">
+            <p className="mt-4 max-w-lg text-[17px] leading-[1.6] text-[#707070]">
               Every layer graded, compacted and tested. Drawn to scale, from wearing surface down to formation.
             </p>
           </div>
@@ -114,7 +114,7 @@ export default function RoadAnatomy() {
                   aria-selected={mode === m}
                   onClick={() => setMode(m)}
                   className={`btn-press rounded-full px-5 py-2 text-[14px] font-medium ${
-                    mode === m ? "bg-[#1d1d1f] text-white" : "text-[#656565] hover:text-[#1d1d1f]"
+                    mode === m ? "bg-[#1d1d1f] text-white" : "text-[#707070] hover:text-[#1d1d1f]"
                   }`}
                 >
                   {m === "urban" ? "Urban Highway" : "Rural Feeder"}
@@ -130,7 +130,7 @@ export default function RoadAnatomy() {
         <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-8 lg:mt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-center">
           {/* Core sample — thickness in px is proportional to mm in the design */}
           <div className="relative">
-            <div className="relative overflow-hidden rounded-3xl bg-[#1d1d1f] p-5 shadow-[0_28px_60px_-32px_rgba(0,0,0,0.55)] sm:p-6">
+            <div className="relative overflow-hidden rounded-[28px] bg-[#1d1d1f] p-5 sm:p-6">
               <div className="mb-4 flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#acacac]">
                   <Layers className="h-3.5 w-3.5" aria-hidden="true" />
@@ -196,14 +196,14 @@ export default function RoadAnatomy() {
             </div>
 
             {/* Live readout for the layer the scan line is cutting */}
-            <div className="mt-4 rounded-2xl border border-black/8 bg-white p-4 sm:p-5">
+            <div className="mt-4 rounded-[28px] border border-black/8 bg-white p-4 sm:p-5">
               <div className="flex items-baseline gap-2">
-                <span className="tnum text-[12px] font-semibold text-[#0071e3]">
+                <span className="tnum text-[12px] font-semibold text-[#0066cc]">
                   {String((picked ?? 0) + 1).padStart(2, "0")}
                 </span>
                 <h3 className="display-tight-sm text-[16px] font-semibold text-[#1d1d1f]">{resting.material}</h3>
               </div>
-              <p className="mt-1.5 text-[13px] leading-[1.55] text-[#656565]">{resting.purpose}</p>
+              <p className="mt-1.5 text-[13px] leading-[1.55] text-[#707070]">{resting.purpose}</p>
             </div>
           </div>
 
@@ -236,8 +236,8 @@ export default function RoadAnatomy() {
                 </button>
               </li>
             ))}
-            <li className="mt-2 flex items-center gap-2 px-1 text-[13px] text-[#656565]">
-              <ArrowRight className="h-3.5 w-3.5 text-[#0071e3]" aria-hidden="true" />
+            <li className="mt-2 flex items-center gap-2 px-1 text-[13px] text-[#707070]">
+              <ArrowRight className="h-3.5 w-3.5 text-[#0066cc]" aria-hidden="true" />
               Total bound pavement depth {bound} mm · {data.designLife}
             </li>
           </ol>
