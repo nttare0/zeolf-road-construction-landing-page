@@ -98,32 +98,10 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Full-bleed: the horizon runs edge to edge, under the type. */}
-      <div className="relative mx-auto mt-12 h-[clamp(260px,44svh,540px)] max-w-[1600px] overflow-hidden sm:mt-16">
-        <div ref={mediaRef} className="h-full w-full will-change-transform">
-          <img
-            // The band is full-bleed: 390px on a phone, 768 on a tablet, up to
-            // 1526 at the widest breakpoint. The old single 1400px file was
-            // handed to every one of them.
-            src="/images/responsive/interchange-aerial-1400.webp"
-            srcSet="/images/responsive/interchange-aerial-640.webp 640w,
-                    /images/responsive/interchange-aerial-960.webp 960w,
-                    /images/responsive/interchange-aerial-1400.webp 1400w"
-            sizes="(min-width: 1600px) 1600px, 100vw"
-            alt="Aerial view of a multi-level highway interchange with sweeping flyovers"
-            width={1400}
-            height={875}
-            className="h-full w-full object-cover"
-            loading="eager"
-            fetchPriority="high"
-          />
-        </div>
-      </div>
-
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <dl className="mt-10 grid grid-cols-3 divide-x divide-black/8 border-y border-black/8 sm:mt-12">
+        <dl className="mt-9 grid grid-cols-3 divide-x divide-black/8 border-y border-black/8 sm:mt-10">
           {stats.map((stat, index) => (
-            <div key={stat.label} className={`py-6 ${index === 0 ? "pr-4" : "px-4"} sm:py-7`}>
+            <div key={stat.label} className={`py-6 ${index === 0 ? "pr-2.5 sm:pr-4" : "px-2.5 sm:px-4"} sm:py-7`}>
               <dd className="tnum display-tight flex items-baseline gap-0.5 text-[26px] font-semibold leading-none text-[#1d1d1f] sm:text-[34px]">
                 <CountUp
                   to={stat.to}
@@ -142,6 +120,28 @@ export default function Hero() {
             </div>
           ))}
         </dl>
+      </div>
+
+      {/* Full-bleed: the horizon runs edge to edge, under the type. */}
+      <div className="relative mx-auto mt-8 h-[clamp(240px,40svh,500px)] max-w-[1600px] overflow-hidden sm:mt-12">
+        <div ref={mediaRef} className="h-full w-full will-change-transform">
+          <img
+            // The band is full-bleed: 390px on a phone, 768 on a tablet, up to
+            // 1526 at the widest breakpoint. The old single 1400px file was
+            // handed to every one of them.
+            src="/images/responsive/interchange-aerial-1400.webp"
+            srcSet="/images/responsive/interchange-aerial-640.webp 640w,
+                    /images/responsive/interchange-aerial-960.webp 960w,
+                    /images/responsive/interchange-aerial-1400.webp 1400w"
+            sizes="(min-width: 1600px) 1600px, 100vw"
+            alt="Aerial view of a multi-level highway interchange with sweeping flyovers"
+            width={1400}
+            height={875}
+            className="h-full w-full object-cover"
+            loading="eager"
+            fetchPriority="high"
+          />
+        </div>
       </div>
     </section>
   );
