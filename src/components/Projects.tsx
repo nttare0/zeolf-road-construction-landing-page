@@ -22,12 +22,19 @@ gsap.registerPlugin(ScrollTrigger);
  */
 const PROJECTS_REVEAL = [
   { selector: "#projects .reveal-heading", y: 20 },
-  { selector: "#projects .project-card", y: 22, stagger: 0.07 },
+  // The cards are NOT listed here. This component already reveals them with its
+  // own matchMedia-gated fromTo below, which owns the desktop/mobile split and
+  // the trigger point. Registering the same selector twice meant two tweens
+  // writing opacity and y on the same element.
 ];
 
 export default function Projects({ onQuote }: { onQuote: () => void }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [counter, setCounter] = useState(1);
+  // Three cards fit the desktop track exactly, so the arrows had nothing to do:
+  // they looked live, moved 0px, and the counter never left 01. Only offer the
+  // controls when there is somewhere to scroll.
+  const [canPage, setCanPage] = useState(false);
   useScrollReveal(PROJECTS_REVEAL);
   const trackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -84,6 +91,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
     if (!viewport) return;
     const sync = () => {
       const max = viewport.scrollWidth - viewport.clientWidth;
+      setCanPage(max > 1);
       // At rest the rail is empty and fills only as far as the track has moved.
       const progress = max > 0 ? viewport.scrollLeft / max : 0;
       gsap.set(railRef.current, { scaleX: progress });
@@ -133,7 +141,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0071e3]">Selected work</p>
+            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Selected work</p>
             <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
               Featured Projects
             </h2>
@@ -143,7 +151,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="hidden items-center gap-2 md:flex">
+            <div className={canPage ? "hidden items-center gap-2 md:flex" : "hidden"}>
               <button
                 type="button"
                 onClick={() => step(-1)}
@@ -162,7 +170,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               </button>
               {/* One counter that tracks position, instead of a badge repeated
                   on every card. */}
-              <span className="tnum ml-1 text-[13px] tabular-nums text-[#86868b]">
+              <span className="tnum ml-1 text-[13px] tabular-nums text-[#6e6e73]">
                 {String(counter).padStart(2, "0")}
                 <span className="mx-0.5 text-[#c7c7cc]">/</span>
                 {String(projects.length).padStart(2, "0")}
@@ -179,11 +187,17 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
           </div>
         </div>
 
-        {/* Rail: tracks how far through the showcase the scrub has travelled */}
-        <div className="project-rail mt-8 h-[3px] w-full overflow-hidden rounded-full bg-black/8 md:mt-10" aria-hidden="true">
+        {/* Rail: tracks how far through the showcase the scrub has travelled.
+            Only meaningful when the track can actually move — on desktop all
+            three cards are already in view, so an empty bar would imply
+            progress that is not there. */}
+        <div
+          className={`project-rail mt-8 h-[3px] w-full overflow-hidden rounded-full bg-black/8 md:mt-10 ${canPage ? "" : "hidden"}`}
+          aria-hidden="true"
+        >
           <span ref={railRef} className="project-rail-fill" style={{ transform: "scaleX(0)" }} />
         </div>
-        <p className="mt-3 flex items-center gap-1.5 text-[12px] text-[#86868b]">
+        <p className="mt-3 flex items-center gap-1.5 text-[12px] text-[#6e6e73]">
           <MapPin className="h-3 w-3" aria-hidden="true" />
           All projects delivered in Rwanda &amp; East Africa
         </p>
@@ -228,15 +242,15 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                 <p className="mt-2 text-[14px] leading-[1.55] text-[#656565]">{project.summary}</p>
                 <dl className="tnum mt-auto grid grid-cols-3 gap-3 border-t border-black/8 pt-4 text-center">
                   <div>
-                    <dt className="text-[11px] text-[#acacac]">Length</dt>
+                    <dt className="text-[11px] text-[#6e6e73]">Length</dt>
                     <dd className="text-[15px] font-semibold text-[#1d1d1f]">{project.length}</dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] text-[#acacac]">Terrain</dt>
+                    <dt className="text-[11px] text-[#6e6e73]">Terrain</dt>
                     <dd className="text-[13px] font-semibold text-[#1d1d1f]">{project.terrain}</dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] text-[#acacac]">Status</dt>
+                    <dt className="text-[11px] text-[#6e6e73]">Status</dt>
                     <dd className="text-[13px] font-semibold text-[#1d1d1f]">{project.completion}</dd>
                   </div>
                 </dl>

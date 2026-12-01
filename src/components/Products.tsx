@@ -135,7 +135,7 @@ export default function Products({
 
                 <div className={`flex flex-1 flex-col p-6 ${full ? "md:justify-center md:p-10" : ""}`}>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="tnum text-[11px] font-medium uppercase tracking-[0.1em] text-[#0071e3]">
+                    <span className="tnum text-[11px] font-medium uppercase tracking-[0.1em] text-[#0066cc]">
                       {product.badge}
                     </span>
                     <ArrowUpRight
@@ -165,7 +165,7 @@ export default function Products({
                     <button
                       type="button"
                       onClick={() => onViewSpecs(product)}
-                      className="btn-press inline-flex items-center gap-1 text-[14px] font-medium text-[#0071e3] hover:text-[#0077ed]"
+                      className="btn-press inline-flex items-center gap-1 text-[14px] font-medium text-[#0066cc] hover:text-[#0071e3]"
                     >
                       View specs
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -173,7 +173,7 @@ export default function Products({
                     <button
                       type="button"
                       onClick={() => onOrder(product)}
-                      className="text-[13px] font-medium text-[#86868b] transition-colors hover:text-[#1d1d1f]"
+                      className="text-[13px] font-medium text-[#6e6e73] transition-colors hover:text-[#1d1d1f]"
                     >
                       Order bulk
                     </button>

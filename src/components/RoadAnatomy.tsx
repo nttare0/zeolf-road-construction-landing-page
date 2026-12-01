@@ -95,7 +95,7 @@ export default function RoadAnatomy() {
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0071e3]">Pavement design</p>
+            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Pavement design</p>
             <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
               Anatomy of a Zeolf Road
             </h2>
@@ -121,7 +121,7 @@ export default function RoadAnatomy() {
                 </button>
               ))}
             </div>
-            <p className="tnum text-[12px] text-[#86868b]">
+            <p className="tnum text-[12px] text-[#6e6e73]">
               {bound} mm bound layers · {data.designLife}
             </p>
           </div>
@@ -136,7 +136,7 @@ export default function RoadAnatomy() {
                   <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                   Core sample
                 </span>
-                <span className="tnum text-[11px] text-[#86868b]">{data.title}</span>
+                <span className="tnum text-[11px] text-[#a1a1a6]">{data.title}</span>
               </div>
 
               <div ref={stackRef} className="relative flex flex-col overflow-hidden rounded-xl ring-1 ring-white/10">
@@ -178,7 +178,7 @@ export default function RoadAnatomy() {
                 })}
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-3 text-[10px] uppercase tracking-[0.1em] text-[#6e6e73]">
+              <div className="mt-3 flex items-center justify-between gap-3 text-[10px] uppercase tracking-[0.1em] text-[#a1a1a6]">
                 <span>Finished level · 0 mm</span>
                 <span className="flex items-center gap-1.5 normal-case tracking-normal">
                   <span
@@ -223,16 +223,16 @@ export default function RoadAnatomy() {
                 >
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="anatomy-step-title display-tight-sm text-[17px] font-semibold text-[#6e6e73]">
-                    <span className="anatomy-step-num tnum mr-2 text-[13px] font-medium text-[#acacac]">
+                    <span className="anatomy-step-num tnum mr-2 text-[13px] font-medium text-[#6e6e73]">
                       0{i + 1}
                     </span>
                     {layer.name}
                   </h3>
-                  <span className="tnum shrink-0 text-[12px] text-[#86868b]">
+                  <span className="tnum shrink-0 text-[12px] text-[#6e6e73]">
                     {layer.thickness > 0 ? `${layer.thickness} mm` : "in situ"}
                   </span>
                 </div>
-                  <p className="anatomy-step-spec tnum mt-1 text-[14px] text-[#86868b]">{layer.spec}</p>
+                  <p className="anatomy-step-spec tnum mt-1 text-[14px] text-[#6e6e73]">{layer.spec}</p>
                 </button>
               </li>
             ))}

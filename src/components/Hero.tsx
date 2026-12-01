@@ -57,11 +57,12 @@ export default function Hero() {
   return (
     <section ref={sectionRef} id="top" className="bg-[#fbfbfd] pt-14 sm:pt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#86868b]">
+        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6e6e73]">
           {brand.region} · Road infrastructure
         </p>
 
         <BlurText
+          as="h1"
           text={brand.heroHeadline}
           className="display-tight mt-6 max-w-[16ch] text-[52px] font-semibold leading-[0.92] tracking-[-0.035em] text-[#1d1d1f] sm:text-[80px] lg:text-[104px]"
           animateBy="words"
@@ -122,15 +123,15 @@ export default function Hero() {
                   from={0}
                   suffix={stat.suffix}
                   decimals={stat.decimals}
-                  duration={1.8}
-                  easing="easeOut"
+                  duration={1.2}
+                  easing="expo"
                   trigger="view"
                 />
                 {stat.unit && (
-                  <span className="text-[14px] font-medium text-[#86868b] sm:text-[16px]">{stat.unit}</span>
+                  <span className="text-[14px] font-medium text-[#6e6e73] sm:text-[16px]">{stat.unit}</span>
                 )}
               </dd>
-              <dt className="mt-2.5 text-[12px] leading-snug text-[#86868b] sm:text-[13px]">{stat.label}</dt>
+              <dt className="mt-2.5 text-[12px] leading-snug text-[#6e6e73] sm:text-[13px]">{stat.label}</dt>
             </div>
           ))}
         </dl>

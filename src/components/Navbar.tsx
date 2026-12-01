@@ -23,7 +23,10 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
       }`}
     >
       <nav className="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Primary">
-        <a href="#top" className="btn-press flex items-center text-[#1d1d1f]" aria-label={`${brand.name} home`}>
+        {/* The label has to contain the visible wordmark, or the accessible
+            name and the on-screen text disagree. */}
+        <a href="#top" className="btn-press flex items-center text-[#1d1d1f]">
+          <span className="sr-only">{brand.name} home</span>
           <ZeolfLockup className="hidden h-[42px] w-auto sm:block" />
           <ZeolfMarkOnly className="h-6 w-auto sm:hidden" />
         </a>

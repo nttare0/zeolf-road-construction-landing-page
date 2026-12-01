@@ -36,7 +36,7 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
         <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
           {footerColumns.map((column) => (
             <nav key={column.heading} aria-label={column.heading}>
-              <h3 className="reveal-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-[#86868b]">
+              <h3 className="reveal-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e6e73]">
                 {column.heading}
               </h3>
               <ul className="mt-4 space-y-2.5">
@@ -53,8 +53,8 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-black/8 pt-6 sm:flex-row sm:items-baseline sm:justify-between">
-          <p className="max-w-2xl text-[12px] leading-relaxed text-[#86868b]">{companyLine}</p>
-          <p className="shrink-0 text-[12px] text-[#86868b]">
+          <p className="max-w-2xl text-[12px] leading-relaxed text-[#6e6e73]">{companyLine}</p>
+          <p className="shrink-0 text-[12px] text-[#6e6e73]">
             © {new Date().getFullYear()} {brand.name}. All rights reserved.
           </p>
         </div>

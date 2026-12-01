@@ -15,6 +15,12 @@ type BlurTextProps = {
   text?: string;
   delay?: number;
   className?: string;
+  /**
+   * Element the text renders into. Defaults to a paragraph; pass `h1` when the
+   * block is the page's headline so the document has a real top-level heading
+   * instead of burying it in a `<p>`.
+   */
+  as?: 'p' | 'h1' | 'h2' | 'div';
   animateBy?: 'words' | 'letters';
   direction?: 'top' | 'bottom' | 'left' | 'right';
   threshold?: number;
@@ -215,6 +221,7 @@ const BlurText = ({
   text = '',
   delay = 200,
   className = '',
+  as: Tag = 'p',
   animateBy = 'words',
   direction = 'top',
   threshold = 0.1,
@@ -411,7 +418,7 @@ const BlurText = ({
 
   return (
     <MotionConfig reducedMotion="user">
-      <p
+      <Tag
         ref={ref}
         className={`blur-text flex flex-wrap ${trigger === 'click' ? 'cursor-pointer' : ''} ${className}`}
         style={{ color }}
@@ -430,7 +437,7 @@ const BlurText = ({
             {indices.map(renderPiece)}
           </span>
         ))}
-      </p>
+      </Tag>
     </MotionConfig>
   );
 };
