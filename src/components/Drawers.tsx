@@ -158,6 +158,8 @@ export function QuoteDrawer({
   const [contact, setContact] = useState("");
   const [sent, setSent] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [state, setState] = useState<"idle" | "sending" | "error">("idle");
+  const [error, setError] = useState("");
   const firstField = useRef<HTMLSelectElement>(null);
 
   useLockBody(open);
@@ -166,6 +168,8 @@ export function QuoteDrawer({
   useEffect(() => {
     if (open) {
       setSent(false);
+      setState("idle");
+      setError("");
       if (preselected) {
         const match = services.find((s) => preselected.name.toLowerCase().includes(s.split(" ")[0].toLowerCase()));
         if (match) setService(match);
@@ -181,9 +185,36 @@ export function QuoteDrawer({
 
   if (!open) return null;
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSent(true);
+    if (state === "sending") return;
+    setState("sending");
+    setError("");
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ service, quantity, name, contact }),
+      });
+      // Success means the function said it sent the email. A static host that
+      // answers an unknown POST with the SPA's index.html would otherwise look
+      // like a 200 and the drawer would claim a delivery that never happened.
+      const data = await response.json().catch(() => null);
+      if (!response.ok || data?.ok !== true) {
+        setState("error");
+        setError(
+          response.status === 422
+            ? "Add your name and an email or phone number so we can reply."
+            : "That did not send. Please try again, or email us directly.",
+        );
+        return;
+      }
+      setSent(true);
+      setState("idle");
+    } catch {
+      setState("error");
+      setError("No connection. Please try again, or email us directly.");
+    }
   };
 
   return (
@@ -287,12 +318,17 @@ export function QuoteDrawer({
 
             <button
               type="submit"
-              className="btn-press mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0071e3] px-6 py-3.5 text-[15px] font-medium text-white hover:bg-[#0077ed]"
+              disabled={state === "sending"}
+              aria-busy={state === "sending"}
+              className="btn-press mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0071e3] px-6 py-3.5 text-[15px] font-medium text-white hover:bg-[#0077ed] disabled:cursor-progress disabled:opacity-70"
             >
-              Send Inquiry
+              {state === "sending" ? "Sending…" : "Send Inquiry"}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
-            <p className="mt-4 text-center text-[12px] text-[#707070]">
+            <p role="status" aria-live="polite" className="mt-3 min-h-[1.25rem] text-center text-[13px] leading-relaxed text-[#b64400]">
+              {state === "error" ? error : ""}
+            </p>
+            <p className="mt-1 text-center text-[12px] text-[#707070]">
               {brand.email} · {brand.address} · Bulk tonnage pricing within one working day.
             </p>
           </form>

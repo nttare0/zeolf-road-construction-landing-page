@@ -4,16 +4,19 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight } from "lucide-react";
 import BlurText from "./reactbits/BlurText";
-import CountUp from "./reactbits/CountUp";
 import { brand } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * The figure shown is the figure. Keep `visible` as the single source of truth;
+ * nothing here is generated at runtime any more.
+ */
 const stats = [
-  { to: 850, suffix: "+", unit: "km", label: "Roads built", decimals: 0 },
-  { to: 99.4, suffix: "", unit: "%", label: "Compaction standard", decimals: 1 },
-  { to: 24, suffix: "/7", unit: "", label: "Asphalt plant supply", decimals: 0 },
+  { value: "850+", unit: "km", label: "Roads built" },
+  { value: "99.4", unit: "%", label: "Compaction standard" },
+  { value: "24/7", unit: "", label: "Asphalt plant supply" },
 ];
 
 /**
@@ -103,15 +106,15 @@ export default function Hero() {
           {stats.map((stat, index) => (
             <div key={stat.label} className={`py-6 ${index === 0 ? "pr-2.5 sm:pr-4" : "px-2.5 sm:px-4"} sm:py-7`}>
               <dd className="tnum display-tight flex items-baseline gap-0.5 text-[26px] font-semibold leading-[1.15] text-[#1d1d1f] sm:text-[34px]">
-                <CountUp
-                  to={stat.to}
-                  from={0}
-                  suffix={stat.suffix}
-                  decimals={stat.decimals}
-                  duration={1.2}
-                  easing="expo"
-                  trigger="view"
-                />
+                {/*
+                  The true figure, on the page from the first paint. This used
+                  to be a count-up from zero over 1.2s, which meant a crawler,
+                  a link-preview fetch, a screenshot or a reader who arrived
+                  mid-tween could see "828+" where the plant has built 850. A
+                  headline number is not the place for a 1.2-second lie; the
+                  stat row already has its entrance from the scroll reveal.
+                */}
+                <span>{stat.value}</span>
                 {stat.unit && (
                   <span className="text-[14px] font-medium text-[#6e6e73] sm:text-[16px]">{stat.unit}</span>
                 )}
