@@ -25,7 +25,7 @@ PLAN = {
     "rural-feeder":       [480, 612],         # division card. Source is only 612px
     "grader":             [480, 960],
     "hma-asphalt":        [400, 960, 1200],   # product card: 390 / 720 / 568
-    "bitumen-drums":      [400, 900, 1200],
+    "bitumen-drums":      [400, 900],         # 3:4 source, tall product panel
     "aggregates-closeup": [400, 800],         # project/product card, ~373 CSS px
     "precast-culverts":   [400, 800],
     "urban-avenue":       [400, 800],
@@ -33,12 +33,30 @@ PLAN = {
     "rural-corridor":     [400, 800],
 }
 
+# The site needs to know which variant files exist: it uses the widest one as
+# the plain src for browsers that ignore srcSet. Two hand-kept copies of this
+# list drifted once already, and the page ended up pointing at a file the last
+# run never wrote, so the plan is exported and the front end imports it.
+MANIFEST = "src/lib/imageVariants.json"
+
 def source_for(name):
     for ext in (".webp", ".jpg", ".jpeg", ".png"):
         p = os.path.join(SRC, name + ext)
         if os.path.exists(p):
             return p
     raise FileNotFoundError(name)
+
+planned = {}
+for name, widths in PLAN.items():
+    src = source_for(name)
+    with Image.open(src) as probe:
+        source_width = probe.width
+    # A width above the source would be silently capped, so record the widths
+    # that will actually be written, not the ones we asked for.
+    planned[name] = sorted({min(w, source_width) for w in widths})
+with open(MANIFEST, "w") as f:
+    json.dump(planned, f, indent=2)
+    f.write("\n")
 
 report = {}
 for name, widths in PLAN.items():
@@ -54,7 +72,7 @@ for name, widths in PLAN.items():
         im.resize((w, h), Image.LANCZOS).save(out, "WEBP", quality=82, method=6)
         emitted.append((w, h, os.path.getsize(out)))
     # largest variant doubles as the plain src for browsers ignoring srcset
-    biggest = os.path.join(OUT, f"{name}-{widths[-1] if widths[-1] <= im.width else im.width}.webp")
+    biggest = os.path.join(OUT, f"{name}-{emitted[-1][0]}.webp")
     report[name] = {
         "source": (im.width, im.height, os.path.getsize(src)),
         "variants": emitted,

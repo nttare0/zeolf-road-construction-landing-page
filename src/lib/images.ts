@@ -11,24 +11,20 @@
  * additive, so anything that still points at a plain `.jpg` keeps working.
  */
 
-/** Variant widths generated per photograph, as device pixels. */
-const VARIANTS: Record<string, number[]> = {
-  "interchange-aerial": [640, 960, 1400],
-  "urban-highway": [480, 512],
-  "rural-feeder": [480, 612],
-  grader: [480, 960],
-  "hma-asphalt": [400, 960, 1200],
-  "bitumen-drums": [400, 900, 1200],
-  "aggregates-closeup": [400, 800],
-  "precast-culverts": [400, 800],
-  "urban-avenue": [400, 800],
-  "road-marking": [400, 500],
-  "rural-corridor": [400, 500],
-};
+/**
+ * Variant widths generated per photograph, as device pixels. This is a copy of
+ * the plan in `scripts/optimise-images.py` only in the sense that the script
+ * writes this file after every run, so the widths here are always the widths
+ * that exist on disk. Keeping the list by hand broke once: the page asked for a
+ * variant the last run had not written and the photograph came back blank.
+ */
+import variantWidths from "./imageVariants.json";
+
+const VARIANTS = variantWidths as Record<string, number[]>;
 
 const nameOf = (src: string) => src.split("/").pop()!.replace(/\.[a-z]+$/i, "");
 
-const largest = (name: string) => VARIANTS[name].at(-1)!;
+const largest = (name: string) => VARIANTS[name].at(-1);
 
 /**
  * `srcSet` for a photograph. Returns `undefined` for images with no generated
@@ -47,5 +43,6 @@ export function responsiveSrcSet(src: string): string | undefined {
 export function responsiveSrc(src: string): string {
   const name = nameOf(src);
   const widths = VARIANTS[name];
-  return widths ? `/images/responsive/${name}-${largest(name)}.webp` : src;
+  const biggest = widths ? largest(name) : undefined;
+  return biggest ? `/images/responsive/${name}-${biggest}.webp` : src;
 }
