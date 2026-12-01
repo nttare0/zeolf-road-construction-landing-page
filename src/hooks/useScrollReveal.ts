@@ -45,7 +45,21 @@ export function useScrollReveal(groups: RevealGroup[], watch?: unknown) {
         const els = gsap.utils.toArray<HTMLElement>(selector);
         if (!els.length) continue;
 
+        // Anything already inside the viewport at build time is set to its
+        // finished state instead of being animated in. Opening the page on
+        // /#products or /#projects used to scroll nowhere and leave the
+        // section's own heading and cards at opacity 0, because a `top 94%`
+        // trigger that starts above the fold never fires.
+        const inViewAtLoad = (el: HTMLElement) => {
+          const r = el.getBoundingClientRect();
+          return r.top < window.innerHeight && r.bottom > 0;
+        };
+
         els.forEach((el, i) => {
+          if (inViewAtLoad(el)) {
+            gsap.set(el, { opacity: 1, y: 0, clearProps: "transform" });
+            return;
+          }
           gsap.fromTo(
             el,
             { opacity: 0, y },

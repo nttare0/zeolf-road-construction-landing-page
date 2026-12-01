@@ -102,7 +102,7 @@ export default function Hero() {
         <dl className="mt-9 grid grid-cols-3 divide-x divide-black/8 border-y border-black/8 sm:mt-10">
           {stats.map((stat, index) => (
             <div key={stat.label} className={`py-6 ${index === 0 ? "pr-2.5 sm:pr-4" : "px-2.5 sm:px-4"} sm:py-7`}>
-              <dd className="tnum display-tight flex items-baseline gap-0.5 text-[26px] font-semibold leading-none text-[#1d1d1f] sm:text-[34px]">
+              <dd className="tnum display-tight flex items-baseline gap-0.5 text-[26px] font-semibold leading-[1.15] text-[#1d1d1f] sm:text-[34px]">
                 <CountUp
                   to={stat.to}
                   from={0}

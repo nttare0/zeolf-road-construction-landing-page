@@ -6,6 +6,19 @@ import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
+ * How far a section is parked below the top of the viewport when a nav link
+ * jumps to it. The header is 48px at every width and it overlays the page, so
+ * this is the header plus a little breathing room.
+ *
+ * The anatomy section was parked 48px tighter than the others by its own
+ * override, left over from a pinned layout that no longer exists, and nothing
+ * on the page is pinned any more. Two sections with different offsets 4000px
+ * apart is the kind of inconsistency you feel while scrolling without being
+ * able to name. One number for all of them.
+ */
+const ANCHOR_OFFSET = 64;
+
+/**
  * Lenis smooth scroll, driven by GSAP's single ticker.
  *
  * Deliberately close to the library defaults — every deviation I tried was a
@@ -30,7 +43,6 @@ export function useSmoothScroll() {
     gsap.ticker.lagSmoothing(0);
 
     // Anchor links scroll through Lenis with the fixed-header offset.
-    // Pinned sections need a smaller offset so the pinned frame stays put.
     const onClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
       const anchor = target?.closest<HTMLAnchorElement>('a[href^="#"]');
@@ -40,10 +52,18 @@ export function useSmoothScroll() {
       const el = document.querySelector(id);
       if (!el) return;
       event.preventDefault();
-      const pinned: Record<string, number> = { "#anatomy": -8 };
-      lenis.scrollTo(el as HTMLElement, { offset: pinned[id] ?? -56, duration: 1.1 });
+      lenis.scrollTo(el as HTMLElement, { offset: -ANCHOR_OFFSET, duration: 1.1 });
     };
     document.addEventListener("click", onClick);
+
+    // Landing on /#products, /#projects or a link someone shared with the hash
+    // already on it: the browser's own jump happens before Lenis takes over, so
+    // intercepting every anchor click left the page sitting at the top with the
+    // target section never revealed. Do that first jump ourselves.
+    if (window.location.hash.length > 1) {
+      const el = document.querySelector(window.location.hash);
+      if (el) requestAnimationFrame(() => lenis.scrollTo(el as HTMLElement, { offset: -ANCHOR_OFFSET, immediate: true }));
+    }
 
     const onLoad = () => ScrollTrigger.refresh();
     window.addEventListener("load", onLoad);
