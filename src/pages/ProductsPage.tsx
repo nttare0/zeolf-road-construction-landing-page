@@ -49,10 +49,10 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
     <div data-products-page className="min-h-screen bg-[#ffffff] text-[#1d1d1f]">
       <header className="sticky top-0 z-40 border-b border-black/8 bg-[#ffffff]/85 backdrop-blur-xl">
         <div className="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href={asset("/")} className="btn-press flex items-center text-[#1d1d1f]">
+          <a href={asset("/")} className="btn-press flex min-h-[44px] items-center text-[#1d1d1f]">
             <span className="sr-only">Zeolf home</span>
             <ZeolfLockup className="hidden h-[42px] w-auto sm:block" />
-            <ZeolfMarkOnly className="h-6 w-auto sm:hidden" />
+            <ZeolfMarkOnly className="h-7 w-auto sm:hidden" />
           </a>
           <div className="flex items-center gap-4">
             <a

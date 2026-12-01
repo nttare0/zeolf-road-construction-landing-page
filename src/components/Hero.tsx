@@ -89,7 +89,7 @@ export default function Hero() {
           </a>
           <a
             href={brand.heroSecondaryCta.href}
-            className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+            className="group inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:text-[#0071e3]"
           >
             {brand.heroSecondaryCta.label}
             <ArrowRight

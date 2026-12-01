@@ -49,7 +49,7 @@ export default function Footer({ onQuote, closing = true }: { onQuote: () => voi
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className="link-draw text-[13px] text-[#1d1d1f]/80 hover:text-[#1d1d1f]">
+                    <a href={link.href} className="tap-row-link link-draw text-[13px] text-[#1d1d1f]/80 hover:text-[#1d1d1f]">
                       {link.label}
                     </a>
                   </li>
@@ -66,10 +66,10 @@ export default function Footer({ onQuote, closing = true }: { onQuote: () => voi
                 that nobody could reach: hello@zeolf.example and a dummy phone
                 number. An address you cannot write to is worse than none. */}
             <address id="contact" className="mt-3 scroll-mt-24 flex flex-col gap-1 text-[12px] not-italic leading-relaxed text-[#6e6e73] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
-              <a href={`mailto:${brand.email}`} className="link-draw hover:text-[#1d1d1f]">
+              <a href={`mailto:${brand.email}`} className="tap-row-link link-draw hover:text-[#1d1d1f]">
                 {brand.email}
               </a>
-              <a href={`tel:${brand.phone}`} className="tnum link-draw hover:text-[#1d1d1f]">
+              <a href={`tel:${brand.phone}`} className="tap-row-link tnum link-draw hover:text-[#1d1d1f]">
                 {brand.phoneDisplay}
               </a>
               <span>{brand.address}</span>

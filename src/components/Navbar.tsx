@@ -25,10 +25,10 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
       <nav className="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Primary">
         {/* The label has to contain the visible wordmark, or the accessible
             name and the on-screen text disagree. */}
-        <a href="#top" className="btn-press flex items-center text-[#1d1d1f]">
+        <a href="#top" className="btn-press flex min-h-[44px] items-center text-[#1d1d1f]">
           <span className="sr-only">{brand.name} home</span>
           <ZeolfLockup className="hidden h-[42px] w-auto sm:block" />
-          <ZeolfMarkOnly className="h-6 w-auto sm:hidden" />
+          <ZeolfMarkOnly className="h-7 w-auto sm:hidden" />
         </a>
 
         <ul className="hidden items-center gap-7 md:flex">
@@ -36,7 +36,7 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
             <li key={link.href + link.label}>
               <a
                 href={link.href}
-                className="link-draw text-[13px] font-normal text-[#1d1d1f]/80 transition-colors hover:text-[#1d1d1f]"
+                className="tap-link link-draw text-[13px] font-normal text-[#1d1d1f]/80 transition-colors hover:text-[#1d1d1f]"
               >
                 {link.label}
               </a>
@@ -48,14 +48,14 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
           <button
             type="button"
             onClick={onQuote}
-            className="btn-press hidden items-center gap-1.5 rounded-full bg-[#0071e3] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#0077ed] sm:inline-flex"
+            className="btn-press hidden min-h-[44px] items-center gap-1.5 rounded-full bg-[#0071e3] px-4 text-[13px] font-medium text-white hover:bg-[#0077ed] sm:inline-flex"
           >
             {nav.cta.label}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <button
             type="button"
-            className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-full text-[#1d1d1f] md:hidden"
+            className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-full text-[#1d1d1f] md:hidden"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}

@@ -77,7 +77,7 @@ export default function Divisions() {
               </ul>
               <a
                 href="#products"
-                className="btn-press mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-[#0071e3] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0077ed] xl:mt-6"
+                className="btn-press mt-auto inline-flex min-h-[44px] w-fit items-center gap-1.5 rounded-full bg-[#0071e3] px-5 text-[14px] font-medium text-white hover:bg-[#0077ed] xl:mt-6"
               >
                 Explore division
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

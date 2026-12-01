@@ -157,7 +157,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="Previous project"
-                className="btn-press inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-[#1d1d1f] transition-colors hover:border-black/25 hover:bg-[#f5f5f7] disabled:opacity-30"
+                className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-[#1d1d1f] transition-colors hover:border-black/25 hover:bg-[#f5f5f7] disabled:opacity-30"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -165,7 +165,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Next project"
-                className="btn-press inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-[#1d1d1f] transition-colors hover:border-black/25 hover:bg-[#f5f5f7] disabled:opacity-30"
+                className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-[#1d1d1f] transition-colors hover:border-black/25 hover:bg-[#f5f5f7] disabled:opacity-30"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -180,7 +180,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
             <button
               type="button"
               onClick={onQuote}
-              className="btn-press inline-flex w-fit items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed] lg:py-2.5"
+              className="btn-press inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full bg-[#0071e3] px-6 text-[15px] font-medium text-white hover:bg-[#0077ed]"
             >
               Start your project
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -210,11 +210,16 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
         do the telling: the count beside the label ("01 / 03") and this line of
         instructions, which is only true where the rail actually scrolls.
       */}
-      <p className="mt-6 text-[12px] text-[#86868b] lg:hidden">Swipe to see all three projects</p>
+      <p className="mt-6 text-[12px] text-[#707070] lg:hidden">Swipe to see all three projects</p>
 
       <div
         ref={viewportRef}
-        className="mt-8 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:px-6 lg:mt-4 lg:pb-3 [&::-webkit-scrollbar]:hidden"
+        // Reachable by keyboard so the rail can be arrow-key scrolled, which is
+        // the only way to see cards 2 and 3 without a finger. It is not given a
+        // role: it is a scroll container, not a landmark.
+        tabIndex={0}
+        aria-label="Projects, scroll sideways for more"
+        className="mt-8 overflow-x-auto px-4 pb-4 focus-visible:outline-offset-[-2px] [scrollbar-width:none] sm:px-6 lg:mt-4 lg:pb-3 [&::-webkit-scrollbar]:hidden"
       >
         <div
           ref={trackRef}

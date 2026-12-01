@@ -113,7 +113,7 @@ export default function RoadAnatomy() {
                   role="tab"
                   aria-selected={mode === m}
                   onClick={() => setMode(m)}
-                  className={`btn-press rounded-full px-5 py-2 text-[14px] font-medium ${
+                  className={`btn-press inline-flex min-h-[44px] items-center rounded-full px-5 text-[14px] font-medium ${
                     mode === m ? "bg-[#1d1d1f] text-white" : "text-[#707070] hover:text-[#1d1d1f]"
                   }`}
                 >
@@ -225,7 +225,7 @@ export default function RoadAnatomy() {
                   type="button"
                   onClick={() => scrollToLayer(i)}
                   aria-pressed={picked === i}
-                  className="w-full text-left"
+                  className="w-full py-0.5 text-left"
                 >
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="anatomy-step-title display-tight-sm text-[17px] font-semibold text-[#6e6e73] xl:text-[15px]">

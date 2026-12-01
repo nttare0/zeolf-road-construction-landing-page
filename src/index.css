@@ -163,6 +163,31 @@ body {
   border-radius: 4px;
 }
 
+/* Inline links that must stay visually quiet but still be tappable.
+   Text links on this site are 13-15px, which gives a 15-20px hit box — half the
+   minimum. The rules below keep a text-height line from growing, and put the
+   extra area where it does not change the layout.
+
+   - .tap-link centres a 44px box on the text inside bars whose height is fixed
+     by the sticky header rhythm (the 48px nav, the 64px scroll offset).
+   - .tap-row-link adds the missing vertical area to a link sitting in a list
+     with room to bleed into, so the line box does not move. */
+.tap-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.tap-row-link {
+  position: relative;
+}
+
+.tap-row-link::after {
+  content: "";
+  position: absolute;
+  inset: -14px 0;
+}
+
 /* Tabular numerals for specs and metrics */
 .tnum {
   font-variant-numeric: tabular-nums;

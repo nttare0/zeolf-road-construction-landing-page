@@ -87,7 +87,7 @@ export default function Products({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setCategory(cat)}
-                className={`btn-press rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors ${
+                className={`btn-press inline-flex min-h-[44px] items-center rounded-full px-4 text-[13px] font-medium transition-colors ${
                   active ? "bg-[#1d1d1f] text-white" : "text-[#707070] hover:text-[#1d1d1f]"
                 }`}
               >
@@ -99,7 +99,7 @@ export default function Products({
 
         <a
           href={asset("/products")}
-          className="link-draw inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+          className="link-draw inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
         >
           Full catalogue, every spec
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -187,7 +187,7 @@ export default function Products({
                     <button
                       type="button"
                       onClick={() => onViewSpecs(product)}
-                      className="btn-press inline-flex items-center gap-1 text-[14px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+                      className="btn-press inline-flex min-h-[44px] items-center gap-1 text-[14px] font-medium text-[#0066cc] hover:text-[#0071e3]"
                     >
                       View specs
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -195,7 +195,7 @@ export default function Products({
                     <button
                       type="button"
                       onClick={() => onOrder(product)}
-                      className="text-[13px] font-medium text-[#6e6e73] transition-colors hover:text-[#1d1d1f]"
+                      className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-[#6e6e73] transition-colors hover:text-[#1d1d1f]"
                     >
                       Order bulk
                     </button>
