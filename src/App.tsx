@@ -10,6 +10,7 @@ import { QuoteDrawer, SpecDrawer } from "./components/Drawers";
 import { useScrollTriggerSync, useSmoothScroll } from "./hooks/useSmoothScroll";
 import type { Product } from "./config/zeolfConfig";
 import ProductsPage from "./pages/ProductsPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import { currentPath, goto } from "./lib/base";
 import { applyHead } from "./lib/head";
 import { ORIGIN, pageSeo, webPageSchema, organisationSchema } from "./lib/schema";
@@ -67,6 +68,30 @@ export default function App() {
     orderProduct(product);
   }, [orderProduct]);
 
+  // A dead end gets no canonical and asks not to be indexed: two URLs must never
+  // both claim to be the page.
+  useEffect(() => {
+    const path = currentPath();
+    if (path === "/" || path === "/products") return;
+    applyHead({
+      title: "Page not found | Zeolf",
+      description: "That page is not on the Zeolf site. The catalogue, the divisions and the contact details are one click away.",
+      canonical: `${ORIGIN}${path}`,
+      image: `${ORIGIN}/images/interchange-aerial.jpg`,
+      jsonLd: [],
+    });
+    const robots = document.head.querySelector('meta[name="robots"]');
+    if (robots) {
+      robots.setAttribute("content", "noindex, follow");
+    } else {
+      const el = document.createElement("meta");
+      el.setAttribute("name", "robots");
+      el.setAttribute("content", "noindex, follow");
+      el.setAttribute("data-seo", "robots");
+      document.head.appendChild(el);
+    }
+  }, []);
+
   // /products is a page, not a scroll target: its own document, its own title,
   // its own scroll position. Choosing a page before the hooks above would skip
   // them and change their order between renders, so the early return sits after
@@ -79,6 +104,23 @@ export default function App() {
           // The drawer belongs to the homepage, which no longer exists in this
           // document. Send the reader there with the intent recorded, and let
           // the homepage open the form on arrival.
+          sessionStorage.setItem("zeolf:open-quote", "1");
+        }}
+      />
+    );
+  }
+
+
+  // Any other path is a dead end. On Vercel this document is what `404.html`
+  // contains, so the status is a real 404; served from a dev server or from the
+  // preview iframe it is the same component with a 200, which is the best a
+  // browser-only host can do. Every hook above this point runs on every path —
+  // the early returns must stay below all of them.
+  if (currentPath() !== "/") {
+    return (
+      <NotFoundPage
+        onQuote={() => {
+          goto("/");
           sessionStorage.setItem("zeolf:open-quote", "1");
         }}
       />

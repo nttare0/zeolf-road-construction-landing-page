@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="round" data-buttons="pill" data-motion="full">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+      Vercel answers any unmatched path with this file and a real 404 status.
+      Keeping the status honest is the point: a nice page returned with 200 is a
+      soft 404, and a soft 404 tells a search engine the broken URL is a real
+      page, so it keeps it.
+
+      The markup below is identical to index.html apart from the head, because
+      the same bundle renders it — App.tsx sees a path it does not know and
+      mounts NotFoundPage. Copy the body from index.html if that ever changes.
+    -->
+    <title>Page not found | Zeolf</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta
+      name="description"
+      content="That page is not on the Zeolf site. The catalogue, the divisions and the contact details are one click away."
+    />
+
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>Page not found</h1>
+      <p>
+        That page is not on the Zeolf site. Go to the <a href="/">main site</a> or the
+        <a href="/products">product catalogue</a>.
+      </p>
+      <p>
+        KK31 Ave, Kicukiro, Kigali, Rwanda. <a href="mailto:consult@zeolf.com">consult@zeolf.com</a>
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

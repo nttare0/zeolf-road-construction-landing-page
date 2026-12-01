@@ -58,6 +58,20 @@ Built in `src/lib/schema.ts`:
   the page on purpose; FAQ markup describing text the page does not show is not
   eligible for a rich result.
 
+## The 404 page
+
+Unknown URLs are served by `dist/404.html`, which Vercel answers with a real 404
+status. It renders the same bundle as `index.html`, so `NotFoundPage` gets a
+normal React page in the browser rather than a bare server error.
+
+It is a second Vite entry (`vite.config.ts`), so if you change the body of
+`index.html` — the script tag, the root div — mirror it there. Add a third page
+and the same applies; the difference is that the others get a `vercel.json`
+rewrite and this one is chosen by the host.
+
+It is marked `noindex, follow` at runtime and in the static file: a dead URL must
+not become a page search engines keep.
+
 ## After a deploy
 
 - Submit the sitemap once in Google Search Console and Bing Webmaster Tools.
