@@ -4,7 +4,6 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { divisions } from "../config/zeolfConfig";
-import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,7 +32,7 @@ export default function Divisions() {
     () => {
       const section = sectionRef.current;
       const track = trackRef.current;
-      if (!section || !track || prefersReducedMotion()) return;
+      if (!section || !track) return;
 
       const mm = gsap.matchMedia();
 
@@ -69,7 +68,7 @@ export default function Divisions() {
   );
 
   return (
-    <section ref={sectionRef} id="divisions" className="bg-[#fbfbfd] lg:h-[300vh]">
+    <section ref={sectionRef} id="divisions" className="bg-[#fbfbfd] lg:h-[300vh] lg:pb-0">
       {/* Heading keeps the page's measure; the slides below are the wide moment. */}
       <div className="mx-auto max-w-6xl px-4 pb-10 pt-20 sm:px-6 sm:pt-28 lg:pb-8">
         <div className="flex items-end justify-between gap-6">
@@ -89,15 +88,16 @@ export default function Divisions() {
         </div>
       </div>
 
+      <div className="lg:overflow-visible">
       <ul
         ref={trackRef}
-        className="flex flex-col lg:sticky lg:top-0 lg:h-svh lg:w-max lg:flex-row"
+        className="flex flex-col lg:sticky lg:top-0 lg:h-svh lg:w-max lg:flex-row lg:items-stretch"
       >
         {divisions.map((division, i) => (
           <li
             key={division.id}
             id={division.id}
-            className="relative flex h-[80svh] w-full shrink-0 flex-col justify-end overflow-hidden bg-[#1d1d1f] lg:h-full lg:w-screen"
+            className="relative flex h-[80svh] w-full shrink-0 flex-col justify-end overflow-hidden bg-[#1d1d1f] lg:h-[100svh] lg:w-screen"
           >
             <img
               src={division.image}
@@ -145,6 +145,7 @@ export default function Divisions() {
           </li>
         ))}
       </ul>
+      </div>
 
       {/* Three small ticks: how far across the divisions we are. */}
       <div className="mx-auto hidden max-w-6xl gap-1.5 px-6 lg:flex lg:pt-6">

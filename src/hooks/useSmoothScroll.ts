@@ -60,3 +60,22 @@ export function useSmoothScroll() {
 export function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
+
+/**
+ * ScrollTrigger only updates on its own when something ticks it. With Lenis
+ * absent (reduced motion) nothing did, so scrubbed triggers sat frozen and the
+ * horizontal sections looked like static pages. This keeps them live on native
+ * scroll too.
+ */
+export function useNativeScrollTriggerSync() {
+  useEffect(() => {
+    if (!prefersReducedMotion()) return;
+    const update = () => ScrollTrigger.update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+}
