@@ -6,6 +6,20 @@ at 1440×900, 390×844 and 768×844. Screenshots in `/tmp/shots/`, axe-core 4 wi
 
 ---
 
+> **Status — shipped in `227f01e`.** Items 1, 2, 3, 7, 8 and 10 are fixed, plus
+> the project progress rail (same dead control as the arrows). axe-core now
+> returns **0 violations**, down from 53.
+>
+> Fixed along the way and not in the original list: the secondary blue labels
+> sat at 4.31:1 on the grey sections and moved to `#0066cc`; the navbar logo's
+> `aria-label` disagreed with its visible wordmark.
+>
+> Still open, both needing your call: **item 4** (hero stats below the fold —
+> a composition change) and **item 5** (image `srcset`, a performance pass).
+> Item 6 (four animation libraries) was deliberately left alone.
+
+---
+
 ## First, a correction
 
 The last review was written from source alone. Now that the page actually runs,
