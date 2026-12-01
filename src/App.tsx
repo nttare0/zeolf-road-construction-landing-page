@@ -11,6 +11,8 @@ import { useScrollTriggerSync, useSmoothScroll } from "./hooks/useSmoothScroll";
 import type { Product } from "./config/zeolfConfig";
 import ProductsPage from "./pages/ProductsPage";
 import { currentPath, goto } from "./lib/base";
+import { applyHead } from "./lib/head";
+import { ORIGIN, pageSeo, webPageSchema, organisationSchema } from "./lib/schema";
 
 export default function App() {
   useSmoothScroll();
@@ -28,6 +30,26 @@ export default function App() {
       sessionStorage.removeItem("zeolf:open-quote");
       setQuoteOpen(true);
     }
+  }, []);
+
+  // The shell's static tags already describe this page. Re-applying them here
+  // means a visitor who arrives from /products (where the head was rewritten)
+  // gets the homepage's title, canonical and cards back.
+  useEffect(() => {
+    // Hooks run before the /products early return below, and a parent effect
+    // runs after its child's — so without this guard the homepage tags would
+    // land on top of the product page's a moment after they were written.
+    if (currentPath() !== "/") return;
+    const page = pageSeo("/");
+    applyHead({
+      title: page?.title ?? document.title,
+      description: page?.description ?? "",
+      canonical: `${ORIGIN}/`,
+      image: `${ORIGIN}/images/interchange-aerial.jpg`,
+      // No FAQPage block here: the answers are published on /products, and
+      // FAQ markup must describe text the page actually shows.
+      jsonLd: [organisationSchema(), webPageSchema("/")],
+    });
   }, []);
 
   const openQuote = useCallback(() => {

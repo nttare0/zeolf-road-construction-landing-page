@@ -9,12 +9,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
-    <meta
-      name="description"
-      content="Zeolf — road construction and infrastructure materials for Rwanda and East Africa. Rural feeder roads, urban highways, asphalt mixes, aggregates and precast drainage."
-    />
-    <meta name="theme-color" content="#ffffff" />
+
+    <!--
+      What a crawler that does not run JavaScript reads.
+
+      This site is one HTML shell for both pages, so the head below describes the
+      homepage. /products replaces the per-page tags on mount (src/lib/head.ts) and
+      keeps the same canonical, so a renderer ends up with one correct set either
+      way. The <noscript> body carries the facts in text for the crawlers that
+      never execute the bundle.
+    -->
     <title>Zeolf — Connecting Every Horizon | Road Construction &amp; Infrastructure Materials</title>
+    <meta data-seo
+      name="description"
+      content="Zeolf builds all-weather rural feeder roads and high-capacity urban highways in Rwanda and East Africa, and supplies hot-mix asphalt, bitumen, aggregates and precast drainage in bulk from its Kigali plant."
+    />
+    <link data-seo rel="canonical" href="https://zeolf-road.vercel.app/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="Zeolf Infrastructure Ltd." />
+    <meta name="geo.region" content="RW-01" />
+    <meta name="geo.placename" content="Kigali" />
+
+    <meta data-seo property="og:type" content="website" />
+    <meta data-seo property="og:site_name" content="Zeolf Infrastructure" />
+    <meta data-seo property="og:title" content="Zeolf — Connecting Every Horizon" />
+    <meta data-seo
+      property="og:description"
+      content="Rural feeder roads, urban highways, and the asphalt, bitumen, aggregates and precast drainage that go into them. Rwanda and East Africa."
+    />
+    <meta data-seo property="og:url" content="https://zeolf-road.vercel.app/" />
+    <meta data-seo property="og:locale" content="en_RW" />
+    <meta data-seo property="og:image" content="https://zeolf-road.vercel.app/images/interchange-aerial.jpg" />
+    <meta data-seo property="og:image:alt" content="Aerial view of a multi-level highway interchange north of Kigali" />
+
+    <meta data-seo name="twitter:card" content="summary_large_image" />
+    <meta data-seo name="twitter:title" content="Zeolf — Connecting Every Horizon" />
+    <meta data-seo
+      name="twitter:description"
+      content="Road construction and infrastructure materials in Rwanda and East Africa."
+    />
+    <meta data-seo name="twitter:image" content="https://zeolf-road.vercel.app/images/interchange-aerial.jpg" />
+
+    <!--
+      Structured data for the whole site. Per-page blocks (Product, FAQ,
+      Breadcrumb) are added by src/lib/head.ts when a page mounts.
+    -->
+    <script data-seo="jsonld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://zeolf-road.vercel.app/#organisation",
+        "name": "Zeolf",
+        "legalName": "Zeolf Infrastructure Ltd.",
+        "url": "https://zeolf-road.vercel.app/",
+        "description": "Road construction and infrastructure materials in Rwanda and East Africa: rural feeder roads, urban highways, asphalt, bitumen, aggregates and precast drainage.",
+        "email": "consult@zeolf.com",
+        "telephone": "+250791566545",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "KK31 Ave, Kicukiro",
+          "addressLocality": "Kigali",
+          "addressCountry": "RW"
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "Rwanda" },
+          { "@type": "Place", "name": "East Africa" }
+        ]
+      }
+    </script>
+
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="alternate" hreflang="en" href="https://zeolf-road.vercel.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://zeolf-road.vercel.app/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,6 +90,44 @@
   </head>
   <body>
     <div id="root"></div>
+    <!--
+      The same facts the app renders, in the order a reader would want them, for
+      crawlers and readers with scripting off. Kept short deliberately: a page of
+      keyword-stuffed text here would be worth less than these paragraphs.
+    -->
+    <noscript>
+      <h1>Zeolf — Connecting Every Horizon</h1>
+      <p>
+        Zeolf builds all-weather rural feeder roads that connect farming communities, and the
+        high-capacity urban highways that move their harvest and freight. The same crews build both,
+        to the same standard, from subgrade to wearing surface.
+      </p>
+      <h2>Core infrastructure divisions</h2>
+      <ul>
+        <li>Urban highways and arterials: multi-lane expressways, roundabouts and pedestrian-safe streetscapes.</li>
+        <li>Rural feeder roads: all-weather laterite and chip-seal corridors with box culverts and slope stabilisation.</li>
+        <li>Earthworks and precision grading: GPS-guided graders, vibratory rollers and soil stabilisation.</li>
+      </ul>
+      <h2>Construction products</h2>
+      <ul>
+        <li>Zeolf hot-mix asphalt and polymer-modified mixes, sold by the ton.</li>
+        <li>Bitumen emulsions and cutbacks — CRS-1, CRS-2, MC-30 — sold by the litre.</li>
+        <li>Crushed stone aggregates and base course, 0/20&nbsp;mm to 20/40&nbsp;mm, sold by the ton.</li>
+        <li>Precast culverts, kerbs and U-drains, sold by the unit.</li>
+        <li>Cold-mix repair compound and thermoplastic road markings, sold by the bag.</li>
+      </ul>
+      <p>
+        Full specification sheets and delivery terms are on the
+        <a href="/products">products page</a>.
+      </p>
+      <h2>Contact</h2>
+      <p>
+        KK31 Ave, Kicukiro, Kigali, Rwanda.
+        <a href="mailto:consult@zeolf.com">consult@zeolf.com</a> ·
+        <a href="tel:+250791566545">+250 791 566 545</a>. Priced on volume and distance from the
+        Kigali plant; the estimating team answers within one working day.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

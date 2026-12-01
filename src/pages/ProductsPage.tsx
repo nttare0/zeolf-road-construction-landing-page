@@ -4,6 +4,8 @@ import { productCategories, products, type Product, type ProductCategory } from 
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { asset } from "../lib/base";
+import { applyHead } from "../lib/head";
+import { ORIGIN, FAQ, pageSeo, productSchema, webPageSchema, faqSchema, breadcrumbSchema } from "../lib/schema";
 import { ZeolfLockup, ZeolfMarkOnly } from "../components/ZeolfLogo";
 import SiteFooter from "../components/SiteFooter";
 
@@ -35,8 +37,22 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
   const [category, setCategory] = useState<ProductCategory>("All Products");
   useScrollReveal(REVEAL, category);
 
+  // Title, canonical, social card and structured data for this page. The shell
+  // in index.html carries the homepage's; this replaces them on mount.
   useEffect(() => {
-    document.title = "Products — Asphalt, Bitumen, Aggregates & Precast | Zeolf";
+    const page = pageSeo("/products");
+    applyHead({
+      title: page?.title ?? document.title,
+      description: page?.description ?? "",
+      canonical: `${ORIGIN}/products`,
+      image: `${ORIGIN}/images/bitumen-drums.jpg`,
+      jsonLd: [
+        webPageSchema("/products"),
+        breadcrumbSchema("/products", "Products"),
+        faqSchema(),
+        ...products.map((p) => productSchema(p.id)),
+      ],
+    });
   }, []);
 
   const shown = useMemo(
@@ -154,7 +170,8 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
           </div>
         </div>
 
-        <ClosingCta onQuote={onQuote} />
+        <Questions />
+      <ClosingCta onQuote={onQuote} />
       </main>
 
       <SiteFooter onQuote={onQuote} closing={false} />
@@ -370,6 +387,48 @@ const NEXT_STEPS = [
     detail: "Truck, tanker or flatbed, scheduled around your pour or laydown.",
   },
 ];
+
+/**
+ * The questions buyers actually ask before a quote, answered in the open.
+ *
+ * Visible on purpose: the FAQPage structured data asserts these answers are on
+ * the page, and an answer that only exists in a script tag is not eligible for
+ * a rich result. <details> means it works with no JavaScript at all.
+ */
+function Questions() {
+  return (
+    <section className="border-t border-black/8 px-4 py-14 sm:px-6">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#707070]">
+          Before you ask
+        </h2>
+        {/* A list, not a <dl>: a <dl> may only contain dt/dd pairs, and a
+            <details> wrapping both is neither. That is a real axe failure, not
+            a technicality — screen readers announce dl contents as pairs. */}
+        <ul className="mt-6 divide-y divide-black/8 border-y border-black/8">
+          {FAQ.map((item) => (
+            <li key={item.question}>
+              <details className="group">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-2 text-[16px] font-medium text-[#1d1d1f] marker:content-none [&::-webkit-details-marker]:hidden">
+                  <h3 className="text-[16px] font-medium">{item.question}</h3>
+                  <span
+                    aria-hidden="true"
+                    className="text-[#86868b] transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="max-w-[68ch] pb-4 pr-8 pt-1 text-[15px] leading-relaxed text-[#707070]">
+                  {item.answer}
+                </p>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 function ClosingCta({ onQuote }: { onQuote: () => void }) {
   // The catalogue ends on white and the site footer already closes on grey with

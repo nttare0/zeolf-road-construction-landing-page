@@ -1,0 +1,162 @@
+/**
+ * Typed access to `seo.json` — the one file a person edits when a page, its
+ * title, or a customer question changes.
+ *
+ * Keeping the crawlable facts in JSON rather than in TypeScript means the build
+ * script can read the same file without a compiler step, and the app can import
+ * it without a second copy. The sitemap, the structured data and the page
+ * <head> are then all describing the same thing.
+ */
+import seo from "../config/seo.json";
+import { products, productCategories, brand } from "../config/zeolfConfig";
+
+type SeoPage = {
+  path: string;
+  title: string;
+  description: string;
+  changefreq: string;
+  priority: string;
+};
+
+type SeoFaq = { question: string; answer: string };
+
+const config = seo as { origin: string; siteName: string; pages: SeoPage[]; faq: SeoFaq[] };
+
+/** Absolute canonical URL for a path ("/" or "/products"). */
+export const canonical = (path: string) =>
+  config.origin + (path === "/" ? "/" : path.replace(/\/+$/, ""));
+
+export const pageSeo = (path: string): SeoPage | undefined =>
+  config.pages.find((p) => p.path === path);
+
+export const ORIGIN = config.origin;
+export const SITE_NAME = config.siteName;
+export const FAQ = config.faq;
+
+/**
+ * The organisation, described the way a search engine wants it: a name, a
+ * canonical URL, the address it actually works from, and the things it sells.
+ * `sameAs` is deliberately absent — there are no verified profiles to point at,
+ * and a wrong one sends both readers and crawlers somewhere else.
+ */
+export function organisationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${ORIGIN}/#organisation`,
+    name: brand.name,
+    legalName: `${brand.name} Infrastructure Ltd.`,
+    url: `${ORIGIN}/`,
+    description:
+      "Road construction and infrastructure materials in Rwanda and East Africa: rural feeder roads, urban highways, asphalt, bitumen, aggregates and precast drainage.",
+    email: brand.email,
+    telephone: brand.phone,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "KK31 Ave, Kicukiro",
+      addressLocality: "Kigali",
+      addressCountry: "RW",
+    },
+    areaServed: [
+      { "@type": "Country", name: "Rwanda" },
+      { "@type": "Place", name: "East Africa" },
+    ],
+    knowsAbout: [
+      "Rural feeder road construction",
+      "Urban highway construction",
+      "Hot-mix asphalt",
+      "Bitumen emulsions",
+      "Crushed stone aggregates",
+      "Precast concrete drainage",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Road construction materials",
+      itemListElement: productCategories.slice(1).map((cat) => ({
+        "@type": "OfferCatalog",
+        name: cat,
+        itemListElement: products
+          .filter((p) => p.category === cat)
+          .map((p) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Product", name: p.name, description: p.summary },
+          })),
+      })),
+    },
+  };
+}
+
+/** The page itself, tied back to the organisation above. */
+export function webPageSchema(path: string) {
+  const page = pageSeo(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": path === "/" ? "WebSite" : "CollectionPage",
+    "@id": `${canonical(path)}#webpage`,
+    url: canonical(path),
+    name: page?.title,
+    description: page?.description,
+    inLanguage: "en",
+    isPartOf: { "@id": `${ORIGIN}/#organisation` },
+    about: { "@id": `${ORIGIN}/#organisation` },
+  };
+}
+
+/** Product line + the spec table, as structured data. */
+export function productSchema(id: string, path = "/products") {
+  const product = products.find((p) => p.id === id);
+  if (!product) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${canonical(path)}#${product.id}`,
+    name: product.name,
+    description: product.summary,
+    category: product.category,
+    brand: { "@type": "Brand", name: brand.name },
+    manufacturer: { "@id": `${ORIGIN}/#organisation` },
+    image: `${ORIGIN}${product.image}`,
+    additionalProperty: product.specs.map((s) => ({
+      "@type": "PropertyValue",
+      name: s.label,
+      value: s.value,
+    })),
+    // No price and no currency: every line is quoted on volume and haulage, and
+    // publishing a number here would either be a guess or be contradicted by the
+    // page. Schema.org allows an offer without one; a wrong price is worse.
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+      seller: { "@id": `${ORIGIN}/#organisation` },
+      url: `${canonical(path)}#${product.id}`,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        description: `Sold by ${product.unit}. Priced on volume and distance from the Kigali plant.`,
+      },
+    },
+  };
+}
+
+export function faqSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: config.faq.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+}
+
+/** Breadcrumbs for a sub-page, starting at the homepage. */
+export function breadcrumbSchema(path: string, label: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: brand.name, item: `${ORIGIN}/` },
+      { "@type": "ListItem", position: 2, name: label, item: canonical(path) },
+    ],
+  };
+}

@@ -1,0 +1,44 @@
+{
+  "origin": "https://zeolf-road.vercel.app",
+  "siteName": "Zeolf Infrastructure",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Zeolf \u2014 Connecting Every Horizon | Road Construction & Infrastructure Materials",
+      "description": "Zeolf builds all-weather rural feeder roads and high-capacity urban highways in Rwanda and East Africa, and supplies hot-mix asphalt, bitumen, aggregates and precast drainage in bulk from its Kigali plant.",
+      "changefreq": "monthly",
+      "priority": "1.0",
+      "lastmod": "2026-12-01"
+    },
+    {
+      "path": "/products",
+      "title": "Products \u2014 Asphalt, Bitumen, Aggregates & Precast | Zeolf",
+      "description": "Full specification sheet for the Zeolf range: hot-mix and polymer-modified asphalt, bitumen emulsions and cutbacks, crushed aggregates and base, precast culverts, kerbs and U-drains, plus cold-mix repair and road markings. Delivery terms in full.",
+      "changefreq": "monthly",
+      "priority": "0.9",
+      "lastmod": "2026-12-01"
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does Zeolf supply?",
+      "answer": "Five product lines: hot-mix and polymer-modified asphalt, bitumen emulsions and cutbacks, crushed stone aggregates and base, precast culverts, kerbs and U-drains, and cold-mix repair compound with thermoplastic road markings. Each line is published with its full specification sheet."
+    },
+    {
+      "question": "Where does Zeolf deliver?",
+      "answer": "Rwanda and East Africa. Materials are priced on volume and on distance from the Kigali plant, and haulage is quoted with the material rather than added afterwards."
+    },
+    {
+      "question": "How quickly will I get a price?",
+      "answer": "Within one working day. Send the product, the tonnage or litres, and the site; the estimating team replies in writing with the rate and the haulage."
+    },
+    {
+      "question": "Is there a minimum order?",
+      "answer": "Deliveries start at a single truckload \u2014 12 to 20 tons of hot-mix, a tanker of bitumen, a flatbed of precast, or a pallet of bagged material. Smaller site collections are arranged at the plant in Kicukiro."
+    },
+    {
+      "question": "Where is Zeolf based?",
+      "answer": "KK31 Ave, Kicukiro, Kigali, Rwanda. The asphalt plant and the precast yard are both on that site, which is why call-off schedules can be short."
+    }
+  ]
+}

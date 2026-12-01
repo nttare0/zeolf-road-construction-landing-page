@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "python3 scripts/build-seo.py && tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seo": "python3 scripts/build-seo.py",
+    "seo:check": "python3 scripts/build-seo.py --check"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
