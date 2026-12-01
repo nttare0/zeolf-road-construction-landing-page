@@ -40,15 +40,26 @@ export function SpecDrawer({
   onAddToQuote: (product: Product) => void;
 }) {
   const [mounted, setMounted] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const restoreRef = useRef<HTMLElement | null>(null);
   useLockBody(product !== null);
   useEscape(onClose, product !== null);
 
   useEffect(() => {
     if (product) {
-      const id = requestAnimationFrame(() => setMounted(true));
+      // Remember where focus came from, then move it into the panel. The quote
+      // drawer already did this for its first field; the spec drawer left the
+      // keyboard behind the overlay, so Escape was the only way back out.
+      restoreRef.current = document.activeElement as HTMLElement | null;
+      const id = requestAnimationFrame(() => {
+        setMounted(true);
+        closeRef.current?.focus();
+      });
       return () => cancelAnimationFrame(id);
     }
     setMounted(false);
+    restoreRef.current?.focus();
+    restoreRef.current = null;
   }, [product]);
 
   if (!product) return null;
@@ -71,6 +82,7 @@ export function SpecDrawer({
         <div className="flex items-center justify-between border-b border-black/8 px-6 py-4">
           <h2 className="display-tight-sm text-[18px] font-semibold text-[#1d1d1f]">Technical Specifications</h2>
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="Close"
