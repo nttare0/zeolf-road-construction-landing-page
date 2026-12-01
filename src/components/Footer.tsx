@@ -57,7 +57,21 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-black/8 pt-6 sm:flex-row sm:items-baseline sm:justify-between">
-          <p className="max-w-2xl text-[12px] leading-relaxed text-[#6e6e73]">{companyLine}</p>
+          <div className="max-w-2xl">
+            <p className="text-[12px] leading-relaxed text-[#6e6e73]">{companyLine}</p>
+            {/* One row of real contact details. These used to be placeholders
+                that nobody could reach: hello@zeolf.example and a dummy phone
+                number. An address you cannot write to is worse than none. */}
+            <address id="contact" className="mt-3 scroll-mt-24 flex flex-col gap-1 text-[12px] not-italic leading-relaxed text-[#6e6e73] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
+              <a href={`mailto:${brand.email}`} className="link-draw hover:text-[#1d1d1f]">
+                {brand.email}
+              </a>
+              <a href={`tel:${brand.phone}`} className="tnum link-draw hover:text-[#1d1d1f]">
+                {brand.phoneDisplay}
+              </a>
+              <span>{brand.address}</span>
+            </address>
+          </div>
           <p className="shrink-0 text-[12px] text-[#6e6e73]">
             © {new Date().getFullYear()} {brand.name}. All rights reserved.
           </p>

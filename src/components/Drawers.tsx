@@ -329,7 +329,14 @@ export function QuoteDrawer({
               {state === "error" ? error : ""}
             </p>
             <p className="mt-1 text-center text-[12px] text-[#707070]">
-              {brand.email} · {brand.address} · Bulk tonnage pricing within one working day.
+              <a href={`mailto:${brand.email}`} className="link-draw hover:text-[#1d1d1f]">
+                {brand.email}
+              </a>{" "}
+              ·{" "}
+              <a href={`tel:${brand.phone}`} className="tnum link-draw hover:text-[#1d1d1f]">
+                {brand.phoneDisplay}
+              </a>{" "}
+              · Bulk tonnage pricing within one working day.
             </p>
           </form>
         )}

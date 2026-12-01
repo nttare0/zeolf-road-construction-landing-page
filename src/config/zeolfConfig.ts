@@ -9,9 +9,12 @@ export const brand = {
   tagline: "Connecting Every Horizon.",
   focus: ["Rural Feeder Roads", "Urban Highways", "Road Construction Products"] as const,
   region: "Rwanda & East Africa",
-  email: "hello@zeolf.example",
-  phoneDisplay: "+250 788 000 000",
-  address: "Kigali, Rwanda",
+  // Real details, taken from the company's other live site (zeolf.vercel.app).
+  email: "consult@zeolf.com",
+  // `tel:` needs the exact dialable string; the display form can group digits.
+  phone: "+250791566545",
+  phoneDisplay: "+250 791 566 545",
+  address: "KK31 Ave, Kicukiro, Kigali, Rwanda",
   heroHeadline: "Connecting Every Horizon.",
   heroSub:
     "Zeolf builds all-weather rural feeder roads that connect farming communities, and the high-capacity urban highways that move their harvest and freight. The same crews build both, to the same standard, from subgrade to wearing surface.",
@@ -402,7 +405,7 @@ export const footerColumns = [
       { label: "About Zeolf", href: "/#top" },
       { label: "Projects", href: "/#projects" },
       { label: "Request a quote", href: "/#top" },
-      { label: "Contact", href: "/#top" },
+      { label: "Contact", href: "/#contact" },
     ],
   },
 ] as const;

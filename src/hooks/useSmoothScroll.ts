@@ -62,7 +62,29 @@ export function useSmoothScroll() {
     // target section never revealed. Do that first jump ourselves.
     if (window.location.hash.length > 1) {
       const el = document.querySelector(window.location.hash);
-      if (el) requestAnimationFrame(() => lenis.scrollTo(el as HTMLElement, { offset: -ANCHOR_OFFSET, immediate: true }));
+      if (el) requestAnimationFrame(() => {
+        // The jump runs against the document as it is at mount. Below the fold
+        // the photographs load lazily and every one of them that arrives above
+        // the target pushes it further down, so a single jump stops short: on
+        // /#contact it landed 1114px past the fold while the page still had
+        // 274px of scroll left to give. Re-jump on a short tick until the
+        // document height stops changing, then stop. Sixteen ticks at 150ms
+        // covers the whole lazy-load window without leaving a timer running
+        // for the life of the page.
+        let ticks = 0;
+        let lastHeight = 0;
+        const settle = () => {
+          const height = document.documentElement.scrollHeight;
+          lenis.scrollTo(el as HTMLElement, { offset: -ANCHOR_OFFSET, immediate: true });
+          // Two consecutive ticks at the same height means nothing new has
+          // pushed the target down since the last jump.
+          const stable = height === lastHeight && ticks > 2;
+          lastHeight = height;
+          if (stable || ticks++ > 16) return;
+          window.setTimeout(settle, 150);
+        };
+        settle();
+      });
     }
 
     const onLoad = () => ScrollTrigger.refresh();
