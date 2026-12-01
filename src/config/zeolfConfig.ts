@@ -78,7 +78,7 @@ export const divisions: Division[] = [
       "All-weather laterite and chip-seal roads through hilly farmland, with drainage, box culverts and slope stabilisation that hold up through the rainy season.",
     points: [
       "All-weather laterite & chip-seal corridors",
-      "Slope stabilization & box culverts",
+      "Slope stabilisation & box culverts",
       "Erosion-resistant drainage systems",
     ],
     image: "/images/rural-feeder.jpg",
@@ -93,7 +93,7 @@ export const divisions: Division[] = [
     points: [
       "GPS-guided motor graders",
       "Vibratory rollers & compaction control",
-      "Geotechnical soil stabilization",
+      "Geotechnical soil stabilisation",
     ],
     image: "/images/grader.webp",
     imageAlt: "Motor grader precision-grading a road formation",
