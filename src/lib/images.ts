@@ -18,7 +18,7 @@ const VARIANTS: Record<string, number[]> = {
   "rural-feeder": [480, 612],
   grader: [480, 960],
   "hma-asphalt": [400, 960, 1200],
-  "bitumen-drums": [400, 960, 1200],
+  "bitumen-drums": [400, 900, 1200],
   "aggregates-closeup": [400, 800],
   "precast-culverts": [400, 800],
   "urban-avenue": [400, 800],

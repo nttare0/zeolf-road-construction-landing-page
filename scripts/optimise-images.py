@@ -25,7 +25,7 @@ PLAN = {
     "rural-feeder":       [480, 612],         # division card. Source is only 612px
     "grader":             [480, 960],
     "hma-asphalt":        [400, 960, 1200],   # product card: 390 / 720 / 568
-    "bitumen-drums":      [400, 960, 1200],
+    "bitumen-drums":      [400, 900, 1200],
     "aggregates-closeup": [400, 800],         # project/product card, ~373 CSS px
     "precast-culverts":   [400, 800],
     "urban-avenue":       [400, 800],

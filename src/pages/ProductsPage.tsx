@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Scale, Truck } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
@@ -10,22 +10,25 @@ import SiteFooter from "../components/SiteFooter";
 /**
  * /products — the catalogue, in full.
  *
- * The homepage section is a teaser: five cards, a filter, and a link here. This
- * page is where someone who is actually buying goes: every spec that was
- * previously behind a drawer is on the page and readable without a click, which
- * also means it can be found by a search engine and read by a buyer on a phone
- * in the field. The drawers still exist on the homepage; this page does not
- * need them.
+ * The homepage section is a teaser. This page is where someone buying goes, so
+ * it is built like a trade catalogue rather than a marketing page: the index is
+ * always reachable, every spec is open, and each row states what it is sold by
+ * and how it arrives.
  *
- * Deliberately no router. The site is one bundle and one HTML shell; routing by
- * pathname keeps it that way, and Vercel's SPA rewrite already returns this
- * document for /products. The cost is that a click here is a real navigation, so
- * the landing page reloads — which is what a link to a different page should do.
+ * The design decision worth naming is that the photograph is a *panel* on the
+ * desktop layout, not a strip. A long vertical image column beside the spec
+ * table gives the row a spine and lets one photograph carry the whole product,
+ * where the old 300px-wide band made every product look like a thumbnail of the
+ * same shape. On a phone it goes back to a wide crop at the top, because a
+ * tall panel above the fold would push the specs off the screen.
+ *
+ * Deliberately no router: one bundle, one HTML shell, pathname decides the page,
+ * and the rewrite in vercel.json returns this document for /products.
  */
 
 const REVEAL = [
   { selector: "[data-products-page] .reveal-heading", y: 18 },
-  { selector: "[data-products-page] .catalogue-row", y: 20, stagger: 0.04, maxStagger: 0.18 },
+  { selector: "[data-products-page] .catalogue-card", y: 24, stagger: 0.05, maxStagger: 0.2 },
 ];
 
 export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
@@ -34,22 +37,16 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
 
   useEffect(() => {
     document.title = "Products — Asphalt, Bitumen, Aggregates & Precast | Zeolf";
-    const previous = window.location.hash;
-    return () => {
-      void previous;
-    };
   }, []);
 
-  const shown = category === "All Products" ? products : products.filter((p) => p.category === category);
+  const shown = useMemo(
+    () => (category === "All Products" ? products : products.filter((p) => p.category === category)),
+    [category],
+  );
   const groups: ProductCategory[] = category === "All Products" ? productCategories.slice(1) : [category];
 
   return (
     <div data-products-page className="min-h-screen bg-[#ffffff] text-[#1d1d1f]">
-      {/*
-        A page header, not the site nav: one action (back to the main site) and
-        one function, so the sticky bar stays small on the page most likely to
-        be opened on a phone.
-      */}
       <header className="sticky top-0 z-40 border-b border-black/8 bg-[#ffffff]/85 backdrop-blur-xl">
         <div className="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 sm:px-6">
           <a href={asset("/")} className="btn-press flex items-center text-[#1d1d1f]">
@@ -58,8 +55,6 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
             <ZeolfMarkOnly className="h-6 w-auto sm:hidden" />
           </a>
           <div className="flex items-center gap-4">
-            {/* The mark is a link home, but a mark is not a label: on a phone
-                this is the only explicit way back to the main site. */}
             <a
               href={asset("/")}
               className="inline-flex items-center gap-1.5 text-[13px] text-[#1d1d1f]/80 hover:text-[#1d1d1f]"
@@ -81,82 +76,85 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
       </header>
 
       <main>
-        <section className="border-b border-black/8 px-4 pb-10 pt-14 sm:px-6 sm:pt-16">
-          <div className="mx-auto max-w-6xl">
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Products</p>
-            <h1 className="display-tight reveal-heading mt-4 max-w-[22ch] text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#1d1d1f] sm:text-[56px]">
-              Everything we lay, in one place.
-            </h1>
-            <p className="mt-6 max-w-[62ch] text-[17px] leading-[1.55] text-[#707070] sm:text-[19px]">
-              Five product lines, every specification published below. Graded and tested at our plant, delivered in
-              bulk across Rwanda and East Africa, priced on tonnage and distance.
-            </p>
+        <Hero />
 
-            <div
-              role="tablist"
-              aria-label="Filter products by category"
-              className="mt-9 flex flex-wrap gap-2"
-            >
-              {productCategories.map((c) => {
-                const active = c === category;
-                return (
+        {/*
+          Desktop: index on the left, catalogue on the right. The index is the
+          one thing a five-product catalogue benefits from most — it says where
+          you are in the range and how much is left — and it stays in view while
+          the specs scroll past it. On a phone it becomes a horizontal strip of
+          chips above the list, which is the same information in one row.
+        */}
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="lg:grid lg:grid-cols-[minmax(0,220px)_minmax(0,1fr)] lg:gap-12">
+            <aside className="hidden lg:block">
+              <div className="sticky top-24 pb-10">
+                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#707070]">In this range</p>
+                <nav aria-label="Products on this page" className="mt-4 flex flex-col gap-1">
+                  {products.map((p) => (
+                    <a
+                      key={p.id}
+                      href={`#${p.id}`}
+                      className="group flex items-start justify-between gap-3 rounded-lg py-2 text-[13px] leading-snug text-[#1d1d1f]/75 transition-colors hover:text-[#0066cc]"
+                    >
+                      <span>{p.name}</span>
+                      <ArrowUpRight
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#d2d2d7] transition-colors group-hover:text-[#0066cc]"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ))}
+                </nav>
+                <div className="mt-8 border-t border-black/8 pt-6">
+                  <p className="text-[12px] leading-relaxed text-[#707070]">
+                    Sold by tonnage, litre or unit. Priced on volume and distance from the Kigali plant.
+                  </p>
                   <button
-                    key={c}
-                    role="tab"
                     type="button"
-                    aria-selected={active}
-                    onClick={() => setCategory(c)}
-                    className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
-                      active ? "bg-[#1d1d1f] text-white" : "bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e6e6e8]"
-                    }`}
+                    onClick={onQuote}
+                    className="btn-press mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
                   >
-                    {c}
+                    Ask for pricing
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section className="px-4 py-10 sm:px-6 sm:py-14">
-          <div className="mx-auto max-w-6xl">
-            {groups.map((group) => (
-              <div key={group} className="mb-12 last:mb-0">
-                {category === "All Products" && (
-                  <h2 className="mb-5 text-[13px] font-medium uppercase tracking-[0.12em] text-[#707070]">{group}</h2>
-                )}
-                <div className="flex flex-col gap-4">
-                  {shown
-                    .filter((p) => p.category === group)
-                    .map((product) => (
-                      <CatalogueRow key={product.id} product={product} onQuote={onQuote} />
-                    ))}
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
+            </aside>
 
-        <section className="border-t border-black/8 bg-[#f5f5f7] px-4 py-14 sm:px-6">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div>
-              <h2 className="display-tight-sm text-[24px] font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-[30px]">
-                Need tonnage pricing?
-              </h2>
-              <p className="mt-2 max-w-[46ch] text-[15px] leading-relaxed text-[#707070]">
-                Tell us the product, the volume and the site. Our estimating team answers within one working day.
-              </p>
+              <FilterBar category={category} setCategory={setCategory} count={shown.length} />
+
+              <div className="pb-14 pt-8">
+                {groups.map((group) => {
+                  const rows = shown.filter((p) => p.category === group);
+                  if (!rows.length) return null;
+                  return (
+                    <section key={group} className="mb-14 last:mb-0" aria-labelledby={`group-${slug(group)}`}>
+                      <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-black/8 pb-3">
+                        <h2
+                          id={`group-${slug(group)}`}
+                          className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#707070]"
+                        >
+                          {group}
+                        </h2>
+                        <span className="tnum shrink-0 text-[12px] text-[#707070]">
+                          {rows.length} {rows.length === 1 ? "product" : "products"}
+                        </span>
+                      </div>
+                      <div className="flex flex-col gap-6">
+                        {rows.map((product) => (
+                          <CatalogueCard key={product.id} product={product} onQuote={onQuote} />
+                        ))}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
             </div>
-            <button
-              type="button"
-              onClick={onQuote}
-              className="btn-press inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed]"
-            >
-              Request a Quote
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
           </div>
-        </section>
+        </div>
+
+        <ClosingCta onQuote={onQuote} />
       </main>
 
       <SiteFooter onQuote={onQuote} />
@@ -164,79 +162,229 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
   );
 }
 
+/** Category chips, with the count of what is currently shown. */
+function FilterBar({
+  category,
+  setCategory,
+  count,
+}: {
+  category: ProductCategory;
+  setCategory: (c: ProductCategory) => void;
+  count: number;
+}) {
+  return (
+    <div className="sticky top-12 z-30 -mx-4 border-b border-black/8 bg-[#ffffff]/90 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:pt-10 lg:backdrop-blur-none">
+      {/* The last chip is cut off on a narrow phone, which used to read as a
+          layout bug rather than a scrollable row. The gradient is the cue. */}
+      <div className="relative">
+      <div className="flex items-center gap-2 overflow-x-auto pb-0.5 pr-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {productCategories.map((c) => {
+          const active = c === category;
+          return (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setCategory(c)}
+              className={`shrink-0 rounded-full px-4 text-[13px] font-medium transition-colors ${
+                active
+                  ? "bg-[#1d1d1f] text-white"
+                  : "bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e6e6e8]"
+              }`}
+            >
+              {c}
+            </button>
+          );
+        })}
+        <span className="tnum ml-auto hidden shrink-0 pl-2 text-[12px] text-[#707070] sm:block" aria-live="polite">
+          {count} shown
+        </span>
+      </div>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent lg:hidden"
+      />
+      </div>
+    </div>
+  );
+}
+
 /**
- * One product, one row.
+ * One product.
  *
- * The homepage card shows a summary and hides the specs in a drawer. Here the
- * spec table is the point, so it is open by default — five rows of label and
- * value, stacked on a phone and two columns above lg. The photo keeps its
- * natural ratio at every width; nothing here is squeezed to fit a box.
+ * Reading order is the order a buyer asks the questions in: what is it, what are
+ * its numbers, what does it come in, how do I get it. The spec table is open,
+ * two columns where there is room, and every row is label-left, value-right on a
+ * shared baseline so the column can be scanned rather than read.
  */
-function CatalogueRow({ product, onQuote }: { product: Product; onQuote: () => void }) {
+function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => void }) {
   return (
     <article
       id={product.id}
-      className="catalogue-row grid overflow-hidden rounded-[28px] border border-black/8 bg-[#ffffff] lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)]"
+      className="catalogue-card group scroll-mt-24 overflow-hidden rounded-[24px] border border-black/8 bg-[#ffffff] transition-colors hover:border-black/15"
     >
-      <div className="aspect-[16/10] w-full overflow-hidden bg-[#f5f5f7] lg:aspect-auto lg:h-full">
-        <img
-          src={responsiveSrc(product.image)}
-          srcSet={responsiveSrcSet(product.image)}
-          sizes="(min-width: 1024px) 300px, 100vw"
-          alt={product.imageAlt}
-          className="h-full w-full object-cover"
-          loading="lazy"
-        />
-      </div>
+      <div className="md:grid md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f5f5f7] md:aspect-auto md:h-full md:min-h-[260px]">
+          <img
+            src={responsiveSrc(product.image)}
+            srcSet={responsiveSrcSet(product.image)}
+            sizes="(min-width: 1280px) 300px, (min-width: 768px) 260px, 100vw"
+            alt={product.imageAlt}
+            className="h-full w-full object-cover transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:scale-[1.03]"
+            loading="lazy"
+          />
+        </div>
 
-      <div className="flex flex-col gap-5 p-6 sm:p-8">
-        <div>
+        <div className="flex flex-col p-6 sm:p-7">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="tnum text-[11px] font-medium uppercase tracking-[0.1em] text-[#0066cc]">
               {product.badge}
             </span>
             <span className="text-[12px] text-[#707070]">{product.category}</span>
           </div>
-          <h3 className="display-tight-sm mt-2 text-[22px] font-semibold leading-snug text-[#1d1d1f] sm:text-[26px]">
+
+          <h3 className="display-tight-sm mt-2.5 text-[22px] font-semibold leading-snug text-[#1d1d1f] sm:text-[25px]">
             {product.name}
           </h3>
-          <p className="mt-2 max-w-[62ch] text-[15px] leading-[1.55] text-[#707070]">{product.summary}</p>
-        </div>
+          <p className="mt-2.5 max-w-[60ch] text-[14px] leading-[1.6] text-[#707070]">{product.summary}</p>
 
-        <dl className="grid gap-x-6 gap-y-0 border-y border-black/8 sm:grid-cols-2">
-          {product.specs.map((spec) => (
-            <div
-              key={spec.label}
-              className="flex items-baseline justify-between gap-4 border-b border-black/8 py-2.5 last:border-b-0 sm:border-b sm:last:border-b"
-            >
-              <dt className="text-[13px] text-[#707070]">{spec.label}</dt>
-              <dd className="tnum text-right text-[13px] font-medium text-[#1d1d1f]">{spec.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
-            {product.delivery.map((d) => (
-              <li key={d} className="flex items-center gap-1.5 text-[13px] text-[#6e6e73]">
-                <Check className="h-3.5 w-3.5 shrink-0 text-[#0066cc]" aria-hidden="true" />
-                {d}
-              </li>
+          <dl className="mt-6 grid gap-x-8 border-t border-black/8 sm:grid-cols-2">
+            {product.specs.map((spec) => (
+              <div
+                key={spec.label}
+                className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 border-b border-black/8 py-2.5"
+              >
+                {/* "Mix grades" was breaking across two lines while "AC 14 / AC 20,
+                    polymer-modified" broke at the slash. The label keeps one line
+                    where it fits; the value is allowed to wrap but never to
+                    hyphen-split a number. */}
+                <dt className="shrink-0 whitespace-nowrap text-[13px] text-[#707070]">{spec.label}</dt>
+                <dd className="tnum min-w-0 text-right text-[13px] font-medium leading-snug text-[#1d1d1f]">
+                  {holdUnits(spec.value)}
+                </dd>
+              </div>
             ))}
-          </ul>
-          <div className="flex items-center gap-5">
+          </dl>
+
+          {/*
+            Delivery is the question that follows the specs, and it was a run of
+            grey text with tick marks. It reads faster as labelled rows: what it
+            comes in, and how it is sold.
+          */}
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <div>
+              <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#707070]">
+                <Truck className="h-3.5 w-3.5" aria-hidden="true" />
+                Delivery
+              </p>
+              <ul className="mt-2 space-y-1.5">
+                {product.delivery.map((d) => (
+                  <li key={d} className="flex items-start gap-1.5 text-[13px] leading-snug text-[#1d1d1f]/85">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0066cc]" aria-hidden="true" />
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#707070]">
+                <Scale className="h-3.5 w-3.5" aria-hidden="true" />
+                Sold by
+              </p>
+              <p className="mt-2 text-[13px] text-[#1d1d1f]/85">{product.unit}</p>
+              <p className="mt-1 text-[12px] leading-relaxed text-[#707070]">
+                Priced on volume and distance from the plant.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-black/8 pt-5">
             <button
               type="button"
               onClick={onQuote}
               className="btn-press inline-flex items-center gap-1.5 rounded-full bg-[#0071e3] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0077ed]"
             >
               Order in bulk
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
-            <span className="text-[12px] text-[#707070]">Sold by {product.unit}</span>
+            <a
+              href={asset("/#anatomy")}
+              className="text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+            >
+              See how it is laid
+            </a>
           </div>
         </div>
       </div>
     </article>
   );
 }
+
+/** The opening screen: what this page is, and the three facts a buyer checks first. */
+function Hero() {
+  const facts = [
+    { label: "Product lines", value: "05" },
+    { label: "Spec rows published", value: String(products.reduce((n, p) => n + p.specs.length, 0)) },
+    { label: "Answer time", value: "1 day" },
+  ];
+  return (
+    <section className="border-b border-black/8 px-4 pb-12 pt-12 sm:px-6 sm:pb-14 sm:pt-16">
+      <div className="mx-auto max-w-6xl">
+        <p className="reveal-heading text-[11px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Products</p>
+        <h1 className="display-tight reveal-heading mt-4 max-w-[20ch] text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#1d1d1f] sm:text-[58px]">
+          Every mix, aggregate and culvert we make.
+        </h1>
+        <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <p className="max-w-[54ch] text-[16px] leading-[1.6] text-[#707070] sm:text-[18px]">
+            Specs, grades and delivery terms for all five lines, published in full. Priced on volume and distance from
+            the Kigali plant.
+          </p>
+          <dl className="flex shrink-0 gap-10 border-t border-black/8 pt-5 sm:border-0 sm:border-l sm:border-black/8 sm:pl-10 sm:pt-0">
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dd className="tnum display-tight text-[24px] font-semibold leading-none text-[#1d1d1f]">{f.value}</dd>
+                <dt className="mt-1.5 text-[11px] uppercase tracking-[0.1em] text-[#707070]">{f.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ClosingCta({ onQuote }: { onQuote: () => void }) {
+  return (
+    <section className="border-t border-black/8 bg-[#f5f5f7] px-4 py-14 sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <div>
+          <h2 className="display-tight-sm text-[24px] font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-[30px]">
+            Need tonnage pricing?
+          </h2>
+          <p className="mt-2 max-w-[46ch] text-[15px] leading-relaxed text-[#707070]">
+            Tell us the product, the volume and the site. Our estimating team answers within one working day.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onQuote}
+          className="btn-press inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed]"
+        >
+          Request a Quote
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Keeps a number with its unit. "≥ 12 kN at 60 °C" was breaking into
+ * "≥ 12 kN at 60" / "°C", and a specification that splits its own unit across
+ * two lines is a specification you have to re-read. A non-breaking space after
+ * each number fixes it without touching any value.
+ */
+const UNIT_TOKENS = /(\d)\s+(°C|kN|mm|%|L|ml|m²|m2|h|days?|tons?|units?|bags?|MPa|CBR)\b/g;
+const holdUnits = (value: string) => value.replace(UNIT_TOKENS, "$1\u00a0$2");
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
