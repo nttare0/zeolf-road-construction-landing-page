@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 82" width="96" height="82" role="img" aria-label="Zeolf">
+  <title>Zeolf</title>
+  <!-- Mark: the four vertices of the supplied drawing, in the order the pen
+       travelled. Traced from the artwork, not redrawn by eye. -->
+  <path d="M10.27 4 L86 14.44 L10 57.25 L43.99 21.93 Z"
+        fill="none" stroke="#1d1d1f" stroke-width="2.6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bracket and rule, hairline against the mark's weight. -->
+  <g fill="none" stroke="#1d1d1f" stroke-linecap="square">
+    <path d="M12 64 L12 80 L84 80 L84 64" stroke-width="1.5"/>
+    <path d="M19 66.5 L77 66.5" stroke-width="1"/>
+  </g>
+  <text x="48" y="78" text-anchor="middle"
+        font-family="Inter, -apple-system, Helvetica, Arial, sans-serif"
+        font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#1d1d1f">ZEOF</text>
+</svg>

@@ -1,16 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { brand, nav } from "../config/zeolfConfig";
-
-function ZeolfMark({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
-      <rect x="1" y="1" width="30" height="30" rx="8" fill="#1d1d1f" />
-      <path d="M9 11h14v3.2H12.6l7.9 8.2v-3.4H9v-3.2h10.4l-7.9-8.2v3.4H9z" fill="#fbfbfd" />
-      <rect x="22.5" y="21" width="3.5" height="3.5" rx="1" fill="#0071e3" />
-    </svg>
-  );
-}
+import { ZeolfLockup, ZeolfMarkOnly } from "./ZeolfLogo";
 
 export default function Navbar({ onQuote }: { onQuote: () => void }) {
   const [scrolled, setScrolled] = useState(false);
@@ -32,11 +23,9 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
       }`}
     >
       <nav className="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Primary">
-        <a href="#top" className="btn-press flex items-center gap-2" aria-label="Zeolf home">
-          <ZeolfMark className="h-6 w-6" />
-          <span className="display-tight-sm text-[17px] font-semibold tracking-tight text-[#1d1d1f]">
-            {brand.name}
-          </span>
+        <a href="#top" className="btn-press flex items-center text-[#1d1d1f]" aria-label={`${brand.name} home`}>
+          <ZeolfLockup className="hidden h-[42px] w-auto sm:block" />
+          <ZeolfMarkOnly className="h-6 w-auto sm:hidden" />
         </a>
 
         <ul className="hidden items-center gap-7 md:flex">
