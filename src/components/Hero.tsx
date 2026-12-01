@@ -60,14 +60,13 @@ export default function Hero() {
   return (
     <section ref={sectionRef} id="top" className="bg-[#ffffff] pt-14 sm:pt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6e6e73]">
-          {brand.region} · Road infrastructure
-        </p>
-
+        {/* The eyebrow line ("Rwanda & East Africa · Road infrastructure") used to
+            sit here. Removed on request; the headline now starts the section, so
+            its top margin carries the whole gap below the header. */}
         <BlurText
           as="h1"
           text={brand.heroHeadline}
-          className="display-tight mt-6 max-w-[16ch] text-[52px] font-semibold leading-[0.92] tracking-[-0.035em] text-[#1d1d1f] sm:text-[80px] lg:text-[104px]"
+          className="display-tight max-w-[16ch] text-[52px] font-semibold leading-[0.92] tracking-[-0.035em] text-[#1d1d1f] sm:text-[80px] lg:text-[104px]"
           animateBy="words"
           direction="top"
           trigger="load"
