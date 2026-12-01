@@ -6,6 +6,7 @@ import Products from "./components/Products";
 import RoadAnatomy from "./components/RoadAnatomy";
 import Projects from "./components/Projects";
 import Footer from "./components/Footer";
+import ScrollStage from "./components/ScrollStage";
 import { QuoteDrawer, SpecDrawer } from "./components/Drawers";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import type { Product } from "./config/zeolfConfig";
@@ -43,8 +44,10 @@ export default function App() {
       <Navbar onQuote={openQuote} />
       <main>
         <Hero />
-        <Divisions />
-        <Products onViewSpecs={setSpecProduct} onOrder={orderProduct} />
+        <ScrollStage>
+          <Divisions />
+          <Products onViewSpecs={setSpecProduct} onOrder={orderProduct} />
+        </ScrollStage>
         <RoadAnatomy />
         <Projects onQuote={openQuote} />
       </main>

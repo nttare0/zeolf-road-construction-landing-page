@@ -1,7 +1,6 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import SpotlightCard from "./reactbits/SpotlightCard";
 import { divisions } from "../config/zeolfConfig";
-import { useRevealGroup } from "../hooks/useRevealGroup";
 
 /**
  * Core Infrastructure Divisions.
@@ -18,10 +17,8 @@ import { useRevealGroup } from "../hooks/useRevealGroup";
  * deliberate broadening rather than a mistake in the grid.
  */
 export default function Divisions() {
-  const scopeRef = useRevealGroup("[data-reveal]", 0.09);
-
   return (
-    <section ref={scopeRef} id="divisions" className="bg-[#fbfbfd] py-20 sm:py-28 lg:py-32">
+    <section id="divisions" className="bg-[#fbfbfd] py-20 sm:py-28 lg:pb-16 lg:pt-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
           Core Infrastructure Divisions
@@ -36,7 +33,6 @@ export default function Divisions() {
           <SpotlightCard
             key={division.id}
             id={division.id}
-            data-reveal
             theme={division.dark ? "dark" : "light"}
             spotlightColor={division.dark ? "rgba(0,113,227,0.35)" : "rgba(0,113,227,0.14)"}
             intensity={0.9}

@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import gsap from "gsap";
-import CountUp from "./reactbits/CountUp";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight } from "lucide-react";
@@ -11,9 +10,9 @@ import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
-  { to: 850, suffix: "+", unit: "km", label: "Roads built", decimals: 0 },
-  { to: 99.4, suffix: "", unit: "%", label: "Compaction standard", decimals: 1 },
-  { to: 24, suffix: "/7", unit: "", label: "Asphalt plant supply", decimals: 0 },
+  { value: "850+", unit: "km", label: "Roads built" },
+  { value: "99.4", unit: "%", label: "Compaction standard" },
+  { value: "24", unit: "/7", label: "Asphalt plant supply" },
 ];
 
 /**
@@ -117,17 +116,8 @@ export default function Hero() {
           {stats.map((stat, index) => (
             <div key={stat.label} className={`py-6 ${index === 0 ? "pr-4" : "px-4"} sm:py-7`}>
               <dd className="tnum display-tight flex items-baseline gap-0.5 text-[26px] font-semibold leading-none text-[#1d1d1f] sm:text-[34px]">
-                <CountUp
-                  to={stat.to}
-                  suffix={stat.suffix}
-                  decimals={stat.decimals}
-                  duration={1.6}
-                  easing="easeOut"
-                  trigger="view"
-                />
-                {stat.unit && (
-                  <span className="text-[14px] font-medium text-[#86868b] sm:text-[16px]">{stat.unit}</span>
-                )}
+                {stat.value}
+                <span className="text-[14px] font-medium text-[#86868b] sm:text-[16px]">{stat.unit}</span>
               </dd>
               <dt className="mt-2.5 text-[12px] leading-snug text-[#86868b] sm:text-[13px]">{stat.label}</dt>
             </div>

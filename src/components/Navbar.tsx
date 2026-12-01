@@ -14,21 +14,10 @@ function ZeolfMark({ className = "" }: { className?: string }) {
 
 export default function Navbar({ onQuote }: { onQuote: () => void }) {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    // Reads scrollY only — no layout reads — and hides on the way down so the
-    // page gets its full height back on long scrolls. Any upward intent brings
-    // it straight back.
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 8);
-      const goingDown = y > last;
-      setHidden(goingDown && y > 240);
-      last = y;
-    };
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -36,9 +25,7 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 h-12 transition-[transform,background-color,border-color,backdrop-filter] duration-300 ease-[var(--ease-out)] ${
-        open ? "translate-y-0" : hidden ? "-translate-y-full" : "translate-y-0"
-      } ${
+      className={`fixed inset-x-0 top-0 z-40 h-12 transition-[background-color,border-color,backdrop-filter] duration-300 ${
         scrolled
           ? "border-b border-black/8 bg-[#fbfbfd]/80 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent"
@@ -87,7 +74,7 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
       </nav>
 
       {open && (
-        <div className="menu-in border-b border-black/8 bg-[#fbfbfd]/95 px-4 pb-4 pt-2 backdrop-blur-xl md:hidden">
+        <div className="border-b border-black/8 bg-[#fbfbfd]/95 px-4 pb-4 pt-2 backdrop-blur-xl md:hidden">
           <ul className="flex flex-col">
             {nav.links.map((link) => (
               <li key={link.href + link.label}>

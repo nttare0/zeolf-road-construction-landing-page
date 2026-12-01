@@ -241,21 +241,6 @@ body {
   box-shadow: 0 0 18px 2px rgba(0, 113, 227, 0.55);
 }
 
-/* Mobile menu: a short grow-in, transform + opacity only. */
-.menu-in {
-  animation: menu-in 220ms var(--ease-out) both;
-}
-@keyframes menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Track progress rail */
 .project-rail-fill {
   display: block;
@@ -269,9 +254,6 @@ body {
 
 /* Reduced motion: show the full strata legibly, no scan sweep */
 @media (prefers-reduced-motion: reduce) {
-  .menu-in {
-    animation: none;
-  }
   .strata-scan {
     display: none;
   }

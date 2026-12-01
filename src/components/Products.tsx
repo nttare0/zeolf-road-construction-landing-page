@@ -3,7 +3,6 @@ import { animate, stagger } from "animejs";
 import { ArrowUpRight } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
-import { useRevealGroup } from "../hooks/useRevealGroup";
 
 /** Which cards get the wide slot in the two-up top row. */
 const LEAD_PRODUCTS = ["hma-polymer", "bitumen-emulsions"];
@@ -32,7 +31,6 @@ export default function Products({
 }) {
   const [category, setCategory] = useState<ProductCategory>("All Products");
   const gridRef = useRef<HTMLDivElement>(null);
-  const scopeRef = useRevealGroup("[data-reveal]", 0.06);
 
   const visible = useMemo(() => {
     if (category !== "All Products") return products.filter((p) => p.category === category);
@@ -42,15 +40,9 @@ export default function Products({
     ] as Product[];
   }, [category]);
 
-  const firstRun = useRef(true);
   useEffect(() => {
     const grid = gridRef.current;
     if (!grid || prefersReducedMotion()) return;
-    if (firstRun.current) {
-      // The entrance reveal owns the first paint; only re-stagger on a filter.
-      firstRun.current = false;
-      return;
-    }
     const cards = grid.querySelectorAll(".product-card");
     if (cards.length === 0) return;
     animate(cards, {
@@ -63,7 +55,7 @@ export default function Products({
   }, [category]);
 
   return (
-    <section ref={scopeRef} id="products" className="bg-[#fbfbfd] px-4 py-20 sm:px-6 sm:py-28">
+    <section id="products" className="bg-[#fbfbfd] px-4 py-20 sm:px-6 sm:py-28 lg:pb-10 lg:pt-14">
       <div className="mx-auto max-w-6xl">
         <h2 className="display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
           Zeolf Road Construction Products
@@ -93,7 +85,7 @@ export default function Products({
           })}
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-6">
+        <div ref={gridRef} className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-6">
           {visible.map((product, index) => {
             const all = visible.length === products.length;
             const lead = all && index < 2;
@@ -111,7 +103,6 @@ export default function Products({
             return (
               <article
                 key={product.id}
-                data-reveal
                 className={`product-card hover-lift group flex overflow-hidden rounded-[20px] bg-[#f5f5f7] ${span} ${
                   full ? "flex-col md:flex-row" : "flex-col"
                 }`}
