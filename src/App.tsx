@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import HorizontalDivisions from "./components/HorizontalDivisions";
+import Divisions from "./components/Divisions";
 import Products from "./components/Products";
 import RoadAnatomy from "./components/RoadAnatomy";
 import Projects from "./components/Projects";
@@ -44,7 +44,7 @@ export default function App() {
       <Navbar onQuote={openQuote} />
       <main>
         <Hero />
-        <HorizontalDivisions />
+        <Divisions />
         <Products onViewSpecs={setSpecProduct} onOrder={orderProduct} />
         <RoadAnatomy />
         <Projects onQuote={openQuote} />
