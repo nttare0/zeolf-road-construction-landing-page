@@ -14,9 +14,14 @@ at 1440×900, 390×844 and 768×844. Screenshots in `/tmp/shots/`, axe-core 4 wi
 > sat at 4.31:1 on the grey sections and moved to `#0066cc`; the navbar logo's
 > `aria-label` disagreed with its visible wordmark.
 >
-> Still open, both needing your call: **item 4** (hero stats below the fold —
-> a composition change) and **item 5** (image `srcset`, a performance pass).
-> Item 6 (four animation libraries) was deliberately left alone.
+> **Item 5 also shipped, in `a815f1b`.** Responsive WebP variants plus per-slot
+> `sizes`. Image transfer for a full scroll dropped from 1848K to 734K at
+> 1440 @1x, and from 1884K to 1054K at 1440 @2x. The hero was additionally
+> being *upscaled* at the widest breakpoint — it drew 1526px from a 1400px file.
+>
+> **Still open, needs your call:** **item 4** (hero stats below the fold — a
+> composition change). Item 6 (four animation libraries) was deliberately left
+> alone; it is engineering tidiness, not a felt improvement.
 
 ---
 
