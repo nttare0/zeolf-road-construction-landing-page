@@ -367,22 +367,43 @@ export const projects: Project[] = [
   },
 ];
 
+/** Each footer link carries its own target: a label is not an href. */
 export const footerColumns = [
   {
     heading: "Infrastructure",
-    links: ["Urban Highways", "Rural Feeders", "Earthworks & Grading", "Drainage & Culverts"],
+    links: [
+      { label: "Urban Highways", href: "/#urban-highways" },
+      { label: "Rural Feeders", href: "/#rural-feeders" },
+      { label: "Earthworks & Grading", href: "/#earthworks" },
+      { label: "Drainage & Culverts", href: "/#products" },
+    ],
   },
   {
     heading: "Construction Products",
-    links: ["Hot-Mix Asphalt", "Bitumen Emulsions", "Aggregates & Base", "Precast Concrete"],
+    links: [
+      { label: "Hot-Mix Asphalt", href: "/products#hma-polymer" },
+      { label: "Bitumen Emulsions", href: "/products#bitumen-emulsions" },
+      { label: "Aggregates & Base", href: "/products#aggregates-base" },
+      { label: "Precast Concrete", href: "/products#precast-drainage" },
+    ],
   },
   {
     heading: "Standards & Safety",
-    links: ["Construction quality", "Compaction standard", "Material Testing", "Site Safety"],
+    links: [
+      { label: "Construction quality", href: "/#anatomy" },
+      { label: "Compaction standard", href: "/#anatomy" },
+      { label: "Material Testing", href: "/#anatomy" },
+      { label: "Site Safety", href: "/#projects" },
+    ],
   },
   {
     heading: "Zeolf Company",
-    links: ["About Zeolf", "Projects", "Request a quote", "Contact"],
+    links: [
+      { label: "About Zeolf", href: "/#top" },
+      { label: "Projects", href: "/#projects" },
+      { label: "Request a quote", href: "/#top" },
+      { label: "Contact", href: "/#top" },
+    ],
   },
 ] as const;
 

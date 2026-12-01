@@ -308,3 +308,29 @@ body {
     opacity: 1 !important;
   }
 }
+
+/*
+ * Touch targets.
+ *
+ * On a phone the card actions measured 21px tall ("View specs", "Order bulk"),
+ * and the product filter chips 32px. Both are fine with a mouse and both are
+ * fiddly with a thumb. A coarse pointer is the honest signal for "thumb", so
+ * the floor is applied there only and desktop density is left alone.
+ */
+@media (pointer: coarse) {
+  .product-card button,
+  .project-card a,
+  .project-card button,
+  [role="tab"] {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .product-card button:last-child,
+  .product-card button + button {
+    justify-content: flex-end;
+  }
+  [role="tab"] {
+    justify-content: center;
+  }
+}

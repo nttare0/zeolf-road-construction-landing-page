@@ -52,7 +52,12 @@ export function useScrollReveal(groups: RevealGroup[], watch?: unknown) {
         // trigger that starts above the fold never fires.
         const inViewAtLoad = (el: HTMLElement) => {
           const r = el.getBoundingClientRect();
-          return r.top < window.innerHeight && r.bottom > 0;
+          // Bottom of the first viewport, in document coordinates: the area a
+          // reader has already seen by the time this runs, whether the browser
+          // restored a scroll position or not.
+          const fold = window.scrollY + window.innerHeight;
+          const top = r.top + window.scrollY;
+          return top < fold && r.bottom + window.scrollY > window.scrollY;
         };
 
         els.forEach((el, i) => {

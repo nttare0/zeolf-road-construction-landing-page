@@ -204,6 +204,14 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
         </p>
       </div>
 
+      {/*
+        On touch the cards are a horizontal rail, and the second card is visibly
+        cut off at the right edge with nothing saying it continues. Two facts
+        do the telling: the count beside the label ("01 / 03") and this line of
+        instructions, which is only true where the rail actually scrolls.
+      */}
+      <p className="mt-6 text-[12px] text-[#86868b] lg:hidden">Swipe to see all three projects</p>
+
       <div
         ref={viewportRef}
         className="mt-8 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:px-6 lg:mt-4 lg:pb-3 [&::-webkit-scrollbar]:hidden"

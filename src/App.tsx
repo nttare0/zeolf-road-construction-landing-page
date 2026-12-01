@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Divisions from "./components/Divisions";
@@ -9,6 +9,8 @@ import Footer from "./components/Footer";
 import { QuoteDrawer, SpecDrawer } from "./components/Drawers";
 import { useScrollTriggerSync, useSmoothScroll } from "./hooks/useSmoothScroll";
 import type { Product } from "./config/zeolfConfig";
+import ProductsPage from "./pages/ProductsPage";
+import { currentPath, goto } from "./lib/base";
 
 export default function App() {
   useSmoothScroll();
@@ -17,6 +19,16 @@ export default function App() {
   const [specProduct, setSpecProduct] = useState<Product | null>(null);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quoteProduct, setQuoteProduct] = useState<Product | null>(null);
+
+  // Returning from /products with the quote form requested: open it once the
+  // homepage has mounted. sessionStorage rather than a query string so the URL
+  // a customer shares stays clean.
+  useEffect(() => {
+    if (sessionStorage.getItem("zeolf:open-quote") === "1") {
+      sessionStorage.removeItem("zeolf:open-quote");
+      setQuoteOpen(true);
+    }
+  }, []);
 
   const openQuote = useCallback(() => {
     setQuoteProduct(null);
@@ -32,6 +44,24 @@ export default function App() {
   const addToQuote = useCallback((product: Product) => {
     orderProduct(product);
   }, [orderProduct]);
+
+  // /products is a page, not a scroll target: its own document, its own title,
+  // its own scroll position. Choosing a page before the hooks above would skip
+  // them and change their order between renders, so the early return sits after
+  // every hook and only when this is not the homepage.
+  if (currentPath() === "/products") {
+    return (
+      <ProductsPage
+        onQuote={() => {
+          goto("/");
+          // The drawer belongs to the homepage, which no longer exists in this
+          // document. Send the reader there with the intent recorded, and let
+          // the homepage open the form on arrival.
+          sessionStorage.setItem("zeolf:open-quote", "1");
+        }}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#fbfbfd] text-[#1d1d1f]">

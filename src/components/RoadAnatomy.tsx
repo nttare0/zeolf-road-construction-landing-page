@@ -178,7 +178,13 @@ export default function RoadAnatomy() {
                 })}
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-3 text-[10px] uppercase tracking-[0.1em] text-[#a1a1a6] xl:text-[9px] xl:tracking-[0.06em]">
+              {/*
+                Three labels across 328px of phone width cannot fit on one line:
+                measured at 360px, "Formation" ended 43px outside the panel and
+                was clipped by the card's overflow-hidden. Below sm it wraps to
+                two rows instead of pretending it fits.
+              */}
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.1em] text-[#a1a1a6] sm:flex-nowrap xl:text-[9px] xl:tracking-[0.06em]">
                 <span className="whitespace-nowrap">Finished level · 0 mm</span>
                 <span className="flex items-center gap-1.5 whitespace-nowrap normal-case tracking-normal">
                   <span

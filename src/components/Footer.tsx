@@ -16,6 +16,10 @@ const REVEAL = [{ selector: "footer .reveal-heading", y: 14, stagger: 0.05 }];
 
 export default function Footer({ onQuote }: { onQuote: () => void }) {
   useScrollReveal(REVEAL);
+  // Every href in footerColumns is absolute from the root ("/#projects",
+  // "/products#hma-polymer"), so the same footer works on the homepage and on
+  // /products. It used to build hrefs from the link label, which produced
+  // "/#Urban Highways" — 16 footer links that could never resolve.
   return (
     <footer className="bg-[#f5f5f7] px-4 pb-10 pt-14 sm:px-6">
       <div className="mx-auto max-w-6xl">
@@ -41,9 +45,9 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
               </h3>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
-                  <li key={link}>
-                    <a href="#top" className="link-draw text-[13px] text-[#1d1d1f]/80 hover:text-[#1d1d1f]">
-                      {link}
+                  <li key={link.label}>
+                    <a href={link.href} className="link-draw text-[13px] text-[#1d1d1f]/80 hover:text-[#1d1d1f]">
+                      {link.label}
                     </a>
                   </li>
                 ))}

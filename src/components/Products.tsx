@@ -5,6 +5,7 @@ import { productCategories, products, type Product, type ProductCategory } from 
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
+import { asset } from "../lib/base";
 
 const PRODUCTS_REVEAL = [
   { selector: "#products .reveal-heading", y: 20 },
@@ -75,7 +76,8 @@ export default function Products({
           East Africa.
         </p>
 
-        <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Product categories">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Product categories">
           {productCategories.map((cat) => {
             const active = cat === category;
             return (
@@ -93,6 +95,15 @@ export default function Products({
               </button>
             );
           })}
+        </div>
+
+        <a
+          href={asset("/products")}
+          className="link-draw inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+        >
+          Full catalogue, every spec
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
         </div>
 
         <div ref={gridRef} className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-6">
