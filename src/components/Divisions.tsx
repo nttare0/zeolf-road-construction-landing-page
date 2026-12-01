@@ -26,7 +26,7 @@ const REVEAL = [
 export default function Divisions() {
   useScrollReveal(REVEAL);
   return (
-    <section id="divisions" className="bg-[#ffffff] py-16 sm:py-20 lg:py-[90px] xl:py-14">
+    <section id="divisions" className="bg-[#ffffff] py-16 sm:py-20 lg:py-[90px] xl:py-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] xl:mt-2 xl:text-[40px]">
           Core Infrastructure Divisions
@@ -36,7 +36,7 @@ export default function Divisions() {
         </p>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-4 px-4 sm:mt-12 sm:px-6 xl:mt-8 xl:grid-cols-3 xl:gap-5 xl:px-5">
+      <div className="mt-10 grid grid-cols-1 gap-4 px-4 sm:mt-12 sm:px-6 xl:mx-auto xl:mt-6 xl:w-full xl:max-w-[62rem] xl:grid-cols-3 xl:gap-5 xl:px-5">
         {divisions.map((division) => (
           <SpotlightCard
             key={division.id}
@@ -49,7 +49,7 @@ export default function Divisions() {
           >
             {/* Photograph first and tall: this section leads with evidence,
                 unlike every card-only section above it. */}
-            <div className="photo-zoom order-1 overflow-hidden aspect-[16/10] xl:aspect-auto xl:h-[168px] xl:shrink-0">
+            <div className="photo-zoom order-1 overflow-hidden aspect-[16/10] xl:aspect-auto xl:h-auto xl:w-full xl:shrink-0 xl:pb-[62%] xl:[&>img]:absolute xl:[&>img]:inset-0 xl:relative">
               <img
                 src={responsiveSrc(division.image)}
                 srcSet={responsiveSrcSet(division.image)}
@@ -60,7 +60,7 @@ export default function Divisions() {
               />
             </div>
 
-            <div className="order-2 flex flex-1 flex-col p-7 sm:p-9 xl:p-5">
+            <div className="order-2 flex flex-1 flex-col p-7 sm:p-9 xl:p-4">
               <h3 className="display-tight text-[26px] font-semibold leading-tight xl:text-[21px]">
                 {division.title}
               </h3>

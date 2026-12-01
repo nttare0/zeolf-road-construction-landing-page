@@ -335,7 +335,7 @@ export const projects: Project[] = [
     kind: "Urban Highway Modernization",
     length: "42 km",
     terrain: "Urban, 6 lanes",
-    completion: "Completed 2025",
+    completion: "2025",
     summary:
       "Widened to six lanes with a polymer-modified wearing course, solar LED lighting along the corridor, and precast U-drains for stormwater.",
     image: "/images/urban-avenue.jpg",
@@ -347,7 +347,7 @@ export const projects: Project[] = [
     kind: "Rural Agricultural Feeder Network",
     length: "118 km",
     terrain: "Hilly terrain, 14 catchments",
-    completion: "Completed 2024",
+    completion: "2024",
     summary:
       "All-weather chip-seal feeders linking 14 farming catchments, with box culverts, slope stabilisation and drainage built to take the wet season.",
     image: "/images/rural-corridor.jpg",
@@ -359,7 +359,7 @@ export const projects: Project[] = [
     kind: "Urban Highway Modernization",
     length: "18 km",
     terrain: "Interchange",
-    completion: "In progress, 2026",
+    completion: "2026",
     summary:
       "A grade-separated interchange, graded by GPS and compacted to the same standard as everything else we build, with hot-mix running from our plant around the clock.",
     image: "/images/interchange-aerial.jpg",
