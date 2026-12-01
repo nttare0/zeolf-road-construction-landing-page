@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowRight, Layers } from "lucide-react";
 import { roadLayers } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
+import { useRevealGroup } from "../hooks/useRevealGroup";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -38,6 +39,7 @@ export default function RoadAnatomy() {
   const reduced = prefersReducedMotion();
 
   const [picked, setPicked] = useState<number | null>(null);
+  const scopeRef = useRevealGroup("[data-reveal]", 0.07);
 
   // One mm-to-pixel factor for the whole stack, so the drawing is to scale and
   // the total height stays inside the column it shares with the layer list.
@@ -81,7 +83,10 @@ export default function RoadAnatomy() {
 
   return (
     <section
-      ref={sectionRef}
+      ref={(node) => {
+        sectionRef.current = node;
+        scopeRef.current = node;
+      }}
       id="anatomy"
       className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-24"
     >
@@ -123,7 +128,7 @@ export default function RoadAnatomy() {
         <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-8 lg:mt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-center">
           {/* Core sample — thickness in px is proportional to mm in the design */}
           <div className="relative">
-            <div className="relative overflow-hidden rounded-3xl bg-[#1d1d1f] p-5 shadow-[0_28px_60px_-32px_rgba(0,0,0,0.55)] sm:p-6">
+            <div data-reveal className="relative overflow-hidden rounded-3xl bg-[#1d1d1f] p-5 shadow-[0_28px_60px_-32px_rgba(0,0,0,0.55)] sm:p-6">
               <div className="mb-4 flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#acacac]">
                   <Layers className="h-3.5 w-3.5" aria-hidden="true" />

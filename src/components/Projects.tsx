@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { projects } from "../config/zeolfConfig";
+import { useRevealGroup } from "../hooks/useRevealGroup";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -22,6 +23,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Projects({ onQuote }: { onQuote: () => void }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [counter, setCounter] = useState(1);
+  const scopeRef = useRevealGroup("[data-reveal]", 0.09);
   const trackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLSpanElement>(null);
@@ -119,7 +121,10 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
 
   return (
     <section
-      ref={sectionRef}
+      ref={(node) => {
+        sectionRef.current = node;
+        scopeRef.current = node;
+      }}
       id="projects"
       className="bg-[#fbfbfd] px-4 py-16 sm:px-6 sm:py-24"
     >
@@ -193,6 +198,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
           {projects.map((project) => (
             <article
               key={project.id}
+              data-reveal
               className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[20px] bg-[#f5f5f7] shadow-[0_18px_40px_-28px_rgba(0,0,0,0.35)] sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px] lg:w-[calc((min(72rem,100vw-3rem)-2.5rem)/3)] lg:max-w-none"
             >
               <div className="relative aspect-[4/3] overflow-hidden">

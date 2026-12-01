@@ -1,4 +1,5 @@
 import { brand, companyLine, footerColumns } from "../config/zeolfConfig";
+import Reveal from "./Reveal";
 
 /**
  * Footer.
@@ -29,7 +30,8 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
           </button>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
+        <Reveal className="mt-14" y={16}>
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
           {footerColumns.map((column) => (
             <nav key={column.heading} aria-label={column.heading}>
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#86868b]">
@@ -47,6 +49,7 @@ export default function Footer({ onQuote }: { onQuote: () => void }) {
             </nav>
           ))}
         </div>
+        </Reveal>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-black/8 pt-6 sm:flex-row sm:items-baseline sm:justify-between">
           <p className="max-w-2xl text-[12px] leading-relaxed text-[#86868b]">{companyLine}</p>
