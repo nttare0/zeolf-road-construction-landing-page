@@ -26,17 +26,17 @@ const REVEAL = [
 export default function Divisions() {
   useScrollReveal(REVEAL);
   return (
-    <section id="divisions" className="bg-[#ffffff] py-16 sm:py-20 lg:py-[90px]">
+    <section id="divisions" className="bg-[#ffffff] py-16 sm:py-20 lg:py-[90px] xl:py-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+        <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] xl:mt-2 xl:text-[40px]">
           Core Infrastructure Divisions
         </h2>
-        <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
+        <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070] xl:mt-3 xl:text-[16px] xl:leading-[1.5]">
           Three divisions, one standard. GPS-guided grading at the bottom, the wearing surface at the top.
         </p>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-4 px-4 sm:mt-12 sm:px-6 xl:grid-cols-3 xl:gap-5 xl:px-5">
+      <div className="mt-10 grid grid-cols-1 gap-4 px-4 sm:mt-12 sm:px-6 xl:mt-8 xl:grid-cols-3 xl:gap-5 xl:px-5">
         {divisions.map((division) => (
           <SpotlightCard
             key={division.id}
@@ -45,11 +45,11 @@ export default function Divisions() {
             elevation="flat"
             spotlightColor="rgba(0,113,227,0.14)"
             intensity={0.9}
-            className="hover-lift flex flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] p-0 text-[#1d1d1f] md:last:col-span-2 xl:last:col-span-1 xl:min-h-[520px]"
+            className="hover-lift flex flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] p-0 text-[#1d1d1f] md:last:col-span-2 xl:last:col-span-1"
           >
             {/* Photograph first and tall: this section leads with evidence,
                 unlike every card-only section above it. */}
-            <div className="photo-zoom order-1 overflow-hidden aspect-[16/10] xl:aspect-auto xl:h-[56%] xl:shrink-0">
+            <div className="photo-zoom order-1 overflow-hidden aspect-[16/10] xl:aspect-auto xl:h-[168px] xl:shrink-0">
               <img
                 src={responsiveSrc(division.image)}
                 srcSet={responsiveSrcSet(division.image)}
@@ -60,16 +60,16 @@ export default function Divisions() {
               />
             </div>
 
-            <div className="order-2 flex flex-1 flex-col p-7 sm:p-9 xl:p-[28px]">
-              <h3 className="display-tight text-[26px] font-semibold leading-tight xl:text-[26px]">
+            <div className="order-2 flex flex-1 flex-col p-7 sm:p-9 xl:p-5">
+              <h3 className="display-tight text-[26px] font-semibold leading-tight xl:text-[21px]">
                 {division.title}
               </h3>
-              <p className="mt-3 text-[15px] leading-[1.6] text-[#707070]">
+              <p className="mt-2 text-[14px] leading-[1.5] text-[#707070] xl:mt-2">
                 {division.summary}
               </p>
-              <ul className="mt-4 space-y-2 xl:mt-5 xl:space-y-2.5">
+              <ul className="mt-4 space-y-2 xl:mt-3 xl:space-y-1.5">
                 {division.points.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5 text-[14px]">
+                  <li key={point} className="flex items-start gap-2.5 text-[14px] xl:text-[13px]">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0066cc]" aria-hidden="true" />
                     <span className="text-[#1d1d1f]">{point}</span>
                   </li>
@@ -77,7 +77,7 @@ export default function Divisions() {
               </ul>
               <a
                 href="#products"
-                className="btn-press mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-[#0071e3] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0077ed] xl:mt-6"
+                className="btn-press mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-[#0071e3] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#0077ed] xl:mt-4"
               >
                 Explore division
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

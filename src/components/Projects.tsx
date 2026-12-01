@@ -137,16 +137,16 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
     <section
       ref={sectionRef}
       id="projects"
-      className="bg-[#ffffff] px-4 py-16 sm:px-6 sm:py-[90px]"
+      className="bg-[#ffffff] px-4 py-16 sm:px-6 sm:py-[90px] lg:py-14"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Selected work</p>
-            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] lg:text-[40px]">
               Featured Projects
             </h2>
-            <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#707070]">
+            <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#707070] lg:mt-3 lg:text-[16px] lg:leading-[1.5]">
               Urban arteries and rural networks. Some measured in kilometres, all built to outlast the traffic.
             </p>
           </div>
@@ -180,7 +180,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
             <button
               type="button"
               onClick={onQuote}
-              className="btn-press inline-flex w-fit items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed]"
+              className="btn-press inline-flex w-fit items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed] lg:py-2.5"
             >
               Start your project
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -193,12 +193,12 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
             three cards are already in view, so an empty bar would imply
             progress that is not there. */}
         <div
-          className={`project-rail mt-8 h-[3px] w-full overflow-hidden rounded-full bg-black/8 md:mt-10 ${canPage ? "" : "hidden"}`}
+          className={`project-rail mt-8 h-[3px] w-full overflow-hidden rounded-full bg-black/8 md:mt-10 lg:mt-5 ${canPage ? "" : "hidden"}`}
           aria-hidden="true"
         >
           <span ref={railRef} className="project-rail-fill" style={{ transform: "scaleX(0)" }} />
         </div>
-        <p className="mt-3 flex items-center gap-1.5 text-[12px] text-[#6e6e73]">
+        <p className="mt-3 flex items-center gap-1.5 text-[12px] text-[#6e6e73] lg:mt-1.5">
           <MapPin className="h-3 w-3" aria-hidden="true" />
           All projects delivered in Rwanda &amp; East Africa
         </p>
@@ -206,7 +206,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
 
       <div
         ref={viewportRef}
-        className="mt-8 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
+        className="mt-8 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:px-6 lg:mt-4 lg:pb-4 [&::-webkit-scrollbar]:hidden"
       >
         <div
           ref={trackRef}
@@ -217,7 +217,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               key={project.id}
               className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px] lg:w-[calc((min(72rem,100vw-3rem)-2.5rem)/3)] lg:max-w-none"
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-[178px]">
                 <img
                   src={responsiveSrc(project.image)}
                   srcSet={responsiveSrcSet(project.image)}
@@ -238,23 +238,23 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                 </div>
               </div>
 
-              <div className="flex flex-1 flex-col p-6 sm:p-7">
-                <h3 className="display-tight-sm text-[22px] font-semibold leading-snug text-[#1d1d1f]">
+              <div className="flex flex-1 flex-col p-6 sm:p-7 lg:p-[18px]">
+                <h3 className="display-tight-sm text-[22px] font-semibold leading-snug text-[#1d1d1f] lg:text-[19px]">
                   {project.title}
                 </h3>
-                <p className="mt-2 text-[14px] leading-[1.55] text-[#707070]">{project.summary}</p>
-                <dl className="tnum mt-auto grid grid-cols-3 gap-3 border-t border-black/8 pt-4 text-center">
+                <p className="mt-2 text-[14px] leading-[1.55] text-[#707070] lg:text-[13px] lg:leading-[1.5]">{project.summary}</p>
+                <dl className="tnum mt-auto grid grid-cols-3 gap-2 border-t border-black/8 pt-4 text-center lg:gap-1.5 lg:pt-3">
                   <div>
                     <dt className="text-[11px] text-[#6e6e73]">Length</dt>
                     <dd className="text-[15px] font-semibold text-[#1d1d1f]">{project.length}</dd>
                   </div>
                   <div>
                     <dt className="text-[11px] text-[#6e6e73]">Terrain</dt>
-                    <dd className="text-[13px] font-semibold text-[#1d1d1f]">{project.terrain}</dd>
+                    <dd className="text-[13px] font-semibold text-[#1d1d1f] lg:text-[12px]">{project.terrain}</dd>
                   </div>
                   <div>
                     <dt className="text-[11px] text-[#6e6e73]">Status</dt>
-                    <dd className="text-[13px] font-semibold text-[#1d1d1f]">{project.completion}</dd>
+                    <dd className="text-[13px] font-semibold text-[#1d1d1f] lg:text-[12px]">{project.completion}</dd>
                   </div>
                 </dl>
               </div>

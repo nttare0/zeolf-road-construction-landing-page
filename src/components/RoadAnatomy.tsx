@@ -49,7 +49,7 @@ export default function RoadAnatomy() {
   // One mm-to-pixel factor for the whole stack, so the drawing is to scale and
   // the total height stays inside the column it shares with the layer list.
   const bound = data.layers.reduce((sum, layer) => sum + layer.thickness, 0);
-  const STACK_HEIGHT = 430;
+  const STACK_HEIGHT = 244;
   const scale = STACK_HEIGHT / Math.max(bound, 1);
   const resting = data.layers[picked ?? 0];
 
@@ -90,16 +90,16 @@ export default function RoadAnatomy() {
     <section
       ref={sectionRef}
       id="anatomy"
-      className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px]"
+      className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px] xl:py-12"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Pavement design</p>
-            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] xl:mt-2 xl:text-[40px]">
               Anatomy of a Zeolf Road
             </h2>
-            <p className="mt-4 max-w-lg text-[17px] leading-[1.6] text-[#707070]">
+            <p className="mt-4 max-w-lg text-[17px] leading-[1.6] text-[#707070] xl:mt-3 xl:text-[16px] xl:leading-[1.5]">
               Every layer graded, compacted and tested. The drawing is to scale, from wearing surface down to formation.
             </p>
           </div>
@@ -127,11 +127,11 @@ export default function RoadAnatomy() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-8 lg:mt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-center">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-8 lg:mt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-center xl:mt-8 xl:gap-6">
           {/* Core sample — thickness in px is proportional to mm in the design */}
           <div className="relative">
-            <div className="relative overflow-hidden rounded-[28px] bg-[#1d1d1f] p-5 sm:p-6">
-              <div className="mb-4 flex items-center justify-between">
+            <div className="relative overflow-hidden rounded-[28px] bg-[#1d1d1f] p-5 sm:p-6 xl:p-5">
+              <div className="mb-4 flex items-center justify-between xl:mb-3">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#acacac]">
                   <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                   Core sample
@@ -196,22 +196,22 @@ export default function RoadAnatomy() {
             </div>
 
             {/* Live readout for the layer the scan line is cutting */}
-            <div className="mt-4 rounded-[28px] border border-black/8 bg-white p-4 sm:p-5">
+            <div className="mt-4 rounded-[28px] border border-black/8 bg-white p-4 sm:p-5 xl:mt-3 xl:p-4">
               <div className="flex items-baseline gap-2">
                 <span className="tnum text-[12px] font-semibold text-[#0066cc]">
                   {String((picked ?? 0) + 1).padStart(2, "0")}
                 </span>
                 <h3 className="display-tight-sm text-[16px] font-semibold text-[#1d1d1f]">{resting.material}</h3>
               </div>
-              <p className="mt-1.5 text-[13px] leading-[1.55] text-[#707070]">{resting.purpose}</p>
+              <p className="mt-1.5 text-[13px] leading-[1.55] text-[#707070] xl:text-[12px] xl:leading-[1.45]">{resting.purpose}</p>
             </div>
           </div>
 
-          <ol className="flex flex-col justify-center gap-2.5">
+          <ol className="flex flex-col justify-center gap-2.5 xl:gap-2">
             {data.layers.map((layer, i) => (
               <li
                 key={layer.name}
-                className={`anatomy-step rounded-2xl border-l-[3px] px-5 py-4 transition-colors ${
+                className={`anatomy-step rounded-2xl border-l-[3px] px-5 py-4 transition-colors xl:px-4 xl:py-2.5 ${
                   picked === i ? "border-[#0071e3] bg-white" : "border-transparent bg-white/60 hover:bg-white/80"
                 }`}
               >
@@ -222,7 +222,7 @@ export default function RoadAnatomy() {
                   className="w-full text-left"
                 >
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="anatomy-step-title display-tight-sm text-[17px] font-semibold text-[#6e6e73]">
+                  <h3 className="anatomy-step-title display-tight-sm text-[17px] font-semibold text-[#6e6e73] xl:text-[15px]">
                     <span className="anatomy-step-num tnum mr-2 text-[13px] font-medium text-[#6e6e73]">
                       0{i + 1}
                     </span>
@@ -232,7 +232,7 @@ export default function RoadAnatomy() {
                     {layer.thickness > 0 ? `${layer.thickness} mm` : "in situ"}
                   </span>
                 </div>
-                  <p className="anatomy-step-spec tnum mt-1 text-[14px] text-[#6e6e73]">{layer.spec}</p>
+                  <p className="anatomy-step-spec tnum mt-1 text-[14px] text-[#6e6e73] xl:text-[13px]">{layer.spec}</p>
                 </button>
               </li>
             ))}
