@@ -18,7 +18,7 @@ import { divisions } from "../config/zeolfConfig";
  */
 export default function Divisions() {
   return (
-    <section id="divisions" className="bg-[#fbfbfd] py-20 sm:py-28 lg:pb-16 lg:pt-14">
+    <section id="divisions" className="bg-[#fbfbfd] py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
           Core Infrastructure Divisions

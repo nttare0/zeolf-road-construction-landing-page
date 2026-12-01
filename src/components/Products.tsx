@@ -55,7 +55,7 @@ export default function Products({
   }, [category]);
 
   return (
-    <section id="products" className="bg-[#fbfbfd] px-4 py-20 sm:px-6 sm:py-28 lg:pb-10 lg:pt-14">
+    <section id="products" className="bg-[#fbfbfd] px-4 py-20 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <h2 className="display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
           Zeolf Road Construction Products
