@@ -17,6 +17,12 @@ export type SpotlightCardProps = React.HTMLAttributes<HTMLDivElement> & {
   flare?: boolean;
   grain?: number;
   theme?: 'dark' | 'light';
+  /**
+   * `flat` drops the palette's cast shadow and lets the card's own 1px inset
+   * border do the separating. The Apple reference allows no shadow on feature
+   * cards, so anything using that system should ask for `flat`.
+   */
+  elevation?: 'raised' | 'flat';
 };
 
 type Palette = { surface: string; border: string; shadow: string; light: string; fill: number; edge: number };
@@ -96,6 +102,7 @@ const SpotlightCard = ({
   flare = true,
   grain = 0,
   theme = 'dark',
+  elevation = 'raised',
   ...rest
 }: SpotlightCardProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -306,7 +313,7 @@ const SpotlightCard = ({
         {
           '--spotlight-card-surface': palette.surface,
           '--spotlight-card-border': palette.border,
-          '--spotlight-card-shadow': palette.shadow,
+          '--spotlight-card-shadow': elevation === 'flat' ? 'none' : palette.shadow,
           ...style
         } as React.CSSProperties
       }
