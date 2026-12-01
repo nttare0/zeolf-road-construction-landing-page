@@ -8,7 +8,7 @@
  * <head> are then all describing the same thing.
  */
 import seo from "../config/seo.json";
-import { products, productCategories, brand } from "../config/zeolfConfig";
+import { products, productCategories, divisions, brand } from "../config/zeolfConfig";
 
 type SeoPage = {
   path: string;
@@ -45,7 +45,7 @@ export function organisationSchema() {
     "@type": "LocalBusiness",
     "@id": `${ORIGIN}/#organisation`,
     name: brand.name,
-    legalName: `${brand.name} Infrastructure Ltd.`,
+    legalName: brand.legalName,
     url: `${ORIGIN}/`,
     description:
       "Road construction and infrastructure materials in Rwanda and East Africa: rural feeder roads, urban highways, asphalt, bitumen, aggregates and precast drainage.",
@@ -147,6 +147,32 @@ export function faqSchema() {
       acceptedAnswer: { "@type": "Answer", text: f.answer },
     })),
   };
+}
+
+
+/** The three divisions, as services performed by the organisation. */
+export function servicesSchema() {
+  return divisions.map((d) => ({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${ORIGIN}/#${d.id}`,
+    name: d.title,
+    description: d.summary,
+    serviceType: d.title,
+    provider: { "@id": `${ORIGIN}/#organisation` },
+    areaServed: [
+      { "@type": "Country", name: "Rwanda" },
+      { "@type": "Place", name: "East Africa" },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: d.title,
+      itemListElement: d.points.map((point) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: point },
+      })),
+    },
+  }));
 }
 
 /** Breadcrumbs for a sub-page, starting at the homepage. */

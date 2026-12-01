@@ -5,7 +5,16 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { asset } from "../lib/base";
 import { applyHead } from "../lib/head";
-import { ORIGIN, FAQ, pageSeo, productSchema, webPageSchema, faqSchema, breadcrumbSchema } from "../lib/schema";
+import {
+  ORIGIN,
+  FAQ,
+  canonical,
+  pageSeo,
+  productSchema,
+  webPageSchema,
+  faqSchema,
+  breadcrumbSchema,
+} from "../lib/schema";
 import { ZeolfLockup, ZeolfMarkOnly } from "../components/ZeolfLogo";
 import SiteFooter from "../components/SiteFooter";
 
@@ -44,7 +53,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
     applyHead({
       title: page?.title ?? document.title,
       description: page?.description ?? "",
-      canonical: `${ORIGIN}/products`,
+      canonical: canonical("/products"),
       image: `${ORIGIN}/images/bitumen-drums.jpg`,
       jsonLd: [
         webPageSchema("/products"),

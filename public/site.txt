@@ -1,0 +1,183 @@
+# Zeolf — Connecting Every Horizon.
+
+> Zeolf builds rural feeder roads and urban highways in Rwanda and East Africa, and supplies the asphalt, bitumen, aggregates and precast drainage that go into them.
+
+Registered as Zeolf Infrastructure Ltd. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
+Contact: consult@zeolf.com or +250 791 566 545.
+
+Site: https://zeolf-road.vercel.app/
+Catalogue: https://zeolf-road.vercel.app/products
+
+## What this site contains
+
+- [Zeolf | Road Construction & Materials, Rwanda](https://zeolf-road.vercel.app/) — Zeolf builds all-weather rural feeder roads and urban highways in Rwanda and East Africa, and supplies hot-mix asphalt, bitumen, aggregates and precast drainage in bulk.
+- [Products — Asphalt, Bitumen, Aggregates & Precast | Zeolf](https://zeolf-road.vercel.app/products) — Specifications for the Zeolf range: hot-mix and polymer-modified asphalt, bitumen emulsions, crushed aggregates, precast culverts and road markings. Delivery terms in full.
+
+## Divisions
+
+### Urban Highways & Arterials
+
+Multi-lane expressways, roundabouts and pedestrian-safe streetscapes, built to carry heavy axle loads for decades.
+
+- Multi-lane expressways & interchanges
+- Roundabouts & pedestrian-safe streets
+- Stormwater drainage & solar LED lighting
+
+### Rural Feeder Roads
+
+All-weather laterite and chip-seal roads through hilly farmland, with drainage, box culverts and slope stabilisation that hold up through the rainy season.
+
+- All-weather laterite & chip-seal corridors
+- Slope stabilisation & box culverts
+- Erosion-resistant drainage systems
+
+### Earthworks & Precision Grading
+
+GPS-guided graders, vibratory rollers and soil stabilisation. We grade the formation to the millimetre before anything is laid on it.
+
+- GPS-guided motor graders
+- Vibratory rollers & compaction control
+- Geotechnical soil stabilisation
+
+## Products
+
+Five product lines across Asphalt & Bitumen, Aggregates & Base, Precast Concrete. Every line is listed with its full specification sheet at https://zeolf-road.vercel.app/products.
+
+### Zeolf Hot-Mix Asphalt
+
+*Asphalt & Bitumen — HMA & Polymer-Modified. Sold by tons.*
+
+Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.
+
+Specifications:
+
+- Mix grades: AC 14 / AC 20, polymer-modified
+- Marshall stability: ≥ 12 kN at 60 °C
+- Binder content: 4.5–5.5% by mass
+- Laydown temperature: 150–165 °C
+- Compaction: ≥ 97% of Marshall density
+
+Delivery: Hot-mix truck, 12–20 tons; Site silo discharge; Night-shift supply.
+
+Page: https://zeolf-road.vercel.app/products#hma-polymer
+
+### Bitumen Emulsions & Cutbacks
+
+*Asphalt & Bitumen — CRS-1 / CRS-2 / MC-30. Sold by litres.*
+
+Rapid-setting tack coats, prime coats and surface-dressing binders for chip-seal roads, sprayed to the litre.
+
+Specifications:
+
+- Grades: CRS-1, CRS-2, MC-30
+- Residue by distillation: ≥ 60% (CRS-2)
+- Spray rate: 0.8–1.2 L/m² tack coat
+- Storage: Heated bulk tanks, 24/7
+- Shelf life: 90 days sealed
+
+Delivery: Bulk tanker, 10,000–30,000 L; 200 L drums; IBC containers.
+
+Page: https://zeolf-road.vercel.app/products#bitumen-emulsions
+
+### Crushed Stone Aggregates & Base
+
+*Aggregates & Base — 0/20 mm · 0/31.5 mm. Sold by tons.*
+
+Washed granite and basalt for sub-base, base course and concrete batching, crushed, screened and stockpiled by gradation.
+
+Specifications:
+
+- Gradations: 0/20 mm, 0/31.5 mm, 20/40 mm
+- Los Angeles abrasion: ≤ 30%
+- Flakiness index: ≤ 25%
+- CBR (soaked, 96 h): ≥ 80%
+- Moisture: ≤ 1.5% washed
+
+Delivery: Tipper truck, 20–30 tons; Bulk stockpile ex-quarry; Site batching supply.
+
+Page: https://zeolf-road.vercel.app/products#aggregates-base
+
+### Precast Culverts, Kerbs & U-Drains
+
+*Precast Concrete — Reinforced · Rapid Install. Sold by units.*
+
+Reinforced box culverts, roadside kerbs and stormwater channels that go in straight off the truck, with no curing time on site.
+
+Specifications:
+
+- Box culverts: 600×600 mm to 3000×3000 mm
+- Concrete class: C30/37, reinforced
+- Kerbs: 150×250 mm, 1 m units
+- U-drains: 300×300 mm, 1 m units
+- Install rate: Up to 120 m/day per crew
+
+Delivery: Flatbed delivery; Crane offload on site; Bulk call-off schedule.
+
+Page: https://zeolf-road.vercel.app/products#precast-drainage
+
+### Cold-Mix Repair & Road Markings
+
+*Asphalt & Bitumen — Instant-Set · High Retroreflectivity. Sold by bags.*
+
+Instant-set patching compound and thermoplastic road paint. A pothole is patched in minutes, and the markings stay visible in rain.
+
+Specifications:
+
+- Cold-mix: Polymer-modified, instant-set
+- Thermoplastic: Hot-applied, 2.5–3 mm
+- Retroreflectivity: ≥ 300 mcd/m²/lx (dry)
+- Colours: White, yellow, red, blue
+- Packaging: 25 kg bags / 25 kg buckets
+
+Delivery: Palletised, nationwide; Same-week dispatch; Crew application service.
+
+Page: https://zeolf-road.vercel.app/products#cold-mix-marking
+
+## How a road is built here
+
+The pavement cross-section the site publishes, wearing surface down to formation. Urban highway: 50 mm polymer-modified wearing surface, 70 mm binder course, 200 mm crushed base, 150 mm sub-base, then compacted subgrade — 470 mm of bound pavement on a 20-year design.
+
+Diagram and layer detail: https://zeolf-road.vercel.app/#anatomy
+
+## Selected work
+
+- **Kigali Arterial Modernization** (Urban Highway Modernization, 42 km, Urban, 6 lanes, completed 2025) — Widened to six lanes with a polymer-modified wearing course, solar LED lighting along the corridor, and precast U-drains for stormwater.
+- **Northern Agricultural Feeder Network** (Rural Agricultural Feeder Network, 118 km, Hilly terrain, 14 catchments, completed 2024) — All-weather chip-seal feeders linking 14 farming catchments, with box culverts, slope stabilisation and drainage built to take the wet season.
+- **Interchange & Expressway Link** (Urban Highway Modernization, 18 km, Interchange, completed 2026) — A grade-separated interchange, graded by GPS and compacted to the same standard as everything else we build, with hot-mix running from our plant around the clock.
+
+## Questions people ask
+
+**What does Zeolf supply?**
+
+Five product lines: hot-mix and polymer-modified asphalt, bitumen emulsions and cutbacks, crushed stone aggregates and base, precast culverts, kerbs and U-drains, and cold-mix repair compound with thermoplastic road markings. Each line is published with its full specification sheet.
+
+**Where does Zeolf deliver?**
+
+Rwanda and East Africa. Materials are priced on volume and on distance from the Kigali plant, and haulage is quoted with the material rather than added afterwards.
+
+**How quickly will I get a price?**
+
+Within one working day. Send the product, the tonnage or litres, and the site; the estimating team replies in writing with the rate and the haulage.
+
+**Is there a minimum order?**
+
+Deliveries start at a single truckload — 12 to 20 tons of hot-mix, a tanker of bitumen, a flatbed of precast, or a pallet of bagged material. Smaller site collections are arranged at the plant in Kicukiro.
+
+**Where is Zeolf based?**
+
+KK31 Ave, Kicukiro, Kigali, Rwanda. The asphalt plant and the precast yard are both on that site, which is why call-off schedules can be short.
+
+## Contact
+
+- **Company:** Zeolf Infrastructure Ltd.
+- **Email:** consult@zeolf.com
+- **Phone:** +250 791 566 545
+- **Address:** KK31 Ave, Kicukiro, Kigali, Rwanda
+- **Region served:** Rwanda & East Africa
+- **Site:** https://zeolf-road.vercel.app/
+
+Pricing is on volume and distance from the Kigali plant; the estimating team answers within one working day.
+
+---
+
+Generated from the site's own content files by scripts/build-llms.mjs. Every fact here is on a page listed above.

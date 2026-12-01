@@ -13,7 +13,7 @@ import ProductsPage from "./pages/ProductsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { currentPath, goto } from "./lib/base";
 import { applyHead } from "./lib/head";
-import { ORIGIN, pageSeo, webPageSchema, organisationSchema } from "./lib/schema";
+import { ORIGIN, pageSeo, webPageSchema, organisationSchema, servicesSchema } from "./lib/schema";
 
 export default function App() {
   useSmoothScroll();
@@ -49,7 +49,9 @@ export default function App() {
       image: `${ORIGIN}/images/interchange-aerial.jpg`,
       // No FAQPage block here: the answers are published on /products, and
       // FAQ markup must describe text the page actually shows.
-      jsonLd: [organisationSchema(), webPageSchema("/")],
+      // One script per block: a JSON-LD script must contain a single object, so
+      // the three Service blocks are spread in rather than nested in an array.
+      jsonLd: [organisationSchema(), webPageSchema("/"), ...servicesSchema()],
     });
   }, []);
 

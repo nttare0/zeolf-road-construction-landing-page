@@ -6,6 +6,7 @@
 
 export const brand = {
   name: "Zeolf",
+  legalName: "Zeolf Infrastructure Ltd.",
   tagline: "Connecting Every Horizon.",
   focus: ["Rural Feeder Roads", "Urban Highways", "Road Construction Products"] as const,
   region: "Rwanda & East Africa",
