@@ -1,19 +1,19 @@
 {
-  "origin": "https://zeolf-test-road.vercel.app",
+  "origin": "https://zeolf-road.vercel.app",
   "siteName": "Zeolf Infrastructure",
   "pages": [
     {
       "path": "/",
-      "title": "Zeolf | Asphalt, Kaolin, Coal & Desiccants, Rwanda",
-      "description": "Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa \u2014 and builds the roads they go into.",
+      "title": "Zeolf | Advanced Materials, Roads & Housing, Rwanda",
+      "description": "Zeolf builds with advanced materials that connect communities: rural feeder roads and urban highways, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.",
       "changefreq": "monthly",
       "priority": "1.0",
       "lastmod": "2026-11-30"
     },
     {
       "path": "/products",
-      "title": "Products \u2014 Asphalt, Kaolin, Coal & DIPA | Zeolf",
-      "description": "Specifications for the Zeolf range: hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and HSP 12 container desiccant. Delivery terms in full.",
+      "title": "Products — Asphalt, Kaolin, Coal & DIPA | Zeolf",
+      "description": "What each Zeolf line is and what it is used for \u2014 hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane \u2014 with the specifications in full.",
       "changefreq": "monthly",
       "priority": "0.9",
       "lastmod": "2026-11-30"
@@ -21,8 +21,12 @@
   ],
   "faq": [
     {
+      "question": "What does Zeolf build?",
+      "answer": "All-weather rural feeder roads that connect farming communities, and the high-capacity urban highways that move their harvest and freight — plus houses, sanitation and energy works, and the complex materials they are built from. The same crews build all of it, to the same standard, from subgrade to wearing surface."
+    },
+    {
       "question": "What does Zeolf supply?",
-      "answer": "Six product lines: Zeolf hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 (diisopropanolamine) and HSP 12 container desiccant. Each line is published with its specification sheet."
+      "answer": "Six product lines: Zeolf hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 (diisopropanolamine) and the HSP-12 advanced humidity and waterproofing membrane. Each line is published with its specification sheet."
     },
     {
       "question": "Where does Zeolf deliver?",
@@ -34,7 +38,7 @@
     },
     {
       "question": "Is there a minimum order?",
-      "answer": "Deliveries start at a single truckload \u2014 12 to 20 tons of hot-mix, a tipper of coal, a pallet of kaolin bags, a drum of DIPA or a carton of HSP 12. Smaller site collections are arranged at the plant in Kicukiro."
+      "answer": "Deliveries start at a single truckload — 12 to 20 tons of hot-mix, a tipper of coal, a pallet of kaolin bags, a drum of DIPA or a carton of HSP 12. Smaller site collections are arranged at the plant in Kicukiro."
     },
     {
       "question": "Where is Zeolf based?",

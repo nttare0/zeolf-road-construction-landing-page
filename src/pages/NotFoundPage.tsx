@@ -87,7 +87,7 @@ export default function NotFoundPage({ onQuote }: { onQuote: () => void }) {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
               <span className="text-[13px] leading-relaxed text-[#707070]">
-                Specs, grades and delivery terms for all five lines.
+                What each line is, what it is used for, and the specs in full.
               </span>
             </a>
 
@@ -118,7 +118,7 @@ export default function NotFoundPage({ onQuote }: { onQuote: () => void }) {
         </div>
       </main>
 
-      <SiteFooter onQuote={onQuote} closing={false} />
+      <SiteFooter />
     </div>
   );
 }

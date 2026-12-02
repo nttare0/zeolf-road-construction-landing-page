@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { projects } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { useCardPhotoMotion } from "../hooks/useCardPhotoMotion";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { cta, iconButton } from "../lib/controls";
@@ -39,6 +40,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
   // controls when there is somewhere to scroll.
   const [canPage, setCanPage] = useState(false);
   useScrollReveal(PROJECTS_REVEAL);
+  useCardPhotoMotion(sectionRef);
   const trackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLSpanElement>(null);
@@ -144,13 +146,12 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Where it has been used</p>
-            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] lg:text-[40px]">
+            <h2 className="reveal-heading display-tight max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] lg:text-[40px]">
               Featured projects
             </h2>
             <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#707070] lg:mt-3 lg:text-[16px] lg:leading-[1.5]">
-              The asphalt on this page has a road behind it. These are three of them — the material, the pavement it
-              went into, and how long it has carried traffic.
+              The asphalt on this page has a road behind it. Three of them, photographed on site — the layer, the
+              method, and where the work stands today.
             </p>
           </div>
 
@@ -236,14 +237,16 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px] lg:w-[calc((min(72rem,100vw-3rem)-2.5rem)/3)] lg:max-w-[318px] xl:max-w-[336px]"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
-                <img
-                  src={responsiveSrc(project.image)}
-                  srcSet={responsiveSrcSet(project.image)}
-                  sizes="(min-width: 1024px) 373px, (min-width: 768px) 50vw, 82vw"
-                  alt={project.imageAlt}
-                  className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.02]"
-                  loading="lazy"
-                />
+                <div data-card-photo className="h-full w-full">
+                  <img
+                    src={responsiveSrc(project.image)}
+                    srcSet={responsiveSrcSet(project.image)}
+                    sizes="(min-width: 1024px) 373px, (min-width: 768px) 50vw, 82vw"
+                    alt={project.imageAlt}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                </div>
                 <div
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent"
                   aria-hidden="true"
@@ -261,19 +264,24 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                   {project.title}
                 </h3>
                 <p className="mt-2 text-[14px] leading-[1.55] text-[#707070] lg:text-[13px] lg:leading-[1.5]">{project.summary}</p>
+                {/* Labels come from the project, not from this file: three
+                    facts still line up in three columns, but a hardstand is
+                    described by its edge and a formation by its kerb. */}
                 <dl className="tnum mt-auto grid grid-cols-3 gap-2 border-t border-black/8 pt-4 text-center lg:gap-1.5 lg:pt-2">
-                  <div>
-                    <dt className="text-[11px] text-[#6e6e73]">Length</dt>
-                    <dd className="text-[15px] font-semibold text-[#1d1d1f]">{project.length}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] text-[#6e6e73]">Terrain</dt>
-                    <dd className="text-[13px] font-semibold text-[#1d1d1f] lg:text-[12px]">{project.terrain}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] text-[#6e6e73]">Status</dt>
-                    <dd className="text-[13px] font-semibold text-[#1d1d1f] lg:text-[12px]">{project.completion}</dd>
-                  </div>
+                  {project.stats.map((stat, index) => (
+                    <div key={stat.label}>
+                      <dt className="text-[11px] text-[#6e6e73]">{stat.label}</dt>
+                      <dd
+                        className={
+                          index === 0
+                            ? "text-[15px] font-semibold text-[#1d1d1f]"
+                            : "text-[13px] font-semibold text-[#1d1d1f] lg:text-[12px]"
+                        }
+                      >
+                        {stat.value}
+                      </dd>
+                    </div>
+                  ))}
                 </dl>
               </div>
             </article>

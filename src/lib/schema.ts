@@ -48,7 +48,7 @@ export function organisationSchema() {
     legalName: brand.legalName,
     url: `${ORIGIN}/`,
     description:
-      "Infrastructure materials supplied from Kigali across Rwanda and East Africa — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants — by the company that builds rural feeder roads and urban highways with them.",
+      "Zeolf builds with advanced materials that connect communities: all-weather rural feeder roads and high-capacity urban highways, houses, sanitation and energy works, and the complex earth-derived materials they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and the HSP-12 waterproofing membrane — from Kigali across Rwanda and East Africa.",
     email: brand.email,
     telephone: brand.phone,
     address: {
@@ -111,7 +111,8 @@ export function productSchema(id: string, path = "/products") {
     category: product.category,
     brand: { "@type": "Brand", name: brand.name },
     manufacturer: { "@id": `${ORIGIN}/#organisation` },
-    image: `${ORIGIN}${product.image}`,
+    // A line with no photograph publishes no image rather than the bare origin.
+    ...(product.image ? { image: `${ORIGIN}${product.image}` } : {}),
     additionalProperty: product.specs.map((s) => ({
       "@type": "PropertyValue",
       name: s.label,
@@ -127,7 +128,7 @@ export function productSchema(id: string, path = "/products") {
       url: `${canonical(path)}#${product.id}`,
       priceSpecification: {
         "@type": "PriceSpecification",
-        description: `Sold by ${product.unit}. Priced on volume and distance from the Kigali plant.`,
+        description: "Priced on volume and distance from the Kigali plant.",
       },
     },
   };

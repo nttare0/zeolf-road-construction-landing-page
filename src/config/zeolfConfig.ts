@@ -18,14 +18,12 @@ export const brand = {
   address: "KK31 Ave, Kicukiro, Kigali, Rwanda",
   // Kept: it is the company's own line, and it still reads true for a supplier.
   heroHeadline: "Connecting Every Horizon.",
-  // The order of the two sentences is the whole repositioning. This page used to
-  // introduce a contractor that also sold materials; it now introduces a
-  // materials supplier that also builds. The products come first because that is
-  // what a buyer arriving here is looking for.
+  // The company's own statement of what it is, cut to half its length so the
+  // hero is a claim rather than a paragraph: two concrete jobs and the thing
+  // that makes them one company. Nothing here is a claim Zeolf cannot stand
+  // behind — the roads, the asphalt, and the crews that do both.
   heroSub:
-    "Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa. The crews that have laid 850 km of road are the same crews that test and deliver them.",
-  heroPrimaryCta: { label: "Browse the range", href: "#products" },
-  heroSecondaryCta: { label: "See the projects", href: "#projects" },
+    "Zeolf builds rural feeder roads and urban highways, and makes the asphalt they are laid with. The same crews work from subgrade to finished surface.",
 } as const;
 
 export const nav = {
@@ -78,11 +76,9 @@ export type Division = {
   category?: Exclude<ProductCategory, "All Products">;
   specLabel: string;
   /**
-   * Still offered, but not shown as a card on the homepage. Urban Highways is
-   * a real division — it stays in the nav, the footer, the quote form, the
-   * structured data and /site.txt — it just no longer takes one of the three
-   * panels in the Divisions section. The card is the only thing suppressed;
-   * nothing that describes what the company does depends on it.
+   * Still offered, but not shown as a card in the Divisions section. The
+   * division keeps its nav entry, quote-form option, structured data and
+   * /site.txt entry — only the homepage panel is suppressed.
    */
   hiddenFromHomepage?: boolean;
 };
@@ -99,7 +95,7 @@ export const divisions: Division[] = [
       "Stormwater drainage & solar LED lighting",
     ],
     image: "/images/urban-highway.jpg",
-    imageAlt: "Roundabout on a wide urban avenue in Kigali, with landscaped island, palms and motorcycles",
+    imageAlt: "New asphalt hardstand at a Kigali venue, meeting hexagonal block paving at a flush edge",
     dark: true,
     spanLarge: true,
     hiddenFromHomepage: true,
@@ -117,7 +113,7 @@ export const divisions: Division[] = [
       "Erosion-resistant drainage systems",
     ],
     image: "/images/rural-feeder.jpg",
-    imageAlt: "Rural feeder road winding along a ridge through terraced hills in Rwanda, with a motorcycle in the distance",
+    imageAlt: "Laterite road formation between a precast kerb and a garden wall, with green hills beyond",
     dark: false,
     category: "Chemicals & Fuels",
     specLabel: "See chemicals & fuels",
@@ -133,7 +129,7 @@ export const divisions: Division[] = [
       "Geotechnical soil stabilisation",
     ],
     image: "/images/grader.webp",
-    imageAlt: "Motor grader cutting a red laterite road formation through terraced hills in Rwanda",
+    imageAlt: "Crew shovelling and levelling a red laterite formation by hand, with a blue water hose on the ground",
     dark: false,
     specLabel: "See the full catalogue",
   },
@@ -152,11 +148,25 @@ export type Product = {
   category: Exclude<ProductCategory, "All Products">;
   badge: string;
   summary: string;
+  /**
+   * The card's own teaser, where the catalogue paragraph is longer than the
+   * three lines a card gives it. Same claim, fewer words — the full summary
+   * stays on /products, so nothing is lost, and the card ends on a full stop
+   * instead of being cut mid-word by the line clamp.
+   */
+  cardSummary?: string;
   image: string;
   imageAlt: string;
   specs: { label: string; value: string }[];
-  delivery: string[];
-  unit: string;
+  /**
+   * The catalogue in plain words: what the material is, and what it is used
+   * for. These two lines open a card, because most people arriving here are
+   * not comparing Marshall stabilities — they are asking "is this the thing I
+   * need?" The numbers are still printed underneath, and nothing is stated
+   * here that is not already in `specs` below.
+   */
+  whatItIs: string;
+  usedFor: string;
   /**
    * Where the specification numbers come from, when they are not Zeolf's own
    * test data. The four products below carry figures taken from published
@@ -195,7 +205,7 @@ export const products: Product[] = [
     summary:
       "Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.",
     image: "/images/hma-asphalt.webp",
-    imageAlt: "Freshly laid hot-mix asphalt surface under a steel drum roller",
+    imageAlt: "Freshly laid hot-mix asphalt apron with a flush edge against the surrounding block paving",
     specs: [
       { label: "Mix grades", value: "AC 14 / AC 20, polymer-modified" },
       { label: "Marshall stability", value: "≥ 12 kN at 60 °C" },
@@ -203,30 +213,33 @@ export const products: Product[] = [
       { label: "Laydown temperature", value: "150–165 °C" },
       { label: "Compaction", value: "≥ 97% of Marshall density" },
     ],
-    delivery: ["Hot-mix truck, 12–20 tons", "Site silo discharge", "Night-shift supply"],
-    unit: "tons",
+    whatItIs:
+      "Asphalt mixed and laid hot: crushed stone and sand bound with bitumen, rolled while it is still warm.",
+    usedFor: "The top layer of a road or a hardstand that carries heavy traffic — the surface tyres run on.",
     pavementLayer: true,
   },
   {
     id: "hsp-12",
-    name: "Humidity Solution Product (HSP 12)",
+    name: "HSP-12 Advanced Humidity & Waterproofing Membrane",
     category: "Humidity Control",
-    badge: "Container Desiccant · DMF-Free",
+    badge: "Liquid Membrane · Sodium Silicate",
     summary:
-      "Calcium chloride container desiccant that pulls moisture out of the air inside a sealed container or warehouse before it condenses on cargo as container rain.",
+      "A high-performance liquid membrane of reactive sodium silicate and emulsified polymer. It penetrates concrete and masonry, crystallising inside the pores under a tough, flexible surface shield — stopping damp walls, leaks and humidity damage instead of sitting on the surface like a waterproof paint that peels.",
     image: "/images/hsp-desiccant.webp",
-    imageAlt: "Hanging container desiccant bags inside a shipping container, illustrative product image",
+    imageAlt: "Blue 40 kg HSP-12 drum of liquid sodium silicate and emulsified membrane coating solution on a timber pallet",
     specs: [
-      { label: "Active ingredient", value: "Calcium chloride (CaCl₂), ≥ 94%" },
-      { label: "Absorption capacity", value: "300–400% of own weight" },
-      { label: "Rated conditions", value: "35 °C, 95% RH" },
-      { label: "Forms", value: "Hanging bags, blankets, sachets" },
-      { label: "Compliance", value: "REACH, RoHS, DMF-free" },
+      { label: "Ideal for", value: "Foundations, roofs, bathrooms, basements, damp walls" },
+      { label: "Application", value: "Brush, roller or airless sprayer" },
+      { label: "Result", value: "Long-lasting, breathable, zero-damp protection" },
+      { label: "Active ingredients", value: "Reactive sodium silicate + emulsified polymer" },
+      { label: "Form", value: "Liquid, 40 kg net drum" },
     ],
-    delivery: ["12 bags per carton", "Palletised, ex-Kigali", "Bulk call-off for exporters"],
-    unit: "bags",
+    whatItIs:
+      "A liquid membrane of reactive sodium silicate and emulsified polymer. It soaks into concrete and masonry and sets inside the pores, under a flexible skin.",
+    usedFor:
+      "Damp walls, foundations, basements, bathrooms and roofs — keeping water out of the wall instead of sitting on top of it.",
     specSource:
-      "Typical published values for calcium chloride container desiccants. Pending Zeolf supply confirmation.",
+      "Product description and application method supplied by Zeolf. Coverage per litre is quoted per substrate and coat build.",
   },
   {
     id: "coal-chemical",
@@ -235,11 +248,13 @@ export const products: Product[] = [
     badge: "Formulated · Made to Order",
     summary:
       "Blended coal-based chemical for industrial processing and fuel applications, supplied to a specification agreed with the buyer before the first load.",
-    // No photograph: there is nothing honest to photograph yet. The card falls
-    // back to a typographic panel rather than borrowing a stock image of
-    // somebody else's plant — see the `image === ""` branch in Products.tsx.
-    image: "",
-    imageAlt: "",
+    cardSummary:
+      "Blended coal-based chemical for industrial processing and fuel applications, supplied to specification before the first load.",
+    // The laboratory shot of the coal-derived lines: coal tar, ammonium liquor
+    // and coke. Supplied by Zeolf; the other catalogue lines without a
+    // photograph still fall back to the typographic panel in Products.tsx.
+    image: "/images/coal-chemical.webp",
+    imageAlt: "Laboratory glassware holding coal tar, ammonium liquor and coke beside a distillation flask",
     specs: [
       { label: "Form", value: "Powder or briquette, to order" },
       { label: "Packaging", value: "25 kg / 50 kg bags, 1 t bags" },
@@ -247,8 +262,9 @@ export const products: Product[] = [
       { label: "Analysis", value: "Proximate and ultimate, third-party lab" },
       { label: "Origin", value: "Sourced region stated per lot" },
     ],
-    delivery: ["Bagged, 25 t per truck", "Bulk tipper", "Sample lots on request"],
-    unit: "tons",
+    whatItIs:
+      "A coal-based chemical blended to the specification agreed with the buyer before the first load.",
+    usedFor: "Industrial processing and fuel applications, supplied as powder or briquettes to order.",
     specSource:
       "No fixed grade is published: this line is blended to a buyer's specification, so the contract sets the figures.",
   },
@@ -256,11 +272,13 @@ export const products: Product[] = [
     id: "kaolin-clay",
     name: "Kaolin Clay (Al₂Si₂O₅(OH)₄)",
     category: "Industrial Minerals",
-    badge: "CAS 1332-58-7 · Hydrated Aluminium Silicate",
+    badge: "CAS 1332-58-7 · Kaolinite",
     summary:
       "Hydrated aluminium silicate for ceramics, paint, rubber, paper and construction fillers. Fine, soft, white and chemically inert.",
-    image: "/images/kaolin-clay.webp",
-    imageAlt: "Fine white kaolin clay powder in a heap, illustrative product image",
+    // No photograph of the bagged product exists yet; the card falls back to
+    // its spec panel rather than borrowing a picture of something else.
+    image: "",
+    imageAlt: "",
     specs: [
       { label: "Formula", value: "Al₂Si₂O₅(OH)₄" },
       { label: "CAS number", value: "1332-58-7" },
@@ -269,8 +287,8 @@ export const products: Product[] = [
       { label: "Moisture", value: "≤ 1.0%" },
       { label: "pH (10% slurry)", value: "4.0–6.0" },
     ],
-    delivery: ["25 kg / 50 kg bags", "1 t bulk bags", "Powder or micronised"],
-    unit: "tons",
+    whatItIs: "A fine, soft, white clay — hydrated aluminium silicate, and chemically inert.",
+    usedFor: "Ceramics, paint, rubber, paper and construction fillers.",
     specSource:
       "Typical published values for industrial-grade kaolin. Grade certificates issued per lot.",
   },
@@ -281,6 +299,8 @@ export const products: Product[] = [
     badge: "Graded by Proximate Analysis",
     summary:
       "Thermal coal for kilns, boilers and industrial heating, graded on proximate analysis and gross calorific value and sampled before dispatch.",
+    cardSummary:
+      "Thermal coal for kilns, boilers and industrial heating, graded on proximate analysis and gross calorific value, sampled per lot.",
     image: "",
     imageAlt: "",
     specs: [
@@ -290,10 +310,11 @@ export const products: Product[] = [
       { label: "Moisture (proximate)", value: "Stated per lot" },
       { label: "Sizing", value: "Lump or screened, to order" },
     ],
-    delivery: ["Bulk tipper, 25–30 t", "Bagged on request", "Sampled and analysed per lot"],
-    unit: "tons",
+    whatItIs:
+      "Thermal coal, graded on proximate analysis and gross calorific value and sampled before dispatch.",
+    usedFor: "Kilns, boilers and industrial heating.",
     specSource:
-      "Grading follows ASTM proximate analysis and calorific testing; the lot analysis travels with the delivery.",
+      "Grading follows ASTM proximate analysis and calorific testing; the lot analysis travels with the load.",
   },
   {
     id: "dipa",
@@ -302,8 +323,10 @@ export const products: Product[] = [
     badge: "Diisopropanolamine · CAS 110-97-4",
     summary:
       "Diisopropanolamine (DIPA), a secondary amino alcohol used as a pH neutraliser, emulsifier and corrosion inhibitor, and as an intermediate for coatings, metalworking fluids and gas treatment.",
+    cardSummary:
+      "A secondary amino alcohol used as a pH neutraliser, emulsifier and corrosion inhibitor, and as an intermediate for coatings.",
     image: "/images/dipa-liquid.webp",
-    imageAlt: "Clear pale yellow diisopropanolamine liquid in an industrial drum, illustrative product image",
+    imageAlt: "Worker decanting pale liquid from a yellow jerrycan into white buckets on bare laterite",
     specs: [
       { label: "Chemical", value: "Diisopropanolamine, C₆H₁₅NO₂" },
       { label: "CAS number", value: "110-97-4" },
@@ -312,8 +335,10 @@ export const products: Product[] = [
       { label: "Molar mass", value: "133.19 g/mol" },
       { label: "Flash point", value: "126 °C" },
     ],
-    delivery: ["210 kg drums", "IBC containers", "Cold storage, dry and ventilated"],
-    unit: "drums",
+    whatItIs:
+      "Diisopropanolamine: a secondary amino alcohol, a white solid that becomes a pale liquid above 42 °C.",
+    usedFor:
+      "Neutralising pH, emulsifying and inhibiting corrosion, and as a building block for coatings, metalworking fluids and gas treatment.",
     specSource:
       "Typical published values for diisopropanolamine, CAS 110-97-4. Certificate of analysis issued per batch.",
   },
@@ -417,51 +442,66 @@ export const roadLayers = {
 export type Project = {
   id: string;
   title: string;
-  kind: "Urban Highway Modernization" | "Rural Agricultural Feeder Network";
-  length: string;
-  terrain: string;
-  completion: string;
+  kind: "Asphalt works" | "Road formation";
+  /**
+   * Three facts per card, labelled per project. The previous shape hard-coded
+   * Length / Terrain / Status on all three, which only makes sense for a job
+   * measured in kilometres; a hardstand and a subgrade treatment are documented
+   * by the layer and the method instead, so the labels travel with the project.
+   */
+  stats: { label: string; value: string }[];
   summary: string;
   image: string;
   imageAlt: string;
 };
 
+/**
+ * Photographed on Zeolf sites, not stock. Every claim in a summary is something
+ * visible in its own photograph: the asphalt slab against the pavers, the lime
+ * being spread by hand, the formation cut between kerbs.
+ */
 export const projects: Project[] = [
   {
-    id: "kigali-arterial",
-    title: "Kigali Arterial Modernization",
-    kind: "Urban Highway Modernization",
-    length: "42 km",
-    terrain: "Urban, 6 lanes",
-    completion: "2025",
+    id: "asphalt-hardstand",
+    title: "Commercial hardstand in asphalt",
+    kind: "Asphalt works",
+    stats: [
+      { label: "Surface", value: "Asphalt" },
+      { label: "Access", value: "Gated" },
+      { label: "Status", value: "In service" },
+    ],
     summary:
-      "Widened to six lanes with a polymer-modified wearing course, solar LED lighting along the corridor, and precast U-drains for stormwater.",
-    image: "/images/urban-avenue.jpg",
-    imageAlt: "Wide urban avenue in Kigali with a bridge crossing and solar street lighting",
+      "The finished apron after dark, taking parked cars and foot traffic: hot-mix asphalt laid over a compacted base and edged into the gravel shoulders on both sides.",
+    image: "/images/project-asphalt-hardstand.jpg",
+    imageAlt: "Asphalt apron at night lit by gate lights, with parked cars on the gravel shoulder and a lit building beyond",
   },
   {
-    id: "northern-feeders",
-    title: "Northern Agricultural Feeder Network",
-    kind: "Rural Agricultural Feeder Network",
-    length: "118 km",
-    terrain: "Hilly terrain, 14 catchments",
-    completion: "2024",
+    id: "lime-subgrade",
+    title: "Lime-stabilised subgrade",
+    kind: "Road formation",
+    stats: [
+      { label: "Treatment", value: "Lime" },
+      { label: "Compaction", value: "Roller" },
+      { label: "Spread", value: "By hand" },
+    ],
     summary:
-      "All-weather chip-seal feeders linking 14 farming catchments, with box culverts, slope stabilisation and drainage built to take the wet season.",
-    image: "/images/rural-corridor.jpg",
-    imageAlt: "Finished laterite feeder road curving through green Rwandan hills",
+      "Lateritic subgrade scarified, dressed with lime by hand and rolled in layers behind a walk-behind compactor before the base course goes down.",
+    image: "/images/project-lime-subgrade.jpg",
+    imageAlt: "Workers spreading lime across red laterite subgrade while a small yellow roller compacts it beside a hedge",
   },
   {
-    id: "hero-interchange",
-    title: "Interchange & Expressway Link",
-    kind: "Urban Highway Modernization",
-    length: "18 km",
-    terrain: "Interchange",
-    completion: "2026",
+    id: "kigali-formation",
+    title: "Residential road formation",
+    kind: "Road formation",
+    stats: [
+      { label: "Layer", value: "Formation" },
+      { label: "Edging", value: "Kerb" },
+      { label: "Status", value: "Active" },
+    ],
     summary:
-      "A grade-separated interchange, graded by GPS and compacted to the same standard as everything else we build, with hot-mix running from our plant around the clock.",
-    image: "/images/interchange-aerial.jpg",
-    imageAlt: "Aerial view of an interchange with a curved flyover ramp in Kigali",
+      "A residential slope in Kigali brought to formation level across its full width between precast kerbs, ready for the base course and surfacing.",
+    image: "/images/project-formation.jpg",
+    imageAlt: "Graded red laterite road formation running between white houses and precast kerbs, with trees ahead",
   },
 ];
 
@@ -512,8 +552,6 @@ export const footerColumns = [
     heading: "Zeolf Company",
     links: [
       { label: "About Zeolf", href: "/#top" },
-      { label: "Projects", href: "/#projects" },
-      { label: "Request a quote", href: "/#top" },
       { label: "Contact", href: "/#contact" },
     ],
   },

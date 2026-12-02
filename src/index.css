@@ -27,8 +27,12 @@
   --color-launch-orange: #b64400;
 
   /* Typography */
-  --font-sf-pro-display: "SF Pro Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-sf-pro-text: "SF Pro Text", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* "Inter var" is the self-hosted variable cut (see @font-face at the top of
+     this file). It leads every stack so the page renders the same everywhere:
+     with SF Pro first, a Mac drew a different font from the one the layout and
+     the headline's variable weight were measured against. */
+  --font-sf-pro-display: "Inter var", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sf-pro-text: "Inter var", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Radius */
   --radius-md: 4px;
@@ -46,7 +50,7 @@
   --element-gap: 20px;
 
   /* Legacy aliases — kept so existing class names resolve */
-  --font-sans: "SF Pro Text", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --font-sans: "Inter var", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --color-canvas: #ffffff;
   --color-surface: #f5f5f7;
   --color-zeolf-blue: #0071e3;
@@ -55,6 +59,23 @@
   --color-flagstone: #acacac;
   --color-dim: #424245;
   --color-hairline: rgba(0, 0, 0, 0.08);
+}
+
+/*
+  Inter var, 73 kB, latin subset — the file is the variable cut from
+  @fontsource-variable/inter, vendored into public/fonts so the page makes no
+  third-party font request and can preload the exact file it renders. It is not
+  a dependency: nothing imports the package at runtime.
+*/
+@font-face {
+  font-family: "Inter var";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-opsz.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
 }
 
 :root {
@@ -529,5 +550,46 @@ body {
   }
   [role="tab"] {
     justify-content: center;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Product scroll stack (phones only)
+   Six full-width product cards ran as one long column on a phone, which reads
+   as a feed. Below 640px they now pin under the header and are covered one at
+   a time; ScrollStack scales the covered card back a touch for depth.
+   Sticky is what pins them — the transform is decoration, so reduced motion
+   keeps the stack and loses only the scale.
+--------------------------------------------------------------------------- */
+.scroll-stack {
+  --stack-top: 60px; /* fixed header is 48px, plus 12px of air */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scroll-stack__item {
+  position: sticky;
+  top: var(--stack-top);
+}
+
+.scroll-stack__card {
+  transform-origin: top center;
+  will-change: transform;
+}
+
+/* The page is shadowless by rule, but a sheet covering another sheet has to
+   say which is on top. Scoped to the stack: the desktop grid keeps its flat,
+   hairline-only cards. */
+.scroll-stack .product-card {
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-stack__item {
+    position: static;
+  }
+  .scroll-stack__card {
+    will-change: auto;
   }
 }

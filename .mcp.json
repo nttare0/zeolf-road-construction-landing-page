@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "playwright-mcp",
+      "args": [
+        "--headless",
+        "--isolated",
+        "--executable-path",
+        "${HOME}/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+      ],
+      "env": {
+        "LD_LIBRARY_PATH": "${HOME}/.local/lib/skill-chromium"
+      }
+    },
+    "graphify": {
+      "command": "${HOME}/.local/share/skill-runtimes/venv/bin/graphify-mcp",
+      "args": []
+    }
+  }
+}

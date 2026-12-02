@@ -107,15 +107,6 @@ export function SpecDrawer({
             ))}
           </dl>
 
-          <h4 className="mt-7 text-[14px] font-semibold text-[#1d1d1f]">Packaging &amp; Bulk Delivery</h4>
-          <ul className="mt-3 space-y-2">
-            {product.delivery.map((item) => (
-              <li key={item} className="flex items-start gap-2.5 text-[14px] text-[#1d1d1f]">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0066cc]" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
         </div>
         <div className="border-t border-black/8 px-6 py-4">
           <button

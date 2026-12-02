@@ -35,7 +35,7 @@ export function renderSiteText(): string {
   out.push(`# ${brand.name} — ${brand.tagline}`);
   out.push("");
   out.push(
-    `> ${brand.name} supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.`,
+    `> ${brand.name} builds with advanced materials that connect communities — earth material turned into durable, high-end products for daily life: rural feeder roads and high-capacity urban highways, houses, sanitation and energy works, and the complex materials behind them. It supplies the earth-derived products they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and the HSP-12 waterproofing membrane — from Kigali across Rwanda and East Africa.`,
   );
   out.push("");
   // Deliberately duplication-free: an answer engine quoting this line should not
@@ -74,15 +74,17 @@ export function renderSiteText(): string {
   for (const p of products) {
     out.push(`### ${p.name}`);
     out.push("");
-    out.push(`*${p.category} — ${p.badge}. Sold by ${p.unit}.*`);
+    out.push(`*${p.category} — ${p.badge}.*`);
+    out.push("");
+    out.push(`What it is: ${p.whatItIs}`);
+    out.push("");
+    out.push(`Where it is used: ${p.usedFor}`);
     out.push("");
     out.push(p.summary);
     out.push("");
     out.push("Specifications:");
     out.push("");
     for (const s of p.specs) out.push(`- ${s.label}: ${s.value}`);
-    out.push("");
-    out.push(`Delivery: ${p.delivery.join("; ")}.`);
     out.push("");
     out.push(`Page: ${abs("/products")}#${p.id}`);
     out.push("");
@@ -100,9 +102,10 @@ export function renderSiteText(): string {
   out.push("## Selected work");
   out.push("");
   for (const p of projects) {
-    out.push(
-      `- **${p.title}** (${p.kind}, ${p.length}, ${p.terrain}, completed ${p.completion}) — ${p.summary}`,
-    );
+    // The facts travel with the project (see Project.stats), so this line
+    // cannot print "undefined" when a project is not measured in kilometres.
+    const facts = p.stats.map((stat) => `${stat.label.toLowerCase()} ${stat.value.toLowerCase()}`).join(", ");
+    out.push(`- **${p.title}** (${p.kind} — ${facts}) — ${p.summary}`);
   }
   out.push("");
 

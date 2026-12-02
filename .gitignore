@@ -2,3 +2,13 @@ node_modules/
 dist/
 .DS_Store
 *.local
+
+# Skill runtime artifacts
+graphify-out/
+.venv-skills/
+!scripts/skill-runtimes/requirements.txt
+.playwright-mcp/
+.audit/
+
+# Raw image-search downloads (source material, not shipped)
+image-search/

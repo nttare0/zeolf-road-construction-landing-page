@@ -1,138 +1,106 @@
 import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { ArrowRight, ChevronRight } from "lucide-react";
-import BlurText from "./reactbits/BlurText";
-import { brand, productCategories, products } from "../config/zeolfConfig";
-import { prefersReducedMotion } from "../hooks/useSmoothScroll";
-import { cta, cta2 } from "../lib/controls";
-import { RollLabel } from "./RollLabel";
-
-gsap.registerPlugin(ScrollTrigger);
+import VariableProximity from "./reactbits/VariableProximity";
+import { brand } from "../config/zeolfConfig";
+import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 
 export default function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const mediaRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return;
-      // A slow push-in on the frame: depth without moving the composition. The
-      // image starts oversized so the crop can only tighten, never letterbox.
-      gsap.fromTo(
-        mediaRef.current,
-        { scale: 1 },
-        {
-          scale: 1.06,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.6,
-          },
-        },
-      );
-    },
-    { scope: sectionRef },
-  );
+  // The headline's variable weight follows the pointer anywhere in the first
+  // screen, not only over the words themselves: a 100px radius around a 320px
+  // block means the type starts answering before the cursor reaches it.
+  const stageRef = useRef<HTMLElement>(null);
 
   return (
     <section
-      ref={sectionRef}
+      ref={stageRef}
       id="top"
-      // The gallery stage. Apple's launch hero is white, centred and contained —
-      // the product render is the event and the type sits quietly above it. The
-      // old hero was left-aligned and full-bleed, which read as an agency site
-      // opening on a photograph. This is a supplier opening on its range.
-      className="bg-[#ffffff] pt-24 sm:pt-28 lg:pt-32"
+      // The first screen: the statement on the left, and beside it one
+      // photograph of the work the statement is about. Height is in svh, so a
+      // phone's collapsing browser chrome does not push the chapter nav up into
+      // the headline.
+      className="flex min-h-[88svh] items-center bg-[#ffffff] pb-14 pt-24 sm:min-h-[92svh] sm:pb-16 sm:pt-28 lg:pt-32"
     >
-      <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-        <p className="font-[family-name:var(--font-sf-pro-display)] text-[21px] font-semibold leading-none tracking-[0.231px] text-[#1d1d1f]">
-          Zeolf · {brand.region}
-        </p>
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="lg:col-span-6">
+            {/* 80px at 84px line height and -1.2px tracking, per the reference.
+                Below sm it steps down but keeps the tight leading: the point of
+                the treatment is that the biggest type feels compact, not
+                promotional. The measure is set in em, between the width of
+                "Every Horizon." and "Connecting Every", so the line always
+                breaks after the first word: "Connecting / Every Horizon."
+                reads as written; "Connecting Every / Horizon." leaves the verb
+                stranded.
 
-        <BlurText
-          as="h1"
-          text={brand.heroHeadline}
-          // 80px/600 at 84px line height and -1.2px tracking, per the reference.
-          // Below sm it steps down but keeps the tight leading: the point of the
-          // treatment is that the biggest type feels compact, not promotional.
-          className="mx-auto mt-5 max-w-[15ch] text-balance text-[44px] font-semibold leading-[0.94] tracking-[-0.8px] text-[#1d1d1f] sm:text-[80px] sm:leading-[84px] sm:tracking-[-1.2px]"
-          animateBy="words"
-          direction="top"
-          trigger="load"
-          blur={6}
-          distance={18}
-          stepDuration={0.38}
-        />
+                The weight axis is driven by the pointer (VariableProximity):
+                glyphs within 100px of the cursor thicken from 600 to 860 and
+                close their optical size from 32 to 14, so the type looks like
+                it is reacting rather than animating.
 
-        <p className="mx-auto mt-6 max-w-[46ch] text-[17px] leading-[1.47] tracking-[-0.374px] text-[#707070] sm:text-[19px]">
-          {brand.heroSub}
-        </p>
-      </div>
+                The `lg:max-w-[6.2em]` is load-bearing, not decoration. At the
+                desktop measure the line "Every Horizon." is 18px inside the
+                column; a pointer near it thickens both words by ~40px, the line
+                would no longer fit and the headline would jump from two lines
+                to three. One word a line leaves every word free to grow. */}
+            <VariableProximity
+              as="h1"
+              label={brand.heroHeadline}
+              containerRef={stageRef}
+              fromFontVariationSettings="'wght' 600, 'opsz' 32"
+              toFontVariationSettings="'wght' 860, 'opsz' 14"
+              radius={100}
+              falloff="linear"
+              smoothing={0.18}
+              className="max-w-[8.75em] text-left text-[44px] font-semibold leading-[0.94] tracking-[-0.8px] text-[#1d1d1f] sm:text-[80px] sm:leading-[84px] sm:tracking-[-1.2px] lg:max-w-[6.2em]"
+            />
 
-      {/*
-        The render, then the callout that floats on it. One blue action on the
-        page, and it lives in the callout — not beside the headline. Two filled
-        pills above the fold is two primary actions, which is the thing the
-        reference is careful not to do.
-      */}
-      <div className="relative mx-auto mt-10 max-w-[1600px] sm:mt-14">
-        <div
-          ref={mediaRef}
-          className="relative z-0 h-[clamp(260px,44svh,560px)] w-full overflow-hidden will-change-transform sm:h-[clamp(320px,52svh,640px)]"
-        >
-          <img
-            src="/images/responsive/interchange-aerial-1400.webp"
-            srcSet="/images/responsive/interchange-aerial-640.webp 640w,
-                    /images/responsive/interchange-aerial-960.webp 960w,
-                    /images/responsive/interchange-aerial-1400.webp 1400w"
-            sizes="(min-width: 1600px) 1600px, 100vw"
-            alt="Aerial view of a multi-level highway interchange north of Kigali, with sweeping flyovers crossing a dual carriageway through green hills"
-            width={1400}
-            height={875}
-            className="h-full w-full object-cover"
-            loading="eager"
-            fetchPriority="high"
-          />
-        </div>
-
-        {/* Floating callout: white, 28px, shadowless, set against the photograph
-            the way Apple floats pricing over a device render.
-
-            It only floats where there is photograph to float over. The band is
-            260px tall on a phone and this card is most of that, so on a small
-            screen it sits under the image instead of on top of it — the same
-            card, in flow, still white on white with the hairline edge doing the
-            separating. */}
-        <div className="inset-x-0 bottom-0 z-10 flex justify-center px-4 sm:absolute sm:pb-8">
-          <div className="w-full max-w-md rounded-[28px] bg-[#ffffff] p-[28px] text-left ring-1 ring-[#d6d6d6] sm:ring-0">
-            <p className="font-[family-name:var(--font-sf-pro-display)] text-[14px] font-semibold leading-[1.21] text-[#1d1d1f]">
-              {products.length} product lines · {productCategories.length - 1} categories
+            <p className="mt-6 max-w-[52ch] text-left text-[17px] leading-[1.47] tracking-[-0.374px] text-[#707070] sm:text-[19px]">
+              {brand.heroSub}
             </p>
-            <p className="mt-1.5 text-[12px] leading-[1.33] tracking-[-0.12px] text-[#707070]">
-              Priced on volume and distance from Kicukiro. Quoted within one working day.
-            </p>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <a
-                href={brand.heroPrimaryCta.href}
-                className={`${cta} min-h-9 rounded-full px-4 text-[12px] tracking-[-0.12px]`}
-              >
-                <RollLabel>
-                  {brand.heroPrimaryCta.label}
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </RollLabel>
-              </a>
-              <a href={brand.heroSecondaryCta.href} className={`${cta2} quiet-step min-h-9 text-[12px]`}>
-                {brand.heroSecondaryCta.label}
-                <ChevronRight className="quiet-step__arrow h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
           </div>
+
+          {/*
+            Two photographs, two stages of the same street: the laterite brought
+            to line and level, and the same road with its lime-stabilised
+            subgrade already bladed and sealed between the kerbs. The pair is
+            the claim — subgrade to finished surface — shown rather than
+            asserted.
+
+            The tall frame is the evidence and the largest image on the page, so
+            it is fetched with priority, never lazily, with its intrinsic size
+            declared so the column does not shift when it lands. The small frame
+            is the second beat: it is lazy, sits against the tall one, and
+            carries a white ring so the two crops never touch.
+
+            On a phone both sit under the copy, the tall one at 4:3 in the flow
+            and the small one tucked against its corner, so the headline, the
+            sentence and both pictures still land on the first screen.
+          */}
+          <figure className="relative mt-10 sm:mt-12 lg:col-span-6 lg:mt-0">
+            <img
+              src={responsiveSrc("/images/hero-subgrade.jpg")}
+              srcSet={responsiveSrcSet("/images/hero-subgrade.jpg")}
+              sizes="(min-width: 1024px) 552px, 100vw"
+              width={810}
+              height={1080}
+              alt="A lime-stabilised road at formation level running between white houses, kerbs already set"
+              fetchPriority="high"
+              decoding="async"
+              className="h-[min(34svh,300px)] w-full rounded-[20px] object-cover object-[50%_32%] sm:h-[min(38svh,380px)] lg:h-[min(62svh,560px)] lg:object-[50%_26%]"
+            />
+            <img
+              src={responsiveSrc("/images/hero-formation.jpg")}
+              srcSet={responsiveSrcSet("/images/hero-formation.jpg")}
+              sizes="(min-width: 1024px) 200px, 38vw"
+              width={960}
+              height={1280}
+              alt="Laterite brought to formation level between white houses, before any surface is laid"
+              loading="lazy"
+              decoding="async"
+              className="absolute -bottom-4 -left-1 h-[122px] w-[44%] max-w-[220px] rounded-[14px] object-cover object-[50%_40%] ring-[5px] ring-white sm:-bottom-7 sm:-left-2 sm:h-[150px] sm:max-w-[240px] lg:-bottom-8 lg:-left-8 lg:h-[190px] lg:max-w-none lg:w-[40%]"
+            />
+          </figure>
         </div>
       </div>
     </section>
-  )
+  );
 }
