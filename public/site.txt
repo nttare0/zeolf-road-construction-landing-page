@@ -5,13 +5,13 @@
 Registered as Zeolf Infrastructure Ltd. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
 Contact: consult@zeolf.com or +250 791 566 545.
 
-Site: https://zeolf-test-road.vercel.app/
-Catalogue: https://zeolf-test-road.vercel.app/products
+Site: https://zeolf-road.vercel.app/
+Catalogue: https://zeolf-road.vercel.app/products
 
 ## What this site contains
 
-- [Zeolf | Advanced Materials, Roads & Housing, Rwanda](https://zeolf-test-road.vercel.app/) — Zeolf builds with advanced materials that connect communities: rural feeder roads and urban highways, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.
-- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-test-road.vercel.app/products) — What each Zeolf line is and what it is used for — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane — with the specifications in full.
+- [Zeolf | Advanced Materials, Roads & Housing, Rwanda](https://zeolf-road.vercel.app/) — Zeolf builds with advanced materials that connect communities: rural feeder roads and urban highways, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.
+- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-road.vercel.app/products) — What each Zeolf line is and what it is used for — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane — with the specifications in full.
 
 ## Divisions
 
@@ -41,7 +41,7 @@ GPS-guided graders, vibratory rollers and soil stabilisation. We grade the forma
 
 ## Products
 
-6 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Humidity Control. Every line is listed with its specification sheet at https://zeolf-test-road.vercel.app/products.
+6 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Humidity Control. Every line is listed with its specification sheet at https://zeolf-road.vercel.app/products.
 
 ### Zeolf Hot-Mix Asphalt
 
@@ -61,7 +61,7 @@ Specifications:
 - Laydown temperature: 150–165 °C
 - Compaction: ≥ 97% of Marshall density
 
-Page: https://zeolf-test-road.vercel.app/products#hma-polymer
+Page: https://zeolf-road.vercel.app/products#hma-polymer
 
 ### HSP-12 Advanced Humidity & Waterproofing Membrane
 
@@ -81,7 +81,7 @@ Specifications:
 - Active ingredients: Reactive sodium silicate + emulsified polymer
 - Form: Liquid, 40 kg net drum
 
-Page: https://zeolf-test-road.vercel.app/products#hsp-12
+Page: https://zeolf-road.vercel.app/products#hsp-12
 
 ### Coal Chemical
 
@@ -101,7 +101,7 @@ Specifications:
 - Analysis: Proximate and ultimate, third-party lab
 - Origin: Sourced region stated per lot
 
-Page: https://zeolf-test-road.vercel.app/products#coal-chemical
+Page: https://zeolf-road.vercel.app/products#coal-chemical
 
 ### Kaolin Clay (Al₂Si₂O₅(OH)₄)
 
@@ -122,7 +122,7 @@ Specifications:
 - Moisture: ≤ 1.0%
 - pH (10% slurry): 4.0–6.0
 
-Page: https://zeolf-test-road.vercel.app/products#kaolin-clay
+Page: https://zeolf-road.vercel.app/products#kaolin-clay
 
 ### Coal Fuel
 
@@ -142,7 +142,7 @@ Specifications:
 - Moisture (proximate): Stated per lot
 - Sizing: Lump or screened, to order
 
-Page: https://zeolf-test-road.vercel.app/products#coal-fuel
+Page: https://zeolf-road.vercel.app/products#coal-fuel
 
 ### DIPA Ver101
 
@@ -163,13 +163,13 @@ Specifications:
 - Molar mass: 133.19 g/mol
 - Flash point: 126 °C
 
-Page: https://zeolf-test-road.vercel.app/products#dipa
+Page: https://zeolf-road.vercel.app/products#dipa
 
 ## How a road is built here
 
 The pavement cross-section the site publishes, wearing surface down to formation. Urban highway: 50 mm polymer-modified wearing surface, 70 mm binder course, 200 mm crushed base, 150 mm sub-base, then compacted subgrade — 470 mm of bound pavement on a 20-year design.
 
-Diagram and layer detail: https://zeolf-test-road.vercel.app/#anatomy
+Diagram and layer detail: https://zeolf-road.vercel.app/#anatomy
 
 ## Selected work
 
@@ -210,7 +210,7 @@ KK31 Ave, Kicukiro, Kigali, Rwanda. The asphalt plant, the bagging line and the 
 - **Phone:** +250 791 566 545
 - **Address:** KK31 Ave, Kicukiro, Kigali, Rwanda
 - **Region served:** Rwanda & East Africa
-- **Site:** https://zeolf-test-road.vercel.app/
+- **Site:** https://zeolf-road.vercel.app/
 
 Pricing is on volume and distance from the Kigali plant; the estimating team answers within one working day.
 

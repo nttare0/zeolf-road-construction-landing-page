@@ -7,12 +7,12 @@ not run JavaScript see very little of a single-page app.
 
 ## Pages
 
-- [Zeolf | Advanced Materials, Roads & Housing, Rwanda](https://zeolf-test-road.vercel.app/): Zeolf builds with advanced materials that connect communities: rural feeder roads and urban highways, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.
-- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-test-road.vercel.app/products): What each Zeolf line is and what it is used for — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane — with the specifications in full.
+- [Zeolf | Advanced Materials, Roads & Housing, Rwanda](https://zeolf-road.vercel.app/): Zeolf builds with advanced materials that connect communities: rural feeder roads and urban highways, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.
+- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-road.vercel.app/products): What each Zeolf line is and what it is used for — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane — with the specifications in full.
 
 ## Everything, in one file
 
-- [Zeolf — full content, divisions, products, specifications, contact](https://zeolf-test-road.vercel.app/site.txt)
+- [Zeolf — full content, divisions, products, specifications, contact](https://zeolf-road.vercel.app/site.txt)
 
 ## Notes
 
