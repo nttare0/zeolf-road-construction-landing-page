@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { asset } from "../lib/base";
 import { applyHead } from "../lib/head";
@@ -60,6 +61,22 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
     if (!wanted) return "All Products";
     return productCategories.find((c) => c === wanted) ?? "All Products";
   });
+
+  /**
+   * A line the index can point at but the open filter has hidden. Clicking it
+   * has to reopen the whole range first, and the scroll can only happen after
+   * that render — so the target is parked here and an effect moves to it once
+   * the card exists, instead of guessing at a frame count.
+   */
+  const [pendingJump, setPendingJump] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!pendingJump) return;
+    const card = document.getElementById(pendingJump);
+    if (!card) return;
+    card.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+    setPendingJump(null);
+  }, [pendingJump, category]);
 
   useEffect(() => {
     if (!window.location.search) return;
@@ -136,7 +153,24 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
                     <a
                       key={p.id}
                       href={`#${p.id}`}
-                      className="group flex min-h-[44px] items-start justify-between gap-3 rounded-lg py-3 text-[13px] leading-snug text-[#1d1d1f]/75 transition-colors hover:text-[#0066cc]"
+                      onClick={(event) => {
+                        if (category === "All Products" || p.category === category) return;
+                        // The line is not on screen, so the anchor has nothing to
+                        // jump to. Open the whole range, then scroll to the card
+                        // that just mounted; leaving the filter alone would land
+                        // the reader at the top of the page with the URL changed.
+                        event.preventDefault();
+                        setCategory("All Products");
+                        setPendingJump(p.id);
+                      }}
+                      /* The index is the map of the whole range, so it keeps
+                         every line in view when a shelf is open — but the four
+                         that are not on screen step back. */
+                      className={`group flex min-h-[44px] items-start justify-between gap-3 rounded-lg py-3 text-[13px] leading-snug transition-colors hover:text-[#0066cc] ${
+                        category === "All Products" || p.category === category
+                          ? "text-[#1d1d1f]/75"
+                          : "text-[#1d1d1f]/35"
+                      }`}
                     >
                       <span>{p.name}</span>
                       <ArrowUpRight
@@ -174,7 +208,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
                       <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-black/8 pb-3">
                         <h2
                           id={`group-${slug(group)}`}
-                          className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#707070]"
+                          className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#1d1d1f]"
                         >
                           {group}
                         </h2>
@@ -228,10 +262,10 @@ function FilterBar({
               type="button"
               aria-pressed={active}
               onClick={() => setCategory(c)}
-              className={`inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 text-[13px] font-medium transition-colors ${
+              className={`inline-flex min-h-[44px] shrink-0 items-center rounded-full px-3.5 text-[13px] font-medium transition-colors ${
                 active
                   ? "bg-[#1d1d1f] text-white"
-                  : "bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e6e6e8]"
+                  : "text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f]"
               }`}
             >
               {c}
@@ -252,6 +286,48 @@ function FilterBar({
 }
 
 /**
+ * The left panel of a catalogue row — the thing that gives the range a spine.
+ *
+ * A photograph where the line has one; where it does not, the product's own
+ * grade marks set in the page's type, never a stand-in photograph. The panel
+ * stays the surface grey all the way down to the card's edge, so on a card
+ * whose text runs longer than a 4:5 frame the photograph sits in a mat rather
+ * than over a white hole. On a phone it is the wide crop at the top: a tall
+ * panel above the fold would push the specification off the screen.
+ */
+function Panel({ product }: { product: Product }) {
+  return (
+    <div
+      className={`flex flex-col bg-[#f5f5f7] ${
+        // A photograph needs the wide crop on a phone; a panel that carries
+        // only a label does not need 244px of empty grey above the title.
+        product.image ? "max-md:aspect-[16/10]" : "max-md:h-28"
+      }`}
+    >
+      {product.image ? (
+        <img
+          src={responsiveSrc(product.image)}
+          srcSet={responsiveSrcSet(product.image)}
+          sizes="(min-width: 1280px) 332px, (min-width: 768px) 288px, 100vw"
+          alt={product.imageAlt}
+          className="h-full w-full object-cover transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:scale-[1.02] max-md:h-full md:aspect-[4/5] md:h-auto md:shrink-0"
+          loading="lazy"
+        />
+      ) : (
+        <div className="grid flex-1 place-items-center px-8 py-12">
+          <span
+            aria-hidden="true"
+            className="select-none text-center text-[12px] font-medium uppercase leading-[1.9] tracking-[0.14em] text-[#6e6e73]"
+          >
+            {product.badge}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
  * One product.
  *
  * Reading order is the order a buyer asks the questions in: what is it, what
@@ -261,42 +337,35 @@ function FilterBar({
  *
  * Three of the six lines have no photograph, and a stock picture of another
  * company's stock would be a lie told in the most convincing format available.
- * Those cards drop the picture column altogether and run the text full width,
- * rather than standing an empty grey panel beside it.
+ * Those lines used to drop the picture column and run full width, which made
+ * them read as a different class of thing from the four beside them in the
+ * range. Every row now keeps the same left panel: a photograph where there is
+ * one, the product's own grade marks set in the page's type where there is not.
+ *
+ * The panel is a full-height mat in the surface grey rather than a frame around
+ * the picture. Cards whose text runs longer than a 4:5 photograph used to show
+ * a white hole under the image — the panel now carries the grey down to the
+ * card's own edge, so a short card and a long one look like the same object.
  */
 function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => void }) {
-  const hasImage = Boolean(product.image);
-
   return (
     <article
       id={product.id}
       className="catalogue-card group scroll-mt-24 overflow-hidden rounded-[24px] border border-black/8 bg-[#ffffff] transition-colors hover:border-black/15"
     >
-      <div
-        className={
-          hasImage
-            ? "md:grid md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,340px)_minmax(0,1fr)]"
-            : undefined
-        }
-      >
-        {hasImage ? (
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f5f5f7] md:m-4 md:aspect-[3/4] md:w-[calc(100%-2rem)] md:self-start md:rounded-[20px] xl:aspect-[4/5]">
-            <img
-              src={responsiveSrc(product.image)}
-              srcSet={responsiveSrcSet(product.image)}
-              sizes="(min-width: 1280px) 300px, (min-width: 768px) 260px, 100vw"
-              alt={product.imageAlt}
-              className="h-full w-full object-cover transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:scale-[1.03]"
-              loading="lazy"
-            />
-          </div>
-        ) : null}
+      <div className="md:grid md:grid-cols-[minmax(0,288px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,332px)_minmax(0,1fr)]">
+        <Panel product={product} />
 
-        <div className="flex flex-col p-6 sm:p-7">
+        <div className="flex flex-col p-6 sm:p-8">
+          {/* The grade marks live in the panel when there is no photograph, and
+              here when there is. Never both: the two lines without a picture
+              used to print the same label twice on one row. */}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="tnum text-[11px] font-medium uppercase tracking-[0.1em] text-[#0066cc]">
-              {product.badge}
-            </span>
+            {product.image ? (
+              <span className="tnum text-[11px] font-medium uppercase tracking-[0.1em] text-[#0066cc]">
+                {product.badge}
+              </span>
+            ) : null}
             <span className="text-[12px] text-[#707070]">{product.category}</span>
           </div>
 
@@ -335,17 +404,20 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
             {product.specs.map((spec) => (
               <div
                 key={spec.label}
-                className="flex flex-wrap items-baseline gap-x-4 border-b border-black/8 py-3 last:border-b-0"
+                className="flex flex-col gap-0.5 border-b border-black/[0.06] py-2.5 last:border-b-0 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-4 sm:gap-y-0"
               >
                 {/* One column, not two. Split in half, a value like "Reactive
                     sodium silicate + emulsified polymer" wrapped to five lines
                     beside an empty right margin; at full width it reads as one
                     line. The label gets a fixed measure so the values still
                     line up down the card. */}
-                <dt className="w-[8.5rem] shrink-0 text-[13px] leading-snug text-[#707070] sm:w-[9.5rem]">
+                {/* On a phone the label goes above its value. Side by side
+                    inside 358px, the fixed label column left "4.5–5.5% by mass"
+                    wrapping to two lines under a label that did not. */}
+                <dt className="text-[12px] leading-snug text-[#6e6e73] sm:w-[10.5rem] sm:shrink-0 sm:text-[13px]">
                   {spec.label}
                 </dt>
-                <dd className="tnum min-w-0 flex-1 text-[13px] font-medium leading-snug text-[#1d1d1f]">
+                <dd className="tnum min-w-0 flex-1 text-[14px] font-medium leading-snug text-[#1d1d1f] sm:text-[13px]">
                   {holdUnits(spec.value)}
                 </dd>
               </div>
@@ -447,15 +519,23 @@ const NEXT_STEPS = [
  */
 function Questions() {
   return (
-    <section className="border-t border-black/8 px-4 py-14 sm:px-6">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#707070]">
-          Before you ask
-        </h2>
+    <section className="border-t border-black/8 px-4 py-16 sm:px-6">
+      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:gap-16">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <h2 className="display-tight-sm text-[24px] font-semibold leading-tight tracking-[-0.02em] text-[#1d1d1f] sm:text-[28px]">
+            Before you ask
+          </h2>
+          <p className="mt-3 max-w-[34ch] text-[14px] leading-relaxed text-[#6e6e73]">
+            The six questions that reach estimating before an order does. Anything
+            else, ask us directly.
+          </p>
+        </div>
         {/* A list, not a <dl>: a <dl> may only contain dt/dd pairs, and a
             <details> wrapping both is neither. That is a real axe failure, not
-            a technicality — screen readers announce dl contents as pairs. */}
-        <ul className="mt-6 divide-y divide-black/8 border-y border-black/8">
+            a technicality — screen readers announce dl contents as pairs.
+            The rules between rows are on the row, not the list, so the first
+            question does not start under a stray line. */}
+        <ul className="divide-y divide-black/8 border-t border-black/8">
           {FAQ.map((item) => (
             <li key={item.question}>
               <details className="group">
@@ -468,7 +548,7 @@ function Questions() {
                     +
                   </span>
                 </summary>
-                <p className="max-w-[68ch] pb-4 pr-8 pt-1 text-[15px] leading-relaxed text-[#707070]">
+                <p className="max-w-[68ch] pb-5 pr-8 pt-1 text-[15px] leading-relaxed text-[#6e6e73]">
                   {item.answer}
                 </p>
               </details>
