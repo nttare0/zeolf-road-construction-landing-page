@@ -39,5 +39,9 @@
   "project-formation": [
     400,
     800
+  ],
+  "hero-subgrade": [
+    480,
+    810
   ]
 }

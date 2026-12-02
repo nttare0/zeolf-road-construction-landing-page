@@ -32,6 +32,9 @@ PLAN = {
     "project-asphalt-hardstand": [400, 800],
     "project-lime-subgrade":     [400, 800],   # source is 810px wide
     "project-formation":         [400, 800],
+    # The first-screen photograph: a tall panel beside the headline, so it is
+    # asked for at 2x of the ~560px column, capped at the source width.
+    "hero-subgrade":      [480, 810],
 }
 
 # The site needs to know which variant files exist: it uses the widest one as
