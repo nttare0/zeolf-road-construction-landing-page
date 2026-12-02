@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Divisions from "./components/Divisions";
-import SectionNav from "./components/SectionNav";
 import Products from "./components/Products";
 import RoadAnatomy from "./components/RoadAnatomy";
 import Projects from "./components/Projects";
@@ -154,7 +153,11 @@ export default function App() {
       */}
       <main>
         <Hero />
-        <SectionNav />
+        {/* No second nav bar here. The in-page chapter list that sat below the
+            hero repeated the header's four links verbatim, one screen apart, so
+            the page opened with two identical menus. The header is fixed and
+            carries the same links plus the quote action; the chapter list is
+            the one that went. */}
         <Products onViewSpecs={setSpecProduct} onOrder={orderProduct} />
         <RoadAnatomy />
         <Projects onQuote={openQuote} />
