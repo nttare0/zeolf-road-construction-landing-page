@@ -437,8 +437,8 @@ function Hero() {
 const NEXT_STEPS = [
   {
     step: "01",
-    label: "Send the mix and the site",
-    detail: "Product, volume in tons or litres, and where it is going.",
+    label: "Send the material and the site",
+    detail: "The product, the tonnage or units, and where it is going.",
   },
   {
     step: "02",
