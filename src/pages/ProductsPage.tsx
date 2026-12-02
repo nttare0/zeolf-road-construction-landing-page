@@ -78,7 +78,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
       title: page?.title ?? document.title,
       description: page?.description ?? "",
       canonical: canonical("/products"),
-      image: `${ORIGIN}/images/kaolin-clay.webp`,
+      image: `${ORIGIN}/images/coal-chemical.webp`,
       jsonLd: [
         webPageSchema("/products"),
         breadcrumbSchema("/products", "Products"),

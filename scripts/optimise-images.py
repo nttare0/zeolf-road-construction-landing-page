@@ -20,24 +20,19 @@ OUT = "public/images/responsive"  # variants never sit next to the sources
 # doubled for retina, capped against the source so nothing is invented.
 PLAN = {
     # name                widths to emit (device px)   slot it serves
-    "interchange-aerial": [640, 960, 1400],   # hero, full-bleed: 390 / 768 / 1440
-    "urban-highway":      [480, 512],         # division card. Source is only 512px
-    "rural-feeder":       [480, 612],         # division card. Source is only 612px
-    "grader":             [480, 960],
-    "hma-asphalt":        [400, 960, 1200],   # product card: 390 / 720 / 568
-    "bitumen-drums":      [400, 900],         # 3:4 source, tall product panel
-    "aggregates-closeup": [400, 800],         # project/product card, ~373 CSS px
-    "precast-culverts":   [400, 800],
+    # Every photograph on the site is Zeolf's own: shot on site in Kigali.
+    "hero-road":          [640, 960],        # hero band, full-bleed 2.4:1
+    "urban-highway":      [480, 960],        # division card
+    "rural-feeder":       [480, 720],        # division card
+    "grader":             [480, 960],        # division card
+    "hma-asphalt":        [400, 960, 1200],  # product card: 390 / 720 / 568
+    "hsp-desiccant":      [400, 800],        # 3:4 source, tall product panel
+    "dipa-liquid":        [400, 800],
+    "coal-chemical":      [400, 800],
     # Photographs of Zeolf's own sites, cropped to the 4:3 project card.
     "project-asphalt-hardstand": [400, 800],
     "project-lime-subgrade":     [400, 800],   # source is 810px wide
     "project-formation":         [400, 800],
-    "road-marking":       [400, 800],
-    # The four products added for the new range. These are generated
-    # illustrations of the material, not photographs of Zeolf stock.
-    "hsp-desiccant":      [400, 800],
-    "kaolin-clay":        [400, 800],
-    "dipa-liquid":        [400, 800],
 }
 
 # The site needs to know which variant files exist: it uses the widest one as

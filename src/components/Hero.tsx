@@ -85,14 +85,13 @@ export default function Hero() {
           className="relative z-0 h-[clamp(260px,44svh,560px)] w-full overflow-hidden will-change-transform sm:h-[clamp(320px,52svh,640px)]"
         >
           <img
-            src="/images/responsive/interchange-aerial-1400.webp"
-            srcSet="/images/responsive/interchange-aerial-640.webp 640w,
-                    /images/responsive/interchange-aerial-960.webp 960w,
-                    /images/responsive/interchange-aerial-1400.webp 1400w"
+            src="/images/responsive/hero-road-960.webp"
+            srcSet="/images/responsive/hero-road-640.webp 640w,
+                    /images/responsive/hero-road-960.webp 960w"
             sizes="(min-width: 1600px) 1600px, 100vw"
-            alt="Aerial view of a multi-level highway interchange north of Kigali, with sweeping flyovers crossing a dual carriageway through green hills"
-            width={1400}
-            height={875}
+            alt="Compacted laterite road between precast kerbs on a Kigali hillside, looking out over green valleys towards the horizon"
+            width={960}
+            height={440}
             className="h-full w-full object-cover"
             loading="eager"
             fetchPriority="high"

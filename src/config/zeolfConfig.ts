@@ -99,7 +99,7 @@ export const divisions: Division[] = [
       "Stormwater drainage & solar LED lighting",
     ],
     image: "/images/urban-highway.jpg",
-    imageAlt: "Roundabout on a wide urban avenue in Kigali, with landscaped island, palms and motorcycles",
+    imageAlt: "New asphalt hardstand at a Kigali venue, meeting hexagonal block paving at a flush edge",
     dark: true,
     spanLarge: true,
     hiddenFromHomepage: true,
@@ -117,7 +117,7 @@ export const divisions: Division[] = [
       "Erosion-resistant drainage systems",
     ],
     image: "/images/rural-feeder.jpg",
-    imageAlt: "Rural feeder road winding along a ridge through terraced hills in Rwanda, with a motorcycle in the distance",
+    imageAlt: "Laterite road formation between a precast kerb and a garden wall, with green hills beyond",
     dark: false,
     category: "Chemicals & Fuels",
     specLabel: "See chemicals & fuels",
@@ -133,7 +133,7 @@ export const divisions: Division[] = [
       "Geotechnical soil stabilisation",
     ],
     image: "/images/grader.webp",
-    imageAlt: "Motor grader cutting a red laterite road formation through terraced hills in Rwanda",
+    imageAlt: "Crew shovelling and levelling a red laterite formation by hand, with a blue water hose on the ground",
     dark: false,
     specLabel: "See the full catalogue",
   },
@@ -195,7 +195,7 @@ export const products: Product[] = [
     summary:
       "Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.",
     image: "/images/hma-asphalt.webp",
-    imageAlt: "Freshly laid hot-mix asphalt surface under a steel drum roller",
+    imageAlt: "Freshly laid hot-mix asphalt apron with a flush edge against the surrounding block paving",
     specs: [
       { label: "Mix grades", value: "AC 14 / AC 20, polymer-modified" },
       { label: "Marshall stability", value: "≥ 12 kN at 60 °C" },
@@ -215,7 +215,7 @@ export const products: Product[] = [
     summary:
       "Calcium chloride container desiccant that pulls moisture out of the air inside a sealed container or warehouse before it condenses on cargo as container rain.",
     image: "/images/hsp-desiccant.webp",
-    imageAlt: "Hanging container desiccant bags inside a shipping container, illustrative product image",
+    imageAlt: "Blue 40 kg HSP-12 drum of liquid sodium silicate and emulsified membrane coating solution on a timber pallet",
     specs: [
       { label: "Active ingredient", value: "Calcium chloride (CaCl₂), ≥ 94%" },
       { label: "Absorption capacity", value: "300–400% of own weight" },
@@ -235,11 +235,11 @@ export const products: Product[] = [
     badge: "Formulated · Made to Order",
     summary:
       "Blended coal-based chemical for industrial processing and fuel applications, supplied to a specification agreed with the buyer before the first load.",
-    // No photograph: there is nothing honest to photograph yet. The card falls
-    // back to a typographic panel rather than borrowing a stock image of
-    // somebody else's plant — see the `image === ""` branch in Products.tsx.
-    image: "",
-    imageAlt: "",
+    // The laboratory shot of the coal-derived lines: coal tar, ammonium liquor
+    // and coke. Supplied by Zeolf; the other catalogue lines without a
+    // photograph still fall back to the typographic panel in Products.tsx.
+    image: "/images/coal-chemical.webp",
+    imageAlt: "Laboratory glassware holding coal tar, ammonium liquor and coke beside a distillation flask",
     specs: [
       { label: "Form", value: "Powder or briquette, to order" },
       { label: "Packaging", value: "25 kg / 50 kg bags, 1 t bags" },
@@ -259,8 +259,10 @@ export const products: Product[] = [
     badge: "CAS 1332-58-7 · Hydrated Aluminium Silicate",
     summary:
       "Hydrated aluminium silicate for ceramics, paint, rubber, paper and construction fillers. Fine, soft, white and chemically inert.",
-    image: "/images/kaolin-clay.webp",
-    imageAlt: "Fine white kaolin clay powder in a heap, illustrative product image",
+    // No photograph of the bagged product exists yet; the card falls back to
+    // its spec panel rather than borrowing a picture of something else.
+    image: "",
+    imageAlt: "",
     specs: [
       { label: "Formula", value: "Al₂Si₂O₅(OH)₄" },
       { label: "CAS number", value: "1332-58-7" },
@@ -303,7 +305,7 @@ export const products: Product[] = [
     summary:
       "Diisopropanolamine (DIPA), a secondary amino alcohol used as a pH neutraliser, emulsifier and corrosion inhibitor, and as an intermediate for coatings, metalworking fluids and gas treatment.",
     image: "/images/dipa-liquid.webp",
-    imageAlt: "Clear pale yellow diisopropanolamine liquid in an industrial drum, illustrative product image",
+    imageAlt: "Worker decanting pale liquid from a yellow jerrycan into white buckets on bare laterite",
     specs: [
       { label: "Chemical", value: "Diisopropanolamine, C₆H₁₅NO₂" },
       { label: "CAS number", value: "110-97-4" },
@@ -442,13 +444,13 @@ export const projects: Project[] = [
     kind: "Asphalt works",
     stats: [
       { label: "Surface", value: "Asphalt" },
-      { label: "Edge", value: "Pavers" },
+      { label: "Access", value: "Gated" },
       { label: "Status", value: "In service" },
     ],
     summary:
-      "A hot-mix asphalt apron laid over hexagonal block paving at a hospitality venue in Kigali, brought up to a flush edge against the existing pavers.",
+      "The finished apron after dark, taking parked cars and foot traffic: hot-mix asphalt laid over a compacted base and edged into the gravel shoulders on both sides.",
     image: "/images/project-asphalt-hardstand.jpg",
-    imageAlt: "Freshly laid asphalt apron meeting hexagonal block paving, with a steel gate and planted hedge behind",
+    imageAlt: "Asphalt apron at night lit by gate lights, with parked cars on the gravel shoulder and a lit building beyond",
   },
   {
     id: "lime-subgrade",
@@ -476,7 +478,7 @@ export const projects: Project[] = [
     summary:
       "A residential slope in Kigali brought to formation level across its full width between precast kerbs, ready for the base course and surfacing.",
     image: "/images/project-formation.jpg",
-    imageAlt: "Compacted red laterite road formation between a block wall and a precast kerb, looking out over green hills",
+    imageAlt: "Graded red laterite road formation running between white houses and precast kerbs, with trees ahead",
   },
 ];
 

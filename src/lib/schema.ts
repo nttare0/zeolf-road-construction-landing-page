@@ -111,7 +111,8 @@ export function productSchema(id: string, path = "/products") {
     category: product.category,
     brand: { "@type": "Brand", name: brand.name },
     manufacturer: { "@id": `${ORIGIN}/#organisation` },
-    image: `${ORIGIN}${product.image}`,
+    // A line with no photograph publishes no image rather than the bare origin.
+    ...(product.image ? { image: `${ORIGIN}${product.image}` } : {}),
     additionalProperty: product.specs.map((s) => ({
       "@type": "PropertyValue",
       name: s.label,

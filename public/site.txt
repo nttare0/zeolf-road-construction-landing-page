@@ -161,7 +161,7 @@ Diagram and layer detail: https://zeolf-test-road.vercel.app/#anatomy
 
 ## Selected work
 
-- **Commercial hardstand in asphalt** (Asphalt works — surface asphalt, edge pavers, status in service) — A hot-mix asphalt apron laid over hexagonal block paving at a hospitality venue in Kigali, brought up to a flush edge against the existing pavers.
+- **Commercial hardstand in asphalt** (Asphalt works — surface asphalt, access gated, status in service) — The finished apron after dark, taking parked cars and foot traffic: hot-mix asphalt laid over a compacted base and edged into the gravel shoulders on both sides.
 - **Lime-stabilised subgrade** (Road formation — treatment lime, compaction roller, spread by hand) — Lateritic subgrade scarified, dressed with lime by hand and rolled in layers behind a walk-behind compactor before the base course goes down.
 - **Residential road formation** (Road formation — layer formation, edging kerb, status active) — A residential slope in Kigali brought to formation level across its full width between precast kerbs, ready for the base course and surfacing.
 
