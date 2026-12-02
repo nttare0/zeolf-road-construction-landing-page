@@ -49,9 +49,9 @@ export default function Divisions() {
           What we build with it
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          One standard, from subgrade to finished surface: rural feeder roads and high-capacity urban highways,
-          houses, sanitation and energy works, and the complex materials all of it is built from. The same crews
-          build every part of it.
+          One standard, from subgrade to finished surface: rural feeder roads, high-capacity urban highways and
+          the earthworks under both, plus the complex materials all of it is built from. The same crews build
+          every part of it.
         </p>
       </div>
 

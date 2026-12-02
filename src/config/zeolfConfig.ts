@@ -100,6 +100,7 @@ export const divisions: Division[] = [
     imageAlt: "New asphalt hardstand at a Kigali venue, meeting hexagonal block paving at a flush edge",
     dark: true,
     spanLarge: true,
+    hiddenFromHomepage: true,
     category: "Asphalt",
     specLabel: "See the asphalt range",
   },
@@ -500,7 +501,7 @@ export const footerColumns = [
   {
     heading: "Infrastructure",
     links: [
-      { label: "Urban Highways", href: "/#urban-highways" },
+      { label: "Urban Highways", href: "/#divisions" },
       { label: "Rural Feeders", href: "/#rural-feeders" },
       { label: "Earthworks & Grading", href: "/#earthworks" },
       { label: "Drainage & Culverts", href: "/#products" },
