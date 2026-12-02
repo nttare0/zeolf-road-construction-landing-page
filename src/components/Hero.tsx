@@ -1,10 +1,17 @@
-import BlurText from "./reactbits/BlurText";
+import { useRef } from "react";
+import VariableProximity from "./reactbits/VariableProximity";
 import { brand } from "../config/zeolfConfig";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 
 export default function Hero() {
+  // The headline's variable weight follows the pointer anywhere in the first
+  // screen, not only over the words themselves: a 100px radius around a 320px
+  // block means the type starts answering before the cursor reaches it.
+  const stageRef = useRef<HTMLElement>(null);
+
   return (
     <section
+      ref={stageRef}
       id="top"
       // The first screen: the statement on the left, and beside it one
       // photograph of the work the statement is about. Height is in svh, so a
@@ -15,24 +22,35 @@ export default function Hero() {
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-6">
-            <BlurText
+            {/* 80px at 84px line height and -1.2px tracking, per the reference.
+                Below sm it steps down but keeps the tight leading: the point of
+                the treatment is that the biggest type feels compact, not
+                promotional. The measure is set in em, between the width of
+                "Every Horizon." and "Connecting Every", so the line always
+                breaks after the first word: "Connecting / Every Horizon."
+                reads as written; "Connecting Every / Horizon." leaves the verb
+                stranded.
+
+                The weight axis is driven by the pointer (VariableProximity):
+                glyphs within 100px of the cursor thicken from 600 to 860 and
+                close their optical size from 32 to 14, so the type looks like
+                it is reacting rather than animating.
+
+                The `lg:max-w-[6.2em]` is load-bearing, not decoration. At the
+                desktop measure the line "Every Horizon." is 18px inside the
+                column; a pointer near it thickens both words by ~40px, the line
+                would no longer fit and the headline would jump from two lines
+                to three. One word a line leaves every word free to grow. */}
+            <VariableProximity
               as="h1"
-              text={brand.heroHeadline}
-              // 80px/600 at 84px line height and -1.2px tracking, per the
-              // reference. Below sm it steps down but keeps the tight leading:
-              // the point of the treatment is that the biggest type feels
-              // compact, not promotional. The measure is set in em, between the
-              // width of "Every Horizon." and "Connecting Every", so the line
-              // always breaks after the first word: "Connecting / Every
-              // Horizon." reads as written; "Connecting Every / Horizon."
-              // leaves the verb stranded.
-              className="max-w-[8.75em] text-left text-[44px] font-semibold leading-[0.94] tracking-[-0.8px] text-[#1d1d1f] sm:text-[80px] sm:leading-[84px] sm:tracking-[-1.2px]"
-              animateBy="words"
-              direction="top"
-              trigger="load"
-              blur={6}
-              distance={18}
-              stepDuration={0.38}
+              label={brand.heroHeadline}
+              containerRef={stageRef}
+              fromFontVariationSettings="'wght' 600, 'opsz' 32"
+              toFontVariationSettings="'wght' 860, 'opsz' 14"
+              radius={100}
+              falloff="linear"
+              smoothing={0.18}
+              className="max-w-[8.75em] text-left text-[44px] font-semibold leading-[0.94] tracking-[-0.8px] text-[#1d1d1f] sm:text-[80px] sm:leading-[84px] sm:tracking-[-1.2px] lg:max-w-[6.2em]"
             />
 
             <p className="mt-6 max-w-[52ch] text-left text-[17px] leading-[1.47] tracking-[-0.374px] text-[#707070] sm:text-[19px]">

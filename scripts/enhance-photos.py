@@ -34,12 +34,27 @@ import sys
 # opens the shadows back up, `clarity` is the large-radius local-contrast
 # amount, `sat` the chroma multiplier.
 PLAN = {
-    # Morning haze over a lime-stabilised carriageway: the veil is in the
-    # shadows, so this one takes the most clarity and the least chroma lift.
-    "hero-subgrade": dict(wb=0.15, stretch=(0.5, 99.2), amount=0.55, lift=1.22, smooth=1.00, clarity=0.06, clamp=(0.06, 0.98), sat=1.00, sharpen=(0.6, 15, 10)),
+    # The first screen. Morning haze over a lime-stabilised carriageway: the
+    # veil is in the shadows, so this one takes the most smoothing and the least
+    # chroma lift, and the headroom the surface needs on a 528px panel.
+    "hero-subgrade": dict(wb=0.15, stretch=(0.5, 99.2), amount=0.55, lift=1.22, smooth=1.00, clarity=0.06, sat=1.00, sharpen=(0.6, 15, 10)),
     # Laterite at low sun: red-heavy and darker than it looked. Balance the cast
     # part of the way back and lift the shadows; leave the warmth alone.
-    "hero-formation": dict(wb=0.10, stretch=(0.5, 99.4), amount=0.55, lift=1.16, smooth=0.55, clarity=0.14, clamp=(0.04, 0.99), sat=1.00, sharpen=(0.7, 30, 6)),
+    "hero-formation": dict(wb=0.10, stretch=(0.5, 99.4), amount=0.55, lift=1.16, smooth=0.55, clarity=0.14, sat=1.00, sharpen=(0.7, 30, 6)),
+
+    # Everything below is shown small (373–568px in a card), so the pass is
+    # gentler: less clarity, more shadow lift where the frame was shot into
+    # failing light, and smoothing only where a card would show grain.
+    "urban-highway": dict(wb=0.20, stretch=(0.4, 99.3), amount=0.55, lift=1.34, smooth=0.45, clarity=0.16, sat=1.02, sharpen=(0.7, 32, 6)),
+    "hma-asphalt": dict(wb=0.20, stretch=(0.4, 99.3), amount=0.55, lift=1.30, smooth=0.40, clarity=0.15, sat=1.02, sharpen=(0.7, 32, 6)),
+    "rural-feeder": dict(wb=0.22, stretch=(0.4, 99.2), amount=0.55, lift=1.16, smooth=0.30, clarity=0.20, sat=1.00, sharpen=(0.7, 34, 6)),
+    "grader": dict(wb=0.15, stretch=(0.4, 99.4), amount=0.50, lift=1.12, smooth=0.30, clarity=0.14, sat=1.02, sharpen=(0.7, 30, 6)),
+    "hsp-desiccant": dict(wb=0.12, stretch=(0.4, 99.5), amount=0.45, lift=1.08, smooth=0.25, clarity=0.10, sat=1.00, sharpen=(0.6, 26, 6)),
+    "dipa-liquid": dict(wb=0.10, stretch=(0.4, 99.6), amount=0.45, lift=1.04, smooth=0.25, clarity=0.10, sat=1.00, sharpen=(0.6, 26, 6)),
+    "coal-chemical": dict(wb=0.12, stretch=(0.4, 99.4), amount=0.50, lift=1.20, smooth=0.30, clarity=0.12, sat=1.02, sharpen=(0.6, 28, 6)),
+    "project-asphalt-hardstand": dict(wb=0.25, stretch=(0.4, 99.2), amount=0.55, lift=1.55, smooth=0.50, clarity=0.16, sat=1.04, sharpen=(0.7, 32, 6)),
+    "project-lime-subgrade": dict(wb=0.12, stretch=(0.4, 99.3), amount=0.50, lift=1.16, smooth=0.35, clarity=0.14, sat=1.00, sharpen=(0.7, 30, 6)),
+    "project-formation": dict(wb=0.10, stretch=(0.4, 99.4), amount=0.50, lift=1.14, smooth=0.35, clarity=0.13, sat=1.00, sharpen=(0.7, 30, 6)),
 }
 
 
@@ -133,12 +148,29 @@ def enhance(img: Image.Image, p) -> Image.Image:
     return out
 
 
+def source_path(name: str) -> str | None:
+    for ext in (".jpg", ".jpeg", ".webp", ".png"):
+        candidate = f"public/images/{name}{ext}"
+        if os.path.exists(candidate):
+            return candidate
+    return None
+
+
 def main() -> int:
     dry = "--dry-run" in sys.argv
+    # `--only a,b` re-runs a subset. The pass is not idempotent — a second run
+    # would lift shadows that were already lifted — so the whole file is redone
+    # from the camera originals, or only the names given here are.
+    only = None
+    for arg in sys.argv[1:]:
+        if arg.startswith("--only="):
+            only = set(arg.split("=", 1)[1].split(","))
     for name, params in PLAN.items():
-        path = f"public/images/{name}.jpg"
-        if not os.path.exists(path):
-            print(f"[skip] {path} missing")
+        if only is not None and name not in only:
+            continue
+        path = source_path(name)
+        if path is None:
+            print(f"[skip] {name}: no source")
             continue
         with Image.open(path) as probe:
             before = probe.convert("RGB").copy()
@@ -149,7 +181,12 @@ def main() -> int:
             continue
         # 88, not 92: the webp variants are what ship, and 92 was spending
         # 200 kB of source JPEG on detail the encoder was about to discard.
-        after.save(path, "JPEG", quality=88, subsampling=1, optimize=True, progressive=True)
+        # `grader` arrived as a webp, so it stays one rather than gaining a
+        # duplicate .jpg beside it.
+        if path.lower().endswith(".webp"):
+            after.save(path, "WEBP", quality=88, method=6)
+        else:
+            after.save(path, "JPEG", quality=88, subsampling=1, optimize=True, progressive=True)
         print(f"[ok] {name}: {before.size[0]}x{before.size[1]}, {os.path.getsize(path) // 1024}K")
     return 0
 

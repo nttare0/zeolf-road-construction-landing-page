@@ -83,12 +83,13 @@
     <link rel="alternate" type="text/plain" href="https://zeolf-test-road.vercel.app/llms.txt" title="Site index for language models" />
     <link rel="alternate" hreflang="en" href="https://zeolf-test-road.vercel.app/" />
     <link rel="alternate" hreflang="x-default" href="https://zeolf-test-road.vercel.app/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
-      rel="stylesheet"
-    />
+    <!--
+      Inter is self-hosted, not fetched from Google: the third-party request was
+      a render-blocking hop to a host that is not reachable on every network
+      this site is read on, and the file behind it is the variable cut the
+      headline's weight-on-hover needs. One 73 kB latin subset, preloaded.
+    -->
+    <link rel="preload" href="/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>
