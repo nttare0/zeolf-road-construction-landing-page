@@ -1,6 +1,13 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import SpotlightCard from "./reactbits/SpotlightCard";
 import { divisions } from "../config/zeolfConfig";
+
+/**
+ * The cards this page shows. A division marked `hiddenFromHomepage` is still a
+ * real division — it keeps its nav entry, footer link, quote-form option,
+ * structured data and /site.txt entry — it just does not take a panel here.
+ */
+const shown = divisions.filter((division) => !division.hiddenFromHomepage);
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { asset } from "../lib/base";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
@@ -14,7 +21,8 @@ import { responsiveSrc, responsiveSrcSet } from "../lib/images";
  * a crescendo instead of six sections all at the same volume.
  *
  * Below xl it falls back to the 2-up bento rather than squeezing three columns
- * into a narrow screen.
+ * into a narrow screen. The grid is sized from the cards that are actually
+ * shown, so removing a division narrows the row instead of leaving a gap.
  *
  * The heading stays inside the normal measure, so the section reads as a
  * deliberate broadening rather than a mistake in the grid.
@@ -33,12 +41,16 @@ export default function Divisions() {
           Core Infrastructure Divisions
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          Three divisions, one standard. GPS-guided grading at the bottom, the wearing surface at the top.
+          {shown.length} divisions, one standard. GPS-guided grading at the bottom, the wearing surface at the top.
         </p>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-4 px-4 sm:mt-12 sm:px-6 xl:grid-cols-3 xl:gap-5 xl:px-5">
-        {divisions.map((division) => (
+      <div
+        className={`mt-10 grid grid-cols-1 gap-4 px-4 sm:mt-12 sm:px-6 xl:gap-5 xl:px-5 ${
+          shown.length === 2 ? "xl:grid-cols-2" : "xl:grid-cols-3"
+        }`}
+      >
+        {shown.map((division) => (
           <SpotlightCard
             key={division.id}
             id={division.id}

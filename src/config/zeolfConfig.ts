@@ -66,6 +66,14 @@ export type Division = {
    */
   category?: Exclude<ProductCategory, "All Products">;
   specLabel: string;
+  /**
+   * Still offered, but not shown as a card on the homepage. Urban Highways is
+   * a real division — it stays in the nav, the footer, the quote form, the
+   * structured data and /site.txt — it just no longer takes one of the three
+   * panels in the Divisions section. The card is the only thing suppressed;
+   * nothing that describes what the company does depends on it.
+   */
+  hiddenFromHomepage?: boolean;
 };
 
 export const divisions: Division[] = [
@@ -83,6 +91,7 @@ export const divisions: Division[] = [
     imageAlt: "Roundabout on a wide urban avenue in Kigali, with landscaped island, palms and motorcycles",
     dark: true,
     spanLarge: true,
+    hiddenFromHomepage: true,
     category: "Asphalt",
     specLabel: "See the asphalt range",
   },
@@ -466,7 +475,7 @@ export const footerColumns = [
   {
     heading: "Infrastructure",
     links: [
-      { label: "Urban Highways", href: "/#urban-highways" },
+      { label: "Urban Highways", href: "/#divisions" },
       { label: "Rural Feeders", href: "/#rural-feeders" },
       { label: "Earthworks & Grading", href: "/#earthworks" },
       { label: "Drainage & Culverts", href: "/#products" },
