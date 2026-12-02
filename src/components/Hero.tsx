@@ -41,18 +41,23 @@ export default function Hero() {
           </div>
 
           {/*
-            The photograph is the evidence for the sentence beside it: a road
-            held at formation level, graded and lime-stabilised, with the kerb
-            already in — the stage most builders do not photograph.
+            Two photographs, two stages of the same street: the laterite brought
+            to line and level, and the same road with its lime-stabilised
+            subgrade already bladed and sealed between the kerbs. The pair is
+            the claim — subgrade to finished surface — shown rather than
+            asserted.
 
-            It is the largest image on the page and therefore the first thing
-            the browser should fetch, so it is never lazy, and its intrinsic
-            size is declared so the column does not jump when it lands.
+            The tall frame is the evidence and the largest image on the page, so
+            it is fetched with priority, never lazily, with its intrinsic size
+            declared so the column does not shift when it lands. The small frame
+            is the second beat: it is lazy, sits against the tall one, and
+            carries a white ring so the two crops never touch.
 
-            On a phone it sits under the copy at 4:3 rather than 4:5: a portrait
-            frame there would push the sub-head onto a second scroll.
+            On a phone both sit under the copy, the tall one at 4:3 in the flow
+            and the small one tucked against its corner, so the headline, the
+            sentence and both pictures still land on the first screen.
           */}
-          <figure className="mt-10 sm:mt-12 lg:col-span-6 lg:mt-0">
+          <figure className="relative mt-10 sm:mt-12 lg:col-span-6 lg:mt-0">
             <img
               src={responsiveSrc("/images/hero-subgrade.jpg")}
               srcSet={responsiveSrcSet("/images/hero-subgrade.jpg")}
@@ -63,6 +68,17 @@ export default function Hero() {
               fetchPriority="high"
               decoding="async"
               className="h-[min(34svh,300px)] w-full rounded-[20px] object-cover object-[50%_32%] sm:h-[min(38svh,380px)] lg:h-[min(62svh,560px)] lg:object-[50%_26%]"
+            />
+            <img
+              src={responsiveSrc("/images/hero-formation.jpg")}
+              srcSet={responsiveSrcSet("/images/hero-formation.jpg")}
+              sizes="(min-width: 1024px) 200px, 38vw"
+              width={960}
+              height={1280}
+              alt="Laterite brought to formation level between white houses, before any surface is laid"
+              loading="lazy"
+              decoding="async"
+              className="absolute -bottom-4 -left-1 h-[122px] w-[44%] max-w-[220px] rounded-[14px] object-cover object-[50%_40%] ring-[5px] ring-white sm:-bottom-7 sm:-left-2 sm:h-[150px] sm:max-w-[240px] lg:-bottom-8 lg:-left-8 lg:h-[190px] lg:max-w-none lg:w-[40%]"
             />
           </figure>
         </div>

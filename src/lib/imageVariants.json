@@ -43,5 +43,9 @@
   "hero-subgrade": [
     480,
     810
+  ],
+  "hero-formation": [
+    480,
+    960
   ]
 }

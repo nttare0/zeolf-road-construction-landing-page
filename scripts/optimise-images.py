@@ -35,6 +35,9 @@ PLAN = {
     # The first-screen photograph: a tall panel beside the headline, so it is
     # asked for at 2x of the ~560px column, capped at the source width.
     "hero-subgrade":      [480, 810],
+    # The smaller frame that sits against it: a quarter of the column, so 2x is
+    # only 480 wide, but the same file is used at tablet width.
+    "hero-formation":     [480, 960],
 }
 
 # The site needs to know which variant files exist: it uses the widest one as
