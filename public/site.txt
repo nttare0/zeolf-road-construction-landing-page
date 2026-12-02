@@ -39,30 +39,6 @@ GPS-guided graders, vibratory rollers and soil stabilisation. We grade the forma
 - Vibratory rollers & compaction control
 - Geotechnical soil stabilisation
 
-### Houses & Structures
-
-Residential and small commercial builds on the same grading and drainage discipline as a road: set out, founded and finished by the crews that build our pavements.
-
-- Foundations, slabs & blockwork
-- Damp-proofing with HSP-12 membrane
-- Roofing, drainage & site works
-
-### Sanitation & Water
-
-Latrines, septic and water storage built to be used every day: reinforced tanks, waterproof renders and the drainage around them.
-
-- Water tanks & storage structures
-- Latrine blocks & septic works
-- Waterproof renders & tank lining
-
-### Energy Installations
-
-Solar mounting, roof penetrations and the concrete under it, installed weathertight — the fixing detail matters as much as the panels.
-
-- Solar rooftop mounting & rails
-- Roof penetrations & waterproofing
-- Concrete plinths & cable trenches
-
 ## Products
 
 6 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Humidity Control. Every line is listed with its specification sheet at https://zeolf-test-road.vercel.app/products.

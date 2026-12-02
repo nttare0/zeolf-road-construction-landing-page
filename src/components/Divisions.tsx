@@ -34,7 +34,7 @@ const REVEAL = [
   { selector: "#divisions .spotlight-card", y: 24, stagger: 0.07 },
 ];
 
-export default function Divisions({ onQuote }: { onQuote?: () => void }) {
+export default function Divisions() {
   useScrollReveal(REVEAL);
   const sectionRef = useRef<HTMLElement>(null);
   useCardPhotoMotion(sectionRef);
@@ -102,33 +102,22 @@ export default function Divisions({ onQuote }: { onQuote?: () => void }) {
                   </li>
                 ))}
               </ul>
-              {/* One action per card, and it goes where the label says. The
-                  road divisions open the catalogue filtered to the category
-                  they supply; housing, sanitation and energy have no catalogue
-                  line, so their action opens the quote drawer. Both used to be
-                  "Explore division" landing on the same unfiltered anchor. */}
-              {division.cta === "quote" && onQuote ? (
-                <button
-                  type="button"
-                  onClick={onQuote}
-                  className="quiet-step mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 text-left text-[14px] font-medium text-[#0066cc] hover:text-[#0071e3] xl:mt-6"
-                >
-                  {division.specLabel}
-                  <ArrowUpRight className="quiet-step__arrow h-4 w-4" aria-hidden="true" />
-                </button>
-              ) : (
-                <a
-                  href={
-                    division.category
-                      ? `${asset("/products")}?category=${encodeURIComponent(division.category)}#catalogue`
-                      : `${asset("/products")}#catalogue`
-                  }
-                  className="quiet-step mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:text-[#0071e3] xl:mt-6"
-                >
-                  {division.specLabel}
-                  <ArrowUpRight className="quiet-step__arrow h-4 w-4" aria-hidden="true" />
-                </a>
-              )}
+              {/* One link, and it goes somewhere specific: each division opens
+                  the catalogue filtered to the category it supplies. All three
+                  used to say "Explore division" and all three landed on the
+                  same unfiltered #products anchor, so the label promised a
+                  distinction the destination did not make. */}
+              <a
+                href={
+                  division.category
+                    ? `${asset("/products")}?category=${encodeURIComponent(division.category)}#catalogue`
+                    : `${asset("/products")}#catalogue`
+                }
+                className="quiet-step mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:text-[#0071e3] xl:mt-6"
+              >
+                {division.specLabel}
+                <ArrowUpRight className="quiet-step__arrow h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </SpotlightCard>
         ))}

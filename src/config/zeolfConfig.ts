@@ -78,18 +78,9 @@ export type Division = {
   category?: Exclude<ProductCategory, "All Products">;
   specLabel: string;
   /**
-   * Where the card's one link goes. The road divisions open the catalogue
-   * filtered to the category they supply; housing, sanitation and energy have
-   * no catalogue line of their own, so their link opens the quote drawer
-   * instead of dropping the reader on an unfiltered product grid.
-   */
-  cta?: "catalogue" | "quote";
-  /**
-   * Still offered, but not shown as a card on the homepage. Urban Highways is
-   * a real division — it stays in the nav, the footer, the quote form, the
-   * structured data and /site.txt — it just no longer takes one of the three
-   * panels in the Divisions section. The card is the only thing suppressed;
-   * nothing that describes what the company does depends on it.
+   * Still offered, but not shown as a card in the Divisions section. The
+   * division keeps its nav entry, quote-form option, structured data and
+   * /site.txt entry — only the homepage panel is suppressed.
    */
   hiddenFromHomepage?: boolean;
 };
@@ -142,54 +133,6 @@ export const divisions: Division[] = [
     imageAlt: "Crew shovelling and levelling a red laterite formation by hand, with a blue water hose on the ground",
     dark: false,
     specLabel: "See the full catalogue",
-  },
-  {
-    id: "houses",
-    title: "Houses & Structures",
-    summary:
-      "Residential and small commercial builds on the same grading and drainage discipline as a road: set out, founded and finished by the crews that build our pavements.",
-    points: [
-      "Foundations, slabs & blockwork",
-      "Damp-proofing with HSP-12 membrane",
-      "Roofing, drainage & site works",
-    ],
-    image: "/images/division-houses.jpg",
-    imageAlt: "Row of contemporary houses with rendered walls and planted frontages on a hillside street",
-    dark: false,
-    cta: "quote",
-    specLabel: "Price a build",
-  },
-  {
-    id: "sanitation",
-    title: "Sanitation & Water",
-    summary:
-      "Latrines, septic and water storage built to be used every day: reinforced tanks, waterproof renders and the drainage around them.",
-    points: [
-      "Water tanks & storage structures",
-      "Latrine blocks & septic works",
-      "Waterproof renders & tank lining",
-    ],
-    image: "/images/division-sanitation.jpg",
-    imageAlt: "Masons laying the curved brick wall of a water tank, with a finished building and site crew behind",
-    dark: false,
-    cta: "quote",
-    specLabel: "Price a project",
-  },
-  {
-    id: "energy",
-    title: "Energy Installations",
-    summary:
-      "Solar mounting, roof penetrations and the concrete under it, installed weathertight — the fixing detail matters as much as the panels.",
-    points: [
-      "Solar rooftop mounting & rails",
-      "Roof penetrations & waterproofing",
-      "Concrete plinths & cable trenches",
-    ],
-    image: "/images/division-energy.jpg",
-    imageAlt: "Two installers in harnesses fitting solar panels across a tiled roof",
-    dark: false,
-    cta: "quote",
-    specLabel: "Price an install",
   },
 ];
 
@@ -560,9 +503,7 @@ export const footerColumns = [
       { label: "Urban Highways", href: "/#urban-highways" },
       { label: "Rural Feeders", href: "/#rural-feeders" },
       { label: "Earthworks & Grading", href: "/#earthworks" },
-      { label: "Houses & Structures", href: "/#houses" },
-      { label: "Sanitation & Water", href: "/#sanitation" },
-      { label: "Energy Installations", href: "/#energy" },
+      { label: "Drainage & Culverts", href: "/#products" },
     ],
   },
   {

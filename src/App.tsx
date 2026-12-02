@@ -158,7 +158,7 @@ export default function App() {
         <Products onViewSpecs={setSpecProduct} onOrder={orderProduct} />
         <RoadAnatomy />
         <Projects onQuote={openQuote} />
-        <Divisions onQuote={openQuote} />
+        <Divisions />
       </main>
       <Footer onQuote={openQuote} />
       <SpecDrawer product={specProduct} onClose={() => setSpecProduct(null)} onAddToQuote={addToQuote} />
