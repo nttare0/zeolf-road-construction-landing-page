@@ -43,7 +43,31 @@ const REVEAL = [
 ];
 
 export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
-  const [category, setCategory] = useState<ProductCategory>("All Products");
+  /**
+   * A division card on the homepage links here as
+   * `/products?category=Asphalt#catalogue`. The filter is
+   * applied on first render, so the reader lands with the right shelf already
+   * open rather than on "All Products" wondering which of six lines was meant.
+   *
+   * The query is dropped again as soon as it has been read (replaceState, not
+   * pushState): the URL a customer copies should be the clean page, and a
+   * filter the reader then changes by hand must not leave a stale parameter
+   * claiming a different view.
+   */
+  const [category, setCategory] = useState<ProductCategory>(() => {
+    if (typeof window === "undefined") return "All Products";
+    const wanted = new URLSearchParams(window.location.search).get("category");
+    if (!wanted) return "All Products";
+    return productCategories.find((c) => c === wanted) ?? "All Products";
+  });
+
+  useEffect(() => {
+    if (!window.location.search) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("category");
+    window.history.replaceState(null, "", url.pathname + (url.hash || ""));
+  }, []);
+
   useScrollReveal(REVEAL, category);
 
   // Title, canonical, social card and structured data for this page. The shell
@@ -54,7 +78,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
       title: page?.title ?? document.title,
       description: page?.description ?? "",
       canonical: canonical("/products"),
-      image: `${ORIGIN}/images/bitumen-drums.jpg`,
+      image: `${ORIGIN}/images/kaolin-clay.webp`,
       jsonLd: [
         webPageSchema("/products"),
         breadcrumbSchema("/products", "Products"),
@@ -105,7 +129,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
 
         {/*
           Desktop: index on the left, catalogue on the right. The index is the
-          one thing a five-product catalogue benefits from most — it says where
+          one thing a six-product catalogue benefits from most — it says where
           you are in the range and how much is left — and it stays in view while
           the specs scroll past it. On a phone it becomes a horizontal strip of
           chips above the list, which is the same information in one row.
@@ -149,7 +173,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
             <div>
               <FilterBar category={category} setCategory={setCategory} count={shown.length} />
 
-              <div className="pb-14 pt-8">
+              <div id="catalogue" className="scroll-mt-24 pb-14 pt-8">
                 {groups.map((group) => {
                   const rows = shown.filter((p) => p.category === group);
                   if (!rows.length) return null;
@@ -251,14 +275,23 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
     >
       <div className="md:grid md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f5f5f7] md:m-4 md:aspect-[3/4] md:w-[calc(100%-2rem)] md:self-start md:rounded-[20px] xl:aspect-[4/5]">
-          <img
-            src={responsiveSrc(product.image)}
-            srcSet={responsiveSrcSet(product.image)}
-            sizes="(min-width: 1280px) 300px, (min-width: 768px) 260px, 100vw"
-            alt={product.imageAlt}
-            className="h-full w-full object-cover transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:scale-[1.03]"
-            loading="lazy"
-          />
+          {product.image ? (
+            <img
+              src={responsiveSrc(product.image)}
+              srcSet={responsiveSrcSet(product.image)}
+              sizes="(min-width: 1280px) 300px, (min-width: 768px) 260px, 100vw"
+              alt={product.imageAlt}
+              className="h-full w-full object-cover transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:scale-[1.03]"
+              loading="lazy"
+            />
+          ) : (
+            /* No photograph of this line exists, and a stock photograph of a
+               different company's stock would be a lie told in the most
+               convincing format available. The panel states the grade instead. */
+            <p className="grid h-full place-items-center bg-[#e8e8ed] px-6 text-center text-[15px] font-medium leading-snug tracking-[0.02em] text-[#5c5c61]">
+              {product.badge}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-col p-6 sm:p-7">
@@ -274,7 +307,15 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
           </h3>
           <p className="mt-2.5 max-w-[60ch] text-[14px] leading-[1.6] text-[#707070]">{product.summary}</p>
 
-          <dl className="mt-6 grid gap-x-8 border-t border-black/8 sm:grid-cols-2">
+          {/* Provenance sits above the table, outside it: a <p> is not allowed
+              as a child of <dl>, and the note qualifies every row below it. */}
+          {product.specSource ? (
+            /* #6e6e73, not #86868b: the lighter grey is 3.6:1 on white and this
+               is body text, not a label. The note carries the honesty claim for
+               every row below it, so it has to be readable. */
+            <p className="mt-5 text-[12px] leading-relaxed text-[#6e6e73]">{product.specSource}</p>
+          ) : null}
+          <dl className={`grid gap-x-8 border-t border-black/8 sm:grid-cols-2 ${product.specSource ? "mt-2" : "mt-6"}`}>
             {product.specs.map((spec) => (
               <div
                 key={spec.label}
@@ -333,12 +374,26 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
               Order in bulk
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
-            <a
-              href={asset("/#anatomy")}
-              className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
-            >
-              See how it is laid
-            </a>
+            {/* Only for the line that is actually laid on a road. "See how it
+                is laid" was on every card, so a container desiccant or a drum of
+                DIPA promised to show something that does not exist. */}
+            {product.pavementLayer ? (
+              <a
+                href={`${asset("/")}#anatomy`}
+                className="quiet-step inline-flex min-h-11 items-center text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+              >
+                See how it is laid
+                <ArrowUpRight className="quiet-step__arrow ml-1 h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ) : (
+              <a
+                href={`${asset("/")}#divisions`}
+                className="quiet-step inline-flex min-h-11 items-center text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+              >
+                Where it is used
+                <ArrowUpRight className="quiet-step__arrow ml-1 h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -349,7 +404,7 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
 /** The opening screen: what this page is, and the three facts a buyer checks first. */
 function Hero() {
   const facts = [
-    { label: "Product lines", value: "05" },
+    { label: "Product lines", value: String(products.length).padStart(2, "0") },
     { label: "Spec rows published", value: String(products.reduce((n, p) => n + p.specs.length, 0)) },
     { label: "Answer time", value: "1 day" },
   ];
@@ -358,11 +413,11 @@ function Hero() {
       <div className="mx-auto max-w-6xl">
         <p className="reveal-heading text-[11px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Products</p>
         <h1 className="display-tight reveal-heading mt-4 max-w-[20ch] text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#1d1d1f] sm:text-[58px]">
-          Every mix, aggregate and culvert we make.
+          Every material we sell, from asphalt to desiccant.
         </h1>
         <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-[54ch] text-[16px] leading-[1.6] text-[#707070] sm:text-[18px]">
-            Specs, grades and delivery terms for all five lines, published in full. Priced on volume and distance from
+            Specs, grades and delivery terms for all six lines, published in full. Priced on volume and distance from
             the Kigali plant.
           </p>
           <dl className="flex shrink-0 gap-10 border-t border-black/8 pt-5 sm:border-0 sm:border-l sm:border-black/8 sm:pl-10 sm:pt-0">
@@ -382,8 +437,8 @@ function Hero() {
 const NEXT_STEPS = [
   {
     step: "01",
-    label: "Send the mix and the site",
-    detail: "Product, volume in tons or litres, and where it is going.",
+    label: "Send the material and the site",
+    detail: "The product, the tonnage or units, and where it is going.",
   },
   {
     step: "02",
@@ -393,7 +448,7 @@ const NEXT_STEPS = [
   {
     step: "03",
     label: "On our trucks",
-    detail: "Truck, tanker or flatbed, scheduled around your pour or laydown.",
+    detail: "Truck, tipper or flatbed, scheduled around your pour, your kiln or your shipment.",
   },
 ];
 
@@ -456,7 +511,7 @@ function ClosingCta({ onQuote }: { onQuote: () => void }) {
                 Still deciding
               </p>
               <h2 className="display-tight-sm mt-3 text-[24px] font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-[30px]">
-                Send us the mix and the square metres.
+                Send us the material and the quantity.
               </h2>
               <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-[#707070]">
                 Our estimating team prices the tonnage, hauls it to your site and answers within one

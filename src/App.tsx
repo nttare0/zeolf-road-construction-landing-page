@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Divisions from "./components/Divisions";
+import SectionNav from "./components/SectionNav";
 import Products from "./components/Products";
 import RoadAnatomy from "./components/RoadAnatomy";
 import Projects from "./components/Projects";
@@ -138,12 +139,26 @@ export default function App() {
         Skip to content
       </a>
       <Navbar onQuote={openQuote} />
+      {/*
+        Order is the argument. A supplier's page leads with what it sells:
+        the range, then the materials behind it, then the work that proves
+        both, then the divisions that consume them. The old order opened with
+        the divisions, which introduced the company as a contractor and left
+        the catalogue as an aside three sections down.
+
+        Hero → on-this-page → Products → Materials quality (anatomy) → Projects
+        → Divisions
+
+        /site.txt keeps its own order and is unaffected: it lists divisions
+        before products because a text file has no hierarchy to lead with.
+      */}
       <main>
         <Hero />
-        <Divisions />
+        <SectionNav />
         <Products onViewSpecs={setSpecProduct} onOrder={orderProduct} />
         <RoadAnatomy />
         <Projects onQuote={openQuote} />
+        <Divisions />
       </main>
       <Footer onQuote={openQuote} />
       <SpecDrawer product={specProduct} onClose={() => setSpecProduct(null)} onAddToQuote={addToQuote} />

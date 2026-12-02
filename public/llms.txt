@@ -7,12 +7,12 @@ not run JavaScript see very little of a single-page app.
 
 ## Pages
 
-- [Zeolf | Road Construction & Materials, Rwanda](https://zeolf-road.vercel.app/): Zeolf builds all-weather rural feeder roads and urban highways in Rwanda and East Africa, and supplies hot-mix asphalt, bitumen, aggregates and precast drainage in bulk.
-- [Products — Asphalt, Bitumen, Aggregates & Precast | Zeolf](https://zeolf-road.vercel.app/products): Specifications for the Zeolf range: hot-mix and polymer-modified asphalt, bitumen emulsions, crushed aggregates, precast culverts and road markings. Delivery terms in full.
+- [Zeolf | Asphalt, Kaolin, Coal & Desiccants, Rwanda](https://zeolf-test-road.vercel.app/): Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa — and builds the roads they go into.
+- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-test-road.vercel.app/products): Specifications for the Zeolf range: hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and HSP 12 container desiccant. Delivery terms in full.
 
 ## Everything, in one file
 
-- [Zeolf — full content, divisions, products, specifications, contact](https://zeolf-road.vercel.app/site.txt)
+- [Zeolf — full content, divisions, products, specifications, contact](https://zeolf-test-road.vercel.app/site.txt)
 
 ## Notes
 

@@ -44,5 +44,17 @@
   "rural-corridor": [
     400,
     500
+  ],
+  "hsp-desiccant": [
+    400,
+    800
+  ],
+  "kaolin-clay": [
+    400,
+    800
+  ],
+  "dipa-liquid": [
+    400,
+    800
   ]
 }

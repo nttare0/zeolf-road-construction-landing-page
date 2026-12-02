@@ -6,6 +6,7 @@ import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { asset } from "../lib/base";
+import { quiet, quietMuted } from "../lib/controls";
 
 const PRODUCTS_REVEAL = [
   { selector: "#products .reveal-heading", y: 20 },
@@ -13,12 +14,18 @@ const PRODUCTS_REVEAL = [
 ];
 
 /** Which cards get the wide slot in the two-up top row. */
-const LEAD_PRODUCTS = ["hma-polymer", "bitumen-emulsions"];
+/**
+ * The two cards that take the full row. Named by id so the layout is a
+ * deliberate choice, but pinned to products that exist: hot-mix asphalt leads
+ * because it is the flagship, and HSP 12 follows because humidity control is
+ * the line this range is being built around.
+ */
+const LEAD_PRODUCTS = ["hma-polymer", "hsp-12"];
 
 /**
  * Products.
  *
- * Five products have to resolve cleanly, so the grid is deliberately not a
+ * Six products have to resolve cleanly, so the grid is deliberately not a
  * uniform three-column run: two wide cards then three narrow ones fills a
  * six-column grid exactly. No ragged hole in the bottom right.
  *
@@ -66,14 +73,16 @@ export default function Products({
   }, [category]);
 
   return (
-    <section id="products" className="bg-[#ffffff] px-4 py-16 sm:px-6 sm:py-[90px]">
+    <section id="products" className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px]">
       <div className="mx-auto max-w-6xl">
-        <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
-          Zeolf Road Construction Products
+        <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">The range</p>
+        <h2 className="reveal-heading display-tight mt-3 max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+          Six lines, every specification published.
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          Asphalt mixes, bitumen, aggregates and precast drainage. Graded, tested and delivered in bulk across Rwanda and
-          East Africa.
+          Hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 and HSP 12 container desiccant.
+          Sold by the ton, drum or carton, from a plant in Kicukiro with the bagging line and warehouse on the
+          same site.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
@@ -99,10 +108,10 @@ export default function Products({
 
         <a
           href={asset("/products")}
-          className="link-draw inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+          className="quiet-step inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
         >
           Full catalogue, every spec
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowUpRight className="quiet-step__arrow h-3.5 w-3.5" aria-hidden="true" />
         </a>
         </div>
 
@@ -132,7 +141,7 @@ export default function Products({
             return (
               <article
                 key={product.id}
-                className={`product-card hover-lift group flex overflow-hidden rounded-[28px] bg-[#f5f5f7] ${span} ${
+                className={`product-card card-lift group/card flex overflow-hidden rounded-[28px] bg-[#ffffff] ${span} ${
                   full ? "flex-col md:flex-row" : "flex-col"
                 }`}
               >
@@ -143,16 +152,30 @@ export default function Products({
                       : lead
                         ? "aspect-[16/9]"
                         : "aspect-[4/3]"
-                  }`}
+                  } ${product.image ? "" : "grid place-items-center bg-[#e8e8ed]"}`}
                 >
-                  <img
-                    src={responsiveSrc(product.image)}
-                    srcSet={responsiveSrcSet(product.image)}
-                    sizes={imgSizes}
-                    alt={product.imageAlt}
-                    className="h-full w-full object-cover"
-                    loading="lazy"
-                  />
+                  {product.image ? (
+                    <img
+                      src={responsiveSrc(product.image)}
+                      srcSet={responsiveSrcSet(product.image)}
+                      sizes={imgSizes}
+                      alt={product.imageAlt}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    /* No photograph for this line. Rather than borrow a stock
+                       image of another company's plant, the panel says what the
+                       product is: the grade marks, set in the page's own type.
+                       An <img> with an empty alt would have been a blank box
+                       announced to nobody; this is text, and it is readable. */
+                    <span
+                      aria-hidden="true"
+                      className="select-none px-6 text-center text-[15px] font-medium leading-snug tracking-[0.02em] text-[#5c5c61]"
+                    >
+                      {product.badge}
+                    </span>
+                  )}
                 </div>
 
                 <div className={`flex flex-1 flex-col p-7 ${full ? "md:justify-center md:p-10" : ""}`}>
@@ -161,13 +184,13 @@ export default function Products({
                       {product.badge}
                     </span>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-[#707070] transition-transform duration-200 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0066cc]"
+                      className="card-lift__arrow h-4 w-4 shrink-0 text-[#707070]"
                       aria-hidden="true"
                     />
                   </div>
 
                   <h3
-                    className={`display-tight-sm mt-2.5 font-semibold leading-snug text-[#1d1d1f] ${
+                    className={`card-lift__title display-tight-sm mt-2.5 font-semibold leading-snug text-[#1d1d1f] ${
                       full ? "text-[24px] sm:text-[30px]" : "text-[19px]"
                     }`}
                   >
@@ -187,15 +210,15 @@ export default function Products({
                     <button
                       type="button"
                       onClick={() => onViewSpecs(product)}
-                      className="btn-press inline-flex min-h-[44px] items-center gap-1 text-[14px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+                      className={`${quiet} quiet-step`}
                     >
                       View specs
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight className="quiet-step__arrow h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       onClick={() => onOrder(product)}
-                      className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-[#6e6e73] transition-colors hover:text-[#1d1d1f]"
+                      className={quietMuted}
                     >
                       Order bulk
                     </button>

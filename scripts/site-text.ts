@@ -35,7 +35,7 @@ export function renderSiteText(): string {
   out.push(`# ${brand.name} — ${brand.tagline}`);
   out.push("");
   out.push(
-    `> ${brand.name} builds rural feeder roads and urban highways in Rwanda and East Africa, and supplies the asphalt, bitumen, aggregates and precast drainage that go into them.`,
+    `> ${brand.name} supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.`,
   );
   out.push("");
   // Deliberately duplication-free: an answer engine quoting this line should not
@@ -68,7 +68,7 @@ export function renderSiteText(): string {
   out.push("## Products");
   out.push("");
   out.push(
-    `Five product lines across ${productCategories.slice(1).join(", ")}. Every line is listed with its full specification sheet at ${abs("/products")}.`,
+    `${products.length} product lines across ${productCategories.slice(1).join(", ")}. Every line is listed with its specification sheet at ${abs("/products")}.`,
   );
   out.push("");
   for (const p of products) {

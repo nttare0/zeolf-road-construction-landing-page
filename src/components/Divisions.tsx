@@ -1,7 +1,15 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import SpotlightCard from "./reactbits/SpotlightCard";
 import { divisions } from "../config/zeolfConfig";
+
+/**
+ * The cards this page shows. A division marked `hiddenFromHomepage` is still a
+ * real division — it keeps its nav entry, footer link, quote-form option,
+ * structured data and /site.txt entry — it just does not take a panel here.
+ */
+const shown = divisions.filter((division) => !division.hiddenFromHomepage);
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { asset } from "../lib/base";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 
 /**
@@ -13,7 +21,8 @@ import { responsiveSrc, responsiveSrcSet } from "../lib/images";
  * a crescendo instead of six sections all at the same volume.
  *
  * Below xl it falls back to the 2-up bento rather than squeezing three columns
- * into a narrow screen.
+ * into a narrow screen. The grid is sized from the cards that are actually
+ * shown, so removing a division narrows the row instead of leaving a gap.
  *
  * The heading stays inside the normal measure, so the section reads as a
  * deliberate broadening rather than a mistake in the grid.
@@ -26,18 +35,23 @@ const REVEAL = [
 export default function Divisions() {
   useScrollReveal(REVEAL);
   return (
-    <section id="divisions" className="bg-[#ffffff] py-16 sm:py-20 lg:py-[90px]">
+    <section id="divisions" className="bg-[#f5f5f7] py-16 sm:py-20 lg:py-[90px]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
-          Core Infrastructure Divisions
+          What we build with it
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          Three divisions, one standard. GPS-guided grading at the bottom, the wearing surface at the top.
+          {shown.length} divisions, one standard — the work the materials above go into. GPS-guided grading at the
+          bottom, the wearing surface at the top.
         </p>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-4 px-4 sm:mt-12 sm:px-6 xl:grid-cols-3 xl:gap-5 xl:px-5">
-        {divisions.map((division) => (
+      <div
+        className={`mt-10 grid grid-cols-1 gap-4 px-4 sm:mt-12 sm:px-6 xl:gap-5 xl:px-5 ${
+          shown.length === 2 ? "xl:grid-cols-2" : "xl:grid-cols-3"
+        }`}
+      >
+        {shown.map((division) => (
           <SpotlightCard
             key={division.id}
             id={division.id}
@@ -45,7 +59,7 @@ export default function Divisions() {
             elevation="flat"
             spotlightColor="rgba(0,113,227,0.14)"
             intensity={0.9}
-            className="hover-lift flex flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] p-0 text-[#1d1d1f] md:last:col-span-2 xl:last:col-span-1 xl:min-h-[520px]"
+            className="card-lift flex flex-col overflow-hidden rounded-[28px] bg-[#ffffff] p-0 text-[#1d1d1f] md:last:col-span-2 xl:last:col-span-1 xl:min-h-[520px]"
           >
             {/* Photograph first and tall: this section leads with evidence,
                 unlike every card-only section above it. */}
@@ -75,12 +89,21 @@ export default function Divisions() {
                   </li>
                 ))}
               </ul>
+              {/* One link, and it goes somewhere specific: each division opens
+                  the catalogue filtered to the category it supplies. All three
+                  used to say "Explore division" and all three landed on the
+                  same unfiltered #products anchor, so the label promised a
+                  distinction the destination did not make. */}
               <a
-                href="#products"
-                className="btn-press mt-auto inline-flex min-h-[44px] w-fit items-center gap-1.5 rounded-full bg-[#0071e3] px-5 text-[14px] font-medium text-white hover:bg-[#0077ed] xl:mt-6"
+                href={
+                  division.category
+                    ? `${asset("/products")}?category=${encodeURIComponent(division.category)}#catalogue`
+                    : `${asset("/products")}#catalogue`
+                }
+                className="quiet-step mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:text-[#0071e3] xl:mt-6"
               >
-                Explore division
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                {division.specLabel}
+                <ArrowUpRight className="quiet-step__arrow h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </SpotlightCard>

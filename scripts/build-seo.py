@@ -154,6 +154,115 @@ def shell_matches(cfg) -> list:
     return problems
 
 
+def in_page_anchors() -> list:
+    """Every `/products#id` and `/#id` the source links to, checked against the
+    ids that can exist.
+
+    The route check above catches a page that disappeared. It does not catch a
+    product that disappeared: the footer linked to /products#aggregates-base,
+    #bitumen-emulsions and #precast-drainage long after those lines were
+    removed, and nothing failed because /products still existed. Anchors now
+    have to resolve to a product id or a section id in the config.
+    """
+    cfg_src = open(os.path.join(ROOT, "src", "config", "zeolfConfig.ts"), encoding="utf-8").read()
+    product_ids = set(re.findall(r'^    id: "([a-z0-9-]+)"', cfg_src, re.M))
+    # Section ids are markup-level; anything the homepage renders counts.
+    section_ids = set()
+    for rel in ("src/App.tsx", "src/components/Hero.tsx", "src/components/Divisions.tsx",
+                "src/components/Products.tsx", "src/components/Projects.tsx",
+                "src/components/RoadAnatomy.tsx", "src/components/Footer.tsx",
+                "src/components/Navbar.tsx"):
+        body = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        section_ids |= set(re.findall(r'id="([a-z][a-z0-9-]*)"', body))
+    # Divisions take their ids from the config, so those count as sections too —
+    # but only the ones the homepage renders. An id belonging to a division
+    # flagged `hiddenFromHomepage` is a real division and a real /site.txt
+    # entry, and no longer an element on this page, so linking `#it` is a dead
+    # link even though the config mentions it.
+    for block in re.split(r'\n  \{\n', cfg_src):
+        match = re.search(r'^    id: "([a-z0-9-]+)"', block, re.M)
+        if match and "hiddenFromHomepage: true" not in block:
+            section_ids.add(match.group(1))
+
+    problems = []
+    scanned = []
+    for dirpath, _dirs, files in os.walk(os.path.join(ROOT, "src")):
+        for name in files:
+            if name.endswith((".ts", ".tsx")):
+                scanned.append(os.path.join(dirpath, name))
+    for path in scanned:
+        body = open(path, encoding="utf-8").read()
+        for page, anchor in re.findall(r'href=\{(?:asset\()?"(/[^"#]*)#([^"\']+)', body):
+            if page.rstrip("/") == "/products":
+                if anchor not in product_ids:
+                    problems.append(f"{os.path.relpath(path, ROOT)} links to {page}#{anchor}, which is not a product id")
+            elif page.rstrip("/") in ("", "/"):
+                if anchor not in section_ids:
+                    problems.append(f"{os.path.relpath(path, ROOT)} links to /#{anchor}, which is not a section on the homepage")
+    # The footer's links are built from `products`, so scan the built data too.
+    for page, anchor in re.findall(r'href: "(/[^"#]*)#([a-z0-9-]+)"', cfg_src):
+        if page.rstrip("/") == "/products" and anchor not in product_ids:
+            problems.append(f"zeolfConfig links to {page}#{anchor}, which is not a product id")
+        if page.rstrip("/") in ("", "/") and anchor not in section_ids:
+            problems.append(f"zeolfConfig links to /#{anchor}, which is not a section on the homepage")
+    # Same-page anchors — `href="#divisions"`, the nav and in-page buttons — were
+    # not scanned at all, because both patterns above demand a leading `/`. The
+    # nav's "Urban Highways" pointed at #urban-highways, which was a card's id,
+    # and went dead the moment that card was hidden while this check stayed green.
+    for anchor in re.findall(r'href(?::)?[=:]\s*"(#([a-z][a-z0-9-]*))"', cfg_src):
+        if anchor[1] not in section_ids:
+            problems.append(f"zeolfConfig links to #{anchor[1]}, which is not a section on the homepage")
+    for path in scanned:
+        body = open(path, encoding="utf-8").read()
+        for anchor in re.findall(r'href="(#[a-z][a-z0-9-]*)"', body):
+            if anchor[1:] not in section_ids:
+                problems.append(f"{os.path.relpath(path, ROOT)} links to {anchor}, which is not a section on the homepage")
+    return problems
+
+
+def retired_products_in_copy(cfg, cfg_src) -> list:
+    """No retired line may still be advertised anywhere a reader or a crawler looks.
+
+    b49ff19 replaced the catalogue and left six sentences behind: the homepage
+    <noscript> block, the site.txt lede, two FAQ answers, the LocalBusiness
+    description and the social card. All of them described bitumen emulsions,
+    aggregates and precast drainage as current stock, and the <noscript> block is
+    the only thing a crawler that does not run JavaScript can read.
+
+    The catalogue itself is the source of truth, so the rule is simple: a product
+    noun that appears in the copy but not in the catalogue is a claim about stock
+    the company does not have.
+    """
+    live = cfg_src.lower()
+    checks = {
+        "bitumen emulsions": ("bitumen emulsion", "bitumen emulsions"),
+        "crushed aggregates": ("crushed stone aggregate", "crushed aggregates"),
+        "precast culverts": ("precast culvert",),
+        "cold-mix repair": ("cold-mix", "cold mix"),
+    }
+    watched = [os.path.join(ROOT, "index.html"), os.path.join(ROOT, "public", "site.txt"),
+               os.path.join(ROOT, "src", "lib", "schema.ts"), os.path.join(ROOT, "src", "config", "seo.json"),
+               os.path.join(ROOT, "src", "pages", "ProductsPage.tsx"),
+               os.path.join(ROOT, "src", "components", "Products.tsx")]
+    problems = []
+    for path in watched:
+        if not os.path.exists(path):
+            continue
+        body = open(path, encoding="utf-8").read().lower()
+        for label, needles in checks.items():
+            if label in live:
+                continue  # still a real product; the copy is allowed to name it
+            for needle in needles:
+                if needle in body:
+                    # The 404 copy and the projects describe past work, which is
+                    # allowed to mention materials that are not sold today.
+                    if "projects" in body[max(0, body.index(needle) - 200):body.index(needle)]:
+                        break
+                    problems.append(f"{os.path.relpath(path, ROOT)} still advertises {label}, which is not in the catalogue")
+                    break
+    return problems
+
+
 def main() -> int:
     cfg = load()
     sitemap = render_sitemap(cfg)
@@ -170,6 +279,8 @@ def main() -> int:
             if have != body:
                 problems.append(f"{os.path.relpath(path, ROOT)} is stale — rerun scripts/build-seo.py")
         problems += shell_matches(cfg)
+        problems += in_page_anchors()
+        problems += retired_products_in_copy(cfg, open(os.path.join(ROOT, "src", "config", "zeolfConfig.ts"), encoding="utf-8").read())
         # The plain-text mirror has to mention every page or a crawler that only
         # reads site.txt will not know the page exists.
         site_txt = os.path.join(ROOT, "public", "site.txt")

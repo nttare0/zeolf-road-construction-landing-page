@@ -7,6 +7,8 @@ import { projects } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
+import { cta, iconButton } from "../lib/controls";
+import { RollLabel } from "./RollLabel";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -142,12 +144,13 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Selected work</p>
+            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Where it has been used</p>
             <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] lg:text-[40px]">
-              Featured Projects
+              Featured projects
             </h2>
             <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#707070] lg:mt-3 lg:text-[16px] lg:leading-[1.5]">
-              Urban arteries and rural networks. Some measured in kilometres, all built to outlast the traffic.
+              The asphalt on this page has a road behind it. These are three of them — the material, the pavement it
+              went into, and how long it has carried traffic.
             </p>
           </div>
 
@@ -157,7 +160,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="Previous project"
-                className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-[#1d1d1f] transition-colors hover:border-black/25 hover:bg-[#f5f5f7] disabled:opacity-30"
+                className={`${iconButton} disabled:opacity-30`}
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -165,7 +168,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Next project"
-                className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-[#1d1d1f] transition-colors hover:border-black/25 hover:bg-[#f5f5f7] disabled:opacity-30"
+                className={`${iconButton} disabled:opacity-30`}
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -180,10 +183,12 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
             <button
               type="button"
               onClick={onQuote}
-              className="btn-press inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full bg-[#0071e3] px-6 text-[15px] font-medium text-white hover:bg-[#0077ed]"
+              className={`${cta} w-fit`}
             >
-              Start your project
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <RollLabel>
+                Price a supply
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </RollLabel>
             </button>
           </div>
         </div>

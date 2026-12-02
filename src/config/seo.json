@@ -1,32 +1,32 @@
 {
-  "origin": "https://zeolf-road.vercel.app",
+  "origin": "https://zeolf-test-road.vercel.app",
   "siteName": "Zeolf Infrastructure",
   "pages": [
     {
       "path": "/",
-      "title": "Zeolf | Road Construction & Materials, Rwanda",
-      "description": "Zeolf builds all-weather rural feeder roads and urban highways in Rwanda and East Africa, and supplies hot-mix asphalt, bitumen, aggregates and precast drainage in bulk.",
+      "title": "Zeolf | Asphalt, Kaolin, Coal & Desiccants, Rwanda",
+      "description": "Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa \u2014 and builds the roads they go into.",
       "changefreq": "monthly",
       "priority": "1.0",
-      "lastmod": "2026-12-01"
+      "lastmod": "2026-11-30"
     },
     {
       "path": "/products",
-      "title": "Products \u2014 Asphalt, Bitumen, Aggregates & Precast | Zeolf",
-      "description": "Specifications for the Zeolf range: hot-mix and polymer-modified asphalt, bitumen emulsions, crushed aggregates, precast culverts and road markings. Delivery terms in full.",
+      "title": "Products \u2014 Asphalt, Kaolin, Coal & DIPA | Zeolf",
+      "description": "Specifications for the Zeolf range: hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and HSP 12 container desiccant. Delivery terms in full.",
       "changefreq": "monthly",
       "priority": "0.9",
-      "lastmod": "2026-12-01"
+      "lastmod": "2026-11-30"
     }
   ],
   "faq": [
     {
       "question": "What does Zeolf supply?",
-      "answer": "Five product lines: hot-mix and polymer-modified asphalt, bitumen emulsions and cutbacks, crushed stone aggregates and base, precast culverts, kerbs and U-drains, and cold-mix repair compound with thermoplastic road markings. Each line is published with its full specification sheet."
+      "answer": "Six product lines: Zeolf hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 (diisopropanolamine) and HSP 12 container desiccant. Each line is published with its specification sheet."
     },
     {
       "question": "Where does Zeolf deliver?",
-      "answer": "Rwanda and East Africa. Materials are priced on volume and on distance from the Kigali plant, and haulage is quoted with the material rather than added afterwards."
+      "answer": "Rwanda and East Africa. Materials are priced on volume and on distance from the Kigali store, and haulage is quoted with the material rather than added afterwards."
     },
     {
       "question": "How quickly will I get a price?",
@@ -34,11 +34,11 @@
     },
     {
       "question": "Is there a minimum order?",
-      "answer": "Deliveries start at a single truckload \u2014 12 to 20 tons of hot-mix, a tanker of bitumen, a flatbed of precast, or a pallet of bagged material. Smaller site collections are arranged at the plant in Kicukiro."
+      "answer": "Deliveries start at a single truckload \u2014 12 to 20 tons of hot-mix, a tipper of coal, a pallet of kaolin bags, a drum of DIPA or a carton of HSP 12. Smaller site collections are arranged at the plant in Kicukiro."
     },
     {
       "question": "Where is Zeolf based?",
-      "answer": "KK31 Ave, Kicukiro, Kigali, Rwanda. The asphalt plant and the precast yard are both on that site, which is why call-off schedules can be short."
+      "answer": "KK31 Ave, Kicukiro, Kigali, Rwanda. The asphalt plant, the bagging line and the warehouse are all on that site, which is why call-off schedules can be short."
     }
   ]
 }

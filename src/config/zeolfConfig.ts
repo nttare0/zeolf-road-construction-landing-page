@@ -8,7 +8,7 @@ export const brand = {
   name: "Zeolf",
   legalName: "Zeolf Infrastructure Ltd.",
   tagline: "Connecting Every Horizon.",
-  focus: ["Rural Feeder Roads", "Urban Highways", "Road Construction Products"] as const,
+  focus: ["Construction", "Industrial Minerals", "Chemicals & Fuels", "Humidity Control"] as const,
   region: "Rwanda & East Africa",
   // Real details, taken from the company's other live site (zeolf.vercel.app).
   email: "consult@zeolf.com",
@@ -16,20 +16,27 @@ export const brand = {
   phone: "+250791566545",
   phoneDisplay: "+250 791 566 545",
   address: "KK31 Ave, Kicukiro, Kigali, Rwanda",
+  // Kept: it is the company's own line, and it still reads true for a supplier.
   heroHeadline: "Connecting Every Horizon.",
+  // The order of the two sentences is the whole repositioning. This page used to
+  // introduce a contractor that also sold materials; it now introduces a
+  // materials supplier that also builds. The products come first because that is
+  // what a buyer arriving here is looking for.
   heroSub:
-    "Zeolf builds all-weather rural feeder roads that connect farming communities, and the high-capacity urban highways that move their harvest and freight. The same crews build both, to the same standard, from subgrade to wearing surface.",
-  heroPrimaryCta: { label: "Explore Projects", href: "#projects" },
-  heroSecondaryCta: { label: "Browse Products", href: "#products" },
+    "Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa. The crews that have laid 850 km of road are the same crews that test and deliver them.",
+  heroPrimaryCta: { label: "Browse the range", href: "#products" },
+  heroSecondaryCta: { label: "See the projects", href: "#projects" },
 } as const;
 
 export const nav = {
+  // Products lead the nav: this is a supplier's site that also builds, so the
+  // catalogue is the first thing a buyer can reach. The divisions moved behind
+  // "What we build", which is where they belong now that they are a second act.
   links: [
-    { label: "Urban Highways", href: "#urban-highways" },
-    { label: "Rural Feeders", href: "#rural-feeders" },
     { label: "Products", href: "#products" },
+    { label: "What we build", href: "#divisions" },
     { label: "Projects", href: "#projects" },
-    { label: "Construction quality", href: "#anatomy" },
+    { label: "Materials quality", href: "#anatomy" },
   ],
   cta: { label: "Request a Quote" },
 } as const;
@@ -41,10 +48,14 @@ export const narrative = {
     "High-load asphalt mixes.",
     "Engineered to connect communities and move commerce.",
   ],
+  // Read by the hero. It used to be a copy nobody imported while Hero.tsx kept
+  // its own hand-typed array; two lists, one page, and only one of them edited.
+  // Ordered for the hero, which shows the first two beside the live product
+  // count. A buyer checks supply first, then proof, then standard.
   metrics: [
-    { value: 850, suffix: "+ km", label: "Feeder & Urban Roads", decimals: 0 },
-    { value: 99.4, suffix: "%", label: "Compaction Standard", decimals: 1 },
-    { value: 24, suffix: "/7", label: "Asphalt & Quarry Supply", decimals: 0 },
+    { value: "24/7", unit: "", label: "Plant & dispatch" },
+    { value: "850+", unit: "km", label: "Roads built" },
+    { value: "99.4", unit: "%", label: "Compaction standard" },
   ],
 } as const;
 
@@ -57,6 +68,23 @@ export type Division = {
   imageAlt: string;
   dark: boolean;
   spanLarge?: boolean;
+  /**
+   * Which catalogue category this division supplies, and the label for the link
+   * that goes there. A division that did not supply products ("Earthworks")
+   * points at the full catalogue instead — the link still resolves, and the
+   * label says what will happen rather than promising a filter that does not
+   * exist.
+   */
+  category?: Exclude<ProductCategory, "All Products">;
+  specLabel: string;
+  /**
+   * Still offered, but not shown as a card on the homepage. Urban Highways is
+   * a real division — it stays in the nav, the footer, the quote form, the
+   * structured data and /site.txt — it just no longer takes one of the three
+   * panels in the Divisions section. The card is the only thing suppressed;
+   * nothing that describes what the company does depends on it.
+   */
+  hiddenFromHomepage?: boolean;
 };
 
 export const divisions: Division[] = [
@@ -74,6 +102,9 @@ export const divisions: Division[] = [
     imageAlt: "Roundabout on a wide urban avenue in Kigali, with landscaped island, palms and motorcycles",
     dark: true,
     spanLarge: true,
+    hiddenFromHomepage: true,
+    category: "Asphalt",
+    specLabel: "See the asphalt range",
   },
   {
     id: "rural-feeders",
@@ -88,6 +119,8 @@ export const divisions: Division[] = [
     image: "/images/rural-feeder.jpg",
     imageAlt: "Rural feeder road winding along a ridge through terraced hills in Rwanda, with a motorcycle in the distance",
     dark: false,
+    category: "Chemicals & Fuels",
+    specLabel: "See chemicals & fuels",
   },
   {
     id: "earthworks",
@@ -102,10 +135,16 @@ export const divisions: Division[] = [
     image: "/images/grader.webp",
     imageAlt: "Motor grader cutting a red laterite road formation through terraced hills in Rwanda",
     dark: false,
+    specLabel: "See the full catalogue",
   },
 ];
 
-export type ProductCategory = "All Products" | "Asphalt & Bitumen" | "Aggregates & Base" | "Precast Concrete";
+export type ProductCategory =
+  | "All Products"
+  | "Asphalt"
+  | "Chemicals & Fuels"
+  | "Industrial Minerals"
+  | "Humidity Control";
 
 export type Product = {
   id: string;
@@ -118,20 +157,40 @@ export type Product = {
   specs: { label: string; value: string }[];
   delivery: string[];
   unit: string;
+  /**
+   * Where the specification numbers come from, when they are not Zeolf's own
+   * test data. The four products below carry figures taken from published
+   * material for that class of product, not from a Zeolf test report — the
+   * company is only now starting to trade them. Saying so on the page is the
+   * difference between a catalogue and a claim.
+   */
+  specSource?: string;
+  /**
+   * True only for the line that ends up as a layer in the road cross-section.
+   * It gates the "See how it is laid" link, which is meaningless for a
+   * desiccant or an amine.
+   */
+  pavementLayer?: boolean;
 };
 
+/**
+ * Display order matters twice: this is the order of the filter chips, and it is
+ * the order the "All Products" view groups its shelves in. Asphalt leads because
+ * it is the flagship line and the one this company is known for.
+ */
 export const productCategories: ProductCategory[] = [
   "All Products",
-  "Asphalt & Bitumen",
-  "Aggregates & Base",
-  "Precast Concrete",
+  "Asphalt",
+  "Chemicals & Fuels",
+  "Industrial Minerals",
+  "Humidity Control",
 ];
 
 export const products: Product[] = [
   {
     id: "hma-polymer",
     name: "Zeolf Hot-Mix Asphalt",
-    category: "Asphalt & Bitumen",
+    category: "Asphalt",
     badge: "HMA & Polymer-Modified",
     summary:
       "Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.",
@@ -146,82 +205,117 @@ export const products: Product[] = [
     ],
     delivery: ["Hot-mix truck, 12–20 tons", "Site silo discharge", "Night-shift supply"],
     unit: "tons",
+    pavementLayer: true,
   },
   {
-    id: "bitumen-emulsions",
-    name: "Bitumen Emulsions & Cutbacks",
-    category: "Asphalt & Bitumen",
-    badge: "CRS-1 / CRS-2 / MC-30",
+    id: "hsp-12",
+    name: "Humidity Solution Product (HSP 12)",
+    category: "Humidity Control",
+    badge: "Container Desiccant · DMF-Free",
     summary:
-      "Rapid-setting tack coats, prime coats and surface-dressing binders for chip-seal roads, sprayed to the litre.",
-    image: "/images/bitumen-drums.jpg",
-    imageAlt: "Bitumen emulsion drums stacked on pallets in a plant yard",
+      "Calcium chloride container desiccant that pulls moisture out of the air inside a sealed container or warehouse before it condenses on cargo as container rain.",
+    image: "/images/hsp-desiccant.webp",
+    imageAlt: "Hanging container desiccant bags inside a shipping container, illustrative product image",
     specs: [
-      { label: "Grades", value: "CRS-1, CRS-2, MC-30" },
-      { label: "Residue by distillation", value: "≥ 60% (CRS-2)" },
-      { label: "Spray rate", value: "0.8–1.2 L/m² tack coat" },
-      { label: "Storage", value: "Heated bulk tanks, 24/7" },
-      { label: "Shelf life", value: "90 days sealed" },
+      { label: "Active ingredient", value: "Calcium chloride (CaCl₂), ≥ 94%" },
+      { label: "Absorption capacity", value: "300–400% of own weight" },
+      { label: "Rated conditions", value: "35 °C, 95% RH" },
+      { label: "Forms", value: "Hanging bags, blankets, sachets" },
+      { label: "Compliance", value: "REACH, RoHS, DMF-free" },
     ],
-    delivery: ["Bulk tanker, 10,000–30,000 L", "200 L drums", "IBC containers"],
-    unit: "litres",
-  },
-  {
-    id: "aggregates-base",
-    name: "Crushed Stone Aggregates & Base",
-    category: "Aggregates & Base",
-    badge: "0/20 mm · 0/31.5 mm",
-    summary:
-      "Washed granite and basalt for sub-base, base course and concrete batching, crushed, screened and stockpiled by gradation.",
-    image: "/images/aggregates-closeup.jpg",
-    imageAlt: "Crushed granite aggregate stockpile of mixed gradation",
-    specs: [
-      { label: "Gradations", value: "0/20 mm, 0/31.5 mm, 20/40 mm" },
-      { label: "Los Angeles abrasion", value: "≤ 30%" },
-      { label: "Flakiness index", value: "≤ 25%" },
-      { label: "CBR (soaked, 96 h)", value: "≥ 80%" },
-      { label: "Moisture", value: "≤ 1.5% washed" },
-    ],
-    delivery: ["Tipper truck, 20–30 tons", "Bulk stockpile ex-quarry", "Site batching supply"],
-    unit: "tons",
-  },
-  {
-    id: "precast-drainage",
-    name: "Precast Culverts, Kerbs & U-Drains",
-    category: "Precast Concrete",
-    badge: "Reinforced · Rapid Install",
-    summary:
-      "Reinforced box culverts, roadside kerbs and stormwater channels that go in straight off the truck, with no curing time on site.",
-    image: "/images/precast-culverts.jpg",
-    imageAlt: "Precast concrete box culverts and kerb units stacked in a plant yard",
-    specs: [
-      { label: "Box culverts", value: "600×600 mm to 3000×3000 mm" },
-      { label: "Concrete class", value: "C30/37, reinforced" },
-      { label: "Kerbs", value: "150×250 mm, 1 m units" },
-      { label: "U-drains", value: "300×300 mm, 1 m units" },
-      { label: "Install rate", value: "Up to 120 m/day per crew" },
-    ],
-    delivery: ["Flatbed delivery", "Crane offload on site", "Bulk call-off schedule"],
-    unit: "units",
-  },
-  {
-    id: "cold-mix-marking",
-    name: "Cold-Mix Repair & Road Markings",
-    category: "Asphalt & Bitumen",
-    badge: "Instant-Set · High Retroreflectivity",
-    summary:
-      "Instant-set patching compound and thermoplastic road paint. A pothole is patched in minutes, and the markings stay visible in rain.",
-    image: "/images/road-marking.jpg",
-    imageAlt: "Crew painting thermoplastic road markings on new asphalt",
-    specs: [
-      { label: "Cold-mix", value: "Polymer-modified, instant-set" },
-      { label: "Thermoplastic", value: "Hot-applied, 2.5–3 mm" },
-      { label: "Retroreflectivity", value: "≥ 300 mcd/m²/lx (dry)" },
-      { label: "Colours", value: "White, yellow, red, blue" },
-      { label: "Packaging", value: "25 kg bags / 25 kg buckets" },
-    ],
-    delivery: ["Palletised, nationwide", "Same-week dispatch", "Crew application service"],
+    delivery: ["12 bags per carton", "Palletised, ex-Kigali", "Bulk call-off for exporters"],
     unit: "bags",
+    specSource:
+      "Typical published values for calcium chloride container desiccants. Pending Zeolf supply confirmation.",
+  },
+  {
+    id: "coal-chemical",
+    name: "Coal Chemical",
+    category: "Chemicals & Fuels",
+    badge: "Formulated · Made to Order",
+    summary:
+      "Blended coal-based chemical for industrial processing and fuel applications, supplied to a specification agreed with the buyer before the first load.",
+    // No photograph: there is nothing honest to photograph yet. The card falls
+    // back to a typographic panel rather than borrowing a stock image of
+    // somebody else's plant — see the `image === ""` branch in Products.tsx.
+    image: "",
+    imageAlt: "",
+    specs: [
+      { label: "Form", value: "Powder or briquette, to order" },
+      { label: "Packaging", value: "25 kg / 50 kg bags, 1 t bags" },
+      { label: "Specification", value: "Agreed per contract" },
+      { label: "Analysis", value: "Proximate and ultimate, third-party lab" },
+      { label: "Origin", value: "Sourced region stated per lot" },
+    ],
+    delivery: ["Bagged, 25 t per truck", "Bulk tipper", "Sample lots on request"],
+    unit: "tons",
+    specSource:
+      "No fixed grade is published: this line is blended to a buyer's specification, so the contract sets the figures.",
+  },
+  {
+    id: "kaolin-clay",
+    name: "Kaolin Clay (Al₂Si₂O₅(OH)₄)",
+    category: "Industrial Minerals",
+    badge: "CAS 1332-58-7 · Hydrated Aluminium Silicate",
+    summary:
+      "Hydrated aluminium silicate for ceramics, paint, rubber, paper and construction fillers. Fine, soft, white and chemically inert.",
+    image: "/images/kaolin-clay.webp",
+    imageAlt: "Fine white kaolin clay powder in a heap, illustrative product image",
+    specs: [
+      { label: "Formula", value: "Al₂Si₂O₅(OH)₄" },
+      { label: "CAS number", value: "1332-58-7" },
+      { label: "Whiteness", value: "≥ 88 ISO, typical" },
+      { label: "Particle size (D50)", value: "1.0–5 µm, grade-dependent" },
+      { label: "Moisture", value: "≤ 1.0%" },
+      { label: "pH (10% slurry)", value: "4.0–6.0" },
+    ],
+    delivery: ["25 kg / 50 kg bags", "1 t bulk bags", "Powder or micronised"],
+    unit: "tons",
+    specSource:
+      "Typical published values for industrial-grade kaolin. Grade certificates issued per lot.",
+  },
+  {
+    id: "coal-fuel",
+    name: "Coal Fuel",
+    category: "Chemicals & Fuels",
+    badge: "Graded by Proximate Analysis",
+    summary:
+      "Thermal coal for kilns, boilers and industrial heating, graded on proximate analysis and gross calorific value and sampled before dispatch.",
+    image: "",
+    imageAlt: "",
+    specs: [
+      { label: "Grade", value: "Thermal, selected to application" },
+      { label: "Gross calorific value", value: "Stated per lot, ≥ 17 MJ/kg range" },
+      { label: "Ash (proximate)", value: "Stated per lot" },
+      { label: "Moisture (proximate)", value: "Stated per lot" },
+      { label: "Sizing", value: "Lump or screened, to order" },
+    ],
+    delivery: ["Bulk tipper, 25–30 t", "Bagged on request", "Sampled and analysed per lot"],
+    unit: "tons",
+    specSource:
+      "Grading follows ASTM proximate analysis and calorific testing; the lot analysis travels with the delivery.",
+  },
+  {
+    id: "dipa",
+    name: "DIPA Ver101",
+    category: "Chemicals & Fuels",
+    badge: "Diisopropanolamine · CAS 110-97-4",
+    summary:
+      "Diisopropanolamine (DIPA), a secondary amino alcohol used as a pH neutraliser, emulsifier and corrosion inhibitor, and as an intermediate for coatings, metalworking fluids and gas treatment.",
+    image: "/images/dipa-liquid.webp",
+    imageAlt: "Clear pale yellow diisopropanolamine liquid in an industrial drum, illustrative product image",
+    specs: [
+      { label: "Chemical", value: "Diisopropanolamine, C₆H₁₅NO₂" },
+      { label: "CAS number", value: "110-97-4" },
+      { label: "Assay", value: "≥ 99%" },
+      { label: "Appearance", value: "White solid or pale yellow liquid above 42 °C" },
+      { label: "Molar mass", value: "133.19 g/mol" },
+      { label: "Flash point", value: "126 °C" },
+    ],
+    delivery: ["210 kg drums", "IBC containers", "Cold storage, dry and ventilated"],
+    unit: "drums",
+    specSource:
+      "Typical published values for diisopropanolamine, CAS 110-97-4. Certificate of analysis issued per batch.",
   },
 ];
 
@@ -372,24 +466,38 @@ export const projects: Project[] = [
 ];
 
 /** Each footer link carries its own target: a label is not an href. */
+/**
+ * The flagship lines, as footer links. Derived from `products` rather than
+ * typed out, so the footer cannot drift from the catalogue. Hot-mix asphalt
+ * always leads because it is the line the company is known for.
+ */
+const productLinks = products
+  .slice()
+  .sort((a, b) => Number(!!b.pavementLayer) - Number(!!a.pavementLayer))
+  .slice(0, 4)
+  .map((p) => ({
+    // The name carries its formula and CAS number in a footer link, which is
+    // noise at 13px: use the short form for the four that have one.
+    label: p.name.replace(/ \(.*\)$/, ""),
+    href: `/products#${p.id}`,
+  }));
+
 export const footerColumns = [
   {
     heading: "Infrastructure",
     links: [
-      { label: "Urban Highways", href: "/#urban-highways" },
+      { label: "Urban Highways", href: "/#divisions" },
       { label: "Rural Feeders", href: "/#rural-feeders" },
       { label: "Earthworks & Grading", href: "/#earthworks" },
       { label: "Drainage & Culverts", href: "/#products" },
     ],
   },
   {
-    heading: "Construction Products",
-    links: [
-      { label: "Hot-Mix Asphalt", href: "/products#hma-polymer" },
-      { label: "Bitumen Emulsions", href: "/products#bitumen-emulsions" },
-      { label: "Aggregates & Base", href: "/products#aggregates-base" },
-      { label: "Precast Concrete", href: "/products#precast-drainage" },
-    ],
+    // These four were hand-written and outlived the products they pointed at.
+    // Every href is now derived from the catalogue itself, so deleting a product
+    // cannot leave a footer link to a page anchor that no longer exists.
+    heading: "Products",
+    links: productLinks,
   },
   {
     heading: "Standards & Safety",

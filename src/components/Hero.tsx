@@ -2,34 +2,15 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import BlurText from "./reactbits/BlurText";
-import { brand } from "../config/zeolfConfig";
+import { brand, productCategories, products } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
+import { cta, cta2 } from "../lib/controls";
+import { RollLabel } from "./RollLabel";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * The figure shown is the figure. Keep `visible` as the single source of truth;
- * nothing here is generated at runtime any more.
- */
-const stats = [
-  { value: "850+", unit: "km", label: "Roads built" },
-  { value: "99.4", unit: "%", label: "Compaction standard" },
-  { value: "24/7", unit: "", label: "Asphalt plant supply" },
-];
-
-/**
- * Hero.
- *
- * The claim leads and the photograph follows, full-bleed, as proof rather than
- * as the headline. Our photography is licensed aerial work, not commissioned
- * brand imagery, so it is deliberately kept shorter than the type: the page
- * opens on what Zeolf says, not on a stock frame occupying most of the screen.
- *
- * One photograph, one scrubbed `scale()` (composite only), one one-shot text
- * reveal. Nothing in the layout tier animates.
- */
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -58,15 +39,27 @@ export default function Hero() {
   );
 
   return (
-    <section ref={sectionRef} id="top" className="bg-[#ffffff] pt-14 sm:pt-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* The eyebrow line ("Rwanda & East Africa · Road infrastructure") used to
-            sit here. Removed on request; the headline now starts the section, so
-            its top margin carries the whole gap below the header. */}
+    <section
+      ref={sectionRef}
+      id="top"
+      // The gallery stage. Apple's launch hero is white, centred and contained —
+      // the product render is the event and the type sits quietly above it. The
+      // old hero was left-aligned and full-bleed, which read as an agency site
+      // opening on a photograph. This is a supplier opening on its range.
+      className="bg-[#ffffff] pt-24 sm:pt-28 lg:pt-32"
+    >
+      <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+        <p className="font-[family-name:var(--font-sf-pro-display)] text-[21px] font-semibold leading-none tracking-[0.231px] text-[#1d1d1f]">
+          Zeolf · {brand.region}
+        </p>
+
         <BlurText
           as="h1"
           text={brand.heroHeadline}
-          className="display-tight max-w-[16ch] text-[52px] font-semibold leading-[0.92] tracking-[-0.035em] text-[#1d1d1f] sm:text-[80px] lg:text-[104px]"
+          // 80px/600 at 84px line height and -1.2px tracking, per the reference.
+          // Below sm it steps down but keeps the tight leading: the point of the
+          // treatment is that the biggest type feels compact, not promotional.
+          className="mx-auto mt-5 max-w-[15ch] text-balance text-[44px] font-semibold leading-[0.94] tracking-[-0.8px] text-[#1d1d1f] sm:text-[80px] sm:leading-[84px] sm:tracking-[-1.2px]"
           animateBy="words"
           direction="top"
           trigger="load"
@@ -75,62 +68,23 @@ export default function Hero() {
           stepDuration={0.38}
         />
 
-        <p className="mt-7 max-w-[52ch] text-[18px] leading-[1.55] text-[#707070] sm:text-[20px]">
+        <p className="mx-auto mt-6 max-w-[46ch] text-[17px] leading-[1.47] tracking-[-0.374px] text-[#707070] sm:text-[19px]">
           {brand.heroSub}
         </p>
-
-        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-          <a
-            href={brand.heroPrimaryCta.href}
-            className="btn-press inline-flex items-center justify-center gap-2 rounded-full bg-[#0071e3] px-7 py-3.5 text-[15px] font-medium text-white hover:bg-[#0077ed]"
-          >
-            {brand.heroPrimaryCta.label}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href={brand.heroSecondaryCta.href}
-            className="group inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:text-[#0071e3]"
-          >
-            {brand.heroSecondaryCta.label}
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </a>
-        </div>
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <dl className="mt-9 grid grid-cols-3 divide-x divide-black/8 border-y border-black/8 sm:mt-10">
-          {stats.map((stat, index) => (
-            <div key={stat.label} className={`py-6 ${index === 0 ? "pr-2.5 sm:pr-4" : "px-2.5 sm:px-4"} sm:py-7`}>
-              <dd className="tnum display-tight flex items-baseline gap-0.5 text-[26px] font-semibold leading-[1.15] text-[#1d1d1f] sm:text-[34px]">
-                {/*
-                  The true figure, on the page from the first paint. This used
-                  to be a count-up from zero over 1.2s, which meant a crawler,
-                  a link-preview fetch, a screenshot or a reader who arrived
-                  mid-tween could see "828+" where the plant has built 850. A
-                  headline number is not the place for a 1.2-second lie; the
-                  stat row already has its entrance from the scroll reveal.
-                */}
-                <span>{stat.value}</span>
-                {stat.unit && (
-                  <span className="text-[14px] font-medium text-[#6e6e73] sm:text-[16px]">{stat.unit}</span>
-                )}
-              </dd>
-              <dt className="mt-2.5 text-[12px] leading-snug text-[#6e6e73] sm:text-[13px]">{stat.label}</dt>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      {/* Full-bleed: the horizon runs edge to edge, under the type. */}
-      <div className="relative mx-auto mt-8 h-[clamp(240px,40svh,500px)] max-w-[1600px] overflow-hidden sm:mt-12">
-        <div ref={mediaRef} className="h-full w-full will-change-transform">
+      {/*
+        The render, then the callout that floats on it. One blue action on the
+        page, and it lives in the callout — not beside the headline. Two filled
+        pills above the fold is two primary actions, which is the thing the
+        reference is careful not to do.
+      */}
+      <div className="relative mx-auto mt-10 max-w-[1600px] sm:mt-14">
+        <div
+          ref={mediaRef}
+          className="relative z-0 h-[clamp(260px,44svh,560px)] w-full overflow-hidden will-change-transform sm:h-[clamp(320px,52svh,640px)]"
+        >
           <img
-            // The band is full-bleed: 390px on a phone, 768 on a tablet, up to
-            // 1526 at the widest breakpoint. The old single 1400px file was
-            // handed to every one of them.
             src="/images/responsive/interchange-aerial-1400.webp"
             srcSet="/images/responsive/interchange-aerial-640.webp 640w,
                     /images/responsive/interchange-aerial-960.webp 960w,
@@ -144,7 +98,41 @@ export default function Hero() {
             fetchPriority="high"
           />
         </div>
+
+        {/* Floating callout: white, 28px, shadowless, set against the photograph
+            the way Apple floats pricing over a device render.
+
+            It only floats where there is photograph to float over. The band is
+            260px tall on a phone and this card is most of that, so on a small
+            screen it sits under the image instead of on top of it — the same
+            card, in flow, still white on white with the hairline edge doing the
+            separating. */}
+        <div className="inset-x-0 bottom-0 z-10 flex justify-center px-4 sm:absolute sm:pb-8">
+          <div className="w-full max-w-md rounded-[28px] bg-[#ffffff] p-[28px] text-left ring-1 ring-[#d6d6d6] sm:ring-0">
+            <p className="font-[family-name:var(--font-sf-pro-display)] text-[14px] font-semibold leading-[1.21] text-[#1d1d1f]">
+              {products.length} product lines · {productCategories.length - 1} categories
+            </p>
+            <p className="mt-1.5 text-[12px] leading-[1.33] tracking-[-0.12px] text-[#707070]">
+              Priced on volume and distance from Kicukiro. Quoted within one working day.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <a
+                href={brand.heroPrimaryCta.href}
+                className={`${cta} min-h-9 rounded-full px-4 text-[12px] tracking-[-0.12px]`}
+              >
+                <RollLabel>
+                  {brand.heroPrimaryCta.label}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </RollLabel>
+              </a>
+              <a href={brand.heroSecondaryCta.href} className={`${cta2} quiet-step min-h-9 text-[12px]`}>
+                {brand.heroSecondaryCta.label}
+                <ChevronRight className="quiet-step__arrow h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-  );
+  )
 }

@@ -1,5 +1,7 @@
 import { brand, companyLine, footerColumns } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { cta } from "../lib/controls";
+import { RollLabel } from "./RollLabel";
 
 /**
  * Footer.
@@ -28,14 +30,10 @@ export default function Footer({ onQuote, closing = true }: { onQuote: () => voi
         {closing ? (
           <div className="flex flex-col gap-5 border-t border-black/8 pt-12 sm:flex-row sm:items-center sm:justify-between">
             <p className="reveal-heading display-tight max-w-md text-[24px] font-semibold leading-tight text-[#1d1d1f] sm:text-[28px]">
-              Building the next corridor?
+              Need a price on a load?
             </p>
-            <button
-              type="button"
-              onClick={onQuote}
-              className="btn-press inline-flex w-fit items-center gap-2 rounded-full bg-[#0071e3] px-6 py-3 text-[15px] font-medium text-white hover:bg-[#0077ed]"
-            >
-              Request a Quote
+            <button type="button" onClick={onQuote} className={`${cta} w-fit`}>
+              <RollLabel>Request a Quote</RollLabel>
             </button>
           </div>
         ) : null}
