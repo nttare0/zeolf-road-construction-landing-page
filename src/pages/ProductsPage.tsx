@@ -112,14 +112,6 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
               <span className="hidden sm:inline">Back to main site</span>
               <span className="sm:hidden">Main site</span>
             </a>
-            <button
-              type="button"
-              onClick={onQuote}
-              className="btn-press inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#0071e3] px-4 text-[13px] font-medium text-white hover:bg-[#0077ed]"
-            >
-              Request a Quote
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
           </div>
         </div>
       </header>
@@ -207,7 +199,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
       <ClosingCta onQuote={onQuote} />
       </main>
 
-      <SiteFooter onQuote={onQuote} closing={false} />
+      <SiteFooter />
     </div>
   );
 }

@@ -134,18 +134,6 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
                 </a>
               </li>
             ))}
-            <li className="pt-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  onQuote();
-                }}
-                className="btn-press flex min-h-11 w-full items-center justify-center rounded-full bg-[#0071e3] px-4 text-[15px] font-medium text-white"
-              >
-                {nav.cta.label}
-              </button>
-            </li>
           </ul>
         </div>
       )}

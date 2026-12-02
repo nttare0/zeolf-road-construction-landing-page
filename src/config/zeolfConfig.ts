@@ -538,7 +538,6 @@ export const footerColumns = [
     heading: "Zeolf Company",
     links: [
       { label: "About Zeolf", href: "/#top" },
-      { label: "Request a quote", href: "/#top" },
       { label: "Contact", href: "/#contact" },
     ],
   },

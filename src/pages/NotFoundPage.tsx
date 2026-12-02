@@ -118,7 +118,7 @@ export default function NotFoundPage({ onQuote }: { onQuote: () => void }) {
         </div>
       </main>
 
-      <SiteFooter onQuote={onQuote} closing={false} />
+      <SiteFooter />
     </div>
   );
 }

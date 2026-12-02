@@ -1,7 +1,5 @@
 import { brand, companyLine, footerColumns } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
-import { cta } from "../lib/controls";
-import { RollLabel } from "./RollLabel";
 
 /**
  * Footer.
@@ -16,7 +14,7 @@ import { RollLabel } from "./RollLabel";
  */
 const REVEAL = [{ selector: "footer .reveal-heading", y: 14, stagger: 0.05 }];
 
-export default function Footer({ onQuote, closing = true }: { onQuote: () => void; closing?: boolean }) {
+export default function Footer() {
   useScrollReveal(REVEAL);
   // Every href in footerColumns is absolute from the root ("/#projects",
   // "/products#hma-polymer"), so the same footer works on the homepage and on
@@ -25,20 +23,12 @@ export default function Footer({ onQuote, closing = true }: { onQuote: () => voi
   return (
     <footer className="bg-[#f5f5f7] px-4 pb-10 pt-14 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        {/* Closing CTA: the last thing on the page earns one clear action,
-            unless the page already asked. */}
-        {closing ? (
-          <div className="flex flex-col gap-5 border-t border-black/8 pt-12 sm:flex-row sm:items-center sm:justify-between">
-            <p className="reveal-heading display-tight max-w-md text-[24px] font-semibold leading-tight text-[#1d1d1f] sm:text-[28px]">
-              Need a price on a load?
-            </p>
-            <button type="button" onClick={onQuote} className={`${cta} w-fit`}>
-              <RollLabel>Request a Quote</RollLabel>
-            </button>
-          </div>
-        ) : null}
-
-        <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
+        {/* No closing banner here. "Need a price on a load?" plus its blue
+            Request a Quote button was the third instance of the same action on
+            the homepage: the header pill, this band, and the text link in the
+            company column all asked for the same click. The header one is on
+            screen at every scroll position, so it is the one that stayed. */}
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-black/8 pt-10 md:grid-cols-4">
           {footerColumns.map((column) => (
             <nav key={column.heading} aria-label={column.heading}>
               <h3 className="reveal-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e6e73]">

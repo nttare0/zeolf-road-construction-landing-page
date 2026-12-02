@@ -163,7 +163,7 @@ export default function App() {
         <Projects onQuote={openQuote} />
         <Divisions />
       </main>
-      <Footer onQuote={openQuote} />
+      <Footer />
       <SpecDrawer product={specProduct} onClose={() => setSpecProduct(null)} onAddToQuote={addToQuote} />
       <QuoteDrawer open={quoteOpen} preselected={quoteProduct} onClose={() => setQuoteOpen(false)} />
     </div>
