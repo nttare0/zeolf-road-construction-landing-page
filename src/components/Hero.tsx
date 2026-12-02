@@ -73,9 +73,9 @@ export default function Hero() {
               animateBy="words"
               direction="top"
               trigger="load"
-              blur={6}
+              blur={5}
               distance={18}
-              stepDuration={0.38}
+              stepDuration={0.24}
             />
 
             <p className="mt-6 max-w-[54ch] text-[17px] leading-[1.5] text-quiet sm:text-[19px]">

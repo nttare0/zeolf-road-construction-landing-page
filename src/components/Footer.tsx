@@ -64,10 +64,10 @@ export default function Footer({ onQuote, closing = true }: { onQuote: () => voi
                 that nobody could reach: hello@zeolf.example and a dummy phone
                 number. An address you cannot write to is worse than none. */}
             <address id="contact" className="mt-3 scroll-mt-24 flex flex-col gap-1 text-[12px] not-italic leading-relaxed text-quiet sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
-              <a href={`mailto:${brand.email}`} className="tap-row-link link-draw hover:text-ink">
+              <a href={`mailto:${brand.email}`} className="tap-row-link link-draw inline-flex min-h-6 items-center hover:text-ink">
                 {brand.email}
               </a>
-              <a href={`tel:${brand.phone}`} className="tap-row-link tnum link-draw hover:text-ink">
+              <a href={`tel:${brand.phone}`} className="tap-row-link tnum link-draw inline-flex min-h-6 items-center hover:text-ink">
                 {brand.phoneDisplay}
               </a>
               <span>{brand.address}</span>

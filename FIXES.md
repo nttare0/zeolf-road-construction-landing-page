@@ -380,3 +380,44 @@ same way as the original finding, so the before/after columns are comparable.
 - **`design-src/images` still lives in git** (38 MB of masters). Moving it to
   external storage would shrink the repository; deleting it would lose the
   sources.
+
+---
+
+# Round 3 — QA pass on the rebuilt site
+
+Checked in a real browser (Chromium 158) plus the project's own gates.
+
+**Passing:**
+
+| Check | Result |
+|---|---|
+| `npm run lint` | 0 errors (119 warnings, all pre-existing React-hooks advisories) |
+| `tsc -b` | clean |
+| `npm run seo:check` | sitemap + robots current |
+| Console errors / failed requests | **0 / 0** at 1440, 834, 390 |
+| Cumulative Layout Shift on load | **0** (self-hosted fonts + metric-matched fallback) |
+| Broken images | none |
+| Hash links (`#products`, `#anatomy`, `#contact`…) | all 6 targets exist |
+| `/products`, deep link `?category=…#catalogue` | 200, correct filter applied |
+| Heading order | no skipped levels on either page |
+| Filter chips | 6 cards → 1 for "Asphalt", restores |
+| Anatomy toggle | Urban 470 mm ↔ Rural Feeder 320 mm, layers and total both change |
+| Quote drawer | opens, labelled, 3 fields, Escape closes, focus returns |
+| Horizontal overflow | none at 320 / 390 / 768 / 1920 |
+| AA target sizes (2.5.8) | only the 1×1 skip link, which grows on focus |
+
+**Fixed during QA:**
+
+1. **Mobile menu ignored Escape.** The drawers already closed on Escape; the
+   menu did not, stranding keyboard users. It now closes and returns focus to the
+   trigger (`Navbar.tsx`).
+2. **`/products` still had the old empty-image placeholder** printing the badge
+   text. It now uses the same deliberate spec panel as the home page.
+3. **Contact links in the footer were 20px tall.** `consult@zeolf.com` and the
+   phone number now sit on the 24px floor.
+4. **Headline blur settled slowly** (0.38 s per word ≈ 2.3 s for six words). Cut to
+   0.24 s and a 5px blur, so the first viewport is legible in under a second.
+
+**Noted, not changed:** the `/nope` route returns the SPA's not-found view with a
+200 under Vite dev; production serves `dist/404.html` with a real 404 status, so
+this is a dev-server artifact rather than a soft-404 in production.

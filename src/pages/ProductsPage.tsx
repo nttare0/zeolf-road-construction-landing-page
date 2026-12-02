@@ -287,10 +287,24 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
           ) : (
             /* No photograph of this line exists, and a stock photograph of a
                different company's stock would be a lie told in the most
-               convincing format available. The panel states the grade instead. */
-            <p className="grid h-full place-items-center bg-surface px-6 text-center text-[16px] font-medium leading-snug tracking-[0.02em] text-quiet">
-              {product.badge}
-            </p>
+               convincing format available. The panel carries the specs instead,
+               and no longer repeats the badge printed under it. */
+            <div className="flex h-full flex-col justify-center bg-surface p-6">
+              <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-muted">
+                Spec sheet · photo pending
+              </p>
+              <dl className="mt-4 space-y-2">
+                {product.specs.slice(0, 3).map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="flex items-baseline justify-between gap-4 border-b border-hairline/70 pb-2"
+                  >
+                    <dt className="text-[14px] text-muted">{spec.label}</dt>
+                    <dd className="text-right text-[14px] font-medium text-ink">{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           )}
         </div>
 

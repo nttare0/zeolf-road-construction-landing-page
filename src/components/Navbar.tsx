@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { brand, nav } from "../config/zeolfConfig";
 import { useActiveSection } from "../hooks/useActiveSection";
@@ -13,6 +13,7 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
 
   // Memoised: a fresh array each render would re-subscribe the observer on
   // every scroll-driven state change, which is exactly when it must not.
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const ids = useMemo(() => sectionIds(nav.links), []);
   const active = useActiveSection(ids);
 
@@ -22,6 +23,20 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Escape closes the mobile menu. The drawers already behave this way, and a
+  // menu that ignores Escape strands keyboard users inside it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header
@@ -76,6 +91,7 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <button
+            ref={menuButtonRef}
             type="button"
             className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-full text-ink md:hidden"
             aria-expanded={open}
