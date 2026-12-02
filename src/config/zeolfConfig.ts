@@ -18,12 +18,12 @@ export const brand = {
   address: "KK31 Ave, Kicukiro, Kigali, Rwanda",
   // Kept: it is the company's own line, and it still reads true for a supplier.
   heroHeadline: "Connecting Every Horizon.",
-  // The order of the two sentences is the whole repositioning. This page used to
-  // introduce a contractor that also sold materials; it now introduces a
-  // materials supplier that also builds. The products come first because that is
-  // what a buyer arriving here is looking for.
+  // The company's own statement of what it is. It leads with the material and
+  // the portfolio it becomes, because that is the whole business: earth material
+  // refined into durable products, and the crews that put them in the ground —
+  // rural feeder roads and urban highways, houses, sanitation and energy works.
   heroSub:
-    "Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa. The crews that have laid 850 km of road are the same crews that test and deliver them.",
+    "Zeolf builds with advanced materials that connect communities — earth material turned into durable, high-end products for daily life: all-weather rural feeder roads, high-capacity urban highways, houses, sanitation, energy works and complex materials. The same crews take every job from subgrade to finished surface.",
   heroPrimaryCta: { label: "Browse the range", href: "#products" },
   heroSecondaryCta: { label: "See the projects", href: "#projects" },
 } as const;

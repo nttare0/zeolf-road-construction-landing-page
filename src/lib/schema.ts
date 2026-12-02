@@ -48,7 +48,7 @@ export function organisationSchema() {
     legalName: brand.legalName,
     url: `${ORIGIN}/`,
     description:
-      "Infrastructure materials supplied from Kigali across Rwanda and East Africa — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants — by the company that builds rural feeder roads and urban highways with them.",
+      "Zeolf builds with advanced materials that connect communities: all-weather rural feeder roads and high-capacity urban highways, houses, sanitation and energy works, and the complex earth-derived materials they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants — from Kigali across Rwanda and East Africa.",
     email: brand.email,
     telephone: brand.phone,
     address: {

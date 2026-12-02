@@ -1,6 +1,6 @@
 # Zeolf — Connecting Every Horizon.
 
-> Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.
+> Zeolf builds with advanced materials that connect communities — earth material turned into durable, high-end products for daily life: rural feeder roads and high-capacity urban highways, houses, sanitation and energy works, and the complex materials behind them. It supplies the earth-derived products they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants — from Kigali across Rwanda and East Africa.
 
 Registered as Zeolf Infrastructure Ltd. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
 Contact: consult@zeolf.com or +250 791 566 545.
@@ -10,7 +10,7 @@ Catalogue: https://zeolf-test-road.vercel.app/products
 
 ## What this site contains
 
-- [Zeolf | Asphalt, Kaolin, Coal & Desiccants, Rwanda](https://zeolf-test-road.vercel.app/) — Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa — and builds the roads they go into.
+- [Zeolf | Advanced Materials, Roads & Housing, Rwanda](https://zeolf-test-road.vercel.app/) — Zeolf builds with advanced materials that connect communities: rural feeder roads and urban highways, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.
 - [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-test-road.vercel.app/products) — Specifications for the Zeolf range: hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and HSP 12 container desiccant. Delivery terms in full.
 
 ## Divisions
@@ -166,6 +166,10 @@ Diagram and layer detail: https://zeolf-test-road.vercel.app/#anatomy
 - **Residential road formation** (Road formation — layer formation, edging kerb, status active) — A residential slope in Kigali brought to formation level across its full width between precast kerbs, ready for the base course and surfacing.
 
 ## Questions people ask
+
+**What does Zeolf build?**
+
+All-weather rural feeder roads that connect farming communities, and the high-capacity urban highways that move their harvest and freight — plus houses, sanitation and energy works, and the complex materials they are built from. The same crews build all of it, to the same standard, from subgrade to wearing surface.
 
 **What does Zeolf supply?**
 

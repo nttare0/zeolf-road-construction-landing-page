@@ -49,8 +49,9 @@ export default function Divisions() {
           What we build with it
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          {shown.length} divisions, one standard — the work the materials above go into. GPS-guided grading at the
-          bottom, the wearing surface at the top.
+          One standard, from subgrade to finished surface: rural feeder roads and high-capacity urban highways,
+          houses, sanitation and energy works, and the complex materials all of it is built from. The same crews
+          build every part of it.
         </p>
       </div>
 
