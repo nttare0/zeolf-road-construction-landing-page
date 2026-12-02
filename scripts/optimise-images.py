@@ -40,6 +40,15 @@ PLAN = {
     "hero-formation":     [480, 960],
 }
 
+# Per-image webp quality. Every file takes 82 except the two first-screen
+# photographs: they are displayed at ~528 CSS px from an 810/960 source, so the
+# browser is downscaling before it paints, and a heavier encoder setting would
+# spend bytes on detail that never reaches the screen.
+QUALITY = {
+    "hero-subgrade": 78,
+    "hero-formation": 78,
+}
+
 # The site needs to know which variant files exist: it uses the widest one as
 # the plain src for browsers that ignore srcSet. Two hand-kept copies of this
 # list drifted once already, and the page ended up pointing at a file the last
@@ -76,7 +85,7 @@ for name, widths in PLAN.items():
         h = round(im.height * w / im.width)
         os.makedirs(OUT, exist_ok=True)
         out = os.path.join(OUT, f"{name}-{w}.webp")
-        im.resize((w, h), Image.LANCZOS).save(out, "WEBP", quality=82, method=6)
+        im.resize((w, h), Image.LANCZOS).save(out, "WEBP", quality=QUALITY.get(name, 82), method=6)
         emitted.append((w, h, os.path.getsize(out)))
     # largest variant doubles as the plain src for browsers ignoring srcset
     biggest = os.path.join(OUT, f"{name}-{emitted[-1][0]}.webp")
