@@ -222,7 +222,9 @@ def retired_products_in_copy(cfg, cfg_src) -> list:
         "cold-mix repair": ("cold-mix", "cold mix"),
     }
     watched = [os.path.join(ROOT, "index.html"), os.path.join(ROOT, "public", "site.txt"),
-               os.path.join(ROOT, "src", "lib", "schema.ts"), os.path.join(ROOT, "src", "config", "seo.json")]
+               os.path.join(ROOT, "src", "lib", "schema.ts"), os.path.join(ROOT, "src", "config", "seo.json"),
+               os.path.join(ROOT, "src", "pages", "ProductsPage.tsx"),
+               os.path.join(ROOT, "src", "components", "Products.tsx")]
     problems = []
     for path in watched:
         if not os.path.exists(path):

@@ -11,7 +11,7 @@ Catalogue: https://zeolf-test-road.vercel.app/products
 ## What this site contains
 
 - [Zeolf | Road Construction & Materials, Rwanda](https://zeolf-test-road.vercel.app/) — Zeolf builds all-weather rural feeder roads and urban highways in Rwanda, and supplies hot-mix asphalt, kaolin clay, coal fuel, diisopropanolamine and container desiccants.
-- [Products — Asphalt, Bitumen, Aggregates & Precast | Zeolf](https://zeolf-test-road.vercel.app/products) — Specifications for the Zeolf range: hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and HSP 12 container desiccant. Delivery terms in full.
+- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-test-road.vercel.app/products) — Specifications for the Zeolf range: hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and HSP 12 container desiccant. Delivery terms in full.
 
 ## Divisions
 
