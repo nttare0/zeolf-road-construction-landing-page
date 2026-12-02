@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, X } from "lucide-react";
-import { brand, products, type Product } from "../config/zeolfConfig";
+import { brand, divisions, products, type Product } from "../config/zeolfConfig";
 
 /**
  * Emil drawer pattern: interruptible CSS transitions with the iOS-like
@@ -132,15 +132,16 @@ export function SpecDrawer({
   );
 }
 
+/**
+ * Built from the config, never typed. A hand-written list here is how the form
+ * spent a release offering emulsions, aggregates and culverts the company had
+ * stopped selling — and it was the one place on the site that named them.
+ * Projects first (a road is what most people are actually asking about), then
+ * every product line.
+ */
 const services = [
-  "Urban Highway Construction",
-  "Rural Feeder Road Construction",
-  "Earthworks & Precision Grading",
-  "Hot-Mix Asphalt Supply",
-  "Bitumen Emulsions & Cutbacks",
-  "Aggregates & Base Course",
-  "Precast Culverts, Kerbs & U-Drains",
-  "Cold-Mix Repair & Road Markings",
+  ...divisions.map((division) => division.title),
+  ...products.map((product) => product.name),
 ];
 
 export function QuoteDrawer({
@@ -171,8 +172,7 @@ export function QuoteDrawer({
       setState("idle");
       setError("");
       if (preselected) {
-        const match = services.find((s) => preselected.name.toLowerCase().includes(s.split(" ")[0].toLowerCase()));
-        if (match) setService(match);
+        setService(services.includes(preselected.name) ? preselected.name : services[0]);
       }
       const id = requestAnimationFrame(() => {
         setMounted(true);

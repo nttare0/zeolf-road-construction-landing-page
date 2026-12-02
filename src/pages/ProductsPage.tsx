@@ -404,7 +404,7 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
 /** The opening screen: what this page is, and the three facts a buyer checks first. */
 function Hero() {
   const facts = [
-    { label: "Product lines", value: "05" },
+    { label: "Product lines", value: String(products.length).padStart(2, "0") },
     { label: "Spec rows published", value: String(products.reduce((n, p) => n + p.specs.length, 0)) },
     { label: "Answer time", value: "1 day" },
   ];
@@ -413,7 +413,7 @@ function Hero() {
       <div className="mx-auto max-w-6xl">
         <p className="reveal-heading text-[11px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Products</p>
         <h1 className="display-tight reveal-heading mt-4 max-w-[20ch] text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#1d1d1f] sm:text-[58px]">
-          Every mix, aggregate and culvert we make.
+          Every material we sell, from asphalt to desiccant.
         </h1>
         <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-[54ch] text-[16px] leading-[1.6] text-[#707070] sm:text-[18px]">
@@ -448,7 +448,7 @@ const NEXT_STEPS = [
   {
     step: "03",
     label: "On our trucks",
-    detail: "Truck, tanker or flatbed, scheduled around your pour or laydown.",
+    detail: "Truck, tipper or flatbed, scheduled around your pour, your kiln or your shipment.",
   },
 ];
 
@@ -511,7 +511,7 @@ function ClosingCta({ onQuote }: { onQuote: () => void }) {
                 Still deciding
               </p>
               <h2 className="display-tight-sm mt-3 text-[24px] font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-[30px]">
-                Send us the mix and the square metres.
+                Send us the material and the quantity.
               </h2>
               <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-[#707070]">
                 Our estimating team prices the tonnage, hauls it to your site and answers within one
