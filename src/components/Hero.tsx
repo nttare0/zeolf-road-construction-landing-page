@@ -2,14 +2,35 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import BlurText from "./reactbits/BlurText";
-import { brand, productCategories, products } from "../config/zeolfConfig";
+import { brand } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { cta, cta2 } from "../lib/controls";
 import { RollLabel } from "./RollLabel";
+import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 
 gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * The opening statement.
+ *
+ * This used to be the centred gallery hero: eyebrow, 80px centred headline,
+ * centred paragraph, photograph underneath with a pricing card floating on it.
+ * That composition is Apple's, and it says nothing a road-materials buyer
+ * needs on arrival — no outcome, no proof, and on a phone no button at all.
+ *
+ * It is now left-aligned and states the offer, with the four numbers a buyer
+ * checks first sitting beside it. The photograph is a band below the claim, not
+ * the frame around it, and it is a Zeolf job rather than a borrowed motorway.
+ */
+
+const proof = [
+  { value: "850 km", label: "of road laid by our crews" },
+  { value: "470 mm", label: "bound pavement, 20-year design" },
+  { value: "6", label: "product lines from one site" },
+  { value: "1 day", label: "to a quoted price" },
+];
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -18,13 +39,11 @@ export default function Hero() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      // A slow push-in on the frame: depth without moving the composition. The
-      // image starts oversized so the crop can only tighten, never letterbox.
       gsap.fromTo(
         mediaRef.current,
         { scale: 1 },
         {
-          scale: 1.06,
+          scale: 1.04,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -39,100 +58,79 @@ export default function Hero() {
   );
 
   return (
-    <section
-      ref={sectionRef}
-      id="top"
-      // The gallery stage. Apple's launch hero is white, centred and contained —
-      // the product render is the event and the type sits quietly above it. The
-      // old hero was left-aligned and full-bleed, which read as an agency site
-      // opening on a photograph. This is a supplier opening on its range.
-      className="bg-[#ffffff] pt-24 sm:pt-28 lg:pt-32"
-    >
-      <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-        <p className="font-[family-name:var(--font-sf-pro-display)] text-[21px] font-semibold leading-none tracking-[0.231px] text-[#1d1d1f]">
-          Zeolf · {brand.region}
-        </p>
-
-        <BlurText
-          as="h1"
-          text={brand.heroHeadline}
-          // 80px/600 at 84px line height and -1.2px tracking, per the reference.
-          // Below sm it steps down but keeps the tight leading: the point of the
-          // treatment is that the biggest type feels compact, not promotional.
-          className="mx-auto mt-5 max-w-[15ch] text-balance text-[44px] font-semibold leading-[0.94] tracking-[-0.8px] text-[#1d1d1f] sm:text-[80px] sm:leading-[84px] sm:tracking-[-1.2px]"
-          animateBy="words"
-          direction="top"
-          trigger="load"
-          blur={6}
-          distance={18}
-          stepDuration={0.38}
-        />
-
-        <p className="mx-auto mt-6 max-w-[46ch] text-[17px] leading-[1.47] tracking-[-0.374px] text-[#707070] sm:text-[19px]">
-          {brand.heroSub}
-        </p>
-      </div>
-
-      {/*
-        The render, then the callout that floats on it. One blue action on the
-        page, and it lives in the callout — not beside the headline. Two filled
-        pills above the fold is two primary actions, which is the thing the
-        reference is careful not to do.
-      */}
-      <div className="relative mx-auto mt-10 max-w-[1600px] sm:mt-14">
-        <div
-          ref={mediaRef}
-          className="relative z-0 h-[clamp(260px,44svh,560px)] w-full overflow-hidden will-change-transform sm:h-[clamp(320px,52svh,640px)]"
-        >
-          <img
-            src="/images/responsive/interchange-aerial-1400.webp"
-            srcSet="/images/responsive/interchange-aerial-640.webp 640w,
-                    /images/responsive/interchange-aerial-960.webp 960w,
-                    /images/responsive/interchange-aerial-1400.webp 1400w"
-            sizes="(min-width: 1600px) 1600px, 100vw"
-            alt="Aerial view of a multi-level highway interchange north of Kigali, with sweeping flyovers crossing a dual carriageway through green hills"
-            width={1400}
-            height={875}
-            className="h-full w-full object-cover"
-            loading="eager"
-            fetchPriority="high"
-          />
-        </div>
-
-        {/* Floating callout: white, 28px, shadowless, set against the photograph
-            the way Apple floats pricing over a device render.
-
-            It only floats where there is photograph to float over. The band is
-            260px tall on a phone and this card is most of that, so on a small
-            screen it sits under the image instead of on top of it — the same
-            card, in flow, still white on white with the hairline edge doing the
-            separating. */}
-        <div className="inset-x-0 bottom-0 z-10 flex justify-center px-4 sm:absolute sm:pb-8">
-          <div className="w-full max-w-md rounded-[28px] bg-[#ffffff] p-[28px] text-left ring-1 ring-[#d6d6d6] sm:ring-0">
-            <p className="font-[family-name:var(--font-sf-pro-display)] text-[14px] font-semibold leading-[1.21] text-[#1d1d1f]">
-              {products.length} product lines · {productCategories.length - 1} categories
+    <section ref={sectionRef} id="top" className="bg-paper pt-20 sm:pt-24 lg:pt-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="lg:grid lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-7">
+            <p className="text-[14px] font-semibold text-accent">
+              Zeolf · {brand.region}
             </p>
-            <p className="mt-1.5 text-[12px] leading-[1.33] tracking-[-0.12px] text-[#707070]">
-              Priced on volume and distance from Kicukiro. Quoted within one working day.
+
+            <BlurText
+              as="h1"
+              text={brand.heroHeadline}
+              className="mt-4 max-w-[18ch] text-[40px] font-semibold leading-[0.98] tracking-[-0.02em] text-ink sm:text-[60px] lg:text-[68px]"
+              animateBy="words"
+              direction="top"
+              trigger="load"
+              blur={6}
+              distance={18}
+              stepDuration={0.38}
+            />
+
+            <p className="mt-6 max-w-[54ch] text-[17px] leading-[1.5] text-quiet sm:text-[19px]">
+              {brand.heroSub}
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <a
-                href={brand.heroPrimaryCta.href}
-                className={`${cta} min-h-9 rounded-full px-4 text-[12px] tracking-[-0.12px]`}
-              >
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a href={brand.heroPrimaryCta.href} className={cta}>
                 <RollLabel>
                   {brand.heroPrimaryCta.label}
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </RollLabel>
               </a>
-              <a href={brand.heroSecondaryCta.href} className={`${cta2} quiet-step min-h-9 text-[12px]`}>
+              <a href={brand.heroSecondaryCta.href} className={cta2}>
                 {brand.heroSecondaryCta.label}
-                <ChevronRight className="quiet-step__arrow h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>
+
+          {/* The numbers a buyer checks before reading anything else. */}
+          <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-hairline lg:col-span-5 lg:mt-0">
+            {proof.map((item) => (
+              <div key={item.value} className="bg-card p-5">
+                <dt className="tnum text-[26px] font-semibold leading-none tracking-[-0.02em] text-ink">
+                  {item.value}
+                </dt>
+                <dd className="mt-2 text-[14px] leading-snug text-quiet">{item.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
+
+      <figure className="mt-12 sm:mt-16">
+        <div className="relative overflow-hidden">
+          <div ref={mediaRef} className="aspect-[16/10] w-full sm:aspect-[21/8]">
+            <img
+              src={responsiveSrc("/images/grader.webp")}
+              srcSet={responsiveSrcSet("/images/grader.webp")}
+              sizes="100vw"
+              alt="A motor grader cutting a laterite feeder road through green hills, with the finished road surface behind it"
+              width={960}
+              height={600}
+              className="h-full w-full object-cover"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
+        </div>
+        <figcaption className="mx-auto mt-3 max-w-6xl px-4 text-[14px] text-muted sm:px-6">
+          Earthworks on a rural feeder road. Zeolf lays the pavement it supplies,
+          which is why the lot testing and the placement are the same crew.
+        </figcaption>
+      </figure>
     </section>
-  )
+  );
 }

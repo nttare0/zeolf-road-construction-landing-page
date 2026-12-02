@@ -1,8 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { animate, stagger } from "animejs";
+import { useMemo, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
-import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { asset } from "../lib/base";
@@ -58,28 +56,14 @@ export default function Products({
     ] as Product[];
   }, [category]);
 
-  useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid || prefersReducedMotion()) return;
-    const cards = grid.querySelectorAll(".product-card");
-    if (cards.length === 0) return;
-    animate(cards, {
-      opacity: [0, 1],
-      translateY: [14, 0],
-      duration: 380,
-      delay: stagger(50),
-      easing: "outExpo",
-    });
-  }, [category]);
-
   return (
-    <section id="products" className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px]">
+    <section id="products" className="bg-surface px-4 py-16 sm:px-6 sm:py-[90px]">
       <div className="mx-auto max-w-6xl">
-        <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">The range</p>
-        <h2 className="reveal-heading display-tight mt-3 max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+        <p className="text-[14px] font-medium uppercase tracking-[0.08em] text-accent">The range</p>
+        <h2 className="reveal-heading display-tight mt-3 max-w-2xl text-[36px] font-semibold leading-[1.08] text-ink sm:text-[52px]">
           Six lines, every specification published.
         </h2>
-        <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
+        <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-quiet">
           Hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 and HSP 12 container desiccant.
           Sold by the ton, drum or carton, from a plant in Kicukiro with the bagging line and warehouse on the
           same site.
@@ -96,8 +80,8 @@ export default function Products({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setCategory(cat)}
-                className={`btn-press inline-flex min-h-[44px] items-center rounded-full px-4 text-[13px] font-medium transition-colors ${
-                  active ? "bg-[#1d1d1f] text-white" : "text-[#707070] hover:text-[#1d1d1f]"
+                className={`btn-press inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium transition-colors ${
+                  active ? "bg-ink text-white" : "text-quiet hover:text-ink"
                 }`}
               >
                 {cat}
@@ -108,7 +92,7 @@ export default function Products({
 
         <a
           href={asset("/products")}
-          className="quiet-step inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+          className="quiet-step inline-flex min-h-11 items-center gap-1.5 text-[14px] font-medium text-accent hover:text-accent"
         >
           Full catalogue, every spec
           <ArrowUpRight className="quiet-step__arrow h-3.5 w-3.5" aria-hidden="true" />
@@ -121,7 +105,11 @@ export default function Products({
             const lead = all && index < 2;
             // A filtered view leaves one or two cards; give them the full row
             // rather than a lone third-width tile.
-            const full = !all && visible.length === 1;
+            // Six cards do not divide into 2 + 3 + 1: the last one would sit
+            // alone in a third of a row, which reads as a mistake. When the
+            // remainder would orphan a card, it runs the full row instead.
+            const orphan = all && (visible.length - 2) % 3 === 1 && index === visible.length - 1;
+            const full = (!all && visible.length === 1) || orphan;
             const span = full
               ? "sm:col-span-2 xl:col-span-6"
               : lead
@@ -141,7 +129,8 @@ export default function Products({
             return (
               <article
                 key={product.id}
-                className={`product-card card-lift group/card flex overflow-hidden rounded-[28px] bg-[#ffffff] ${span} ${
+                style={{ animationDelay: `${index * 45}ms` }}
+                className={`product-card card-lift group/card animate-card-in flex overflow-hidden rounded-[28px] bg-paper ${span} ${
                   full ? "flex-col md:flex-row" : "flex-col"
                 }`}
               >
@@ -152,7 +141,7 @@ export default function Products({
                       : lead
                         ? "aspect-[16/9]"
                         : "aspect-[4/3]"
-                  } ${product.image ? "" : "grid place-items-center bg-[#e8e8ed]"}`}
+                  } ${product.image ? "" : "grid place-items-center bg-surface"}`}
                 >
                   {product.image ? (
                     <img
@@ -164,33 +153,44 @@ export default function Products({
                       loading="lazy"
                     />
                   ) : (
-                    /* No photograph for this line. Rather than borrow a stock
-                       image of another company's plant, the panel says what the
-                       product is: the grade marks, set in the page's own type.
-                       An <img> with an empty alt would have been a blank box
-                       announced to nobody; this is text, and it is readable. */
-                    <span
-                      aria-hidden="true"
-                      className="select-none px-6 text-center text-[15px] font-medium leading-snug tracking-[0.02em] text-[#5c5c61]"
-                    >
-                      {product.badge}
-                    </span>
+                    /* No photograph for this line, and we will not borrow a
+                       stock image of somebody else's plant. The panel carries
+                       the two facts that matter instead: it is a spec card,
+                       not an empty frame repeating the badge above it. */
+                    <div className="flex h-full w-full flex-col justify-center p-6 text-left">
+                      <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-muted">
+                        Spec sheet · photo pending
+                      </p>
+                      <dl className="mt-4 space-y-2">
+                        {product.specs.slice(0, 3).map((spec) => (
+                          <div
+                            key={spec.label}
+                            className="flex items-baseline justify-between gap-4 border-b border-hairline/70 pb-2"
+                          >
+                            <dt className="text-[14px] text-muted">{spec.label}</dt>
+                            <dd className="text-right text-[14px] font-medium text-ink">
+                              {spec.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
                   )}
                 </div>
 
                 <div className={`flex flex-1 flex-col p-7 ${full ? "md:justify-center md:p-10" : ""}`}>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="tnum text-[11px] font-medium uppercase tracking-[0.1em] text-[#0066cc]">
+                    <span className="tnum text-[12px] font-medium uppercase tracking-[0.08em] text-accent">
                       {product.badge}
                     </span>
                     <ArrowUpRight
-                      className="card-lift__arrow h-4 w-4 shrink-0 text-[#707070]"
+                      className="card-lift__arrow h-4 w-4 shrink-0 text-quiet"
                       aria-hidden="true"
                     />
                   </div>
 
                   <h3
-                    className={`card-lift__title display-tight-sm mt-2.5 font-semibold leading-snug text-[#1d1d1f] ${
+                    className={`card-lift__title display-tight-sm mt-2.5 font-semibold leading-snug text-ink ${
                       full ? "text-[24px] sm:text-[30px]" : "text-[19px]"
                     }`}
                   >
@@ -199,14 +199,14 @@ export default function Products({
 
                   {/* Fixed line budget keeps titles and footers on one baseline per row. */}
                   <p
-                    className={`mt-2 text-[14px] leading-[1.55] text-[#707070] ${
-                      full ? "max-w-[46ch]" : "line-clamp-3"
+                    className={`mt-2 text-[14px] leading-[1.55] text-quiet ${
+                      full ? "max-w-[46ch]" : ""
                     }`}
                   >
                     {product.summary}
                   </p>
 
-                  <div className="mt-auto flex items-center justify-between gap-4 border-t border-black/8 pt-4">
+                  <div className="mt-auto flex items-center justify-between gap-4 border-t border-hairline pt-4">
                     <button
                       type="button"
                       onClick={() => onViewSpecs(product)}

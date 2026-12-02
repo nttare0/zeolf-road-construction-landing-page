@@ -28,7 +28,7 @@ export default function SectionNav() {
   return (
     <nav
       aria-label="On this page"
-      className="bg-[#ffffff] px-4 pt-8 sm:px-6 sm:pt-10"
+      className="bg-paper px-4 pt-8 sm:px-6 sm:pt-10"
     >
       <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-1">
         {nav.links.map((link) => {
@@ -38,10 +38,10 @@ export default function SectionNav() {
               <a
                 href={link.href}
                 aria-current={current ? "true" : undefined}
-                className={`btn-press inline-flex min-h-11 items-center border-b-2 pt-0.5 text-[15px] font-medium leading-[25px] tracking-[-0.374px] transition-colors duration-200 ease-[var(--ease-out)] sm:text-[17px] ${
+                className={`btn-press inline-flex min-h-11 items-center border-b-2 pt-0.5 text-[16px] font-medium leading-[25px] tracking-[-0.374px] transition-colors duration-200 ease-[var(--ease-out)] sm:text-[17px] ${
                   current
-                    ? "border-[#1d1d1f] text-[#1d1d1f]"
-                    : "border-transparent text-[#707070] hover:text-[#1d1d1f]"
+                    ? "border-ink text-ink"
+                    : "border-transparent text-quiet hover:text-ink"
                 }`}
               >
                 {link.label}

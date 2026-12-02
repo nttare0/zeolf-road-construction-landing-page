@@ -22,24 +22,24 @@
 
 /** The solid primary action. `min-h-11` keeps it at 44px on every width. */
 export const cta =
-  "btn-press cta-roll inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0071e3] px-6 text-[15px] font-medium text-white hover:bg-[#0077ed]";
+  "btn-press cta-roll inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 text-[16px] font-medium text-white hover:bg-accent-dark";
 
 /** The text action beside a primary. Ink, not blue: blue is reserved for one CTA. */
 export const cta2 =
-  "btn-press group/cta2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-1 text-[15px] font-medium text-[#1d1d1f] hover:text-[#0066cc]";
+  "btn-press group/cta2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-1 text-[16px] font-medium text-ink hover:text-accent";
 
 /** In-card escalation. Text only, arrow steps on hover and on focus. */
 export const quiet =
-  "btn-press group/quiet inline-flex min-h-11 items-center gap-1 text-[14px] font-medium text-[#0066cc] hover:text-[#0071e3]";
+  "btn-press group/quiet inline-flex min-h-11 items-center gap-1 text-[14px] font-medium text-accent hover:text-accent";
 
 /** Quiet, neutral in-card action ("Order bulk"). Darkens toward ink. */
 export const quietMuted =
-  "btn-press inline-flex min-h-11 items-center text-[13px] font-medium text-[#6e6e73] transition-colors duration-200 ease-[var(--ease-out)] hover:text-[#1d1d1f]";
+  "btn-press inline-flex min-h-11 items-center text-[14px] font-medium text-quiet transition-colors duration-200 ease-[var(--ease-out)] hover:text-ink";
 
 /** A whole card that behaves as one target. */
 export const cardLink =
-  "card-press card-lift group/card relative block overflow-hidden rounded-[28px] bg-[#f5f5f7]";
+  "card-press card-lift group/card relative block overflow-hidden rounded-[28px] bg-surface";
 
 /** The circular icon button used by the project rail. */
 export const iconButton =
-  "btn-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-[#1d1d1f] transition-colors duration-200 ease-[var(--ease-out)] hover:border-black/25 hover:bg-[#f5f5f7]";
+  "btn-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-ink transition-colors duration-200 ease-[var(--ease-out)] hover:border-black/25 hover:bg-surface";

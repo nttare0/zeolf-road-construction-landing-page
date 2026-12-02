@@ -103,6 +103,8 @@ COLLECT = r"""
         w: Math.round(r.width), h: Math.round(r.height), tag: el.tagName.toLowerCase(),
       };
     })
+    // WCAG 2.2 AA (2.5.8) needs 24x24; AAA (2.5.5) asks 44x44. Report both.
+    .map((t) => ({ ...t, level: t.h < 24 || t.w < 24 ? "AA-fail" : "AAA-only" }))
     .filter((t) => t.h < 44 || t.w < 44);
 
   const headings = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((h) => ({

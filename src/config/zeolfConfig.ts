@@ -17,15 +17,14 @@ export const brand = {
   phoneDisplay: "+250 791 566 545",
   address: "KK31 Ave, Kicukiro, Kigali, Rwanda",
   // Kept: it is the company's own line, and it still reads true for a supplier.
-  heroHeadline: "Connecting Every Horizon.",
-  // The order of the two sentences is the whole repositioning. This page used to
-  // introduce a contractor that also sold materials; it now introduces a
-  // materials supplier that also builds. The products come first because that is
-  // what a buyer arriving here is looking for.
+  // The old line ("Connecting Every Horizon.") is the company's own slogan and it
+  // stays on the door, but a buyer arriving cold needs the offer, not the
+  // aspiration. Slogan moved to the footer's sign-off.
+  heroHeadline: "Road materials, specified to the tonne.",
   heroSub:
-    "Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa. The crews that have laid 850 km of road are the same crews that test and deliver them.",
-  heroPrimaryCta: { label: "Browse the range", href: "#products" },
-  heroSecondaryCta: { label: "See the projects", href: "#projects" },
+    "Hot-mix asphalt, kaolin clay, coal fuel and container desiccant from one plant in Kicukiro. The crews that have laid 850 km of road are the same crews that test every lot before it ships.",
+  heroPrimaryCta: { label: "Get a quote", href: "#contact" },
+  heroSecondaryCta: { label: "See the specs", href: "#products" },
 } as const;
 
 export const nav = {

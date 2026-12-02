@@ -139,16 +139,16 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
     <section
       ref={sectionRef}
       id="projects"
-      className="bg-[#ffffff] px-4 py-16 sm:px-6 sm:py-[90px] lg:py-8"
+      className="bg-paper px-4 py-16 sm:px-6 sm:py-[90px] lg:py-8"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Where it has been used</p>
-            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] lg:text-[40px]">
+            <p className="text-[14px] font-medium uppercase tracking-[0.08em] text-accent">Where it has been used</p>
+            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-ink sm:text-[52px] lg:text-[40px]">
               Featured projects
             </h2>
-            <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#707070] lg:mt-3 lg:text-[16px] lg:leading-[1.5]">
+            <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-quiet lg:mt-3 lg:text-[16px] lg:leading-[1.5]">
               The asphalt on this page has a road behind it. These are three of them — the material, the pavement it
               went into, and how long it has carried traffic.
             </p>
@@ -174,9 +174,9 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               </button>
               {/* One counter that tracks position, instead of a badge repeated
                   on every card. */}
-              <span className="tnum ml-1 text-[13px] tabular-nums text-[#6e6e73]">
+              <span className="tnum ml-1 text-[14px] tabular-nums text-quiet">
                 {String(counter).padStart(2, "0")}
-                <span className="mx-0.5 text-[#c7c7cc]">/</span>
+                <span className="mx-0.5 text-hairline">/</span>
                 {String(projects.length).padStart(2, "0")}
               </span>
             </div>
@@ -203,7 +203,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
         >
           <span ref={railRef} className="project-rail-fill" style={{ transform: "scaleX(0)" }} />
         </div>
-        <p className="mt-3 flex items-center gap-1.5 text-[12px] text-[#6e6e73] lg:mt-1">
+        <p className="mt-3 flex items-center gap-1.5 text-[12px] text-quiet lg:mt-1">
           <MapPin className="h-3 w-3" aria-hidden="true" />
           All projects delivered in Rwanda &amp; East Africa
         </p>
@@ -215,7 +215,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
         do the telling: the count beside the label ("01 / 03") and this line of
         instructions, which is only true where the rail actually scrolls.
       */}
-      <p className="mt-6 text-[12px] text-[#707070] lg:hidden">Swipe to see all three projects</p>
+      <p className="mt-6 text-[12px] text-quiet lg:hidden">Swipe to see all three projects</p>
 
       <div
         ref={viewportRef}
@@ -233,7 +233,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
           {projects.map((project) => (
             <article
               key={project.id}
-              className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px] lg:w-[calc((min(72rem,100vw-3rem)-2.5rem)/3)] lg:max-w-[318px] xl:max-w-[336px]"
+              className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[28px] bg-surface sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px] lg:w-[calc((min(72rem,100vw-3rem)-2.5rem)/3)] lg:max-w-[318px] xl:max-w-[336px]"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
@@ -241,7 +241,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                   srcSet={responsiveSrcSet(project.image)}
                   sizes="(min-width: 1024px) 373px, (min-width: 768px) 50vw, 82vw"
                   alt={project.imageAlt}
-                  className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.02]"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out)] "
                   loading="lazy"
                 />
                 <div
@@ -249,7 +249,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                   aria-hidden="true"
                 />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
-                  <p className="text-[13px] font-medium text-white">{project.kind}</p>
+                  <p className="text-[14px] font-medium text-white">{project.kind}</p>
                   <span className="btn-press inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/30">
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
@@ -257,22 +257,22 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               </div>
 
               <div className="flex flex-1 flex-col p-5 sm:p-6 lg:p-4">
-                <h3 className="display-tight-sm text-[22px] font-semibold leading-snug text-[#1d1d1f] lg:text-[19px]">
+                <h3 className="display-tight-sm text-[22px] font-semibold leading-snug text-ink lg:text-[19px]">
                   {project.title}
                 </h3>
-                <p className="mt-2 text-[14px] leading-[1.55] text-[#707070] lg:text-[13px] lg:leading-[1.5]">{project.summary}</p>
+                <p className="mt-2 text-[14px] leading-[1.55] text-quiet lg:text-[14px] lg:leading-[1.5]">{project.summary}</p>
                 <dl className="tnum mt-auto grid grid-cols-3 gap-2 border-t border-black/8 pt-4 text-center lg:gap-1.5 lg:pt-2">
                   <div>
-                    <dt className="text-[11px] text-[#6e6e73]">Length</dt>
-                    <dd className="text-[15px] font-semibold text-[#1d1d1f]">{project.length}</dd>
+                    <dt className="text-[12px] text-quiet">Length</dt>
+                    <dd className="text-[16px] font-semibold text-ink">{project.length}</dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] text-[#6e6e73]">Terrain</dt>
-                    <dd className="text-[13px] font-semibold text-[#1d1d1f] lg:text-[12px]">{project.terrain}</dd>
+                    <dt className="text-[12px] text-quiet">Terrain</dt>
+                    <dd className="text-[14px] font-semibold text-ink lg:text-[12px]">{project.terrain}</dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] text-[#6e6e73]">Status</dt>
-                    <dd className="text-[13px] font-semibold text-[#1d1d1f] lg:text-[12px]">{project.completion}</dd>
+                    <dt className="text-[12px] text-quiet">Status</dt>
+                    <dd className="text-[14px] font-semibold text-ink lg:text-[12px]">{project.completion}</dd>
                   </div>
                 </dl>
               </div>

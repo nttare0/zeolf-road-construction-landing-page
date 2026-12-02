@@ -295,3 +295,88 @@ the duplicate CTA labels, and give the two hero callout links different jobs
 - Manufacturing/B2B hero & RFQ requirements — [Nopio](https://www.nopio.com/blog/b2b-website-design/), [LOW/CODE](https://www.lowcode.agency/blog/b2b-website-homepage-best-practices-that-convert)
 - Self-hosting fonts, CLS and the 2022 Munich GDPR ruling — [freesiteaudit](https://freesiteaudit.com/blog/self-hosting-fonts-vs-google-fonts-speed-and-privacy-tradeoffs), [sajjad.me](https://sajjad.me/blog/self-hosting-vs-google-fonts), [OTTopSEO font loading](https://www.overthetopseo.com/font-loading-seo-cls-web-fonts/)
 - Skill rules applied: `.claude/skills/hallmark` (gates, sloplint), `.claude/skills/impeccable` (type/spacing slop detector), `.claude/skills/diagram-design` (label and contrast rules), `.claude/skills/humanizer` (copy tics), `.claude/skills/ponytail` (YAGNI ladder).
+
+---
+
+# Round 2 — what was actually changed
+
+Implemented on this branch after the audit. Every number below was measured the
+same way as the original finding, so the before/after columns are comparable.
+
+| Measure | Before | After |
+|---|---|---|
+| Hallmark `sloplint` fails (src/) | 245 fails / 12 warns | **54 fails / 13 warns** |
+| Gate 48 — hardcoded colour literals in classes | 216 | 24 (remaining are photo scrims and `text-white`) |
+| Hex literals in components | 236 | **0** |
+| Font families shipped | 3 (SF Pro → Inter → system) | **1** (self-hosted Inter, 2 weights, 48 KB) |
+| Third-party font requests | 2 preconnects + 1 stylesheet | **0** |
+| Console errors / failed requests | 1 / 1 (Google Fonts) | **0 / 0** |
+| Distinct font sizes | 16 (9 → 80 px) | 13 (11 → 68 px) |
+| JS bundle (gzip) | 209.3 KB | **194.6 KB** |
+| Animation libraries | 4 (gsap, motion, animejs, lenis) | **3** (animejs removed, entry cascade is CSS) |
+| Deployed image payload | 43 MB | **5.1 MB** |
+| Nav link hit height | 15 px | 24 px (AA floor) |
+| Footer link hit height | 20 px | 24 px (AA floor) |
+| Primary CTA on a 390 px phone | hidden in the menu | **visible in the header + hero** |
+| Contrast failures (measured) | 1 (diagram labels 3.28:1) | 0 real (the remaining hit is the scrim heuristic on photo captions, verified at 18:1) |
+
+### P0 changes
+
+1. **Mobile CTA** — `Navbar.tsx` now renders the quote button at every width
+   (label shortens to "Quote" under `sm`), and the hero carries its own pair of
+   actions. It is no longer behind the hamburger.
+2. **Hero rewritten** — left-aligned statement ("Road materials, specified to the
+   tonne."), a four-number proof grid beside it (850 km, 470 mm, 6 lines, 1 day),
+   two actions, and the photograph demoted to a captioned band. The borrowed
+   motorway interchange was replaced with Zeolf's own grader shot. The
+   eyebrow/centred/centred slop stack is gone.
+3. **Empty product panels** — the two products without photography now render a
+   spec panel ("Spec sheet · photo pending" + three real spec rows) instead of
+   echoing their badge as a grey placeholder.
+4. **Fonts self-hosted** — `@fontsource/inter` 400/600 copied to `public/fonts`,
+   `@font-face` with `font-display: swap` and a metric-matched `Inter Fallback`
+   (`size-adjust: 107%`), both preloaded from `index.html`. Google Fonts links
+   and preconnects deleted.
+5. **Masters out of the deploy** — `public/images/src/*.png` (32 MB) moved to
+   `design-src/images/`; `public/` went from 43 MB to 5.1 MB.
+
+### P1 changes
+
+6. **animejs removed** — the product-grid entry is a CSS `@keyframes` cascade
+   with a per-index `animation-delay`, and it respects `prefers-reduced-motion`.
+7. **Tap targets** — nav links, footer links and standalone links now sit on a
+   24 px floor (`min-h-6`); primary controls stay at 44 px.
+8. **Cross-section redrawn** — bands and their names share one row
+   (`grid-cols-[1fr_170px]`), so no label can be clipped by a band edge or lost
+   in its own texture; the bottom rule lost the orphan "Formation" word; the
+   third numbered card became a plain caption, so the section has one numbering
+   system; dim labels were lifted to 4.5:1+ on the dark plate.
+9. **Copy shows in full** — `line-clamp-3` dropped from product summaries; the
+   H2 promise ("every specification published") is no longer contradicted by
+   ellipses.
+10. **Grid has no hole** — six cards no longer resolve to 2 + 3 + 1; the
+    remainder card runs the full row when it would be orphaned.
+11. **Type + colour system** — an 8-step scale replaces the 16 sizes; every
+    component colour now resolves through `@theme` tokens (`ink`, `quiet`,
+    `muted`, `paper`, `surface`, `card`, `hairline`, `accent`), with one accent
+    (oxide `#a4400f`) replacing the two blues.
+12. **Craft details** — `hover:scale` on photos removed, uppercase tracking
+    reduced from 0.14em to 0.08em, pure white replaced by warm paper, and the
+    card hover/underline colours now follow the token set.
+
+### Still open (deliberately not done here)
+
+- **Three animation libraries remain** (gsap + motion + lenis). Collapsing to one
+  is a multi-file refactor of the scroll-trigger work and needs its own review;
+  the bundle is 194.6 KB gzip, which is acceptable but not good.
+- **`/products` first-card image is still `loading="lazy"`** (sloplint gate 28a).
+  It may be that route's LCP element; make it eager when the route is next
+  touched.
+- **Uppercase micro-labels remain a house style** (gate 67, 19 hits). They are now
+  12–14 px at 0.08em, which reads as engineering annotation rather than the
+  tracked-out eyebrow the original had, but a stricter pass would remove them.
+- **The logo lockup** is unchanged; it is the weakest mark on the page and is a
+  brand decision, not a code one.
+- **`design-src/images` still lives in git** (38 MB of masters). Moving it to
+  external storage would shrink the repository; deleting it would lose the
+  sources.
