@@ -18,12 +18,12 @@ export const brand = {
   address: "KK31 Ave, Kicukiro, Kigali, Rwanda",
   // Kept: it is the company's own line, and it still reads true for a supplier.
   heroHeadline: "Connecting Every Horizon.",
-  // The company's own statement of what it is. It leads with the material and
-  // the portfolio it becomes, because that is the whole business: earth material
-  // refined into durable products, and the crews that put them in the ground —
-  // rural feeder roads and urban highways, houses, sanitation and energy works.
+  // The company's own statement of what it is, cut to half its length so the
+  // hero is a claim rather than a paragraph: two concrete jobs and the thing
+  // that makes them one company. Nothing here is a claim Zeolf cannot stand
+  // behind — the roads, the asphalt, and the crews that do both.
   heroSub:
-    "Zeolf builds with advanced materials that connect communities — earth material turned into durable, high-end products for daily life: all-weather rural feeder roads, high-capacity urban highways, houses, sanitation, energy works and complex materials. The same crews take every job from subgrade to finished surface.",
+    "Zeolf builds rural feeder roads and urban highways, and makes the asphalt they are laid with. The same crews work from subgrade to finished surface.",
 } as const;
 
 export const nav = {
