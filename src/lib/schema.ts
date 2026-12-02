@@ -61,14 +61,10 @@ export function organisationSchema() {
       { "@type": "Country", name: "Rwanda" },
       { "@type": "Place", name: "East Africa" },
     ],
-    knowsAbout: [
-      "Rural feeder road construction",
-      "Urban highway construction",
-      "Hot-mix asphalt",
-      "Bitumen emulsions",
-      "Crushed stone aggregates",
-      "Precast concrete drainage",
-    ],
+    // Derived, not typed. The hand-written version of this list outlived three
+    // products and told search engines the company works with materials it no
+    // longer supplies.
+    knowsAbout: [...divisions.map((d) => d.title), ...productCategories.slice(1)],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Road construction materials",

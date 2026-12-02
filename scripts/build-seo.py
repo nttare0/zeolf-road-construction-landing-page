@@ -201,6 +201,47 @@ def in_page_anchors() -> list:
     return problems
 
 
+def retired_products_in_copy(cfg, cfg_src) -> list:
+    """No retired line may still be advertised anywhere a reader or a crawler looks.
+
+    b49ff19 replaced the catalogue and left six sentences behind: the homepage
+    <noscript> block, the site.txt lede, two FAQ answers, the LocalBusiness
+    description and the social card. All of them described bitumen emulsions,
+    aggregates and precast drainage as current stock, and the <noscript> block is
+    the only thing a crawler that does not run JavaScript can read.
+
+    The catalogue itself is the source of truth, so the rule is simple: a product
+    noun that appears in the copy but not in the catalogue is a claim about stock
+    the company does not have.
+    """
+    live = cfg_src.lower()
+    checks = {
+        "bitumen emulsions": ("bitumen emulsion", "bitumen emulsions"),
+        "crushed aggregates": ("crushed stone aggregate", "crushed aggregates"),
+        "precast culverts": ("precast culvert",),
+        "cold-mix repair": ("cold-mix", "cold mix"),
+    }
+    watched = [os.path.join(ROOT, "index.html"), os.path.join(ROOT, "public", "site.txt"),
+               os.path.join(ROOT, "src", "lib", "schema.ts"), os.path.join(ROOT, "src", "config", "seo.json")]
+    problems = []
+    for path in watched:
+        if not os.path.exists(path):
+            continue
+        body = open(path, encoding="utf-8").read().lower()
+        for label, needles in checks.items():
+            if label in live:
+                continue  # still a real product; the copy is allowed to name it
+            for needle in needles:
+                if needle in body:
+                    # The 404 copy and the projects describe past work, which is
+                    # allowed to mention materials that are not sold today.
+                    if "projects" in body[max(0, body.index(needle) - 200):body.index(needle)]:
+                        break
+                    problems.append(f"{os.path.relpath(path, ROOT)} still advertises {label}, which is not in the catalogue")
+                    break
+    return problems
+
+
 def main() -> int:
     cfg = load()
     sitemap = render_sitemap(cfg)
@@ -218,6 +259,7 @@ def main() -> int:
                 problems.append(f"{os.path.relpath(path, ROOT)} is stale — rerun scripts/build-seo.py")
         problems += shell_matches(cfg)
         problems += in_page_anchors()
+        problems += retired_products_in_copy(cfg, open(os.path.join(ROOT, "src", "config", "zeolfConfig.ts"), encoding="utf-8").read())
         # The plain-text mirror has to mention every page or a crawler that only
         # reads site.txt will not know the page exists.
         site_txt = os.path.join(ROOT, "public", "site.txt")
