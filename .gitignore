@@ -9,3 +9,6 @@ graphify-out/
 !scripts/skill-runtimes/requirements.txt
 .playwright-mcp/
 .audit/
+
+# Raw image-search downloads (source material, not shipped)
+image-search/

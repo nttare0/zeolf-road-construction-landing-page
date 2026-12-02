@@ -1,6 +1,6 @@
 # Zeolf — Connecting Every Horizon.
 
-> Zeolf builds with advanced materials that connect communities — earth material turned into durable, high-end products for daily life: rural feeder roads and high-capacity urban highways, houses, sanitation and energy works, and the complex materials behind them. It supplies the earth-derived products they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants — from Kigali across Rwanda and East Africa.
+> Zeolf builds with advanced materials that connect communities — earth material turned into durable, high-end products for daily life: rural feeder roads and high-capacity urban highways, houses, sanitation and energy works, and the complex materials behind them. It supplies the earth-derived products they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and the HSP-12 waterproofing membrane — from Kigali across Rwanda and East Africa.
 
 Registered as Zeolf Infrastructure Ltd. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
 Contact: consult@zeolf.com or +250 791 566 545.
@@ -11,7 +11,7 @@ Catalogue: https://zeolf-test-road.vercel.app/products
 ## What this site contains
 
 - [Zeolf | Advanced Materials, Roads & Housing, Rwanda](https://zeolf-test-road.vercel.app/) — Zeolf builds with advanced materials that connect communities: rural feeder roads and urban highways, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.
-- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-test-road.vercel.app/products) — Specifications for the Zeolf range: hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and HSP 12 container desiccant. Delivery terms in full.
+- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-test-road.vercel.app/products) — Specifications for the Zeolf range: hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and the HSP-12 advanced humidity and waterproofing membrane. Delivery terms in full.
 
 ## Divisions
 
@@ -39,6 +39,30 @@ GPS-guided graders, vibratory rollers and soil stabilisation. We grade the forma
 - Vibratory rollers & compaction control
 - Geotechnical soil stabilisation
 
+### Houses & Structures
+
+Residential and small commercial builds on the same grading and drainage discipline as a road: set out, founded and finished by the crews that build our pavements.
+
+- Foundations, slabs & blockwork
+- Damp-proofing with HSP-12 membrane
+- Roofing, drainage & site works
+
+### Sanitation & Water
+
+Latrines, septic and water storage built to be used every day: reinforced tanks, waterproof renders and the drainage around them.
+
+- Water tanks & storage structures
+- Latrine blocks & septic works
+- Waterproof renders & tank lining
+
+### Energy Installations
+
+Solar mounting, roof penetrations and the concrete under it, installed weathertight — the fixing detail matters as much as the panels.
+
+- Solar rooftop mounting & rails
+- Roof penetrations & waterproofing
+- Concrete plinths & cable trenches
+
 ## Products
 
 6 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Humidity Control. Every line is listed with its specification sheet at https://zeolf-test-road.vercel.app/products.
@@ -61,21 +85,21 @@ Delivery: Hot-mix truck, 12–20 tons; Site silo discharge; Night-shift supply.
 
 Page: https://zeolf-test-road.vercel.app/products#hma-polymer
 
-### Humidity Solution Product (HSP 12)
+### HSP-12 Advanced Humidity & Waterproofing Membrane
 
-*Humidity Control — Container Desiccant · DMF-Free. Sold by bags.*
+*Humidity Control — Liquid Membrane · Sodium Silicate. Sold by drums.*
 
-Calcium chloride container desiccant that pulls moisture out of the air inside a sealed container or warehouse before it condenses on cargo as container rain.
+A high-performance liquid membrane of reactive sodium silicate and emulsified polymer. It penetrates concrete and masonry, crystallising inside the pores under a tough, flexible surface shield — stopping damp walls, leaks and humidity damage instead of sitting on the surface like a waterproof paint that peels.
 
 Specifications:
 
-- Active ingredient: Calcium chloride (CaCl₂), ≥ 94%
-- Absorption capacity: 300–400% of own weight
-- Rated conditions: 35 °C, 95% RH
-- Forms: Hanging bags, blankets, sachets
-- Compliance: REACH, RoHS, DMF-free
+- Ideal for: Foundations, roofs, bathrooms, basements, damp walls
+- Application: Brush, roller or airless sprayer
+- Result: Long-lasting, breathable, zero-damp protection
+- Active ingredients: Reactive sodium silicate + emulsified polymer
+- Form: Liquid, 40 kg net drum
 
-Delivery: 12 bags per carton; Palletised, ex-Kigali; Bulk call-off for exporters.
+Delivery: 40 kg drum, palletised; Ex-Kigali store; Bulk call-off for contractors.
 
 Page: https://zeolf-test-road.vercel.app/products#hsp-12
 
@@ -173,7 +197,7 @@ All-weather rural feeder roads that connect farming communities, and the high-ca
 
 **What does Zeolf supply?**
 
-Six product lines: Zeolf hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 (diisopropanolamine) and HSP 12 container desiccant. Each line is published with its specification sheet.
+Six product lines: Zeolf hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 (diisopropanolamine) and the HSP-12 advanced humidity and waterproofing membrane. Each line is published with its specification sheet.
 
 **Where does Zeolf deliver?**
 

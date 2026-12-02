@@ -375,7 +375,7 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
             {/* Only for the line that is actually laid on a road. "See how it
-                is laid" was on every card, so a container desiccant or a drum of
+                is laid" was on every card, so a waterproofing membrane or a drum of
                 DIPA promised to show something that does not exist. */}
             {product.pavementLayer ? (
               <a
@@ -413,7 +413,7 @@ function Hero() {
       <div className="mx-auto max-w-6xl">
         <p className="reveal-heading text-[11px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Products</p>
         <h1 className="display-tight reveal-heading mt-4 max-w-[20ch] text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#1d1d1f] sm:text-[58px]">
-          Every material we sell, from asphalt to desiccant.
+          Every material we sell, from asphalt to waterproofing membrane.
         </h1>
         <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-[54ch] text-[16px] leading-[1.6] text-[#707070] sm:text-[18px]">

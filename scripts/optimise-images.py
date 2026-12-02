@@ -25,6 +25,9 @@ PLAN = {
     "urban-highway":      [480, 960],        # division card
     "rural-feeder":       [480, 720],        # division card
     "grader":             [480, 960],        # division card
+    "division-houses":     [480, 960],       # division card, sourced photograph
+    "division-sanitation": [480, 960],
+    "division-energy":     [480, 960],
     "hma-asphalt":        [400, 960, 1200],  # product card: 390 / 720 / 568
     "hsp-desiccant":      [400, 800],        # 3:4 source, tall product panel
     "dipa-liquid":        [400, 800],

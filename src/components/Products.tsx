@@ -84,7 +84,7 @@ export default function Products({
           Six lines, every specification published.
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          Hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 and HSP 12 container desiccant.
+          Hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane.
           Sold by the ton, drum or carton, from a plant in Kicukiro with the bagging line and warehouse on the
           same site.
         </p>
