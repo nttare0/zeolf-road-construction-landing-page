@@ -174,8 +174,15 @@ def in_page_anchors() -> list:
                 "src/components/Navbar.tsx"):
         body = open(os.path.join(ROOT, rel), encoding="utf-8").read()
         section_ids |= set(re.findall(r'id="([a-z][a-z0-9-]*)"', body))
-    # Divisions take their ids from the config, so those count as sections too.
-    section_ids |= set(re.findall(r'^    id: "([a-z0-9-]+)"', cfg_src, re.M))
+    # Divisions take their ids from the config, so those count as sections too —
+    # but only the ones the homepage renders. An id belonging to a division
+    # flagged `hiddenFromHomepage` is a real division and a real /site.txt
+    # entry, and no longer an element on this page, so linking `#it` is a dead
+    # link even though the config mentions it.
+    for block in re.split(r'\n  \{\n', cfg_src):
+        match = re.search(r'^    id: "([a-z0-9-]+)"', block, re.M)
+        if match and "hiddenFromHomepage: true" not in block:
+            section_ids.add(match.group(1))
 
     problems = []
     scanned = []
@@ -198,6 +205,18 @@ def in_page_anchors() -> list:
             problems.append(f"zeolfConfig links to {page}#{anchor}, which is not a product id")
         if page.rstrip("/") in ("", "/") and anchor not in section_ids:
             problems.append(f"zeolfConfig links to /#{anchor}, which is not a section on the homepage")
+    # Same-page anchors — `href="#divisions"`, the nav and in-page buttons — were
+    # not scanned at all, because both patterns above demand a leading `/`. The
+    # nav's "Urban Highways" pointed at #urban-highways, which was a card's id,
+    # and went dead the moment that card was hidden while this check stayed green.
+    for anchor in re.findall(r'href(?::)?[=:]\s*"(#([a-z][a-z0-9-]*))"', cfg_src):
+        if anchor[1] not in section_ids:
+            problems.append(f"zeolfConfig links to #{anchor[1]}, which is not a section on the homepage")
+    for path in scanned:
+        body = open(path, encoding="utf-8").read()
+        for anchor in re.findall(r'href="(#[a-z][a-z0-9-]*)"', body):
+            if anchor[1:] not in section_ids:
+                problems.append(f"{os.path.relpath(path, ROOT)} links to {anchor}, which is not a section on the homepage")
     return problems
 
 

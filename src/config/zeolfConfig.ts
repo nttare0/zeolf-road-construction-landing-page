@@ -25,7 +25,7 @@ export const brand = {
 
 export const nav = {
   links: [
-    { label: "Urban Highways", href: "#urban-highways" },
+    { label: "Urban Highways", href: "#divisions" },
     { label: "Rural Feeders", href: "#rural-feeders" },
     { label: "Products", href: "#products" },
     { label: "Projects", href: "#projects" },
