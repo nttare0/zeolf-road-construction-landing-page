@@ -100,9 +100,10 @@ export function renderSiteText(): string {
   out.push("## Selected work");
   out.push("");
   for (const p of projects) {
-    out.push(
-      `- **${p.title}** (${p.kind}, ${p.length}, ${p.terrain}, completed ${p.completion}) — ${p.summary}`,
-    );
+    // The facts travel with the project (see Project.stats), so this line
+    // cannot print "undefined" when a project is not measured in kilometres.
+    const facts = p.stats.map((stat) => `${stat.label.toLowerCase()} ${stat.value.toLowerCase()}`).join(", ");
+    out.push(`- **${p.title}** (${p.kind} — ${facts}) — ${p.summary}`);
   }
   out.push("");
 

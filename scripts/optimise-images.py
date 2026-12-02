@@ -28,9 +28,11 @@ PLAN = {
     "bitumen-drums":      [400, 900],         # 3:4 source, tall product panel
     "aggregates-closeup": [400, 800],         # project/product card, ~373 CSS px
     "precast-culverts":   [400, 800],
-    "urban-avenue":       [400, 800],
+    # Photographs of Zeolf's own sites, cropped to the 4:3 project card.
+    "project-asphalt-hardstand": [400, 800],
+    "project-lime-subgrade":     [400, 800],   # source is 810px wide
+    "project-formation":         [400, 800],
     "road-marking":       [400, 800],
-    "rural-corridor":     [400, 800],
     # The four products added for the new range. These are generated
     # illustrations of the material, not photographs of Zeolf stock.
     "hsp-desiccant":      [400, 800],

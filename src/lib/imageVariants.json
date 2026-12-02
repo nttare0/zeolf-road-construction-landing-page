@@ -33,15 +33,19 @@
     400,
     800
   ],
-  "urban-avenue": [
+  "project-asphalt-hardstand": [
+    400,
+    800
+  ],
+  "project-lime-subgrade": [
+    400,
+    800
+  ],
+  "project-formation": [
     400,
     800
   ],
   "road-marking": [
-    400,
-    500
-  ],
-  "rural-corridor": [
     400,
     500
   ],

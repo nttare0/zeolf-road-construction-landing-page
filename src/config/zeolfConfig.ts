@@ -417,51 +417,66 @@ export const roadLayers = {
 export type Project = {
   id: string;
   title: string;
-  kind: "Urban Highway Modernization" | "Rural Agricultural Feeder Network";
-  length: string;
-  terrain: string;
-  completion: string;
+  kind: "Asphalt works" | "Road formation";
+  /**
+   * Three facts per card, labelled per project. The previous shape hard-coded
+   * Length / Terrain / Status on all three, which only makes sense for a job
+   * measured in kilometres; a hardstand and a subgrade treatment are documented
+   * by the layer and the method instead, so the labels travel with the project.
+   */
+  stats: { label: string; value: string }[];
   summary: string;
   image: string;
   imageAlt: string;
 };
 
+/**
+ * Photographed on Zeolf sites, not stock. Every claim in a summary is something
+ * visible in its own photograph: the asphalt slab against the pavers, the lime
+ * being spread by hand, the formation cut between kerbs.
+ */
 export const projects: Project[] = [
   {
-    id: "kigali-arterial",
-    title: "Kigali Arterial Modernization",
-    kind: "Urban Highway Modernization",
-    length: "42 km",
-    terrain: "Urban, 6 lanes",
-    completion: "2025",
+    id: "asphalt-hardstand",
+    title: "Commercial hardstand in asphalt",
+    kind: "Asphalt works",
+    stats: [
+      { label: "Surface", value: "Asphalt" },
+      { label: "Edge", value: "Pavers" },
+      { label: "Status", value: "In service" },
+    ],
     summary:
-      "Widened to six lanes with a polymer-modified wearing course, solar LED lighting along the corridor, and precast U-drains for stormwater.",
-    image: "/images/urban-avenue.jpg",
-    imageAlt: "Wide urban avenue in Kigali with a bridge crossing and solar street lighting",
+      "A hot-mix asphalt apron laid over hexagonal block paving at a hospitality venue in Kigali, brought up to a flush edge against the existing pavers.",
+    image: "/images/project-asphalt-hardstand.jpg",
+    imageAlt: "Freshly laid asphalt apron meeting hexagonal block paving, with a steel gate and planted hedge behind",
   },
   {
-    id: "northern-feeders",
-    title: "Northern Agricultural Feeder Network",
-    kind: "Rural Agricultural Feeder Network",
-    length: "118 km",
-    terrain: "Hilly terrain, 14 catchments",
-    completion: "2024",
+    id: "lime-subgrade",
+    title: "Lime-stabilised subgrade",
+    kind: "Road formation",
+    stats: [
+      { label: "Treatment", value: "Lime" },
+      { label: "Compaction", value: "Roller" },
+      { label: "Spread", value: "By hand" },
+    ],
     summary:
-      "All-weather chip-seal feeders linking 14 farming catchments, with box culverts, slope stabilisation and drainage built to take the wet season.",
-    image: "/images/rural-corridor.jpg",
-    imageAlt: "Finished laterite feeder road curving through green Rwandan hills",
+      "Lateritic subgrade scarified, dressed with lime by hand and rolled in layers behind a walk-behind compactor before the base course goes down.",
+    image: "/images/project-lime-subgrade.jpg",
+    imageAlt: "Workers spreading lime across red laterite subgrade while a small yellow roller compacts it beside a hedge",
   },
   {
-    id: "hero-interchange",
-    title: "Interchange & Expressway Link",
-    kind: "Urban Highway Modernization",
-    length: "18 km",
-    terrain: "Interchange",
-    completion: "2026",
+    id: "kigali-formation",
+    title: "Residential road formation",
+    kind: "Road formation",
+    stats: [
+      { label: "Layer", value: "Formation" },
+      { label: "Edging", value: "Kerb" },
+      { label: "Status", value: "Active" },
+    ],
     summary:
-      "A grade-separated interchange, graded by GPS and compacted to the same standard as everything else we build, with hot-mix running from our plant around the clock.",
-    image: "/images/interchange-aerial.jpg",
-    imageAlt: "Aerial view of an interchange with a curved flyover ramp in Kigali",
+      "A residential slope in Kigali brought to formation level across its full width between precast kerbs, ready for the base course and surfacing.",
+    image: "/images/project-formation.jpg",
+    imageAlt: "Compacted red laterite road formation between a block wall and a precast kerb, looking out over green hills",
   },
 ];
 

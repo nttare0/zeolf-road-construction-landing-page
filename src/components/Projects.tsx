@@ -149,8 +149,8 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               Featured projects
             </h2>
             <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#707070] lg:mt-3 lg:text-[16px] lg:leading-[1.5]">
-              The asphalt on this page has a road behind it. These are three of them — the material, the pavement it
-              went into, and how long it has carried traffic.
+              The asphalt on this page has a road behind it. Three of them, photographed on site — the layer, the
+              method, and where the work stands today.
             </p>
           </div>
 
@@ -261,19 +261,24 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                   {project.title}
                 </h3>
                 <p className="mt-2 text-[14px] leading-[1.55] text-[#707070] lg:text-[13px] lg:leading-[1.5]">{project.summary}</p>
+                {/* Labels come from the project, not from this file: three
+                    facts still line up in three columns, but a hardstand is
+                    described by its edge and a formation by its kerb. */}
                 <dl className="tnum mt-auto grid grid-cols-3 gap-2 border-t border-black/8 pt-4 text-center lg:gap-1.5 lg:pt-2">
-                  <div>
-                    <dt className="text-[11px] text-[#6e6e73]">Length</dt>
-                    <dd className="text-[15px] font-semibold text-[#1d1d1f]">{project.length}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] text-[#6e6e73]">Terrain</dt>
-                    <dd className="text-[13px] font-semibold text-[#1d1d1f] lg:text-[12px]">{project.terrain}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] text-[#6e6e73]">Status</dt>
-                    <dd className="text-[13px] font-semibold text-[#1d1d1f] lg:text-[12px]">{project.completion}</dd>
-                  </div>
+                  {project.stats.map((stat, index) => (
+                    <div key={stat.label}>
+                      <dt className="text-[11px] text-[#6e6e73]">{stat.label}</dt>
+                      <dd
+                        className={
+                          index === 0
+                            ? "text-[15px] font-semibold text-[#1d1d1f]"
+                            : "text-[13px] font-semibold text-[#1d1d1f] lg:text-[12px]"
+                        }
+                      >
+                        {stat.value}
+                      </dd>
+                    </div>
+                  ))}
                 </dl>
               </div>
             </article>
