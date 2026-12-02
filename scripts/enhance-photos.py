@@ -28,15 +28,18 @@ import os
 import sys
 
 # name -> parameters. `wb` blends toward a neutral cast (0 = untouched),
-# `stretch` is the percentile pair mapped onto the tone range, `clarity` is the
-# large-radius local-contrast amount, `sat` the chroma multiplier.
+# `stretch` is the percentile pair mapped onto the tone range and `amount` how
+# much of that stretch is applied (1.0 crushes every shadow to black, which is
+# how the first pass came out darker than the frame it started from), `lift`
+# opens the shadows back up, `clarity` is the large-radius local-contrast
+# amount, `sat` the chroma multiplier.
 PLAN = {
     # Morning haze over a lime-stabilised carriageway: the veil is in the
     # shadows, so this one takes the most clarity and the least chroma lift.
-    "hero-subgrade": dict(wb=0.30, stretch=(0.3, 99.3), clarity=0.34, clamp=(0.06, 0.98), sat=1.00, sharpen=(0.8, 45, 4)),
+    "hero-subgrade": dict(wb=0.15, stretch=(0.5, 99.2), amount=0.55, lift=1.22, smooth=1.00, clarity=0.06, clamp=(0.06, 0.98), sat=1.00, sharpen=(0.6, 15, 10)),
     # Laterite at low sun: red-heavy and darker than it looked. Balance the cast
     # part of the way back and lift the shadows; leave the warmth alone.
-    "hero-formation": dict(wb=0.10, stretch=(0.3, 99.5), clarity=0.30, clamp=(0.04, 0.99), sat=1.00, sharpen=(0.8, 42, 4)),
+    "hero-formation": dict(wb=0.10, stretch=(0.5, 99.4), amount=0.55, lift=1.16, smooth=0.55, clarity=0.14, clamp=(0.04, 0.99), sat=1.00, sharpen=(0.7, 30, 6)),
 }
 
 
@@ -51,6 +54,34 @@ def local_contrast(lum: np.ndarray, amount: float) -> np.ndarray:
         dtype=np.float32,
     ) / 255.0
     return np.clip(lum + amount * (lum - base), 0.0, 1.0)
+
+
+def surface_smooth(rgb: np.ndarray, strength: float, radius: float = 1.4) -> np.ndarray:
+    """
+    Flatten gravel grain without softening the edges that carry the picture.
+
+    A gaussian of the whole frame would blur the kerb line into the road; this
+    blurs it, then keeps the blur only where the frame was already flat, weighed
+    by how far each pixel sits from that blur. Flat tarmac gets smoothed, the
+    kerb, the plants and the house edges keep their line.
+    """
+    if strength <= 0:
+        return rgb
+    chan = [
+        np.asarray(
+            Image.fromarray((np.clip(rgb[..., i], 0, 1) * 255).astype(np.uint8), mode="L").filter(
+                ImageFilter.GaussianBlur(radius)
+            ),
+            dtype=np.float32,
+        ) / 255.0
+        for i in range(3)
+    ]
+    blurred = np.stack(chan, axis=-1)
+    lum = rgb @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    blur_lum = blurred @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    edge = np.abs(lum - blur_lum)
+    weight = np.clip(1.0 - edge * 12.0, 0.0, 1.0) * strength
+    return np.clip(rgb * (1.0 - weight[..., None]) + blurred * weight[..., None], 0.0, 1.0)
 
 
 def enhance(img: Image.Image, p) -> Image.Image:
@@ -68,17 +99,29 @@ def enhance(img: Image.Image, p) -> Image.Image:
     lo = np.percentile(lum, p["stretch"][0])
     hi = np.percentile(lum, p["stretch"][1])
     if hi > lo:
-        clipped = np.clip((lum - lo) / (hi - lo), 0.0, 1.0)
-        gain = np.where(lum > 1e-4, clipped / np.maximum(lum, 1e-4), 1.0)
+        spread = np.clip((lum - lo) / (hi - lo), 0.0, 1.0)
+        # Partial application: a full stretch pins the darkest 0.5% to black,
+        # which is what made the first pass read darker than the photograph.
+        target = lum + p["amount"] * (spread - lum)
+        gain = np.where(lum > 1e-4, target / np.maximum(lum, 1e-4), 1.0)
         gain = np.clip(gain, 0.0, 3.0)
         rgb = np.clip(rgb * gain[..., None], 0.0, 1.0)
 
-    # 3. Local contrast, applied to luminance only so hues do not shift.
+    # Open the shadows without touching the whites: 1 - (1 - x)^lift keeps 1.0
+    # at 1.0 and moves everything under it up, most at the bottom.
+    rgb = np.clip(1.0 - np.power(1.0 - rgb, p["lift"]), 0.0, 1.0)
+
+    # 3. Surface smoothing: the gravel grain of a fresh laterite surface reads
+    #    as noise on a screen at 528px wide, so ease it before adding anything
+    #    back. Selective, so kerbs and plants keep their edges.
+    rgb = surface_smooth(rgb, p.get("smooth", 0.0))
+
+    # 4. Local contrast, applied to luminance only so hues do not shift.
     lum = rgb @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
     boosted = local_contrast(lum, p["clarity"])
     rgb = np.clip(rgb * (boosted / np.maximum(lum, 1e-4))[..., None], 0.0, 1.0)
 
-    # 4. Chroma lift around the pixel's own luminance.
+    # 5. Chroma lift around the pixel's own luminance.
     lum = rgb @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
     rgb = np.clip(lum[..., None] + (rgb - lum[..., None]) * p["sat"], 0.0, 1.0)
 
