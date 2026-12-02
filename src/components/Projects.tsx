@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { projects } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { useCardPhotoMotion } from "../hooks/useCardPhotoMotion";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { cta, iconButton } from "../lib/controls";
@@ -39,6 +40,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
   // controls when there is somewhere to scroll.
   const [canPage, setCanPage] = useState(false);
   useScrollReveal(PROJECTS_REVEAL);
+  useCardPhotoMotion(sectionRef);
   const trackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLSpanElement>(null);
@@ -236,14 +238,16 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px] lg:w-[calc((min(72rem,100vw-3rem)-2.5rem)/3)] lg:max-w-[318px] xl:max-w-[336px]"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
-                <img
-                  src={responsiveSrc(project.image)}
-                  srcSet={responsiveSrcSet(project.image)}
-                  sizes="(min-width: 1024px) 373px, (min-width: 768px) 50vw, 82vw"
-                  alt={project.imageAlt}
-                  className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.02]"
-                  loading="lazy"
-                />
+                <div data-card-photo className="h-full w-full">
+                  <img
+                    src={responsiveSrc(project.image)}
+                    srcSet={responsiveSrcSet(project.image)}
+                    sizes="(min-width: 1024px) 373px, (min-width: 768px) 50vw, 82vw"
+                    alt={project.imageAlt}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                </div>
                 <div
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent"
                   aria-hidden="true"

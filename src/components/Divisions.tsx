@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import SpotlightCard from "./reactbits/SpotlightCard";
 import { divisions } from "../config/zeolfConfig";
@@ -9,6 +10,7 @@ import { divisions } from "../config/zeolfConfig";
  */
 const shown = divisions.filter((division) => !division.hiddenFromHomepage);
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { useCardPhotoMotion } from "../hooks/useCardPhotoMotion";
 import { asset } from "../lib/base";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 
@@ -34,8 +36,14 @@ const REVEAL = [
 
 export default function Divisions() {
   useScrollReveal(REVEAL);
+  const sectionRef = useRef<HTMLElement>(null);
+  useCardPhotoMotion(sectionRef);
   return (
-    <section id="divisions" className="bg-[#f5f5f7] py-16 sm:py-20 lg:py-[90px]">
+    <section
+      id="divisions"
+      ref={sectionRef}
+      className="bg-[#f5f5f7] py-16 sm:py-20 lg:py-[90px]"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
           What we build with it
@@ -64,14 +72,18 @@ export default function Divisions() {
             {/* Photograph first and tall: this section leads with evidence,
                 unlike every card-only section above it. */}
             <div className="photo-zoom order-1 overflow-hidden aspect-[16/10] xl:aspect-auto xl:h-[56%] xl:shrink-0">
-              <img
-                src={responsiveSrc(division.image)}
-                srcSet={responsiveSrcSet(division.image)}
-                sizes="(min-width: 1280px) 453px, 100vw"
-                alt={division.imageAlt}
-                className="h-full w-full object-cover"
-                loading="lazy"
-              />
+              {/* The wrapper takes the scroll transform; the image keeps its
+                  own hover zoom. */}
+              <div data-card-photo className="h-full w-full">
+                <img
+                  src={responsiveSrc(division.image)}
+                  srcSet={responsiveSrcSet(division.image)}
+                  sizes="(min-width: 1280px) 453px, 100vw"
+                  alt={division.imageAlt}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
             </div>
 
             <div className="order-2 flex flex-1 flex-col p-7 sm:p-9 xl:p-[28px]">

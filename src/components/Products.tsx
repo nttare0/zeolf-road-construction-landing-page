@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { useCardPhotoMotion } from "../hooks/useCardPhotoMotion";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { asset } from "../lib/base";
 import { quiet, quietMuted } from "../lib/controls";
@@ -49,6 +50,9 @@ export default function Products({
   // `category` is passed as the watch value: filtering re-mounts the cards, so
   // the triggers have to be rebuilt for the ones that just appeared.
   useScrollReveal(PRODUCTS_REVEAL, category);
+  // Same watch value: filtering swaps the cards, so the photograph triggers have
+  // to be rebuilt for the ones that just mounted.
+  useCardPhotoMotion(gridRef, category);
 
   const visible = useMemo(() => {
     if (category !== "All Products") return products.filter((p) => p.category === category);
@@ -155,14 +159,16 @@ export default function Products({
                   } ${product.image ? "" : "grid place-items-center bg-[#e8e8ed]"}`}
                 >
                   {product.image ? (
-                    <img
-                      src={responsiveSrc(product.image)}
-                      srcSet={responsiveSrcSet(product.image)}
-                      sizes={imgSizes}
-                      alt={product.imageAlt}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                    />
+                    <div data-card-photo className="h-full w-full">
+                      <img
+                        src={responsiveSrc(product.image)}
+                        srcSet={responsiveSrcSet(product.image)}
+                        sizes={imgSizes}
+                        alt={product.imageAlt}
+                        className="h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
                   ) : (
                     /* No photograph for this line. Rather than borrow a stock
                        image of another company's plant, the panel says what the
