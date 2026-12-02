@@ -75,7 +75,7 @@ not become a page search engines keep.
 ## After a deploy
 
 - Submit the sitemap once in Google Search Console and Bing Webmaster Tools.
-- `https://zeolf-road.vercel.app/robots.txt` and `/sitemap.xml` should both return
+- `https://zeolf-test-road.vercel.app/robots.txt` and `/sitemap.xml` should both return
   200. If `/products` is rewritten by `vercel.json` before the filesystem is
   checked, that order matters — filesystem first, then the rewrite.
 - Google accepts either. Other crawlers and link unfurls (Slack, WhatsApp, X) do
