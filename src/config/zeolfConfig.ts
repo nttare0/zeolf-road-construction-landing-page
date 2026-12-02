@@ -24,8 +24,6 @@ export const brand = {
   // rural feeder roads and urban highways, houses, sanitation and energy works.
   heroSub:
     "Zeolf builds with advanced materials that connect communities — earth material turned into durable, high-end products for daily life: all-weather rural feeder roads, high-capacity urban highways, houses, sanitation, energy works and complex materials. The same crews take every job from subgrade to finished surface.",
-  heroPrimaryCta: { label: "Browse the range", href: "#products" },
-  heroSecondaryCta: { label: "See the projects", href: "#projects" },
 } as const;
 
 export const nav = {
