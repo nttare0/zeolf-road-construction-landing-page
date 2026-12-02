@@ -41,8 +41,8 @@ export default function Divisions() {
           What we build with it
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          The materials above are the ones that go into these. GPS-guided grading at the bottom, the wearing surface
-          at the top, {shown.length} divisions on one standard.
+          {shown.length} divisions, one standard — the work the materials above go into. GPS-guided grading at the
+          bottom, the wearing surface at the top.
         </p>
       </div>
 

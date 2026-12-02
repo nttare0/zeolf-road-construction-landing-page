@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import BlurText from "./reactbits/BlurText";
-import { brand, narrative, productCategories, products } from "../config/zeolfConfig";
+import { brand, narrative, products } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { cta, cta2 } from "../lib/controls";
 import { RollLabel } from "./RollLabel";
@@ -21,7 +21,10 @@ gsap.registerPlugin(ScrollTrigger);
  * is the figure — nothing here is generated at runtime.
  */
 const stats = [
-  { value: String(products.length).padStart(2, "0"), unit: "", label: `${productCategories.length - 1} categories in stock` },
+  // "06" was paired with "4 categories in stock" for a while: the value counted
+  // products and the label counted categories, so the row read as one number and
+  // contradicted itself. One count, one noun.
+  { value: String(products.length).padStart(2, "0"), unit: "", label: "Product lines" },
   narrative.metrics[0],
   narrative.metrics[1],
 ];

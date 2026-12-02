@@ -149,8 +149,8 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               Featured projects
             </h2>
             <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#707070] lg:mt-3 lg:text-[16px] lg:leading-[1.5]">
-              Every ton on this page has a road behind it. These are three of them — the material, the pavement it went
-              into, and how long it has carried traffic.
+              The asphalt on this page has a road behind it. These are three of them — the material, the pavement it
+              went into, and how long it has carried traffic.
             </p>
           </div>
 
