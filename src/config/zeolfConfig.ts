@@ -158,8 +158,15 @@ export type Product = {
   image: string;
   imageAlt: string;
   specs: { label: string; value: string }[];
-  delivery: string[];
-  unit: string;
+  /**
+   * The catalogue in plain words: what the material is, and what it is used
+   * for. These two lines open a card, because most people arriving here are
+   * not comparing Marshall stabilities — they are asking "is this the thing I
+   * need?" The numbers are still printed underneath, and nothing is stated
+   * here that is not already in `specs` below.
+   */
+  whatItIs: string;
+  usedFor: string;
   /**
    * Where the specification numbers come from, when they are not Zeolf's own
    * test data. The four products below carry figures taken from published
@@ -206,8 +213,9 @@ export const products: Product[] = [
       { label: "Laydown temperature", value: "150–165 °C" },
       { label: "Compaction", value: "≥ 97% of Marshall density" },
     ],
-    delivery: ["Hot-mix truck, 12–20 tons", "Site silo discharge", "Night-shift supply"],
-    unit: "tons",
+    whatItIs:
+      "Asphalt mixed and laid hot: crushed stone and sand bound with bitumen, rolled while it is still warm.",
+    usedFor: "The top layer of a road or a hardstand that carries heavy traffic — the surface tyres run on.",
     pavementLayer: true,
   },
   {
@@ -226,8 +234,10 @@ export const products: Product[] = [
       { label: "Active ingredients", value: "Reactive sodium silicate + emulsified polymer" },
       { label: "Form", value: "Liquid, 40 kg net drum" },
     ],
-    delivery: ["40 kg drum, palletised", "Ex-Kigali store", "Bulk call-off for contractors"],
-    unit: "drums",
+    whatItIs:
+      "A liquid membrane of reactive sodium silicate and emulsified polymer. It soaks into concrete and masonry and sets inside the pores, under a flexible skin.",
+    usedFor:
+      "Damp walls, foundations, basements, bathrooms and roofs — keeping water out of the wall instead of sitting on top of it.",
     specSource:
       "Product description and application method supplied by Zeolf. Coverage per litre is quoted per substrate and coat build.",
   },
@@ -252,8 +262,9 @@ export const products: Product[] = [
       { label: "Analysis", value: "Proximate and ultimate, third-party lab" },
       { label: "Origin", value: "Sourced region stated per lot" },
     ],
-    delivery: ["Bagged, 25 t per truck", "Bulk tipper", "Sample lots on request"],
-    unit: "tons",
+    whatItIs:
+      "A coal-based chemical blended to the specification agreed with the buyer before the first load.",
+    usedFor: "Industrial processing and fuel applications, supplied as powder or briquettes to order.",
     specSource:
       "No fixed grade is published: this line is blended to a buyer's specification, so the contract sets the figures.",
   },
@@ -276,8 +287,8 @@ export const products: Product[] = [
       { label: "Moisture", value: "≤ 1.0%" },
       { label: "pH (10% slurry)", value: "4.0–6.0" },
     ],
-    delivery: ["25 kg / 50 kg bags", "1 t bulk bags", "Powder or micronised"],
-    unit: "tons",
+    whatItIs: "A fine, soft, white clay — hydrated aluminium silicate, and chemically inert.",
+    usedFor: "Ceramics, paint, rubber, paper and construction fillers.",
     specSource:
       "Typical published values for industrial-grade kaolin. Grade certificates issued per lot.",
   },
@@ -299,10 +310,11 @@ export const products: Product[] = [
       { label: "Moisture (proximate)", value: "Stated per lot" },
       { label: "Sizing", value: "Lump or screened, to order" },
     ],
-    delivery: ["Bulk tipper, 25–30 t", "Bagged on request", "Sampled and analysed per lot"],
-    unit: "tons",
+    whatItIs:
+      "Thermal coal, graded on proximate analysis and gross calorific value and sampled before dispatch.",
+    usedFor: "Kilns, boilers and industrial heating.",
     specSource:
-      "Grading follows ASTM proximate analysis and calorific testing; the lot analysis travels with the delivery.",
+      "Grading follows ASTM proximate analysis and calorific testing; the lot analysis travels with the load.",
   },
   {
     id: "dipa",
@@ -323,8 +335,10 @@ export const products: Product[] = [
       { label: "Molar mass", value: "133.19 g/mol" },
       { label: "Flash point", value: "126 °C" },
     ],
-    delivery: ["210 kg drums", "IBC containers", "Cold storage, dry and ventilated"],
-    unit: "drums",
+    whatItIs:
+      "Diisopropanolamine: a secondary amino alcohol, a white solid that becomes a pale liquid above 42 °C.",
+    usedFor:
+      "Neutralising pH, emulsifying and inhibiting corrosion, and as a building block for coatings, metalworking fluids and gas treatment.",
     specSource:
       "Typical published values for diisopropanolamine, CAS 110-97-4. Certificate of analysis issued per batch.",
   },

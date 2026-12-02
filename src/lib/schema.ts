@@ -128,7 +128,7 @@ export function productSchema(id: string, path = "/products") {
       url: `${canonical(path)}#${product.id}`,
       priceSpecification: {
         "@type": "PriceSpecification",
-        description: `Sold by ${product.unit}. Priced on volume and distance from the Kigali plant.`,
+        description: "Priced on volume and distance from the Kigali plant.",
       },
     },
   };

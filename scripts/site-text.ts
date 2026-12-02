@@ -74,15 +74,17 @@ export function renderSiteText(): string {
   for (const p of products) {
     out.push(`### ${p.name}`);
     out.push("");
-    out.push(`*${p.category} — ${p.badge}. Sold by ${p.unit}.*`);
+    out.push(`*${p.category} — ${p.badge}.*`);
+    out.push("");
+    out.push(`What it is: ${p.whatItIs}`);
+    out.push("");
+    out.push(`Where it is used: ${p.usedFor}`);
     out.push("");
     out.push(p.summary);
     out.push("");
     out.push("Specifications:");
     out.push("");
     for (const s of p.specs) out.push(`- ${s.label}: ${s.value}`);
-    out.push("");
-    out.push(`Delivery: ${p.delivery.join("; ")}.`);
     out.push("");
     out.push(`Page: ${abs("/products")}#${p.id}`);
     out.push("");
