@@ -6,6 +6,7 @@ import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { asset } from "../lib/base";
+import { quiet, quietMuted } from "../lib/controls";
 
 const PRODUCTS_REVEAL = [
   { selector: "#products .reveal-heading", y: 20 },
@@ -99,10 +100,10 @@ export default function Products({
 
         <a
           href={asset("/products")}
-          className="link-draw inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+          className="quiet-step inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
         >
           Full catalogue, every spec
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowUpRight className="quiet-step__arrow h-3.5 w-3.5" aria-hidden="true" />
         </a>
         </div>
 
@@ -132,7 +133,7 @@ export default function Products({
             return (
               <article
                 key={product.id}
-                className={`product-card hover-lift group flex overflow-hidden rounded-[28px] bg-[#f5f5f7] ${span} ${
+                className={`product-card card-lift group/card flex overflow-hidden rounded-[28px] bg-[#f5f5f7] ${span} ${
                   full ? "flex-col md:flex-row" : "flex-col"
                 }`}
               >
@@ -161,13 +162,13 @@ export default function Products({
                       {product.badge}
                     </span>
                     <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-[#707070] transition-transform duration-200 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0066cc]"
+                      className="card-lift__arrow h-4 w-4 shrink-0 text-[#707070]"
                       aria-hidden="true"
                     />
                   </div>
 
                   <h3
-                    className={`display-tight-sm mt-2.5 font-semibold leading-snug text-[#1d1d1f] ${
+                    className={`card-lift__title display-tight-sm mt-2.5 font-semibold leading-snug text-[#1d1d1f] ${
                       full ? "text-[24px] sm:text-[30px]" : "text-[19px]"
                     }`}
                   >
@@ -187,15 +188,15 @@ export default function Products({
                     <button
                       type="button"
                       onClick={() => onViewSpecs(product)}
-                      className="btn-press inline-flex min-h-[44px] items-center gap-1 text-[14px] font-medium text-[#0066cc] hover:text-[#0071e3]"
+                      className={`${quiet} quiet-step`}
                     >
                       View specs
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight className="quiet-step__arrow h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       onClick={() => onOrder(product)}
-                      className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-[#6e6e73] transition-colors hover:text-[#1d1d1f]"
+                      className={quietMuted}
                     >
                       Order bulk
                     </button>

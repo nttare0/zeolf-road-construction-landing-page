@@ -148,6 +148,157 @@ body {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Control vocabulary
+   The gestures the CTA gallery is full of, expressed once so every button on
+   the site speaks the same language. Two rules hold throughout:
+
+   1. Nothing here hides content. A label is always in the accessibility tree;
+      the rollout is a transform on a duplicated span with aria-hidden on it.
+   2. Every effect is a transition on transform, opacity or colour. No layout
+      property is animated, so no gesture can shift the page under a thumb.
+   --------------------------------------------------------------------------- */
+
+/* Primary CTA — the label hands over to a copy of itself.
+   A full-height rollout (the label travelling entirely out of the pill and its
+   copy travelling in) is the gesture the gallery leans on, and it needs the
+   button to clip its contents. On this button it also painted the outgoing
+   label a few pixels above the pill's edge, outside the rounded shape: a 44px
+   capsule with 22px of text has no room for 44px of travel, and the clip does
+   not hold through an animated transform on the child.
+
+   So the handoff is a crossfade over an 8px rise instead. Same signal — the
+   button notices the pointer — without leaving the shape, and it reads calmer
+   at this size, which is what a construction company wants a button to do. */
+.cta-roll {
+  position: relative;
+}
+.cta-roll .cta-roll__label {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
+.cta-roll .cta-roll__ghost {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cta-roll .cta-roll__label {
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 240ms var(--ease-out);
+  }
+  .cta-roll .cta-roll__ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 180ms var(--ease-out) 60ms,
+      transform 240ms var(--ease-out) 60ms;
+    pointer-events: none;
+  }
+  .cta-roll:hover .cta-roll__label,
+  .cta-roll:focus-visible .cta-roll__label {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  .cta-roll:hover .cta-roll__ghost,
+  .cta-roll:focus-visible .cta-roll__ghost {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Card escalation — the arrow steps out and in, the card leans up 2px.
+     Transform only; a card that changes size on hover reflows its neighbours. */
+  .card-lift {
+    transition:
+      transform 260ms var(--ease-out),
+      background-color 260ms var(--ease-out);
+  }
+  .card-lift:hover {
+    transform: translateY(-3px);
+    background-color: #f2f2f5;
+  }
+  .card-lift .card-lift__arrow {
+    transition: transform 260ms var(--ease-out), color 260ms var(--ease-out);
+  }
+  .card-lift:hover .card-lift__arrow {
+    transform: translate(2px, -2px);
+    color: #0066cc;
+  }
+  /* The card's own headline warms a touch toward blue — the same signal the
+     text CTA gives, so a card and a button read as the same promise. */
+  .card-lift .card-lift__title {
+    transition: color 260ms var(--ease-out);
+  }
+  .card-lift:hover .card-lift__title {
+    color: #0066cc;
+  }
+
+  /* Quiet inline CTA — the arrow slides its own width, no more. */
+  .quiet-step .quiet-step__arrow {
+    transition: transform 220ms var(--ease-out);
+  }
+  .quiet-step:hover .quiet-step__arrow,
+  .quiet-step:focus-visible .quiet-step__arrow {
+    transform: translateX(3px);
+  }
+
+  /* Nav state — the underline draws from the left, and the active one stays. */
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 260ms var(--ease-out);
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current="true"]::after {
+    transform: scaleX(1);
+  }
+  .nav-link[aria-current="true"] {
+    color: #1d1d1f;
+  }
+}
+
+/* On touch, no hover exists: the active nav link is the only state to draw,
+   and it needs to survive a finger tapping and releasing. */
+@media (hover: none) {
+  .nav-link {
+    position: relative;
+  }
+  .nav-link[aria-current="true"] {
+    color: #1d1d1f;
+  }
+  .nav-link[aria-current="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    height: 1px;
+    background: currentColor;
+  }
+}
+
+/* A press should be felt even where hover is unavailable. */
+.card-press:active {
+  transform: scale(0.995);
+}
+
 /* Drawer / sheet motion — interruptible CSS transitions, never keyframes */
 .drawer-panel {
   transition: transform 480ms var(--ease-drawer);
@@ -200,8 +351,29 @@ body {
   .photo-zoom img,
   .link-draw,
   .drawer-panel,
-  .drawer-backdrop {
+  .drawer-backdrop,
+  .cta-roll .cta-roll__label,
+  .cta-roll .cta-roll__ghost,
+  .card-lift,
+  .card-lift .card-lift__arrow,
+  .card-lift .card-lift__title,
+  .quiet-step .quiet-step__arrow,
+  .nav-link::after {
     transition-duration: 0.01ms !important;
+  }
+  /* A rollout that never finishes would leave the label mid-move. Reduced
+     motion gets the copy swap without the travel. */
+  .cta-roll:hover .cta-roll__label,
+  .cta-roll:focus-visible .cta-roll__label {
+    transform: none;
+  }
+  .cta-roll:hover .cta-roll__ghost,
+  .cta-roll:focus-visible .cta-roll__ghost {
+    transform: none;
+  }
+  .card-lift:hover,
+  .card-press:active {
+    transform: none;
   }
   .btn-press:active {
     transform: none;

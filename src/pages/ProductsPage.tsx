@@ -43,7 +43,31 @@ const REVEAL = [
 ];
 
 export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
-  const [category, setCategory] = useState<ProductCategory>("All Products");
+  /**
+   * A division card on the homepage links here as
+   * `/products?category=Asphalt%20%26%20Bitumen#catalogue`. The filter is
+   * applied on first render, so the reader lands with the right shelf already
+   * open rather than on "All Products" wondering which of five lines was meant.
+   *
+   * The query is dropped again as soon as it has been read (replaceState, not
+   * pushState): the URL a customer copies should be the clean page, and a
+   * filter the reader then changes by hand must not leave a stale parameter
+   * claiming a different view.
+   */
+  const [category, setCategory] = useState<ProductCategory>(() => {
+    if (typeof window === "undefined") return "All Products";
+    const wanted = new URLSearchParams(window.location.search).get("category");
+    if (!wanted) return "All Products";
+    return productCategories.find((c) => c === wanted) ?? "All Products";
+  });
+
+  useEffect(() => {
+    if (!window.location.search) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("category");
+    window.history.replaceState(null, "", url.pathname + (url.hash || ""));
+  }, []);
+
   useScrollReveal(REVEAL, category);
 
   // Title, canonical, social card and structured data for this page. The shell
@@ -149,7 +173,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
             <div>
               <FilterBar category={category} setCategory={setCategory} count={shown.length} />
 
-              <div className="pb-14 pt-8">
+              <div id="catalogue" className="scroll-mt-24 pb-14 pt-8">
                 {groups.map((group) => {
                   const rows = shown.filter((p) => p.category === group);
                   if (!rows.length) return null;

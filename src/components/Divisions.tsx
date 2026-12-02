@@ -2,6 +2,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import SpotlightCard from "./reactbits/SpotlightCard";
 import { divisions } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { asset } from "../lib/base";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 
 /**
@@ -45,7 +46,7 @@ export default function Divisions() {
             elevation="flat"
             spotlightColor="rgba(0,113,227,0.14)"
             intensity={0.9}
-            className="hover-lift flex flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] p-0 text-[#1d1d1f] md:last:col-span-2 xl:last:col-span-1 xl:min-h-[520px]"
+            className="card-lift flex flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] p-0 text-[#1d1d1f] md:last:col-span-2 xl:last:col-span-1 xl:min-h-[520px]"
           >
             {/* Photograph first and tall: this section leads with evidence,
                 unlike every card-only section above it. */}
@@ -75,12 +76,21 @@ export default function Divisions() {
                   </li>
                 ))}
               </ul>
+              {/* One link, and it goes somewhere specific: each division opens
+                  the catalogue filtered to the category it supplies. All three
+                  used to say "Explore division" and all three landed on the
+                  same unfiltered #products anchor, so the label promised a
+                  distinction the destination did not make. */}
               <a
-                href="#products"
-                className="btn-press mt-auto inline-flex min-h-[44px] w-fit items-center gap-1.5 rounded-full bg-[#0071e3] px-5 text-[14px] font-medium text-white hover:bg-[#0077ed] xl:mt-6"
+                href={
+                  division.category
+                    ? `${asset("/products")}?category=${encodeURIComponent(division.category)}#catalogue`
+                    : `${asset("/products")}#catalogue`
+                }
+                className="quiet-step mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:text-[#0071e3] xl:mt-6"
               >
-                Explore division
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                {division.specLabel}
+                <ArrowUpRight className="quiet-step__arrow h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </SpotlightCard>

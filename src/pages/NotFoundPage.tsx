@@ -67,7 +67,7 @@ export default function NotFoundPage({ onQuote }: { onQuote: () => void }) {
           <div className="mt-10 grid gap-3 border-t border-black/8 pt-8 sm:grid-cols-3">
             <a
               href={asset("/")}
-              className="group flex flex-col gap-1 rounded-[20px] border border-black/8 p-5 transition-colors hover:border-black/20 hover:bg-[#f5f5f7]"
+              className="notfound-card group/card flex flex-col gap-1 rounded-[20px] border border-black/8 p-5 transition-colors duration-200 ease-[var(--ease-out)] hover:border-black/20 hover:bg-[#f5f5f7]"
             >
               <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0066cc]">
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -80,7 +80,7 @@ export default function NotFoundPage({ onQuote }: { onQuote: () => void }) {
 
             <a
               href={asset("/products")}
-              className="group flex flex-col gap-1 rounded-[20px] border border-black/8 p-5 transition-colors hover:border-black/20 hover:bg-[#f5f5f7]"
+              className="notfound-card group/card flex flex-col gap-1 rounded-[20px] border border-black/8 p-5 transition-colors duration-200 ease-[var(--ease-out)] hover:border-black/20 hover:bg-[#f5f5f7]"
             >
               <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0066cc]">
                 The product catalogue
@@ -93,7 +93,7 @@ export default function NotFoundPage({ onQuote }: { onQuote: () => void }) {
 
             <a
               href={asset("/#contact")}
-              className="group flex flex-col gap-1 rounded-[20px] border border-black/8 p-5 transition-colors hover:border-black/20 hover:bg-[#f5f5f7]"
+              className="notfound-card group/card flex flex-col gap-1 rounded-[20px] border border-black/8 p-5 transition-colors duration-200 ease-[var(--ease-out)] hover:border-black/20 hover:bg-[#f5f5f7]"
             >
               <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0066cc]">
                 Talk to us

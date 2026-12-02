@@ -7,6 +7,8 @@ import { projects } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
+import { cta, iconButton } from "../lib/controls";
+import { RollLabel } from "./RollLabel";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -157,7 +159,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="Previous project"
-                className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-[#1d1d1f] transition-colors hover:border-black/25 hover:bg-[#f5f5f7] disabled:opacity-30"
+                className={`${iconButton} disabled:opacity-30`}
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -165,7 +167,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Next project"
-                className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-[#1d1d1f] transition-colors hover:border-black/25 hover:bg-[#f5f5f7] disabled:opacity-30"
+                className={`${iconButton} disabled:opacity-30`}
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -180,10 +182,12 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
             <button
               type="button"
               onClick={onQuote}
-              className="btn-press inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full bg-[#0071e3] px-6 text-[15px] font-medium text-white hover:bg-[#0077ed]"
+              className={`${cta} w-fit`}
             >
-              Start your project
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <RollLabel>
+                Start your project
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </RollLabel>
             </button>
           </div>
         </div>

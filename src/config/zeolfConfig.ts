@@ -57,6 +57,15 @@ export type Division = {
   imageAlt: string;
   dark: boolean;
   spanLarge?: boolean;
+  /**
+   * Which catalogue category this division supplies, and the label for the link
+   * that goes there. A division that did not supply products ("Earthworks")
+   * points at the full catalogue instead — the link still resolves, and the
+   * label says what will happen rather than promising a filter that does not
+   * exist.
+   */
+  category?: Exclude<ProductCategory, "All Products">;
+  specLabel: string;
 };
 
 export const divisions: Division[] = [
@@ -74,6 +83,8 @@ export const divisions: Division[] = [
     imageAlt: "Roundabout on a wide urban avenue in Kigali, with landscaped island, palms and motorcycles",
     dark: true,
     spanLarge: true,
+    category: "Asphalt & Bitumen",
+    specLabel: "See asphalt & bitumen",
   },
   {
     id: "rural-feeders",
@@ -88,6 +99,8 @@ export const divisions: Division[] = [
     image: "/images/rural-feeder.jpg",
     imageAlt: "Rural feeder road winding along a ridge through terraced hills in Rwanda, with a motorcycle in the distance",
     dark: false,
+    category: "Aggregates & Base",
+    specLabel: "See aggregates & base",
   },
   {
     id: "earthworks",
@@ -102,6 +115,7 @@ export const divisions: Division[] = [
     image: "/images/grader.webp",
     imageAlt: "Motor grader cutting a red laterite road formation through terraced hills in Rwanda",
     dark: false,
+    specLabel: "See the full catalogue",
   },
 ];
 

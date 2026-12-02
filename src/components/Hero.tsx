@@ -2,10 +2,12 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import BlurText from "./reactbits/BlurText";
 import { brand } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
+import { cta, cta2 } from "../lib/controls";
+import { RollLabel } from "./RollLabel";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -80,22 +82,19 @@ export default function Hero() {
         </p>
 
         <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-          <a
-            href={brand.heroPrimaryCta.href}
-            className="btn-press inline-flex items-center justify-center gap-2 rounded-full bg-[#0071e3] px-7 py-3.5 text-[15px] font-medium text-white hover:bg-[#0077ed]"
-          >
-            {brand.heroPrimaryCta.label}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          {/* The one primary action on the page. Label rolls up on a fine
+              pointer; on touch it is simply a button that presses. */}
+          <a href={brand.heroPrimaryCta.href} className={`${cta} px-7`}>
+            <RollLabel>
+              {brand.heroPrimaryCta.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </RollLabel>
           </a>
-          <a
-            href={brand.heroSecondaryCta.href}
-            className="group inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:text-[#0071e3]"
-          >
+          {/* Secondary: a chevron that steps forward, not a second blue pill.
+              Two filled buttons side by side is two primary actions. */}
+          <a href={brand.heroSecondaryCta.href} className={`${cta2} quiet-step`}>
             {brand.heroSecondaryCta.label}
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
+            <ChevronRight className="quiet-step__arrow h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </div>
