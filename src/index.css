@@ -531,3 +531,44 @@ body {
     justify-content: center;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Product scroll stack (phones only)
+   Six full-width product cards ran as one long column on a phone, which reads
+   as a feed. Below 640px they now pin under the header and are covered one at
+   a time; ScrollStack scales the covered card back a touch for depth.
+   Sticky is what pins them — the transform is decoration, so reduced motion
+   keeps the stack and loses only the scale.
+--------------------------------------------------------------------------- */
+.scroll-stack {
+  --stack-top: 60px; /* fixed header is 48px, plus 12px of air */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.scroll-stack__item {
+  position: sticky;
+  top: var(--stack-top);
+}
+
+.scroll-stack__card {
+  transform-origin: top center;
+  will-change: transform;
+}
+
+/* The page is shadowless by rule, but a sheet covering another sheet has to
+   say which is on top. Scoped to the stack: the desktop grid keeps its flat,
+   hairline-only cards. */
+.scroll-stack .product-card {
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-stack__item {
+    position: static;
+  }
+  .scroll-stack__card {
+    will-change: auto;
+  }
+}

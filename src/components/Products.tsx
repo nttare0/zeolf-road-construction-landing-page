@@ -6,6 +6,8 @@ import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useCardPhotoMotion } from "../hooks/useCardPhotoMotion";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
+import { useMediaQuery } from "../hooks/useMediaQuery";
+import ScrollStack, { ScrollStackItem } from "./reactbits/ScrollStack";
 import { asset } from "../lib/base";
 import { quiet, quietMuted } from "../lib/controls";
 
@@ -39,6 +41,94 @@ const LEAD_PRODUCTS = ["hma-polymer", "hsp-12"];
  * border-separated footer, so the spec line and title sit on the same baseline
  * across a row no matter how long any summary runs.
  */
+/**
+ * One product card.
+ *
+ * Split out of the grid so the same card can be laid out twice: as a tile in
+ * the desktop grid, and as a sheet in the small-screen scroll stack. Nothing
+ * inside it knows which one it is in.
+ */
+function ProductCard({
+  product,
+  onViewSpecs,
+  onOrder,
+  className = "",
+}: {
+  product: Product;
+  onViewSpecs: (product: Product) => void;
+  onOrder: (product: Product) => void;
+  className?: string;
+}) {
+  return (
+    <article
+      className={`product-card card-lift group/card flex flex-col overflow-hidden rounded-[28px] bg-[#ffffff] ${className}`}
+    >
+      <div
+        className={`photo-zoom shrink-0 overflow-hidden aspect-[4/3] ${
+          product.image ? "" : "grid place-items-center bg-[#e8e8ed]"
+        }`}
+      >
+        {product.image ? (
+          <div data-card-photo className="h-full w-full">
+            <img
+              src={responsiveSrc(product.image)}
+              srcSet={responsiveSrcSet(product.image)}
+              sizes="(min-width: 1280px) 373px, (min-width: 640px) 50vw, 100vw"
+              alt={product.imageAlt}
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        ) : (
+          /* No photograph for this line. Rather than borrow a stock image of
+             another company's plant, the panel says what the product is: the
+             grade marks, set in the page's own type. An <img> with an empty
+             alt would have been a blank box announced to nobody; this is text,
+             and it is readable. */
+          <span
+            aria-hidden="true"
+            className="select-none px-6 text-center text-[15px] font-medium leading-snug tracking-[0.02em] text-[#5c5c61]"
+          >
+            {product.badge}
+          </span>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col p-7">
+        {/* One line of badge always: a wrapped badge made cards in the same row
+            sit 6px apart in height. */}
+        <div className="flex min-w-0 items-center justify-between gap-3">
+          <span className="tnum min-w-0 truncate text-[11px] font-medium uppercase tracking-[0.1em] text-[#0066cc]">
+            {product.badge}
+          </span>
+          <ArrowUpRight className="card-lift__arrow h-4 w-4 shrink-0 text-[#707070]" aria-hidden="true" />
+        </div>
+
+        {/* Two lines of title, three of summary, always — the space is
+            reserved rather than left to the copy, so every card breaks in the
+            same place. */}
+        <h3 className="card-lift__title display-tight-sm mt-2.5 line-clamp-2 min-h-[2.75em] text-[19px] font-semibold leading-snug text-[#1d1d1f]">
+          {product.name}
+        </h3>
+
+        <p className="mt-2 line-clamp-3 min-h-[4.65em] text-[14px] leading-[1.55] text-[#707070]">
+          {product.cardSummary ?? product.summary}
+        </p>
+
+        <div className="mt-auto flex items-center justify-between gap-4 border-t border-black/8 pt-4">
+          <button type="button" onClick={() => onViewSpecs(product)} className={`${quiet} quiet-step`}>
+            View specs
+            <ArrowUpRight className="quiet-step__arrow h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => onOrder(product)} className={quietMuted}>
+            Order bulk
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function Products({
   onViewSpecs,
   onOrder,
@@ -47,6 +137,9 @@ export default function Products({
   onOrder: (product: Product) => void;
 }) {
   const [category, setCategory] = useState<ProductCategory>("All Products");
+  // The scroll stack is the phone composition only; from 640px up the grid is
+  // the layout the range was designed around.
+  const stacked = useMediaQuery("(max-width: 639px)");
   const gridRef = useRef<HTMLDivElement>(null);
   // `category` is passed as the watch value: filtering re-mounts the cards, so
   // the triggers have to be rebuilt for the ones that just appeared.
@@ -119,95 +212,36 @@ export default function Products({
         </a>
         </div>
 
-        <div ref={gridRef} className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {visible.map((product) => {
-            // A filter can leave a single product. Every card is one column, so
-            // a lone card is centred in the run instead of hanging off the left
-            // edge with two empty columns beside it.
-            const lone = visible.length === 1 ? "xl:col-start-2" : "";
-
-            return (
-              <article
-                key={product.id}
-                className={`product-card card-lift group/card flex flex-col overflow-hidden rounded-[28px] bg-[#ffffff] ${lone}`}
-              >
-                <div
-                  className={`photo-zoom shrink-0 overflow-hidden aspect-[4/3] ${
-                    product.image ? "" : "grid place-items-center bg-[#e8e8ed]"
-                  }`}
-                >
-                  {product.image ? (
-                    <div data-card-photo className="h-full w-full">
-                      <img
-                        src={responsiveSrc(product.image)}
-                        srcSet={responsiveSrcSet(product.image)}
-                        sizes="(min-width: 1280px) 373px, (min-width: 640px) 50vw, 100vw"
-                        alt={product.imageAlt}
-                        className="h-full w-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : (
-                    /* No photograph for this line. Rather than borrow a stock
-                       image of another company's plant, the panel says what the
-                       product is: the grade marks, set in the page's own type.
-                       An <img> with an empty alt would have been a blank box
-                       announced to nobody; this is text, and it is readable. */
-                    <span
-                      aria-hidden="true"
-                      className="select-none px-6 text-center text-[15px] font-medium leading-snug tracking-[0.02em] text-[#5c5c61]"
-                    >
-                      {product.badge}
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex flex-1 flex-col p-7">
-                  {/* One line of badge always: "Liquid Membrane · Sodium
-                      Silicate" wraps at card width, and a wrapped badge made
-                      two rows of cards sit 16px apart in height. */}
-                  <div className="flex min-w-0 items-center justify-between gap-3">
-                    <span className="tnum min-w-0 truncate text-[11px] font-medium uppercase tracking-[0.1em] text-[#0066cc]">
-                      {product.badge}
-                    </span>
-                    <ArrowUpRight
-                      className="card-lift__arrow h-4 w-4 shrink-0 text-[#707070]"
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  {/* Two lines of title, three of summary, always — the space
-                      is reserved rather than left to the copy, so every card in
-                      the grid breaks in the same place. */}
-                  <h3 className="card-lift__title display-tight-sm mt-2.5 line-clamp-2 min-h-[2.75em] text-[19px] font-semibold leading-snug text-[#1d1d1f]">
-                    {product.name}
-                  </h3>
-
-                  <p className="mt-2 line-clamp-3 min-h-[4.65em] text-[14px] leading-[1.55] text-[#707070]">
-                    {product.cardSummary ?? product.summary}
-                  </p>
-
-                  <div className="mt-auto flex items-center justify-between gap-4 border-t border-black/8 pt-4">
-                    <button
-                      type="button"
-                      onClick={() => onViewSpecs(product)}
-                      className={`${quiet} quiet-step`}
-                    >
-                      View specs
-                      <ArrowUpRight className="quiet-step__arrow h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onOrder(product)}
-                      className={quietMuted}
-                    >
-                      Order bulk
-                    </button>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+        {/*
+          Two compositions, chosen by width rather than one markup bent into
+          both. Above 640px the six cards are a uniform grid; on a phone a
+          1-up column of 537px cards is a feed, so they pin and stack instead.
+        */}
+        <div ref={gridRef} className="mt-8">
+          {stacked ? (
+            <ScrollStack>
+              {visible.map((product) => (
+                <ScrollStackItem key={product.id}>
+                  <ProductCard product={product} onViewSpecs={onViewSpecs} onOrder={onOrder} />
+                </ScrollStackItem>
+              ))}
+            </ScrollStack>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {visible.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onViewSpecs={onViewSpecs}
+                  onOrder={onOrder}
+                  // A filter can leave a single product. Every card is one
+                  // column, so a lone card is centred rather than hanging off
+                  // the left edge with two empty columns beside it.
+                  className={visible.length === 1 ? "xl:col-start-2" : ""}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>
