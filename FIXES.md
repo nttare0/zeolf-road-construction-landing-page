@@ -298,7 +298,18 @@ the duplicate CTA labels, and give the two hero callout links different jobs
 
 ---
 
-# Round 2 — what was actually changed
+# Round 2 — what was actually changed (REVERTED)
+
+> **Status, 2026-12-02 — reverted.** The Round 2 restyle below was rejected by the
+> site owner and has been rolled back: the site is back on the approved baseline
+> (`c5bd867`) — Apple blue `#0066cc` / `#0071e3`, white surfaces, Google-Fonts
+> SF Pro/Inter stack, centred "Connecting Every Horizon." hero, original section
+> order and imagery. Read Round 1 (the audit) as still valid, and Round 2 as a
+> record of an approach that was tried and undone — not as a to-do list. The
+> only Round 2/3 code change kept is the design-neutral Escape-to-close fix on
+> the mobile menu (plus the non-visual payload work: image masters moved to
+> `design-src/`, `/products` SPA rewrites in `vercel.json`).
+
 
 Implemented on this branch after the audit. Every number below was measured the
 same way as the original finding, so the before/after columns are comparable.

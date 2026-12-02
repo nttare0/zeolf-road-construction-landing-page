@@ -35,12 +35,12 @@ const REVEAL = [
 export default function Divisions() {
   useScrollReveal(REVEAL);
   return (
-    <section id="divisions" className="bg-surface py-16 sm:py-20 lg:py-[90px]">
+    <section id="divisions" className="bg-[#f5f5f7] py-16 sm:py-20 lg:py-[90px]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-ink sm:text-[52px]">
+        <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
           What we build with it
         </h2>
-        <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-quiet">
+        <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
           {shown.length} divisions, one standard — the work the materials above go into. GPS-guided grading at the
           bottom, the wearing surface at the top.
         </p>
@@ -59,7 +59,7 @@ export default function Divisions() {
             elevation="flat"
             spotlightColor="rgba(0,113,227,0.14)"
             intensity={0.9}
-            className="card-lift flex flex-col overflow-hidden rounded-[28px] bg-paper p-0 text-ink md:last:col-span-2 xl:last:col-span-1 xl:min-h-[520px]"
+            className="card-lift flex flex-col overflow-hidden rounded-[28px] bg-[#ffffff] p-0 text-[#1d1d1f] md:last:col-span-2 xl:last:col-span-1 xl:min-h-[520px]"
           >
             {/* Photograph first and tall: this section leads with evidence,
                 unlike every card-only section above it. */}
@@ -78,14 +78,14 @@ export default function Divisions() {
               <h3 className="display-tight text-[26px] font-semibold leading-tight xl:text-[26px]">
                 {division.title}
               </h3>
-              <p className="mt-3 text-[16px] leading-[1.6] text-quiet">
+              <p className="mt-3 text-[15px] leading-[1.6] text-[#707070]">
                 {division.summary}
               </p>
               <ul className="mt-4 space-y-2 xl:mt-5 xl:space-y-2.5">
                 {division.points.map((point) => (
                   <li key={point} className="flex items-start gap-2.5 text-[14px]">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                    <span className="text-ink">{point}</span>
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0066cc]" aria-hidden="true" />
+                    <span className="text-[#1d1d1f]">{point}</span>
                   </li>
                 ))}
               </ul>
@@ -100,7 +100,7 @@ export default function Divisions() {
                     ? `${asset("/products")}?category=${encodeURIComponent(division.category)}#catalogue`
                     : `${asset("/products")}#catalogue`
                 }
-                className="quiet-step mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 text-[14px] font-medium text-accent hover:text-accent xl:mt-6"
+                className="quiet-step mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:text-[#0071e3] xl:mt-6"
               >
                 {division.specLabel}
                 <ArrowUpRight className="quiet-step__arrow h-4 w-4" aria-hidden="true" />

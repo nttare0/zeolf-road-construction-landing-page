@@ -10,10 +10,10 @@ const sectionIds = (links: typeof nav.links) => links.map((l) => l.href.replace(
 export default function Navbar({ onQuote }: { onQuote: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // Memoised: a fresh array each render would re-subscribe the observer on
   // every scroll-driven state change, which is exactly when it must not.
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const ids = useMemo(() => sectionIds(nav.links), []);
   const active = useActiveSection(ids);
 
@@ -24,15 +24,14 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Escape closes the mobile menu. The drawers already behave this way, and a
-  // menu that ignores Escape strands keyboard users inside it.
+  // Escape closes the mobile menu and puts focus back on the toggle that opened
+  // it, so keyboard users are not dropped at the end of the document.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        menuButtonRef.current?.focus();
-      }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButtonRef.current?.focus();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -49,14 +48,14 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
       // blur was doing.
       className={`fixed inset-x-0 top-0 z-40 h-12 transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled
-          ? "border-b border-black/8 bg-paper shadow-[0_1px_12px_-6px_rgba(0,0,0,0.25)]"
+          ? "border-b border-black/8 bg-[#ffffff] shadow-[0_1px_12px_-6px_rgba(0,0,0,0.25)]"
           : "border-b border-transparent bg-transparent"
       }`}
     >
       <nav className="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Primary">
         {/* The label has to contain the visible wordmark, or the accessible
             name and the on-screen text disagree. */}
-        <a href="#top" className="btn-press flex min-h-[44px] items-center text-ink">
+        <a href="#top" className="btn-press flex min-h-[44px] items-center text-[#1d1d1f]">
           <span className="sr-only">{brand.name} home</span>
           <ZeolfLockup className="hidden h-[42px] w-auto sm:block" />
           <ZeolfMarkOnly className="h-7 w-auto sm:hidden" />
@@ -70,7 +69,7 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
                 // aria-current is the state a screen reader announces; the
                 // underline is the same fact for everyone else. One source.
                 aria-current={active === link.href.slice(1) ? "true" : undefined}
-                className="nav-link tap-link inline-flex min-h-6 items-center text-[14px] font-normal text-ink/70 transition-colors duration-200 ease-[var(--ease-out)] hover:text-ink"
+                className="nav-link tap-link text-[13px] font-normal text-[#1d1d1f]/70 transition-colors duration-200 ease-[var(--ease-out)] hover:text-[#1d1d1f]"
               >
                 {link.label}
               </a>
@@ -82,18 +81,15 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
           <button
             type="button"
             onClick={onQuote}
-            className="btn-press inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent px-3.5 text-[14px] font-medium text-white hover:bg-accent-dark sm:px-4"
+            className="btn-press hidden min-h-[44px] items-center gap-1.5 rounded-full bg-[#0071e3] px-4 text-[13px] font-medium text-white hover:bg-[#0077ed] sm:inline-flex"
           >
-            {/* The quote button is the page's one primary action and it must not
-                hide behind the hamburger on a phone (FIXES.md §1). */}
-            <span className="sm:hidden">Quote</span>
-            <span className="hidden sm:inline">{nav.cta.label}</span>
+            {nav.cta.label}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <button
-            ref={menuButtonRef}
             type="button"
-            className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-full text-ink md:hidden"
+            className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-full text-[#1d1d1f] md:hidden"
+            ref={menuButtonRef}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
@@ -109,7 +105,7 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
           through the menu on a 390px screen. The blur is an enhancement, and an
           enhancement must not be what makes the text legible. */}
       {open && (
-        <div className="border-b border-black/8 bg-paper px-4 pb-4 pt-2 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.35)] md:hidden">
+        <div className="border-b border-black/8 bg-[#ffffff] px-4 pb-4 pt-2 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.35)] md:hidden">
           <ul className="flex flex-col">
             {nav.links.map((link) => (
               <li key={link.href + link.label}>
@@ -117,13 +113,13 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
                   href={link.href}
                   onClick={() => setOpen(false)}
                   aria-current={active === link.href.slice(1) ? "true" : undefined}
-                  className={`flex min-h-11 items-center justify-between gap-3 text-[16px] transition-colors duration-200 ease-[var(--ease-out)] ${
-                    active === link.href.slice(1) ? "font-medium text-ink" : "text-ink/80"
+                  className={`flex min-h-11 items-center justify-between gap-3 text-[15px] transition-colors duration-200 ease-[var(--ease-out)] ${
+                    active === link.href.slice(1) ? "font-medium text-[#1d1d1f]" : "text-[#1d1d1f]/80"
                   }`}
                 >
                   {link.label}
                   {active === link.href.slice(1) ? (
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0071e3]" aria-hidden="true" />
                   ) : null}
                 </a>
               </li>
@@ -135,7 +131,7 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
                   setOpen(false);
                   onQuote();
                 }}
-                className="btn-press flex min-h-11 w-full items-center justify-center rounded-full bg-accent px-4 text-[16px] font-medium text-white"
+                className="btn-press flex min-h-11 w-full items-center justify-center rounded-full bg-[#0071e3] px-4 text-[15px] font-medium text-white"
               >
                 {nav.cta.label}
               </button>

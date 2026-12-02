@@ -90,23 +90,23 @@ export default function RoadAnatomy() {
     <section
       ref={sectionRef}
       id="anatomy"
-      className="bg-surface px-4 py-16 sm:px-6 sm:py-[90px] xl:py-8"
+      className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px] xl:py-8"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[14px] font-medium uppercase tracking-[0.08em] text-accent">Where it goes</p>
-            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-ink sm:text-[52px] xl:mt-2 xl:text-[40px]">
+            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Where it goes</p>
+            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] xl:mt-2 xl:text-[40px]">
               Where the asphalt ends up
             </h2>
-            <p className="mt-4 max-w-lg text-[17px] leading-[1.6] text-quiet xl:mt-3 xl:text-[16px] xl:leading-[1.5]">
+            <p className="mt-4 max-w-lg text-[17px] leading-[1.6] text-[#707070] xl:mt-3 xl:text-[16px] xl:leading-[1.5]">
               The two pavements Zeolf builds, drawn to scale from wearing surface down to formation — and the line on
               this page that goes into each layer.
             </p>
           </div>
 
           <div className="flex flex-col items-start gap-3 sm:items-end">
-            <div className="flex w-fit rounded-full bg-card p-1" role="tablist" aria-label="Road cross-section">
+            <div className="flex w-fit rounded-full bg-white p-1" role="tablist" aria-label="Road cross-section">
               {(["urban", "rural"] as Mode[]).map((m) => (
                 <button
                   key={m}
@@ -115,67 +115,65 @@ export default function RoadAnatomy() {
                   aria-selected={mode === m}
                   onClick={() => setMode(m)}
                   className={`btn-press inline-flex min-h-[44px] items-center rounded-full px-5 text-[14px] font-medium ${
-                    mode === m ? "bg-ink text-white" : "text-quiet hover:text-ink"
+                    mode === m ? "bg-[#1d1d1f] text-white" : "text-[#707070] hover:text-[#1d1d1f]"
                   }`}
                 >
                   {m === "urban" ? "Urban Highway" : "Rural Feeder"}
                 </button>
               ))}
             </div>
-            {/* The depth summary lives once, under the plate. */}
+            <p className="tnum text-[12px] text-[#6e6e73]">
+              {bound} mm bound layers · {data.designLife}
+            </p>
           </div>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-8 lg:mt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-center xl:mx-auto xl:mt-4 xl:w-full xl:max-w-[52rem] xl:gap-6">
           {/* Core sample — thickness in px is proportional to mm in the design */}
           <div className="relative">
-            <div className="relative overflow-hidden rounded-[28px] bg-ink p-5 sm:p-6 xl:p-5">
+            <div className="relative overflow-hidden rounded-[28px] bg-[#1d1d1f] p-5 sm:p-6 xl:p-5">
               <div className="mb-4 flex items-center justify-between xl:mb-3">
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-medium uppercase tracking-[0.08em] text-white/80">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#acacac]">
                   <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                   Core sample
                 </span>
-                <span className="tnum text-[12px] text-white/75">{data.title}</span>
+                <span className="tnum text-[11px] text-[#a1a1a6]">{data.title}</span>
               </div>
 
-              <div ref={stackRef} className="relative flex flex-col gap-1.5">
+              <div ref={stackRef} className="relative flex flex-col overflow-hidden rounded-xl ring-1 ring-white/10">
                 {data.layers.map((layer, i) => {
                   const bare = layer.thickness === 0;
                   return (
-                    /* Label rows, not labels painted on the bands. Each band and
-                       its name share one row, so the name can never be clipped by
-                       a band edge or lost in its own texture (FIXES.md §8). */
                     <div
                       key={layer.name}
-                      className="grid grid-cols-[minmax(0,1fr)_170px] items-center gap-3"
-                      style={{ height: bare ? 18 : Math.max(26, Math.round(layer.thickness * scale)) }}
+                      className={`anatomy-layer strata strata-${layer.texture} relative flex items-center justify-between gap-2 px-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] ${
+                        i === 0 ? "rounded-t-xl" : ""
+                      } ${i === data.layers.length - 1 ? "rounded-b-xl" : ""}`}
+                      style={{
+                        // Height is proportional to real millimetres, on one
+                        // shared factor. Zero-thickness layers are interfaces,
+                        // drawn as hairlines rather than invented bands.
+                        height: bare ? 14 : Math.max(18, Math.round(layer.thickness * scale)),
+                        borderTop: i === 0 ? "none" : "1px solid rgba(255,255,255,0.14)",
+                        backgroundImage: bare
+                          ? "repeating-linear-gradient(45deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 7px)"
+                          : undefined,
+                      }}
                     >
-                      <div
-                        className={`strata strata-${layer.texture} h-full rounded-[3px] ring-1 ring-white/15 ${
-                          i === 0 ? "rounded-t-none" : ""
+                      <span
+                        className={`truncate text-[11px] font-medium ${
+                          bare ? "text-white/45 italic" : "text-white/90"
+                        } tracking-[0.01em]`}
+                      >
+                        {layer.name}
+                      </span>
+                      <span
+                        className={`tnum shrink-0 text-[11px] tabular-nums ${
+                          bare ? "text-white/35" : "text-white/60"
                         }`}
-                        style={{
-                          backgroundImage: bare
-                            ? "repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 1px, transparent 1px 7px)"
-                            : undefined,
-                        }}
-                      />
-                      <div className="flex min-w-0 items-baseline gap-3 pl-1">
-                        <span
-                          className={`whitespace-nowrap text-[12px] font-medium ${
-                            bare ? "italic text-white/75" : "text-white/90"
-                          }`}
-                        >
-                          {layer.name}
-                        </span>
-                        <span
-                          className={`tnum w-[52px] shrink-0 text-right text-[12px] tabular-nums ${
-                            bare ? "text-white/70" : "text-white/80"
-                          }`}
-                        >
-                          {bare ? "in situ" : `${layer.thickness} mm`}
-                        </span>
-                      </div>
+                      >
+                        {bare ? "—" : `${layer.thickness} mm`}
+                      </span>
                     </div>
                   );
                 })}
@@ -187,7 +185,7 @@ export default function RoadAnatomy() {
                 was clipped by the card's overflow-hidden. Below sm it wraps to
                 two rows instead of pretending it fits.
               */}
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.08em] text-white/75">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.1em] text-[#a1a1a6] sm:flex-nowrap xl:text-[9px] xl:tracking-[0.06em]">
                 <span className="whitespace-nowrap">Finished level · 0 mm</span>
                 <span className="flex items-center gap-1.5 whitespace-nowrap normal-case tracking-normal">
                   <span
@@ -200,18 +198,20 @@ export default function RoadAnatomy() {
                   />
                   interface, no thickness
                 </span>
-
+                <span className="whitespace-nowrap">Formation</span>
               </div>
             </div>
 
-            {/* A caption for the layer under the scan line. It used to be a
-                third numbered card, which gave the section three competing
-                numbering systems for one set of layers (FIXES.md §8). */}
-            <p className="mt-4 max-w-[46ch] text-[14px] leading-[1.55] text-quiet">
-              <span className="font-semibold text-ink">{resting.material}</span>
-              {" · "}
-              {resting.purpose}
-            </p>
+            {/* Live readout for the layer the scan line is cutting */}
+            <div className="mt-4 rounded-[28px] border border-black/8 bg-white p-4 sm:p-5 xl:mt-3 xl:p-3.5">
+              <div className="flex items-baseline gap-2">
+                <span className="tnum text-[12px] font-semibold text-[#0066cc]">
+                  {String((picked ?? 0) + 1).padStart(2, "0")}
+                </span>
+                <h3 className="display-tight-sm text-[16px] font-semibold text-[#1d1d1f] xl:text-[15px]">{resting.material}</h3>
+              </div>
+              <p className="mt-1.5 text-[13px] leading-[1.55] text-[#707070] xl:text-[12px] xl:leading-[1.45]">{resting.purpose}</p>
+            </div>
           </div>
 
           <ol className="flex flex-col justify-center gap-2.5 xl:gap-1.5">
@@ -219,7 +219,7 @@ export default function RoadAnatomy() {
               <li
                 key={layer.name}
                 className={`anatomy-step rounded-2xl border-l-[3px] px-5 py-4 transition-colors xl:px-4 xl:py-2 ${
-                  picked === i ? "border-accent bg-card" : "border-transparent bg-card/60 hover:bg-card/80"
+                  picked === i ? "border-[#0071e3] bg-white" : "border-transparent bg-white/60 hover:bg-white/80"
                 }`}
               >
                 <button
@@ -229,22 +229,22 @@ export default function RoadAnatomy() {
                   className="w-full py-0.5 text-left"
                 >
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="anatomy-step-title display-tight-sm text-[17px] font-semibold text-quiet xl:text-[16px]">
-                    <span className="anatomy-step-num tnum mr-2 text-[14px] font-medium text-quiet">
+                  <h3 className="anatomy-step-title display-tight-sm text-[17px] font-semibold text-[#6e6e73] xl:text-[15px]">
+                    <span className="anatomy-step-num tnum mr-2 text-[13px] font-medium text-[#6e6e73]">
                       0{i + 1}
                     </span>
                     {layer.name}
                   </h3>
-                  <span className="tnum shrink-0 text-[12px] text-quiet">
+                  <span className="tnum shrink-0 text-[12px] text-[#6e6e73]">
                     {layer.thickness > 0 ? `${layer.thickness} mm` : "in situ"}
                   </span>
                 </div>
-                  <p className="anatomy-step-spec tnum mt-1 text-[14px] leading-tight text-quiet xl:mt-0.5 xl:text-[14px]">{layer.spec}</p>
+                  <p className="anatomy-step-spec tnum mt-1 text-[14px] leading-tight text-[#6e6e73] xl:mt-0.5 xl:text-[13px]">{layer.spec}</p>
                 </button>
               </li>
             ))}
-            <li className="mt-2 flex items-center gap-2 px-1 text-[14px] text-quiet">
-              <ArrowRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            <li className="mt-2 flex items-center gap-2 px-1 text-[13px] text-[#707070]">
+              <ArrowRight className="h-3.5 w-3.5 text-[#0066cc]" aria-hidden="true" />
               Total bound pavement depth {bound} mm · {data.designLife}
             </li>
           </ol>
