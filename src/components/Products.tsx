@@ -73,7 +73,7 @@ export default function Products({
   }, [category]);
 
   return (
-    <section id="products" className="bg-[#ffffff] px-4 py-16 sm:px-6 sm:py-[90px]">
+    <section id="products" className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px]">
       <div className="mx-auto max-w-6xl">
         <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">The range</p>
         <h2 className="reveal-heading display-tight mt-3 max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
@@ -141,7 +141,7 @@ export default function Products({
             return (
               <article
                 key={product.id}
-                className={`product-card card-lift group/card flex overflow-hidden rounded-[28px] bg-[#f5f5f7] ${span} ${
+                className={`product-card card-lift group/card flex overflow-hidden rounded-[28px] bg-[#ffffff] ${span} ${
                   full ? "flex-col md:flex-row" : "flex-col"
                 }`}
               >

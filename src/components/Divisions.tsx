@@ -59,7 +59,7 @@ export default function Divisions() {
             elevation="flat"
             spotlightColor="rgba(0,113,227,0.14)"
             intensity={0.9}
-            className="card-lift flex flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] p-0 text-[#1d1d1f] md:last:col-span-2 xl:last:col-span-1 xl:min-h-[520px]"
+            className="card-lift flex flex-col overflow-hidden rounded-[28px] bg-[#ffffff] p-0 text-[#1d1d1f] md:last:col-span-2 xl:last:col-span-1 xl:min-h-[520px]"
           >
             {/* Photograph first and tall: this section leads with evidence,
                 unlike every card-only section above it. */}
