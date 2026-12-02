@@ -21,7 +21,6 @@ OUT = "public/images/responsive"  # variants never sit next to the sources
 PLAN = {
     # name                widths to emit (device px)   slot it serves
     # Every photograph on the site is Zeolf's own: shot on site in Kigali.
-    "hero-road":          [640, 960],        # hero band, full-bleed 2.4:1
     "urban-highway":      [480, 960],        # division card
     "rural-feeder":       [480, 720],        # division card
     "grader":             [480, 960],        # division card       # division card, sourced photograph

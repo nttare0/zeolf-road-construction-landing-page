@@ -1,46 +1,12 @@
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import BlurText from "./reactbits/BlurText";
 import { brand, productCategories, products } from "../config/zeolfConfig";
-import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { cta, cta2 } from "../lib/controls";
 import { RollLabel } from "./RollLabel";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const mediaRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return;
-      // A slow push-in on the frame: depth without moving the composition. The
-      // image starts oversized so the crop can only tighten, never letterbox.
-      gsap.fromTo(
-        mediaRef.current,
-        { scale: 1 },
-        {
-          scale: 1.06,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.6,
-          },
-        },
-      );
-    },
-    { scope: sectionRef },
-  );
-
   return (
     <section
-      ref={sectionRef}
       id="top"
       // The gallery stage. Apple's launch hero is white, centred and contained —
       // the product render is the event and the type sits quietly above it. The
@@ -74,64 +40,40 @@ export default function Hero() {
       </div>
 
       {/*
-        The render, then the callout that floats on it. One blue action on the
-        page, and it lives in the callout — not beside the headline. Two filled
-        pills above the fold is two primary actions, which is the thing the
-        reference is careful not to do.
+        The callout, in flow on the white canvas. One blue action on the page,
+        and it lives here — not beside the headline. Two filled pills above the
+        fold is two primary actions, which is the thing the reference is careful
+        not to do.
+
+        The full-bleed photograph that used to run between the type and this card
+        is gone. With nothing left to float over, the card sits in flow: white on
+        white, with the hairline edge doing the separating.
       */}
-      <div className="relative mx-auto mt-10 max-w-[1600px] sm:mt-14">
-        <div
-          ref={mediaRef}
-          className="relative z-0 h-[clamp(260px,44svh,560px)] w-full overflow-hidden will-change-transform sm:h-[clamp(320px,52svh,640px)]"
-        >
-          <img
-            src="/images/responsive/hero-road-960.webp"
-            srcSet="/images/responsive/hero-road-640.webp 640w,
-                    /images/responsive/hero-road-960.webp 960w"
-            sizes="(min-width: 1600px) 1600px, 100vw"
-            alt="Compacted laterite road between precast kerbs on a Kigali hillside, looking out over green valleys towards the horizon"
-            width={960}
-            height={440}
-            className="h-full w-full object-cover"
-            loading="eager"
-            fetchPriority="high"
-          />
-        </div>
-
-        {/* Floating callout: white, 28px, shadowless, set against the photograph
-            the way Apple floats pricing over a device render.
-
-            It only floats where there is photograph to float over. The band is
-            260px tall on a phone and this card is most of that, so on a small
-            screen it sits under the image instead of on top of it — the same
-            card, in flow, still white on white with the hairline edge doing the
-            separating. */}
-        <div className="inset-x-0 bottom-0 z-10 flex justify-center px-4 sm:absolute sm:pb-8">
-          <div className="w-full max-w-md rounded-[28px] bg-[#ffffff] p-[28px] text-left ring-1 ring-[#d6d6d6] sm:ring-0">
-            <p className="font-[family-name:var(--font-sf-pro-display)] text-[14px] font-semibold leading-[1.21] text-[#1d1d1f]">
-              {products.length} product lines · {productCategories.length - 1} categories
-            </p>
-            <p className="mt-1.5 text-[12px] leading-[1.33] tracking-[-0.12px] text-[#707070]">
-              Priced on volume and distance from Kicukiro. Quoted within one working day.
-            </p>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <a
-                href={brand.heroPrimaryCta.href}
-                className={`${cta} min-h-9 rounded-full px-4 text-[12px] tracking-[-0.12px]`}
-              >
-                <RollLabel>
-                  {brand.heroPrimaryCta.label}
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </RollLabel>
-              </a>
-              <a href={brand.heroSecondaryCta.href} className={`${cta2} quiet-step min-h-9 text-[12px]`}>
-                {brand.heroSecondaryCta.label}
-                <ChevronRight className="quiet-step__arrow h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
+      <div className="relative mx-auto mt-10 flex justify-center px-4 sm:mt-14">
+        <div className="w-full max-w-md rounded-[28px] bg-[#ffffff] p-[28px] text-left ring-1 ring-[#d6d6d6]">
+          <p className="font-[family-name:var(--font-sf-pro-display)] text-[14px] font-semibold leading-[1.21] text-[#1d1d1f]">
+            {products.length} product lines · {productCategories.length - 1} categories
+          </p>
+          <p className="mt-1.5 text-[12px] leading-[1.33] tracking-[-0.12px] text-[#707070]">
+            Priced on volume and distance from Kicukiro. Quoted within one working day.
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <a
+              href={brand.heroPrimaryCta.href}
+              className={`${cta} min-h-9 rounded-full px-4 text-[12px] tracking-[-0.12px]`}
+            >
+              <RollLabel>
+                {brand.heroPrimaryCta.label}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </RollLabel>
+            </a>
+            <a href={brand.heroSecondaryCta.href} className={`${cta2} quiet-step min-h-9 text-[12px]`}>
+              {brand.heroSecondaryCta.label}
+              <ChevronRight className="quiet-step__arrow h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }
