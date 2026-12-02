@@ -59,7 +59,7 @@ export default function Hero() {
           // 80px/600 at 84px line height and -1.2px tracking, per the reference.
           // Below sm it steps down but keeps the tight leading: the point of the
           // treatment is that the biggest type feels compact, not promotional.
-          className="display-tight mx-auto mt-5 max-w-[15ch] text-[44px] font-semibold leading-[0.94] tracking-[-1.2px] text-[#1d1d1f] sm:text-[80px] sm:leading-[84px]"
+          className="mx-auto mt-5 max-w-[15ch] text-balance text-[44px] font-semibold leading-[0.94] tracking-[-0.8px] text-[#1d1d1f] sm:text-[80px] sm:leading-[84px] sm:tracking-[-1.2px]"
           animateBy="words"
           direction="top"
           trigger="load"
@@ -82,7 +82,7 @@ export default function Hero() {
       <div className="relative mx-auto mt-10 max-w-[1600px] sm:mt-14">
         <div
           ref={mediaRef}
-          className="h-[clamp(260px,44svh,560px)] w-full overflow-hidden will-change-transform sm:h-[clamp(320px,52svh,640px)]"
+          className="relative z-0 h-[clamp(260px,44svh,560px)] w-full overflow-hidden will-change-transform sm:h-[clamp(320px,52svh,640px)]"
         >
           <img
             src="/images/responsive/interchange-aerial-1400.webp"
@@ -107,8 +107,8 @@ export default function Hero() {
             screen it sits under the image instead of on top of it — the same
             card, in flow, still white on white with the hairline edge doing the
             separating. */}
-        <div className="inset-x-0 bottom-0 flex justify-center px-4 sm:absolute sm:pb-8">
-          <div className="w-full max-w-md rounded-[28px] bg-[#ffffff] p-[28px] text-left ring-1 ring-[#d6d6d6] sm:-mt-24 sm:ring-0">
+        <div className="inset-x-0 bottom-0 z-10 flex justify-center px-4 sm:absolute sm:pb-8">
+          <div className="w-full max-w-md rounded-[28px] bg-[#ffffff] p-[28px] text-left ring-1 ring-[#d6d6d6] sm:ring-0">
             <p className="font-[family-name:var(--font-sf-pro-display)] text-[14px] font-semibold leading-[1.21] text-[#1d1d1f]">
               {products.length} product lines · {productCategories.length - 1} categories
             </p>
