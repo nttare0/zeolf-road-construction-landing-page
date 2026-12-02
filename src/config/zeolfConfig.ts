@@ -252,7 +252,7 @@ export const products: Product[] = [
     id: "kaolin-clay",
     name: "Kaolin Clay (Al₂Si₂O₅(OH)₄)",
     category: "Industrial Minerals",
-    badge: "CAS 1332-58-7 · Hydrated Aluminium Silicate",
+    badge: "CAS 1332-58-7 · Kaolinite",
     summary:
       "Hydrated aluminium silicate for ceramics, paint, rubber, paper and construction fillers. Fine, soft, white and chemically inert.",
     // No photograph of the bagged product exists yet; the card falls back to

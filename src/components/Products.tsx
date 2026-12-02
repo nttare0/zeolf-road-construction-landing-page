@@ -14,21 +14,22 @@ const PRODUCTS_REVEAL = [
   { selector: "#products .product-card", y: 22, stagger: 0.05 },
 ];
 
-/** Which cards get the wide slot in the two-up top row. */
 /**
- * The two cards that take the full row. Named by id so the layout is a
- * deliberate choice, but pinned to products that exist: hot-mix asphalt leads
- * because it is the flagship, and HSP 12 follows because humidity control is
- * the line this range is being built around.
+ * Which products lead the run. Named by id so the order is a deliberate choice,
+ * but pinned to products that exist: hot-mix asphalt leads because it is the
+ * flagship, and HSP-12 follows because humidity control is the line this range
+ * is being built around. Order only — every card is the same size.
  */
 const LEAD_PRODUCTS = ["hma-polymer", "hsp-12"];
 
 /**
  * Products.
  *
- * Six products have to resolve cleanly, so the grid is deliberately not a
- * uniform three-column run: two wide cards then three narrow ones fills a
- * six-column grid exactly. No ragged hole in the bottom right.
+ * Six identical cards: three across at xl, two at sm, one on a phone, each with
+ * the same 4:3 photograph and the same title and summary budget, so the row
+ * reads as one range rather than a hero plus a remainder. A wide lead card
+ * made the first two products look like a different class of thing, and the
+ * four behind them looked like footnotes.
  *
  * One primary action per card. "View specs" is the action; ordering is a quiet
  * text link beside it, and the spec drawer already carries "Add to Quote
@@ -79,8 +80,7 @@ export default function Products({
   return (
     <section id="products" className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px]">
       <div className="mx-auto max-w-6xl">
-        <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">The range</p>
-        <h2 className="reveal-heading display-tight mt-3 max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+        <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
           Six lines, every specification published.
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
@@ -119,51 +119,29 @@ export default function Products({
         </a>
         </div>
 
-        <div ref={gridRef} className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-6">
-          {visible.map((product, index) => {
-            const all = visible.length === products.length;
-            const lead = all && index < 2;
-            // A filtered view leaves one or two cards; give them the full row
-            // rather than a lone third-width tile.
-            const full = !all && visible.length === 1;
-            const span = full
-              ? "sm:col-span-2 xl:col-span-6"
-              : lead
-                ? "sm:col-span-2 xl:col-span-3"
-                : all
-                  ? "xl:col-span-2"
-                  : "xl:col-span-3";
-            // The lead cards run the full row below xl and only become halves
-            // at the 6-column breakpoint, so one sizes value for every card
-            // asked the browser for the wrong file on two of them.
-            const imgSizes = full
-              ? "(min-width: 768px) 46vw, 100vw"
-              : lead
-                ? "(min-width: 1280px) 568px, 100vw"
-                : "(min-width: 1280px) 373px, (min-width: 640px) 50vw, 100vw";
+        <div ref={gridRef} className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {visible.map((product) => {
+            // A filter can leave a single product. Every card is one column, so
+            // a lone card is centred in the run instead of hanging off the left
+            // edge with two empty columns beside it.
+            const lone = visible.length === 1 ? "xl:col-start-2" : "";
 
             return (
               <article
                 key={product.id}
-                className={`product-card card-lift group/card flex overflow-hidden rounded-[28px] bg-[#ffffff] ${span} ${
-                  full ? "flex-col md:flex-row" : "flex-col"
-                }`}
+                className={`product-card card-lift group/card flex flex-col overflow-hidden rounded-[28px] bg-[#ffffff] ${lone}`}
               >
                 <div
-                  className={`photo-zoom shrink-0 overflow-hidden ${
-                    full
-                      ? "aspect-[16/10] md:aspect-auto md:w-[46%] md:min-h-[280px]"
-                      : lead
-                        ? "aspect-[16/9]"
-                        : "aspect-[4/3]"
-                  } ${product.image ? "" : "grid place-items-center bg-[#e8e8ed]"}`}
+                  className={`photo-zoom shrink-0 overflow-hidden aspect-[4/3] ${
+                    product.image ? "" : "grid place-items-center bg-[#e8e8ed]"
+                  }`}
                 >
                   {product.image ? (
                     <div data-card-photo className="h-full w-full">
                       <img
                         src={responsiveSrc(product.image)}
                         srcSet={responsiveSrcSet(product.image)}
-                        sizes={imgSizes}
+                        sizes="(min-width: 1280px) 373px, (min-width: 640px) 50vw, 100vw"
                         alt={product.imageAlt}
                         className="h-full w-full object-cover"
                         loading="lazy"
@@ -184,9 +162,12 @@ export default function Products({
                   )}
                 </div>
 
-                <div className={`flex flex-1 flex-col p-7 ${full ? "md:justify-center md:p-10" : ""}`}>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="tnum text-[11px] font-medium uppercase tracking-[0.1em] text-[#0066cc]">
+                <div className="flex flex-1 flex-col p-7">
+                  {/* One line of badge always: "Liquid Membrane · Sodium
+                      Silicate" wraps at card width, and a wrapped badge made
+                      two rows of cards sit 16px apart in height. */}
+                  <div className="flex min-w-0 items-center justify-between gap-3">
+                    <span className="tnum min-w-0 truncate text-[11px] font-medium uppercase tracking-[0.1em] text-[#0066cc]">
                       {product.badge}
                     </span>
                     <ArrowUpRight
@@ -195,20 +176,14 @@ export default function Products({
                     />
                   </div>
 
-                  <h3
-                    className={`card-lift__title display-tight-sm mt-2.5 font-semibold leading-snug text-[#1d1d1f] ${
-                      full ? "text-[24px] sm:text-[30px]" : "text-[19px]"
-                    }`}
-                  >
+                  {/* Two lines of title, three of summary, always — the space
+                      is reserved rather than left to the copy, so every card in
+                      the grid breaks in the same place. */}
+                  <h3 className="card-lift__title display-tight-sm mt-2.5 line-clamp-2 min-h-[2.75em] text-[19px] font-semibold leading-snug text-[#1d1d1f]">
                     {product.name}
                   </h3>
 
-                  {/* Fixed line budget keeps titles and footers on one baseline per row. */}
-                  <p
-                    className={`mt-2 text-[14px] leading-[1.55] text-[#707070] ${
-                      full ? "max-w-[46ch]" : "line-clamp-3"
-                    }`}
-                  >
+                  <p className="mt-2 line-clamp-3 min-h-[4.65em] text-[14px] leading-[1.55] text-[#707070]">
                     {product.summary}
                   </p>
 

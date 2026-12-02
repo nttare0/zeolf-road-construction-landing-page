@@ -12,17 +12,13 @@ export default function Hero() {
       className="bg-[#ffffff] pt-24 sm:pt-28 lg:pt-32"
     >
       <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-        <p className="font-[family-name:var(--font-sf-pro-display)] text-[21px] font-semibold leading-none tracking-[0.231px] text-[#1d1d1f]">
-          Zeolf · {brand.region}
-        </p>
-
         <BlurText
           as="h1"
           text={brand.heroHeadline}
           // 80px/600 at 84px line height and -1.2px tracking, per the reference.
           // Below sm it steps down but keeps the tight leading: the point of the
           // treatment is that the biggest type feels compact, not promotional.
-          className="mx-auto mt-5 max-w-[15ch] text-balance text-[44px] font-semibold leading-[0.94] tracking-[-0.8px] text-[#1d1d1f] sm:text-[80px] sm:leading-[84px] sm:tracking-[-1.2px]"
+          className="mx-auto max-w-[15ch] text-balance text-[44px] font-semibold leading-[0.94] tracking-[-0.8px] text-[#1d1d1f] sm:text-[80px] sm:leading-[84px] sm:tracking-[-1.2px]"
           animateBy="words"
           direction="top"
           trigger="load"

@@ -95,8 +95,7 @@ export default function RoadAnatomy() {
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Where it goes</p>
-            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] xl:mt-2 xl:text-[40px]">
+            <h2 className="reveal-heading display-tight max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] xl:mt-2 xl:text-[40px]">
               Where the asphalt ends up
             </h2>
             <p className="mt-4 max-w-lg text-[17px] leading-[1.6] text-[#707070] xl:mt-3 xl:text-[16px] xl:leading-[1.5]">
