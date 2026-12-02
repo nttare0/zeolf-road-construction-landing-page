@@ -39,11 +39,11 @@ export default async function handler(req: any, res: any) {
   // The site is served from the apex domain and from preview URLs; both have to
   // be able to post. Anything else is refused before any work is done.
   const origin = req.headers.origin ?? "";
-  const allowed = (process.env.ALLOWED_ORIGINS ?? "https://zeolf-road.vercel.app")
+  const allowed = (process.env.ALLOWED_ORIGINS ?? "https://zeolf-test-road.vercel.app")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
-  const originOk = allowed.includes(origin) || /^https:\/\/[\w.-]*zeolf-road[\w.-]*\.vercel\.app$/.test(origin);
+  const originOk = allowed.includes(origin) || /^https:\/\/[\w.-]*zeolf-(test-)?road[\w.-]*\.vercel\.app$/.test(origin);
   if (origin && originOk) res.setHeader("Access-Control-Allow-Origin", origin);
   if (origin && !originOk) return res.status(403).json({ error: "Origin not allowed" });
 

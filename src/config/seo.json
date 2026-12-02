@@ -1,11 +1,11 @@
 {
-  "origin": "https://zeolf-road.vercel.app",
+  "origin": "https://zeolf-test-road.vercel.app",
   "siteName": "Zeolf Infrastructure",
   "pages": [
     {
       "path": "/",
       "title": "Zeolf | Road Construction & Materials, Rwanda",
-      "description": "Zeolf builds all-weather rural feeder roads and urban highways in Rwanda and East Africa, and supplies hot-mix asphalt, bitumen, aggregates and precast drainage in bulk.",
+      "description": "Zeolf builds all-weather rural feeder roads and urban highways in Rwanda, and supplies hot-mix asphalt, kaolin clay, coal fuel, diisopropanolamine and container desiccants.",
       "changefreq": "monthly",
       "priority": "1.0",
       "lastmod": "2026-12-01"
@@ -13,7 +13,7 @@
     {
       "path": "/products",
       "title": "Products \u2014 Asphalt, Bitumen, Aggregates & Precast | Zeolf",
-      "description": "Specifications for the Zeolf range: hot-mix and polymer-modified asphalt, bitumen emulsions, crushed aggregates, precast culverts and road markings. Delivery terms in full.",
+      "description": "Specifications for the Zeolf range: hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and HSP 12 container desiccant. Delivery terms in full.",
       "changefreq": "monthly",
       "priority": "0.9",
       "lastmod": "2026-12-01"
@@ -22,7 +22,7 @@
   "faq": [
     {
       "question": "What does Zeolf supply?",
-      "answer": "Five product lines: hot-mix and polymer-modified asphalt, bitumen emulsions and cutbacks, crushed stone aggregates and base, precast culverts, kerbs and U-drains, and cold-mix repair compound with thermoplastic road markings. Each line is published with its full specification sheet."
+      "answer": "Six product lines: Zeolf hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 (diisopropanolamine) and HSP 12 container desiccant. Each line is published with its specification sheet."
     },
     {
       "question": "Where does Zeolf deliver?",

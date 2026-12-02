@@ -31,6 +31,11 @@ PLAN = {
     "urban-avenue":       [400, 800],
     "road-marking":       [400, 800],
     "rural-corridor":     [400, 800],
+    # The four products added for the new range. These are generated
+    # illustrations of the material, not photographs of Zeolf stock.
+    "hsp-desiccant":      [400, 800],
+    "kaolin-clay":        [400, 800],
+    "dipa-liquid":        [400, 800],
 }
 
 # The site needs to know which variant files exist: it uses the widest one as

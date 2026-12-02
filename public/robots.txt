@@ -46,7 +46,7 @@ Allow: /
 # does not spend a fetch discovering that.
 Disallow: /api/
 
-Sitemap: https://zeolf-road.vercel.app/sitemap.xml
+Sitemap: https://zeolf-test-road.vercel.app/sitemap.xml
 
 # The whole site as plain text, for crawlers that do not run JavaScript:
-# https://zeolf-road.vercel.app/site.txt
+# https://zeolf-test-road.vercel.app/site.txt

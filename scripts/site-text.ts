@@ -68,7 +68,7 @@ export function renderSiteText(): string {
   out.push("## Products");
   out.push("");
   out.push(
-    `Five product lines across ${productCategories.slice(1).join(", ")}. Every line is listed with its full specification sheet at ${abs("/products")}.`,
+    `${products.length} product lines across ${productCategories.slice(1).join(", ")}. Every line is listed with its specification sheet at ${abs("/products")}.`,
   );
   out.push("");
   for (const p of products) {

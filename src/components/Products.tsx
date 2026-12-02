@@ -19,7 +19,7 @@ const LEAD_PRODUCTS = ["hma-polymer", "bitumen-emulsions"];
 /**
  * Products.
  *
- * Five products have to resolve cleanly, so the grid is deliberately not a
+ * Six products have to resolve cleanly, so the grid is deliberately not a
  * uniform three-column run: two wide cards then three narrow ones fills a
  * six-column grid exactly. No ragged hole in the bottom right.
  *
@@ -73,8 +73,8 @@ export default function Products({
           Zeolf Road Construction Products
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          Asphalt mixes, bitumen, aggregates and precast drainage. Graded, tested and delivered in bulk across Rwanda and
-          East Africa.
+          Hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 and HSP 12 container desiccant. Graded
+          where a grade applies, and delivered in bulk from Kigali across Rwanda.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
@@ -144,16 +144,30 @@ export default function Products({
                       : lead
                         ? "aspect-[16/9]"
                         : "aspect-[4/3]"
-                  }`}
+                  } ${product.image ? "" : "grid place-items-center bg-[#e8e8ed]"}`}
                 >
-                  <img
-                    src={responsiveSrc(product.image)}
-                    srcSet={responsiveSrcSet(product.image)}
-                    sizes={imgSizes}
-                    alt={product.imageAlt}
-                    className="h-full w-full object-cover"
-                    loading="lazy"
-                  />
+                  {product.image ? (
+                    <img
+                      src={responsiveSrc(product.image)}
+                      srcSet={responsiveSrcSet(product.image)}
+                      sizes={imgSizes}
+                      alt={product.imageAlt}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    /* No photograph for this line. Rather than borrow a stock
+                       image of another company's plant, the panel says what the
+                       product is: the grade marks, set in the page's own type.
+                       An <img> with an empty alt would have been a blank box
+                       announced to nobody; this is text, and it is readable. */
+                    <span
+                      aria-hidden="true"
+                      className="select-none px-6 text-center text-[15px] font-medium leading-snug tracking-[0.02em] text-[#5c5c61]"
+                    >
+                      {product.badge}
+                    </span>
+                  )}
                 </div>
 
                 <div className={`flex flex-1 flex-col p-7 ${full ? "md:justify-center md:p-10" : ""}`}>
