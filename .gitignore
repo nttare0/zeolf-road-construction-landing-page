@@ -8,3 +8,4 @@ graphify-out/
 .venv-skills/
 !scripts/skill-runtimes/requirements.txt
 .playwright-mcp/
+.audit/
