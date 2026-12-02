@@ -3,10 +3,14 @@ dist/
 .DS_Store
 *.local
 
-# Skill runtime artifacts
+# Agent skills and their local runtimes — kept on this machine, never published.
+# This repository carries the site's code only.
+.claude/
+.mcp.json
+SKILLS-AUDIT.md
+scripts/skill-runtimes/
 graphify-out/
 .venv-skills/
-!scripts/skill-runtimes/requirements.txt
 .playwright-mcp/
 .audit/
 
