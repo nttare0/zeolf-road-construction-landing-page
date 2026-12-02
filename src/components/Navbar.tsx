@@ -78,12 +78,22 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
         </ul>
 
         <div className="flex items-center gap-2">
+          {/* The quote action is the site's one conversion, so it is on screen
+              at every width — shortened to "Quote" on a phone rather than
+              hidden behind the menu, where a buyer's first screen had nothing
+              to tap. The full wording stays for the accessible name. */}
           <button
             type="button"
             onClick={onQuote}
-            className="btn-press hidden min-h-[44px] items-center gap-1.5 rounded-full bg-[#0071e3] px-4 text-[13px] font-medium text-white hover:bg-[#0077ed] sm:inline-flex"
+            aria-label={nav.cta.label}
+            className="btn-press inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#0071e3] px-3.5 text-[13px] font-medium text-white hover:bg-[#0077ed] sm:px-4"
           >
-            {nav.cta.label}
+            <span aria-hidden="true" className="sm:hidden">
+              Quote
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              {nav.cta.label}
+            </span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <button
