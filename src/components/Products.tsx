@@ -184,7 +184,7 @@ export default function Products({
                   </h3>
 
                   <p className="mt-2 line-clamp-3 min-h-[4.65em] text-[14px] leading-[1.55] text-[#707070]">
-                    {product.summary}
+                    {product.cardSummary ?? product.summary}
                   </p>
 
                   <div className="mt-auto flex items-center justify-between gap-4 border-t border-black/8 pt-4">

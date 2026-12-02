@@ -148,6 +148,13 @@ export type Product = {
   category: Exclude<ProductCategory, "All Products">;
   badge: string;
   summary: string;
+  /**
+   * The card's own teaser, where the catalogue paragraph is longer than the
+   * three lines a card gives it. Same claim, fewer words — the full summary
+   * stays on /products, so nothing is lost, and the card ends on a full stop
+   * instead of being cut mid-word by the line clamp.
+   */
+  cardSummary?: string;
   image: string;
   imageAlt: string;
   specs: { label: string; value: string }[];
@@ -231,6 +238,8 @@ export const products: Product[] = [
     badge: "Formulated · Made to Order",
     summary:
       "Blended coal-based chemical for industrial processing and fuel applications, supplied to a specification agreed with the buyer before the first load.",
+    cardSummary:
+      "Blended coal-based chemical for industrial processing and fuel applications, supplied to specification before the first load.",
     // The laboratory shot of the coal-derived lines: coal tar, ammonium liquor
     // and coke. Supplied by Zeolf; the other catalogue lines without a
     // photograph still fall back to the typographic panel in Products.tsx.
@@ -279,6 +288,8 @@ export const products: Product[] = [
     badge: "Graded by Proximate Analysis",
     summary:
       "Thermal coal for kilns, boilers and industrial heating, graded on proximate analysis and gross calorific value and sampled before dispatch.",
+    cardSummary:
+      "Thermal coal for kilns, boilers and industrial heating, graded on proximate analysis and gross calorific value, sampled per lot.",
     image: "",
     imageAlt: "",
     specs: [
@@ -300,6 +311,8 @@ export const products: Product[] = [
     badge: "Diisopropanolamine · CAS 110-97-4",
     summary:
       "Diisopropanolamine (DIPA), a secondary amino alcohol used as a pH neutraliser, emulsifier and corrosion inhibitor, and as an intermediate for coatings, metalworking fluids and gas treatment.",
+    cardSummary:
+      "A secondary amino alcohol used as a pH neutraliser, emulsifier and corrosion inhibitor, and as an intermediate for coatings.",
     image: "/images/dipa-liquid.webp",
     imageAlt: "Worker decanting pale liquid from a yellow jerrycan into white buckets on bare laterite",
     specs: [
@@ -525,7 +538,6 @@ export const footerColumns = [
     heading: "Zeolf Company",
     links: [
       { label: "About Zeolf", href: "/#top" },
-      { label: "Projects", href: "/#projects" },
       { label: "Request a quote", href: "/#top" },
       { label: "Contact", href: "/#contact" },
     ],
