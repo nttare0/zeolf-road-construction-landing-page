@@ -48,7 +48,7 @@ export function organisationSchema() {
     legalName: brand.legalName,
     url: `${ORIGIN}/`,
     description:
-      "Road construction and infrastructure materials in Rwanda and East Africa: rural feeder roads, urban highways, asphalt, bitumen, aggregates and precast drainage.",
+      "Road construction and infrastructure materials in Rwanda and East Africa: rural feeder roads, urban highways, hot-mix asphalt, kaolin clay, coal fuel, diisopropanolamine and container desiccants.",
     email: brand.email,
     telephone: brand.phone,
     address: {

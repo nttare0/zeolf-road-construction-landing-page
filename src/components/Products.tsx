@@ -14,7 +14,13 @@ const PRODUCTS_REVEAL = [
 ];
 
 /** Which cards get the wide slot in the two-up top row. */
-const LEAD_PRODUCTS = ["hma-polymer", "bitumen-emulsions"];
+/**
+ * The two cards that take the full row. Named by id so the layout is a
+ * deliberate choice, but pinned to products that exist: hot-mix asphalt leads
+ * because it is the flagship, and HSP 12 follows because humidity control is
+ * the line this range is being built around.
+ */
+const LEAD_PRODUCTS = ["hma-polymer", "hsp-12"];
 
 /**
  * Products.

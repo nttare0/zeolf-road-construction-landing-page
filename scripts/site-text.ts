@@ -35,7 +35,7 @@ export function renderSiteText(): string {
   out.push(`# ${brand.name} — ${brand.tagline}`);
   out.push("");
   out.push(
-    `> ${brand.name} builds rural feeder roads and urban highways in Rwanda and East Africa, and supplies the asphalt, bitumen, aggregates and precast drainage that go into them.`,
+    `> ${brand.name} builds rural feeder roads and urban highways in Rwanda and East Africa, and supplies the materials that go into them — hot-mix asphalt, kaolin, coal, diisopropanolamine and container desiccants.`,
   );
   out.push("");
   // Deliberately duplication-free: an answer engine quoting this line should not
