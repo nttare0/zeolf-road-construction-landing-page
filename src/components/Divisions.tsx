@@ -35,13 +35,14 @@ const REVEAL = [
 export default function Divisions() {
   useScrollReveal(REVEAL);
   return (
-    <section id="divisions" className="bg-[#ffffff] py-16 sm:py-20 lg:py-[90px]">
+    <section id="divisions" className="bg-[#f5f5f7] py-16 sm:py-20 lg:py-[90px]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
-          Core Infrastructure Divisions
+          What we build with it
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          {shown.length} divisions, one standard. GPS-guided grading at the bottom, the wearing surface at the top.
+          The materials above are the ones that go into these. GPS-guided grading at the bottom, the wearing surface
+          at the top, {shown.length} divisions on one standard.
         </p>
       </div>
 

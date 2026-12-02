@@ -75,12 +75,14 @@ export default function Products({
   return (
     <section id="products" className="bg-[#ffffff] px-4 py-16 sm:px-6 sm:py-[90px]">
       <div className="mx-auto max-w-6xl">
-        <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
-          Zeolf Road Construction Products
+        <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">The range</p>
+        <h2 className="reveal-heading display-tight mt-3 max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
+          Six lines, every specification published.
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          Hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 and HSP 12 container desiccant. Graded
-          where a grade applies, and delivered in bulk from Kigali across Rwanda.
+          Hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 and HSP 12 container desiccant.
+          Sold by the ton, drum or carton, from a plant in Kicukiro with the bagging line and warehouse on the
+          same site.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4">

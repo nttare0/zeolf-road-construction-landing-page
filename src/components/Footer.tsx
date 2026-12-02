@@ -30,7 +30,7 @@ export default function Footer({ onQuote, closing = true }: { onQuote: () => voi
         {closing ? (
           <div className="flex flex-col gap-5 border-t border-black/8 pt-12 sm:flex-row sm:items-center sm:justify-between">
             <p className="reveal-heading display-tight max-w-md text-[24px] font-semibold leading-tight text-[#1d1d1f] sm:text-[28px]">
-              Building the next corridor?
+              Need a price on a load?
             </p>
             <button type="button" onClick={onQuote} className={`${cta} w-fit`}>
               <RollLabel>Request a Quote</RollLabel>

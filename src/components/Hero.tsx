@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import BlurText from "./reactbits/BlurText";
-import { brand } from "../config/zeolfConfig";
+import { brand, narrative, productCategories, products } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { cta, cta2 } from "../lib/controls";
 import { RollLabel } from "./RollLabel";
@@ -12,13 +12,18 @@ import { RollLabel } from "./RollLabel";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * The figure shown is the figure. Keep `visible` as the single source of truth;
- * nothing here is generated at runtime any more.
+ * The figures, in the order a buyer checks them: what is in the range, whether
+ * it can be supplied now, and who has used it.
+ *
+ * The count is read from the catalogue rather than typed, because it was typed
+ * and it drifted: the products page announced "05 product lines" on a page that
+ * listed six. The other two are the company's own record, and the figure shown
+ * is the figure — nothing here is generated at runtime.
  */
 const stats = [
-  { value: "850+", unit: "km", label: "Roads built" },
-  { value: "99.4", unit: "%", label: "Compaction standard" },
-  { value: "24/7", unit: "", label: "Asphalt plant supply" },
+  { value: String(products.length).padStart(2, "0"), unit: "", label: `${productCategories.length - 1} categories in stock` },
+  narrative.metrics[0],
+  narrative.metrics[1],
 ];
 
 /**
@@ -27,7 +32,11 @@ const stats = [
  * The claim leads and the photograph follows, full-bleed, as proof rather than
  * as the headline. Our photography is licensed aerial work, not commissioned
  * brand imagery, so it is deliberately kept shorter than the type: the page
- * opens on what Zeolf says, not on a stock frame occupying most of the screen.
+ * opens on what Zeolf sells, not on a stock frame occupying most of the screen.
+ *
+ * The two buttons are the two halves of the business in reading order: the
+ * range first, because that is what most arrivals want, then the work that
+ * proves the range is used well.
  *
  * One photograph, one scrubbed `scale()` (composite only), one one-shot text
  * reveal. Nothing in the layout tier animates.

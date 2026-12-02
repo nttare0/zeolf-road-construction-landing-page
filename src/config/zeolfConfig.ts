@@ -8,7 +8,7 @@ export const brand = {
   name: "Zeolf",
   legalName: "Zeolf Infrastructure Ltd.",
   tagline: "Connecting Every Horizon.",
-  focus: ["Rural Feeder Roads", "Urban Highways", "Road Construction Products"] as const,
+  focus: ["Construction", "Industrial Minerals", "Chemicals & Fuels", "Humidity Control"] as const,
   region: "Rwanda & East Africa",
   // Real details, taken from the company's other live site (zeolf.vercel.app).
   email: "consult@zeolf.com",
@@ -16,20 +16,27 @@ export const brand = {
   phone: "+250791566545",
   phoneDisplay: "+250 791 566 545",
   address: "KK31 Ave, Kicukiro, Kigali, Rwanda",
+  // Kept: it is the company's own line, and it still reads true for a supplier.
   heroHeadline: "Connecting Every Horizon.",
+  // The order of the two sentences is the whole repositioning. This page used to
+  // introduce a contractor that also sold materials; it now introduces a
+  // materials supplier that also builds. The products come first because that is
+  // what a buyer arriving here is looking for.
   heroSub:
-    "Zeolf builds all-weather rural feeder roads that connect farming communities, and the high-capacity urban highways that move their harvest and freight. The same crews build both, to the same standard, from subgrade to wearing surface.",
-  heroPrimaryCta: { label: "Explore Projects", href: "#projects" },
-  heroSecondaryCta: { label: "Browse Products", href: "#products" },
+    "Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa. The crews that have laid 850 km of road are the same crews that test and deliver them.",
+  heroPrimaryCta: { label: "Browse the range", href: "#products" },
+  heroSecondaryCta: { label: "See the projects", href: "#projects" },
 } as const;
 
 export const nav = {
+  // Products lead the nav: this is a supplier's site that also builds, so the
+  // catalogue is the first thing a buyer can reach. The divisions moved behind
+  // "What we build", which is where they belong now that they are a second act.
   links: [
-    { label: "Urban Highways", href: "#divisions" },
-    { label: "Rural Feeders", href: "#rural-feeders" },
     { label: "Products", href: "#products" },
+    { label: "What we build", href: "#divisions" },
     { label: "Projects", href: "#projects" },
-    { label: "Construction quality", href: "#anatomy" },
+    { label: "Materials quality", href: "#anatomy" },
   ],
   cta: { label: "Request a Quote" },
 } as const;
@@ -41,10 +48,14 @@ export const narrative = {
     "High-load asphalt mixes.",
     "Engineered to connect communities and move commerce.",
   ],
+  // Read by the hero. It used to be a copy nobody imported while Hero.tsx kept
+  // its own hand-typed array; two lists, one page, and only one of them edited.
+  // Ordered for the hero, which shows the first two beside the live product
+  // count. A buyer checks supply first, then proof, then standard.
   metrics: [
-    { value: 850, suffix: "+ km", label: "Feeder & Urban Roads", decimals: 0 },
-    { value: 99.4, suffix: "%", label: "Compaction Standard", decimals: 1 },
-    { value: 24, suffix: "/7", label: "Asphalt & Quarry Supply", decimals: 0 },
+    { value: "24/7", unit: "", label: "Plant & dispatch" },
+    { value: "850+", unit: "km", label: "Roads built" },
+    { value: "99.4", unit: "%", label: "Compaction standard" },
   ],
 } as const;
 
