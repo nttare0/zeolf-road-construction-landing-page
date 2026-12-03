@@ -162,7 +162,10 @@ function CatalogueLink({ className = "" }: { className?: string }) {
       <span>Full catalogue, every spec</span>
       {/* The tag is the whole point: it names the destination before the click,
           in the same word the site's own nav uses for that page. */}
-      <span className="rounded-full bg-[#f0f0f2] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#6e6e73]">
+      {/* 11px and #5c5c61: at 10px on #f0f0f2 this measured 4.46:1, four
+          hundredths under AA, and 10px uppercase is the size where a contrast
+          miss stops being theoretical. */}
+      <span className="rounded-full bg-[#f0f0f2] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5c5c61]">
         Products page
       </span>
       <ArrowUpRight

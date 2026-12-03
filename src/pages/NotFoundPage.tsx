@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { ZeolfLockup } from "../components/ZeolfLogo";
 import SiteFooter from "../components/SiteFooter";
+import PageNav from "../components/PageNav";
 import { asset } from "../lib/base";
 
 /**
@@ -24,22 +24,12 @@ import { asset } from "../lib/base";
 export default function NotFoundPage({ onQuote }: { onQuote: () => void }) {
   return (
     <div className="flex min-h-screen flex-col bg-[#ffffff] text-[#1d1d1f]">
-      <header className="border-b border-black/8">
-        <div className="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href={asset("/")} className="btn-press flex min-h-[44px] items-center text-[#1d1d1f]">
-            <span className="sr-only">Zeolf home</span>
-            <ZeolfLockup className="h-[42px] w-auto" />
-          </a>
-          <button
-            type="button"
-            onClick={onQuote}
-            className="btn-press inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#0071e3] px-4 text-[13px] font-medium text-white hover:bg-[#0077ed]"
-          >
-            Request a Quote
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
-      </header>
+      {/* The same header as every other page, with no entry marked current: a
+          dead URL is not a section of the site. A dead end is exactly where
+          the four links are worth having — the page already tells the reader
+          the catalogue exists, this lets them reach it without going home
+          first. */}
+      <PageNav onQuote={onQuote} />
 
       <main className="flex-1 px-4 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-col justify-center py-16 sm:py-24">
