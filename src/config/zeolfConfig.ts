@@ -235,7 +235,8 @@ export const products: Product[] = [
     summary:
       "Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.",
     image: "/images/hma-asphalt.webp",
-    imageAlt: "Freshly laid hot-mix asphalt apron with a flush edge against the surrounding block paving",
+    imageAlt:
+      "Freshly laid hot-mix asphalt, still black and coarse at its edge against the red laterite, with a roller working behind",
     specs: [
       { label: "Mix grades", value: "AC 14 / AC 20, polymer-modified" },
       { label: "Marshall stability", value: "≥ 12 kN at 60 °C" },
