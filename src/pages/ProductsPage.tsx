@@ -298,6 +298,14 @@ function Panel({ product }: { product: Product }) {
         // A photograph needs the wide crop on a phone; a panel that carries
         // only a label does not need 244px of empty grey above the title.
         product.image ? "max-md:aspect-[16/10]" : "max-md:h-28"
+      } ${
+        // A full-bleed column, not a mat. Pinned to the top, a 4:5 photograph
+        // left ~240px of bare grey under it on a card with a long spec table;
+        // centred, the same grey moved to the top and sat beside the first line
+        // of the text column. Either way the panel read as unfinished. The
+        // photograph now fills the column and is cropped to it, which is what
+        // the panel was for.
+        product.image ? "md:justify-start" : ""
       }`}
     >
       {product.image ? (
@@ -306,7 +314,7 @@ function Panel({ product }: { product: Product }) {
           srcSet={responsiveSrcSet(product.image)}
           sizes="(min-width: 1280px) 332px, (min-width: 768px) 288px, 100vw"
           alt={product.imageAlt}
-          className="h-full w-full object-cover transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:scale-[1.02] max-md:h-full md:aspect-[4/5] md:h-auto md:shrink-0"
+          className="h-full w-full object-cover object-center transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:scale-[1.02] max-md:aspect-[16/10] md:aspect-auto md:h-full md:min-h-[320px]"
           loading="lazy"
         />
       ) : (

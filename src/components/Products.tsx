@@ -79,8 +79,8 @@ function ProductCard({
       className={`product-card card-lift group/card flex flex-col overflow-hidden rounded-[28px] bg-[#ffffff] ${className}`}
     >
       <div
-        className={`photo-zoom shrink-0 overflow-hidden aspect-[4/3] ${
-          product.image ? "" : "grid place-items-center bg-[#e8e8ed]"
+        className={`photo-zoom relative shrink-0 overflow-hidden aspect-[4/3] ${
+          product.image ? "" : "flex items-center justify-center bg-[#e8e8ed]"
         }`}
       >
         {product.image ? (
@@ -96,16 +96,33 @@ function ProductCard({
           </div>
         ) : (
           /* No photograph for this line. Rather than borrow a stock image of
-             another company's plant, the panel says what the product is: the
-             grade marks, set in the page's own type. An <img> with an empty
-             alt would have been a blank box announced to nobody; this is text,
-             and it is readable. */
-          <span
-            aria-hidden="true"
-            className="select-none px-6 text-center text-[15px] font-medium leading-snug tracking-[0.02em] text-[#5c5c61]"
-          >
-            {product.badge}
-          </span>
+             another company's plant, the panel says what the product is — but
+             one line of grey text centred in a 4:3 rectangle was mostly empty
+             space, and two of those sat side by side in the grid. It now reads
+             as a sample label instead: the shelf in the corner, the identifying
+             mark set large, the grade beneath it. Every word is a fact already
+             published in the spec table; nothing is dressed up to look like a
+             photograph of something Zeolf has not photographed. Both greys are
+             set for the panel's own background, not for white: on #e8e8ed the
+             usual #6e6e73 is 4.15:1, so the corner label is #5c5c61 (5.44:1). */
+          <>
+            <span
+              aria-hidden="true"
+              className="absolute left-7 top-6 select-none text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5c5c61]"
+            >
+              {product.category}
+            </span>
+            <span aria-hidden="true" className="select-none px-9 text-center">
+              <span className="block text-[19px] font-semibold leading-[1.2] tracking-[-0.01em] text-[#1d1d1f]">
+                {product.badge.split(" · ")[0]}
+              </span>
+              {product.badge.includes(" · ") ? (
+                <span className="mt-2.5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#515154]">
+                  {product.badge.split(" · ")[1]}
+                </span>
+              ) : null}
+            </span>
+          </>
         )}
       </div>
 
