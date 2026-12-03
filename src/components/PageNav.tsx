@@ -23,7 +23,18 @@ import { ZeolfLockup, ZeolfMarkOnly } from "./ZeolfLogo";
  * whole navigation. Four links is what the rest of the site offers; arriving
  * here should not feel like being handed a catalogue with the door shut.
  */
-export default function PageNav({ onQuote }: { onQuote: () => void }) {
+export default function PageNav({
+  onQuote,
+  activePage,
+}: {
+  onQuote: () => void;
+  /**
+   * Which nav entry is "here". Omitted on a page the nav does not contain —
+   * a 404 is not a section, and marking Products current there would tell a
+   * screen reader the reader had arrived somewhere they had not.
+   */
+  activePage?: "products";
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -55,8 +66,12 @@ export default function PageNav({ onQuote }: { onQuote: () => void }) {
    */
   const links = nav.links.map((link) =>
     link.href === "#products"
-      ? { label: link.label, href: `${asset("/products")}#catalogue`, current: true as const }
-      : { label: link.label, href: `${asset("/")}${link.href}`, current: false as const },
+      ? {
+          label: link.label,
+          href: `${asset("/products")}#catalogue`,
+          current: activePage === "products",
+        }
+      : { label: link.label, href: `${asset("/")}${link.href}`, current: false },
   );
 
   return (

@@ -121,7 +121,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
       </a>
       {/* The site's own header: the four links the homepage carries, this page
           marked as current, the quote action, and a labelled way back. */}
-      <PageNav onQuote={onQuote} />
+      <PageNav onQuote={onQuote} activePage="products" />
 
       <main>
         <Hero />
@@ -159,7 +159,11 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
                       className={`group flex min-h-[44px] items-start justify-between gap-3 rounded-lg py-3 text-[13px] leading-snug transition-colors hover:text-[#0066cc] ${
                         category === "All Products" || p.category === category
                           ? "text-[#1d1d1f]/75"
-                          : "text-[#1d1d1f]/35"
+                          : /* #6e6e73, not ink/35: 35% ink on white is 2.17:1 —
+                               a link the filter has pushed out of view was
+                               rendered as text nobody could read. Still steps
+                               back from the open shelf, at 5.07:1. */
+                            "text-[#6e6e73]"
                       }`}
                     >
                       <span>{p.name}</span>
@@ -429,6 +433,7 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
             {product.pavementLayer ? (
               <a
                 href={`${asset("/")}#anatomy`}
+                aria-label={`See how it is laid — ${product.name}`}
                 className="quiet-step inline-flex min-h-11 items-center text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
               >
                 See how it is laid
@@ -437,6 +442,7 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
             ) : (
               <a
                 href={`${asset("/")}#divisions`}
+                aria-label={`Where it is used — ${product.name}`}
                 className="quiet-step inline-flex min-h-11 items-center text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
               >
                 Where it is used
