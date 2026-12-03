@@ -135,7 +135,9 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
         */}
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="lg:grid lg:grid-cols-[minmax(0,220px)_minmax(0,1fr)] lg:gap-12">
-            <aside className="hidden lg:block">
+            {/* pt-10 mirrors the filter bar's lg:pt-10, so "In this range"
+                sits on the same line as the first chip instead of 40px above it. */}
+            <aside className="hidden pt-10 lg:block">
               <div className="sticky top-24 pb-10">
                 <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#707070]">In this range</p>
                 <nav aria-label="Products on this page" className="mt-4 flex flex-col gap-1">

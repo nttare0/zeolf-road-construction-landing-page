@@ -31,9 +31,13 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-black/8 pt-10 md:grid-cols-4">
           {footerColumns.map((column) => (
             <nav key={column.heading} aria-label={column.heading}>
-              <h3 className="reveal-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e6e73]">
+              {/* h2, not h3. These four are top-level sections of the footer,
+                  and on a page with no h2 of its own — the 404 — an h3 after an
+                  h1 skips a level. axe flags exactly that, and it was the only
+                  violation left on the site. */}
+              <h2 className="reveal-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e6e73]">
                 {column.heading}
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>

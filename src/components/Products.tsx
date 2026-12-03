@@ -157,16 +157,24 @@ function CatalogueLink({ className = "" }: { className?: string }) {
   return (
     <a
       href={asset("/products")}
-      className={`btn-press group/cat inline-flex min-h-12 items-center gap-2.5 rounded-full border border-black/15 bg-[#ffffff] px-4 text-[14px] font-medium text-[#1d1d1f] transition-colors duration-200 ease-[var(--ease-out)] hover:border-black/35 ${className}`}
+      className={`btn-press group/cat flex w-full items-center justify-between gap-3 rounded-2xl border border-black/15 bg-[#ffffff] px-4 py-3 text-left text-[14px] font-medium text-[#1d1d1f] transition-colors duration-200 ease-[var(--ease-out)] hover:border-black/35 sm:inline-flex sm:min-h-12 sm:w-auto sm:justify-start sm:gap-2.5 sm:rounded-full sm:py-0 ${className}`}
     >
-      <span>Full catalogue, every spec</span>
-      {/* The tag is the whole point: it names the destination before the click,
-          in the same word the site's own nav uses for that page. */}
-      {/* 11px and #5c5c61: at 10px on #f0f0f2 this measured 4.46:1, four
-          hundredths under AA, and 10px uppercase is the size where a contrast
-          miss stops being theoretical. */}
-      <span className="rounded-full bg-[#f0f0f2] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5c5c61]">
-        Products page
+      {/*
+        Two compositions, because the single line broke on a phone. At 390px the
+        label and the tag together are wider than the screen, so both wrapped:
+        a 100px-tall pill with four lines of text inside it — the screenshot is
+        what caught it, the markup read fine. Below sm the label and the tag
+        stack; from sm they sit side by side in the pill.
+      */}
+      <span className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
+        <span>Full catalogue, every spec</span>
+        {/* The tag is the whole point: it names the destination before the click,
+            in the same word the site's own nav uses for that page. 11px and
+            #5c5c61: at 10px on #f0f0f2 this measured 4.46:1, four hundredths
+            under AA. */}
+        <span className="self-start rounded-full bg-[#f0f0f2] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5c5c61] sm:self-auto">
+          Products page
+        </span>
       </span>
       <ArrowUpRight
         className="h-4 w-4 shrink-0 text-[#6e6e73] transition-transform duration-200 ease-[var(--ease-out)] group-hover/cat:-translate-y-0.5 group-hover/cat:translate-x-0.5"
@@ -256,7 +264,7 @@ export default function Products({
           })}
         </div>
 
-        <CatalogueLink className="w-full justify-between sm:w-auto sm:justify-start" />
+        <CatalogueLink />
         </div>
 
         {/*
@@ -300,7 +308,7 @@ export default function Products({
             Each line above is on the products page in full — what it is, where it is used, then
             every published figure.
           </p>
-          <CatalogueLink className="w-full justify-between sm:w-auto sm:justify-start" />
+          <CatalogueLink />
         </div>
       </div>
     </section>
