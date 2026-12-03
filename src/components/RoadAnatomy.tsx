@@ -6,7 +6,6 @@ import { ArrowRight, Layers } from "lucide-react";
 import { roadLayers } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { useScrollReveal } from "../hooks/useScrollReveal";
-import { useSectionSlide } from "../hooks/useSectionSlide";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,8 +56,6 @@ export default function RoadAnatomy() {
   // click does not have to tear the trigger down and rebuild it.
   const pickedRef = useRef<number | null>(null);
   useScrollReveal(ANATOMY_REVEAL);
-  // The section itself crosses the window; nothing inside it changes.
-  useSectionSlide(sectionRef);
 
   // One mm-to-pixel factor for the whole stack, so the drawing is to scale and
   // the total height stays inside the column it shares with the layer list.
@@ -131,6 +128,9 @@ export default function RoadAnatomy() {
        * moves through it, over the same span the section travels.
        */
       const travel = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+      // The strip the section may be riding on: while it is, the section is a
+      // fixed panel and its own position says nothing about progress.
+      const strip = section.closest<HTMLElement>(".h-strip");
       let trigger: ScrollTrigger | null = null;
 
       const build = () => {
@@ -140,9 +140,9 @@ export default function RoadAnatomy() {
           // the lower third of the screen and finishes before the section
           // leaves, so the readout has settled by the time anyone is reading the
           // list beside it.
-          trigger: travel.matches ? section : stack,
-          start: travel.matches ? "top top" : "top 85%",
-          end: travel.matches ? "bottom bottom" : "bottom 45%",
+          trigger: travel.matches && strip ? strip : stack,
+          start: travel.matches && strip ? "top top" : "top 85%",
+          end: travel.matches && strip ? "bottom bottom" : "bottom 45%",
           onUpdate: (self) => place(self.progress),
           onRefresh: (self) => place(self.progress),
         });
@@ -179,16 +179,8 @@ export default function RoadAnatomy() {
     <section
       ref={sectionRef}
       id="anatomy"
-      data-horizontal="true"
       className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px] xl:py-8"
     >
-      {/*
-        Two wrappers and nothing else: `.h-viewport` is what pins the screen, and
-        `.h-slide` is the section's own content, untouched, carried across the
-        window. On touch, and with reduced motion, both are plain divs.
-      */}
-      <div className="h-viewport">
-      <div className="h-slide">
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -352,8 +344,6 @@ export default function RoadAnatomy() {
             </li>
           </ol>
         </div>
-      </div>
-      </div>
       </div>
     </section>
   );

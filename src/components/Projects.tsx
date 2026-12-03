@@ -5,7 +5,6 @@ import { useGSAP } from "@gsap/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { projects } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
-import { useSectionSlide } from "../hooks/useSectionSlide";
 import { useCardPhotoMotion } from "../hooks/useCardPhotoMotion";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
@@ -42,8 +41,6 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
   const [canPage, setCanPage] = useState(false);
   useScrollReveal(PROJECTS_REVEAL);
   useCardPhotoMotion(sectionRef);
-  // The section itself crosses the window; nothing inside it changes.
-  useSectionSlide(sectionRef);
   const trackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLSpanElement>(null);
@@ -144,16 +141,8 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
     <section
       ref={sectionRef}
       id="projects"
-      data-horizontal="true"
       className="bg-[#ffffff] px-4 py-16 sm:px-6 sm:py-[90px] lg:py-8"
     >
-      {/*
-        Two wrappers and nothing else: `.h-viewport` is what pins the screen, and
-        `.h-slide` is the section's own content, untouched, carried across the
-        window. On touch, and with reduced motion, both are plain divs.
-      */}
-      <div className="h-viewport">
-      <div className="h-slide">
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -294,8 +283,6 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
             </article>
           ))}
         </div>
-      </div>
-      </div>
       </div>
     </section>
   );

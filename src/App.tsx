@@ -5,6 +5,7 @@ import Divisions from "./components/Divisions";
 import Products from "./components/Products";
 import RoadAnatomy from "./components/RoadAnatomy";
 import Projects from "./components/Projects";
+import HorizontalStrip from "./components/HorizontalStrip";
 import Footer from "./components/Footer";
 import { QuoteDrawer, SpecDrawer } from "./components/Drawers";
 import { useScrollTriggerSync, useSmoothScroll } from "./hooks/useSmoothScroll";
@@ -165,8 +166,16 @@ export default function App() {
             carries the same links plus the quote action; the chapter list is
             the one that went. */}
         <Products onViewSpecs={setSpecProduct} onOrder={orderProduct} />
-        <RoadAnatomy />
-        <Projects onQuote={openQuote} />
+        {/* The third and fourth sections are one strip: laid side by side, a
+            window wide each, and slid across the window as the page is scrolled.
+            The fourth arrives from the right as the third leaves at the left, so
+            the screen is never empty between them. On a phone, and for a reader
+            who asked for less motion, the strip is not there at all and these
+            are two ordinary stacked sections. */}
+        <HorizontalStrip>
+          <RoadAnatomy />
+          <Projects onQuote={openQuote} />
+        </HorizontalStrip>
         <Divisions />
       </main>
       <Footer />

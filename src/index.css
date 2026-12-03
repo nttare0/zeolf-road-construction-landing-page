@@ -629,58 +629,59 @@ main > section[data-stacked="true"] {
 }
 
 /* ---------------------------------------------------------------------------
-   The third and fourth sections cross the window.
+   The third and fourth sections are one strip, slid sideways.
 
-   Neither section is rearranged: the heading, the paragraph, the diagram, the
-   cards — all of it is one block, and the block is what moves. It starts just
-   past the right edge, crosses the window as the page is scrolled, and finishes
-   just past the left one, travelling over the section's own full-width
-   background so the band keeps its colour while the content goes by.
+   The shape of it: a region taller than the window, a track inside it that
+   sticks to the top, and the two sections laid across that track a window wide
+   each. Scrolling the region carries the track from the first section to the
+   last, so the fourth arrives from the right exactly as the third leaves at the
+   left. Nothing is empty at any point, because the pieces on the track are the
+   whole window — the band on screen is always a section, never a gap.
 
-   The section is only a spacer of a screen plus the distance to cover; the
-   panel inside it pins the screen for exactly that distance. Everything here is
-   behind `min-width: 1024px` AND `prefers-reduced-motion: no-preference`: with
-   either out, the panel and the block are ordinary divs, the section keeps its
-   own padding and height, and both sections are what they were before. The
-   padding is cleared here rather than with an `lg:` utility for that reason.
+   No styling reaches inside either section: they are the panels, and this is
+   only what carries them. Below 1024px and under `prefers-reduced-motion` the
+   region is `display: contents`, the track stops sticking, and the two sections
+   are the ordinary stacked sections they were before — no height, no transform,
+   no margin, nothing.
 --------------------------------------------------------------------------- */
-[data-horizontal="true"] {
-  /* Positioned so its z-index lands: it has to sit above the section it covers
-     and be covered by the one after it. */
-  position: relative;
+.h-strip {
+  display: contents;
 }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  [data-horizontal="true"] {
-    padding: 0;
+  .h-strip {
+    display: block;
+    /* Above the section it covers, below the one after it. */
+    position: relative;
+    z-index: 3;
+    /* The height is the hook's: one window plus the distance the track covers.
+       `clip` rather than `hidden`: a clipping box that scrolls would become the
+       scrollport for the sticky track and take the pinning away from it. */
+    overflow-x: clip;
   }
 
-  [data-horizontal="true"] > .h-viewport {
+  .h-strip__track {
     position: sticky;
     top: 0;
     display: flex;
-    align-items: center;
+    /* The track is as wide as the sections on it. Sized to the window instead,
+       its own right edge would travel left with it and cut the second section
+       off at the halfway point. */
+    width: max-content;
     height: 100vh;
-    overflow: hidden;
-    padding-inline: 1.5rem;
-  }
-
-  /* One block, moving. Its own layout is untouched; the width is the panel's,
-     which is the column it was already sitting in. */
-  [data-horizontal="true"] > .h-viewport > .h-slide {
-    width: 100%;
     will-change: transform;
   }
 
-  /* The third hands over to the fourth directly. Without this the third's panel
-     unpins, scrolls a full screen out of its own box, and only then does the
-     fourth arrive — a screen of empty band, then a cut, then another screen
-     before the fourth's content is in. Pulling the fourth up by exactly that
-     screen means its panel is already pinned at the moment the third's travel
-     ends, so one sheet of content leaves to the left as the next arrives from
-     the right, with nothing in between. This is the only place it applies:
-     section four is the only horizontal section followed by another one. */
-  [data-horizontal="true"] + [data-horizontal="true"] {
-    margin-top: -100vh;
+  /* A section is a panel on the strip: one window wide, one window tall, its own
+     background painting the whole of it. */
+  .h-strip > .h-strip__track > section {
+    flex: none;
+    /* Grid, not flex: a single centred row, so the section's own column keeps
+       exactly the width it has when the section stands on its own. */
+    display: grid;
+    align-content: center;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
   }
 }

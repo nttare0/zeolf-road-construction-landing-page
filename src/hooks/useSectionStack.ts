@@ -37,7 +37,9 @@ export function useSectionStack(rootRef: RefObject<HTMLElement | null>) {
     const root = rootRef.current;
     if (!root) return;
 
-    const panels = Array.from(root.querySelectorAll<HTMLElement>(":scope > section"));
+    const panels = Array.from(
+      root.querySelectorAll<HTMLElement>(":scope > section, :scope > .h-strip > .h-strip__track > section"),
+    );
     if (panels.length < 2) return;
 
     const wide = window.matchMedia(WIDE);
@@ -58,7 +60,10 @@ export function useSectionStack(rootRef: RefObject<HTMLElement | null>) {
           // The two that cross the window pin themselves — their panel is
           // sticky inside a section that is a screen plus the travel — so making
           // the section sticky as well would pin it twice.
-          if (panel.dataset.horizontal !== "true") {
+          // The two on the strip are pinned by the strip; making them sticky as
+          // well would pin them twice. They keep the z-index, which is what
+          // keeps the strip the right way round against its neighbours.
+          if (!panel.closest(".h-strip")) {
             panel.dataset.stacked = "true";
             // Negative top: park with the last screen of the section at the
             // foot of the viewport. The CSS gives every stacked section at
