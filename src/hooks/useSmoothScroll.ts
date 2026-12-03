@@ -1,9 +1,6 @@
 import { useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-
-gsap.registerPlugin(ScrollTrigger);
+import { loadEffects, type GsapApi } from "../lib/effects";
 
 /**
  * How far a section is parked below the top of the viewport when a nav link
@@ -33,14 +30,41 @@ export function useSmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    // Lenis is a few kilobytes and is what the wheel feels like on this site, so
+    // it starts now. GSAP and its ScrollTrigger are fetched after the first
+    // paint (src/lib/effects.ts), so until they arrive Lenis is driven by a
+    // plain rAF loop of our own; when the ticker turns up it takes over and this
+    // loop stops. Letting the reader scroll natively for 300ms instead was the
+    // alternative, and it makes the page feel broken rather than slow.
     const lenis = new Lenis({ autoRaf: false });
-    lenis.on("scroll", ScrollTrigger.update);
+    let ticker: ((time: number) => void) | null = null;
+    let gsapApi: GsapApi | null = null;
+    let raf = 0;
+    let cancelled = false;
+    let refresh = () => {};
 
     const update = (time: number) => {
       lenis.raf(time * 1000);
     };
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
+    const tick = (time: number) => {
+      lenis.raf(time);
+      raf = window.requestAnimationFrame(tick);
+    };
+    raf = window.requestAnimationFrame(tick);
+
+    void loadEffects().then(({ gsap, ScrollTrigger }) => {
+      if (cancelled) return;
+      window.cancelAnimationFrame(raf);
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(update);
+      gsap.ticker.lagSmoothing(0);
+      ticker = update;
+      gsapApi = gsap;
+      refresh = () => ScrollTrigger.refresh();
+      // The triggers built by everything else on the page were measured against
+      // a document that Lenis is now driving.
+      ScrollTrigger.refresh();
+    });
 
     // Anchor links scroll through Lenis with the fixed-header offset.
     const onClick = (event: MouseEvent) => {
@@ -87,13 +111,15 @@ export function useSmoothScroll() {
       });
     }
 
-    const onLoad = () => ScrollTrigger.refresh();
+    const onLoad = () => refresh();
     window.addEventListener("load", onLoad);
 
     return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(raf);
       document.removeEventListener("click", onClick);
       window.removeEventListener("load", onLoad);
-      gsap.ticker.remove(update);
+      if (ticker && gsapApi) gsapApi.ticker.remove(ticker);
       lenis.destroy();
     };
   }, []);
@@ -113,14 +139,25 @@ export function prefersReducedMotion(): boolean {
  */
 export function useScrollTriggerSync() {
   useEffect(() => {
-    const update = () => ScrollTrigger.update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    const raf = requestAnimationFrame(update);
+    let cancelled = false;
+    let stop: (() => void) | null = null;
+
+    void loadEffects().then(({ ScrollTrigger }) => {
+      if (cancelled) return;
+      const update = () => ScrollTrigger.update();
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      const raf = requestAnimationFrame(update);
+      stop = () => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener("scroll", update);
+        window.removeEventListener("resize", update);
+      };
+    });
+
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      cancelled = true;
+      stop?.();
     };
   }, []);
 }

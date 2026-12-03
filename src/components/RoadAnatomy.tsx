@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { ArrowRight, Layers } from "lucide-react";
 import { roadLayers } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { useScrollReveal } from "../hooks/useScrollReveal";
-
-gsap.registerPlugin(ScrollTrigger);
+import { loadEffects, useDeferredGSAP, type ScrollTriggerApi } from "../lib/effects";
 
 type Mode = "urban" | "rural";
 
@@ -86,8 +82,8 @@ export default function RoadAnatomy() {
    * `display:none` under the media query and the readout sits on the first
    * layer, exactly as before.
    */
-  useGSAP(
-    () => {
+  useDeferredGSAP(
+    ({ gsap, ScrollTrigger }) => {
       if (reduced) return;
 
       const stack = stackRef.current;
@@ -131,7 +127,7 @@ export default function RoadAnatomy() {
       // The strip the section may be riding on: while it is, the section is a
       // fixed panel and its own position says nothing about progress.
       const strip = section.closest<HTMLElement>(".h-strip");
-      let trigger: ScrollTrigger | null = null;
+      let trigger: InstanceType<ScrollTriggerApi> | null = null;
 
       const build = () => {
         trigger?.kill();
@@ -172,7 +168,7 @@ export default function RoadAnatomy() {
    */
   useEffect(() => {
     pickedRef.current = picked;
-    ScrollTrigger.refresh();
+    void loadEffects().then(({ ScrollTrigger }) => ScrollTrigger.refresh());
   }, [picked]);
 
   return (

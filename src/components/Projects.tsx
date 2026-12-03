@@ -1,17 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { projects } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
+import { loadEffects, useDeferredGSAP } from "../lib/effects";
 import { useCardPhotoMotion } from "../hooks/useCardPhotoMotion";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { cta, iconButton } from "../lib/controls";
 import { RollLabel } from "./RollLabel";
 
-gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Featured Projects — horizontal showcase with depth.
@@ -45,8 +42,8 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLSpanElement>(null);
 
-  useGSAP(
-    () => {
+  useDeferredGSAP(
+    ({ gsap }) => {
       if (prefersReducedMotion()) return;
 
       // No pin, no horizontal scrub: the showcase scrolls natively like every
@@ -99,7 +96,9 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
       setCanPage(max > 1);
       // At rest the rail is empty and fills only as far as the track has moved.
       const progress = max > 0 ? viewport.scrollLeft / max : 0;
-      gsap.set(railRef.current, { scaleX: progress });
+      void loadEffects().then(({ gsap }) => {
+        if (railRef.current) gsap.set(railRef.current, { scaleX: progress });
+      });
       const card = viewport.querySelector<HTMLElement>(".project-card");
       const step = card ? card.offsetWidth + 20 : viewport.clientWidth;
       setCounter(Math.min(projects.length, Math.max(1, Math.round(viewport.scrollLeft / step) + 1)));

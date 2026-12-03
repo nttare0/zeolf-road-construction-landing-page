@@ -1,8 +1,5 @@
 import { useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { loadEffects, type GsapApi } from "../lib/effects";
 
 export type RevealGroup = {
   /** Elements that already exist in the markup. Nothing is added to wrap them. */
@@ -36,55 +33,67 @@ export type RevealGroup = {
  */
 export function useScrollReveal(groups: RevealGroup[], watch?: unknown) {
   useEffect(() => {
-    // Media-query guarded: one rule, no JS needed, readers who ask for less
-    // motion simply never have anything hidden from them.
-    const mm = gsap.matchMedia();
+    let cancelled = false;
+    let mm: ReturnType<GsapApi["matchMedia"]> | null = null;
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      for (const { selector, y = 16, stagger = 0.05, maxStagger = 0.2 } of groups) {
-        const els = gsap.utils.toArray<HTMLElement>(selector);
-        if (!els.length) continue;
+    // The libraries are fetched after the first paint (src/lib/effects.ts), so
+    // nothing is hidden from anybody until they are here.
+    void loadEffects().then(({ gsap }) => {
+      if (cancelled) return;
 
-        // Anything already inside the viewport at build time is set to its
-        // finished state instead of being animated in. Opening the page on
-        // /#products or /#projects used to scroll nowhere and leave the
-        // section's own heading and cards at opacity 0, because a `top 94%`
-        // trigger that starts above the fold never fires.
-        const inViewAtLoad = (el: HTMLElement) => {
-          const r = el.getBoundingClientRect();
-          // Bottom of the first viewport, in document coordinates: the area a
-          // reader has already seen by the time this runs, whether the browser
-          // restored a scroll position or not.
-          const fold = window.scrollY + window.innerHeight;
-          const top = r.top + window.scrollY;
-          return top < fold && r.bottom + window.scrollY > window.scrollY;
-        };
+      // Media-query guarded: one rule, no JS needed, readers who ask for less
+      // motion simply never have anything hidden from them.
+      mm = gsap.matchMedia();
 
-        els.forEach((el, i) => {
-          if (inViewAtLoad(el)) {
-            gsap.set(el, { opacity: 1, y: 0, clearProps: "transform" });
-            return;
-          }
-          gsap.fromTo(
-            el,
-            { opacity: 0, y },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.7,
-              ease: "power2.out",
-              delay: Math.min(i * stagger, maxStagger),
-              scrollTrigger: {
-                trigger: el,
-                start: "top 94%",
-                once: true,
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        for (const { selector, y = 16, stagger = 0.05, maxStagger = 0.2 } of groups) {
+          const els = gsap.utils.toArray<HTMLElement>(selector);
+          if (!els.length) continue;
+
+          // Anything already inside the viewport at build time is set to its
+          // finished state instead of being animated in. Opening the page on
+          // /#products or /#projects used to scroll nowhere and leave the
+          // section's own heading and cards at opacity 0, because a `top 94%`
+          // trigger that starts above the fold never fires.
+          const inViewAtLoad = (el: HTMLElement) => {
+            const r = el.getBoundingClientRect();
+            // Bottom of the first viewport, in document coordinates: the area a
+            // reader has already seen by the time this runs, whether the browser
+            // restored a scroll position or not.
+            const fold = window.scrollY + window.innerHeight;
+            const top = r.top + window.scrollY;
+            return top < fold && r.bottom + window.scrollY > window.scrollY;
+          };
+
+          els.forEach((el, i) => {
+            if (inViewAtLoad(el)) {
+              gsap.set(el, { opacity: 1, y: 0, clearProps: "transform" });
+              return;
+            }
+            gsap.fromTo(
+              el,
+              { opacity: 0, y },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.7,
+                ease: "power2.out",
+                delay: Math.min(i * stagger, maxStagger),
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top 94%",
+                  once: true,
+                },
               },
-            },
-          );
-        });
-      }
+            );
+          });
+        }
+      });
     });
 
-    return () => mm.revert();
+    return () => {
+      cancelled = true;
+      mm?.revert();
+    };
   }, [groups, watch]);
 }
