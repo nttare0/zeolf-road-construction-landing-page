@@ -466,6 +466,12 @@ export type Project = {
  * Photographed on Zeolf sites, not stock. Every claim in a summary is something
  * visible in its own photograph: the asphalt slab against the pavers, the lime
  * being spread by hand, the formation cut between kerbs.
+ *
+ * The summaries describe the work and nothing else — the layer, the method, the
+ * extent. What else was in the frame is not the card's business: a parked car or
+ * a hi-vis vest says nothing about how the road was built, and dates the photo
+ * instead of describing the job. The alt text still describes the whole
+ * photograph, because that is what alt text is for.
  */
 export const projects: Project[] = [
   {
@@ -478,9 +484,9 @@ export const projects: Project[] = [
       { label: "Status", value: "In service" },
     ],
     summary:
-      "The finished apron after dark, taking parked cars and foot traffic: hot-mix asphalt laid over a compacted base and edged into the gravel shoulders on both sides.",
+      "Hot-mix asphalt laid over a compacted base as one continuous slab, edged into the gravel shoulders on both sides.",
     image: "/images/project-asphalt-hardstand.jpg",
-    imageAlt: "Asphalt apron at night lit by gate lights, with parked cars on the gravel shoulder and a lit building beyond",
+    imageAlt: "Asphalt hardstand at night under gate lights, its finished edge running out into the gravel shoulder",
   },
   {
     id: "lime-subgrade",
@@ -492,7 +498,7 @@ export const projects: Project[] = [
       { label: "Spread", value: "By hand" },
     ],
     summary:
-      "Lateritic subgrade scarified, dressed with lime by hand and rolled in layers behind a walk-behind compactor before the base course goes down.",
+      "Lateritic subgrade scarified, dressed with lime and compacted in layers with a roller, ready for the base course.",
     image: "/images/project-lime-subgrade.jpg",
     imageAlt: "Workers spreading lime across red laterite subgrade while a small yellow roller compacts it beside a hedge",
   },
@@ -506,7 +512,7 @@ export const projects: Project[] = [
       { label: "Status", value: "Active" },
     ],
     summary:
-      "A residential slope in Kigali brought to formation level across its full width between precast kerbs, ready for the base course and surfacing.",
+      "A residential slope in Kigali cut and graded to formation level across its full width between precast kerbs, ready for the base course and surfacing.",
     image: "/images/project-formation.jpg",
     imageAlt: "Graded red laterite road formation running between white houses and precast kerbs, with trees ahead",
   },
