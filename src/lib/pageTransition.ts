@@ -14,8 +14,18 @@
  * and it must survive being the one thing on screen while the bundle loads.
  */
 const FLAG = "zeolf:blinds";
-const SLAT_MS = 360;
-const SLAT_STAGGER = 16;
+/*
+ * One slat travels a whole window height, so it is given real time to do it:
+ * a slat takes just over half a second, and each one after it starts a little
+ * later, so the twelve of them fan across the screen over about a second.
+ *
+ * The two numbers carry the effect. Shorten the stagger and the twelve move
+ * together and it becomes a wipe; shorten the travel and the columns snap. The
+ * closing half is the one that matters most for reading them as blinds, because
+ * it is the only half the reader sees the page through.
+ */
+const SLAT_MS = 560;
+const SLAT_STAGGER = 36;
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 const curtain = () => document.getElementById("page-blinds");
