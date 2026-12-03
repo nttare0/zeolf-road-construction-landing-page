@@ -55,12 +55,17 @@ export function useSectionStack(rootRef: RefObject<HTMLElement | null>) {
             panel.style.removeProperty("z-index");
             return;
           }
-          panel.dataset.stacked = "true";
-          // Negative top: park with the last screen of the section at the foot
-          // of the viewport. The CSS gives every stacked section at least one
-          // screen of height, so this is 0 for all but the tallest.
-          const parked = Math.min(0, Math.round(window.innerHeight - panel.offsetHeight));
-          panel.style.setProperty("--stack-top", `${parked}px`);
+          // The two that cross the window pin themselves — their panel is
+          // sticky inside a section that is a screen plus the travel — so making
+          // the section sticky as well would pin it twice.
+          if (panel.dataset.horizontal !== "true") {
+            panel.dataset.stacked = "true";
+            // Negative top: park with the last screen of the section at the
+            // foot of the viewport. The CSS gives every stacked section at
+            // least one screen of height, so this is 0 for all but the tallest.
+            const parked = Math.min(0, Math.round(window.innerHeight - panel.offsetHeight));
+            panel.style.setProperty("--stack-top", `${parked}px`);
+          }
           // A covered section is a sheet under another sheet. Later in the
           // document means on top, so the incoming section always wins.
           panel.style.zIndex = String(index + 1);

@@ -627,3 +627,48 @@ main > section[data-stacked="true"] {
      html { scroll-padding-top: 64px } that exists for the fixed header. */
   scroll-margin-top: -64px;
 }
+
+/* ---------------------------------------------------------------------------
+   The third and fourth sections cross the window.
+
+   Neither section is rearranged: the heading, the paragraph, the diagram, the
+   cards — all of it is one block, and the block is what moves. It starts just
+   past the right edge, crosses the window as the page is scrolled, and finishes
+   just past the left one, travelling over the section's own full-width
+   background so the band keeps its colour while the content goes by.
+
+   The section is only a spacer of a screen plus the distance to cover; the
+   panel inside it pins the screen for exactly that distance. Everything here is
+   behind `min-width: 1024px` AND `prefers-reduced-motion: no-preference`: with
+   either out, the panel and the block are ordinary divs, the section keeps its
+   own padding and height, and both sections are what they were before. The
+   padding is cleared here rather than with an `lg:` utility for that reason.
+--------------------------------------------------------------------------- */
+[data-horizontal="true"] {
+  /* Positioned so its z-index lands: it has to sit above the section it covers
+     and be covered by the one after it. */
+  position: relative;
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  [data-horizontal="true"] {
+    padding: 0;
+  }
+
+  [data-horizontal="true"] > .h-viewport {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    padding-inline: 1.5rem;
+  }
+
+  /* One block, moving. Its own layout is untouched; the width is the panel's,
+     which is the column it was already sitting in. */
+  [data-horizontal="true"] > .h-viewport > .h-slide {
+    width: 100%;
+    will-change: transform;
+  }
+}
