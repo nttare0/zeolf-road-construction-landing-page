@@ -77,8 +77,8 @@ export default function Hero() {
           */}
           <figure className="relative mt-10 sm:mt-12 lg:col-span-6 lg:mt-0">
             <img
-              src={responsiveSrc("/images/hero-subgrade.jpg")}
-              srcSet={responsiveSrcSet("/images/hero-subgrade.jpg")}
+              src={responsiveSrc("/images/hero-subgrade.webp")}
+              srcSet={responsiveSrcSet("/images/hero-subgrade.webp")}
               sizes="(min-width: 1024px) 552px, 100vw"
               width={810}
               height={1080}
@@ -88,8 +88,8 @@ export default function Hero() {
               className="h-[min(34svh,300px)] w-full rounded-[20px] object-cover object-[50%_32%] sm:h-[min(38svh,380px)] lg:h-[min(62svh,560px)] lg:object-[50%_26%]"
             />
             <img
-              src={responsiveSrc("/images/hero-formation.jpg")}
-              srcSet={responsiveSrcSet("/images/hero-formation.jpg")}
+              src={responsiveSrc("/images/hero-formation.webp")}
+              srcSet={responsiveSrcSet("/images/hero-formation.webp")}
               sizes="(min-width: 1024px) 200px, 38vw"
               width={960}
               height={1280}

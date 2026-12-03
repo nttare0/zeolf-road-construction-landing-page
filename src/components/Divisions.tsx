@@ -31,13 +31,13 @@ export default function Divisions() {
         // The photograph is an asphalt hardstand meeting block paving, not a
         // highway. The label says what is in the frame and what the panel links
         // to: the asphalt range.
-        image: "/images/urban-highway.jpg",
+        image: "/images/urban-highway.webp",
         label: "Asphalt works",
         alt: "New asphalt hardstand meeting hexagonal block paving at a flush edge",
         link: `${asset("/products")}?category=Asphalt#catalogue`,
       },
       {
-        image: "/images/rural-feeder.jpg",
+        image: "/images/rural-feeder.webp",
         label: "Rural feeders",
         alt: "Laterite road formation between a precast kerb and a garden wall, green hills beyond",
         link: `${asset("/products")}?category=Chemicals%20%26%20Fuels#catalogue`,
@@ -49,13 +49,13 @@ export default function Divisions() {
         link: `${asset("/products")}#catalogue`,
       },
       {
-        image: "/images/project-formation.jpg",
+        image: "/images/project-formation.webp",
         label: "Road formation",
         alt: "Residential road brought to formation level between precast kerbs",
         link: `${asset("/")}#projects`,
       },
       {
-        image: "/images/project-lime-subgrade.jpg",
+        image: "/images/project-lime-subgrade.webp",
         label: "Subgrade stabilisation",
         alt: "Laterite subgrade being scarified and dressed with lime ahead of compaction",
         link: `${asset("/")}#anatomy`,
