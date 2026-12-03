@@ -94,7 +94,6 @@ export default function Hero() {
               width={960}
               height={1280}
               alt="Laterite brought to formation level between white houses, before any surface is laid"
-              loading="lazy"
               decoding="async"
               className="absolute -bottom-4 -left-1 h-[122px] w-[44%] max-w-[220px] rounded-[14px] object-cover object-[50%_40%] ring-[5px] ring-white sm:-bottom-7 sm:-left-2 sm:h-[150px] sm:max-w-[240px] lg:-bottom-8 lg:-left-8 lg:h-[190px] lg:max-w-none lg:w-[40%]"
             />

@@ -10,6 +10,7 @@ import Footer from "./components/Footer";
 import { QuoteDrawer, SpecDrawer } from "./components/Drawers";
 import { useScrollTriggerSync, useSmoothScroll } from "./hooks/useSmoothScroll";
 import { useSectionStack } from "./hooks/useSectionStack";
+import { usePageTransition } from "./hooks/usePageTransition";
 import type { Product } from "./config/zeolfConfig";
 import ProductsPage from "./pages/ProductsPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -20,6 +21,9 @@ import { ORIGIN, pageSeo, webPageSchema, organisationSchema, servicesSchema } fr
 export default function App() {
   useSmoothScroll();
   useScrollTriggerSync();
+  // The blinds between pages: they have to be wired on every route, including
+  // the ones that return before the homepage renders below.
+  usePageTransition();
 
   // Every section of the homepage slides over the one before it. The hook does
   // nothing on a phone or for a reader who asked for less motion.
