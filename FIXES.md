@@ -388,9 +388,12 @@ same way as the original finding, so the before/after columns are comparable.
   tracked-out eyebrow the original had, but a stricter pass would remove them.
 - **The logo lockup** is unchanged; it is the weakest mark on the page and is a
   brand decision, not a code one.
-- **`design-src/images` still lives in git** (38 MB of masters). Moving it to
-  external storage would shrink the repository; deleting it would lose the
-  sources.
+- **`design-src/` was deleted** (39 MB: ten PNG/JPG masters plus two edited
+  frames). Nothing on the site, the build or the scripts ever read it — the
+  optimiser takes `public/images` as its source — so it was weight carried in
+  the clone and nothing else. The copy of record is now the WebP masters in
+  `public/images`; the raw frames are still in git history at `2ce6137` if they
+  are ever needed again.
 
 ---
 
