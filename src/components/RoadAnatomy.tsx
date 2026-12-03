@@ -92,7 +92,8 @@ export default function RoadAnatomy() {
 
       const stack = stackRef.current;
       const scan = scanRef.current;
-      if (!stack || !scan) return;
+      const section = sectionRef.current;
+      if (!stack || !scan || !section) return;
 
       const bands = gsap.utils.toArray<HTMLElement>(".anatomy-layer", stack);
       if (!bands.length) return;
@@ -119,20 +120,42 @@ export default function RoadAnatomy() {
         }
       };
 
-      const trigger = ScrollTrigger.create({
-        trigger: stack,
-        // The line starts as the sample's top edge comes into the lower third
-        // of the screen and finishes before the section leaves, so the readout
-        // has settled by the time anyone is reading the list beside it.
-        start: "top 85%",
-        end: "bottom 45%",
-        onUpdate: (self) => place(self.progress),
-        onRefresh: (self) => place(self.progress),
-      });
+      /**
+       * Where the section crosses the window, the sample no longer moves through
+       * the viewport — it is pinned a screen tall — so a trigger watching the
+       * sample's own position would sit at a fixed progress. There the scan is
+       * driven by the section instead: the line sweeps the core as the reader
+       * moves through it, over the same span the section travels.
+       */
+      const travel = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+      // The strip the section may be riding on: while it is, the section is a
+      // fixed panel and its own position says nothing about progress.
+      const strip = section.closest<HTMLElement>(".h-strip");
+      let trigger: ScrollTrigger | null = null;
 
-      place(trigger.progress);
+      const build = () => {
+        trigger?.kill();
+        trigger = ScrollTrigger.create({
+          // Standing still: the line starts as the sample's top edge comes into
+          // the lower third of the screen and finishes before the section
+          // leaves, so the readout has settled by the time anyone is reading the
+          // list beside it.
+          trigger: travel.matches && strip ? strip : stack,
+          start: travel.matches && strip ? "top top" : "top 85%",
+          end: travel.matches && strip ? "bottom bottom" : "bottom 45%",
+          onUpdate: (self) => place(self.progress),
+          onRefresh: (self) => place(self.progress),
+        });
+        place(trigger.progress);
+      };
 
-      return () => trigger.kill();
+      build();
+      travel.addEventListener("change", build);
+
+      return () => {
+        travel.removeEventListener("change", build);
+        trigger?.kill();
+      };
     },
     { scope: sectionRef, dependencies: [mode, reduced] },
   );

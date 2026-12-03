@@ -2,10 +2,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { brand, nav } from "../config/zeolfConfig";
 import { useActiveSection } from "../hooks/useActiveSection";
+import { asset } from "../lib/base";
 import { ZeolfLockup, ZeolfMarkOnly } from "./ZeolfLogo";
 
-/** "#urban-highways" → "urban-highways". The ids the nav points at. */
-const sectionIds = (links: typeof nav.links) => links.map((l) => l.href.replace(/^#/, ""));
+/** "#divisions" → "divisions", for the links that point at a section. */
+const sectionIds = (links: typeof nav.links) =>
+  links.filter((l) => l.href.startsWith("#")).map((l) => l.href.slice(1));
+
+/** "Products" goes to another page; the other three go down this one. */
+const isSection = (href: string) => href.startsWith("#");
 
 export default function Navbar({ onQuote }: { onQuote: () => void }) {
   const [scrolled, setScrolled] = useState(false);
@@ -65,10 +70,10 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
           {nav.links.map((link) => (
             <li key={link.href + link.label}>
               <a
-                href={link.href}
+                href={isSection(link.href) ? link.href : asset(link.href)}
                 // aria-current is the state a screen reader announces; the
                 // underline is the same fact for everyone else. One source.
-                aria-current={active === link.href.slice(1) ? "true" : undefined}
+                aria-current={isSection(link.href) && active === link.href.slice(1) ? "true" : undefined}
                 className="nav-link tap-link text-[13px] font-normal text-[#1d1d1f]/70 transition-colors duration-200 ease-[var(--ease-out)] hover:text-[#1d1d1f]"
               >
                 {link.label}
@@ -120,11 +125,11 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
             {nav.links.map((link) => (
               <li key={link.href + link.label}>
                 <a
-                  href={link.href}
+                  href={isSection(link.href) ? link.href : asset(link.href)}
                   onClick={() => setOpen(false)}
-                  aria-current={active === link.href.slice(1) ? "true" : undefined}
+                  aria-current={isSection(link.href) && active === link.href.slice(1) ? "true" : undefined}
                   className={`flex min-h-11 items-center justify-between gap-3 text-[15px] transition-colors duration-200 ease-[var(--ease-out)] ${
-                    active === link.href.slice(1) ? "font-medium text-[#1d1d1f]" : "text-[#1d1d1f]/80"
+                    isSection(link.href) && active === link.href.slice(1) ? "font-medium text-[#1d1d1f]" : "text-[#1d1d1f]/80"
                   }`}
                 >
                   {link.label}

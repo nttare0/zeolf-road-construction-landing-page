@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { projects } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useCardPhotoMotion } from "../hooks/useCardPhotoMotion";
@@ -186,10 +186,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               onClick={onQuote}
               className={`${cta} w-fit`}
             >
-              <RollLabel>
-                Price a supply
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </RollLabel>
+              <RollLabel>Price a supply</RollLabel>
             </button>
           </div>
         </div>
@@ -204,10 +201,6 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
         >
           <span ref={railRef} className="project-rail-fill" style={{ transform: "scaleX(0)" }} />
         </div>
-        <p className="mt-3 flex items-center gap-1.5 text-[12px] text-[#6e6e73] lg:mt-1">
-          <MapPin className="h-3 w-3" aria-hidden="true" />
-          All projects delivered in Rwanda &amp; East Africa
-        </p>
       </div>
 
       {/*
@@ -251,11 +244,14 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent"
                   aria-hidden="true"
                 />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
-                  <p className="text-[13px] font-medium text-white">{project.kind}</p>
-                  <span className="btn-press inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/30">
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
+                {/* The kind of job, set over the photograph. It used to share
+                    this row with a round arrow button that did nothing — the
+                    card is not a link — so the badge promised a click and
+                    delivered none. The label has the frame to itself now. */}
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
+                    {project.kind}
+                  </p>
                 </div>
               </div>
 

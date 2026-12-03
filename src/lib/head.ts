@@ -78,7 +78,7 @@ export function applyHead({ title, description, canonical, image, type = "websit
   setLink("canonical", canonical);
 
   setMeta("property", "og:type", type);
-  setMeta("property", "og:site_name", "Zeolf Infrastructure");
+  setMeta("property", "og:site_name", "Zeolf");
   setMeta("property", "og:title", title);
   setMeta("property", "og:description", description);
   setMeta("property", "og:url", canonical);

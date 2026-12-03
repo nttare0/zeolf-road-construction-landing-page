@@ -6,7 +6,8 @@
 
 export const brand = {
   name: "Zeolf",
-  legalName: "Zeolf Infrastructure Ltd.",
+  // The client asked for the registered form to read as the brand alone.
+  legalName: "Zeolf",
   tagline: "Connecting Every Horizon.",
   focus: ["Construction", "Industrial Minerals", "Chemicals & Fuels", "Humidity Control"] as const,
   region: "Rwanda & East Africa",
@@ -16,6 +17,15 @@ export const brand = {
   phone: "+250791566545",
   phoneDisplay: "+250 791 566 545",
   address: "KK31 Ave, Kicukiro, Kigali, Rwanda",
+  // The three accounts, opened and checked before they went in. LinkedIn's URL
+  // arrived with `?originalSubdomain=rw` on it; that is a tracking parameter,
+  // not part of the company, so the canonical form is what is published here
+  // and what the schema carries.
+  social: [
+    { label: "X", href: "https://x.com/zeolf_team" },
+    { label: "Instagram", href: "https://www.instagram.com/zeolf_team/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/zeolf" },
+  ],
   // Kept: it is the company's own line, and it still reads true for a supplier.
   heroHeadline: "Connecting Every Horizon.",
   // The company's own statement of what it is, cut to half its length so the
@@ -23,15 +33,22 @@ export const brand = {
   // that makes them one company. Nothing here is a claim Zeolf cannot stand
   // behind — the roads, the asphalt, and the crews that do both.
   heroSub:
-    "Zeolf builds rural feeder roads and urban highways, and makes the asphalt they are laid with. The same crews work from subgrade to finished surface.",
+    "Zeolf builds rural feeder roads, and makes the asphalt they are laid with. The same crews work from subgrade to finished surface.",
 } as const;
 
 export const nav = {
   // Products lead the nav: this is a supplier's site that also builds, so the
   // catalogue is the first thing a buyer can reach. The divisions moved behind
   // "What we build", which is where they belong now that they are a second act.
+  //
+  // Products is the one entry that is a page, not a section: it points at
+  // /products, which carries every line and every published figure. The
+  // homepage still previews six of them, but a buyer who clicks "Products" is
+  // asking for the catalogue, not for the top of the homepage's short version
+  // of it. The other three stay in-page anchors, and only those feed the scroll
+  // spy.
   links: [
-    { label: "Products", href: "#products" },
+    { label: "Products", href: "/products" },
     { label: "What we build", href: "#divisions" },
     { label: "Projects", href: "#projects" },
     { label: "Materials quality", href: "#anatomy" },
@@ -85,14 +102,18 @@ export type Division = {
 
 export const divisions: Division[] = [
   {
-    id: "urban-highways",
-    title: "Urban Highways & Arterials",
+    // Was "Urban Highways & Arterials", a claim about multi-lane expressways
+    // and interchanges that the company's own photographs do not support: the
+    // asphalt it shows is a hardstand, a yard edge, a flush meeting with block
+    // paving. Renamed to what the work actually is.
+    id: "asphalt-works",
+    title: "Asphalt Works & Hardstands",
     summary:
-      "Multi-lane expressways, roundabouts and pedestrian-safe streetscapes, built to carry heavy axle loads for decades.",
+      "Hot-mix asphalt over a compacted base: hardstands, yards, access roads and site entrances, edged into the surrounding surfacing.",
     points: [
-      "Multi-lane expressways & interchanges",
-      "Roundabouts & pedestrian-safe streets",
-      "Stormwater drainage & solar LED lighting",
+      "Hardstands & yards",
+      "Access roads & site entrances",
+      "Hot-mix surfacing over a compacted base",
     ],
     image: "/images/urban-highway.jpg",
     imageAlt: "New asphalt hardstand at a Kigali venue, meeting hexagonal block paving at a flush edge",
@@ -466,6 +487,12 @@ export type Project = {
  * Photographed on Zeolf sites, not stock. Every claim in a summary is something
  * visible in its own photograph: the asphalt slab against the pavers, the lime
  * being spread by hand, the formation cut between kerbs.
+ *
+ * The summaries describe the work and nothing else — the layer, the method, the
+ * extent. What else was in the frame is not the card's business: a parked car or
+ * a hi-vis vest says nothing about how the road was built, and dates the photo
+ * instead of describing the job. The alt text still describes the whole
+ * photograph, because that is what alt text is for.
  */
 export const projects: Project[] = [
   {
@@ -478,9 +505,9 @@ export const projects: Project[] = [
       { label: "Status", value: "In service" },
     ],
     summary:
-      "The finished apron after dark, taking parked cars and foot traffic: hot-mix asphalt laid over a compacted base and edged into the gravel shoulders on both sides.",
+      "Hot-mix asphalt laid over a compacted base as one continuous slab, edged into the gravel shoulders on both sides.",
     image: "/images/project-asphalt-hardstand.jpg",
-    imageAlt: "Asphalt apron at night lit by gate lights, with parked cars on the gravel shoulder and a lit building beyond",
+    imageAlt: "Asphalt hardstand at night under gate lights, its finished edge running out into the gravel shoulder",
   },
   {
     id: "lime-subgrade",
@@ -492,7 +519,7 @@ export const projects: Project[] = [
       { label: "Spread", value: "By hand" },
     ],
     summary:
-      "Lateritic subgrade scarified, dressed with lime by hand and rolled in layers behind a walk-behind compactor before the base course goes down.",
+      "Lateritic subgrade scarified, dressed with lime and compacted in layers with a roller, ready for the base course.",
     image: "/images/project-lime-subgrade.jpg",
     imageAlt: "Workers spreading lime across red laterite subgrade while a small yellow roller compacts it beside a hedge",
   },
@@ -506,7 +533,7 @@ export const projects: Project[] = [
       { label: "Status", value: "Active" },
     ],
     summary:
-      "A residential slope in Kigali brought to formation level across its full width between precast kerbs, ready for the base course and surfacing.",
+      "A residential slope in Kigali cut and graded to formation level across its full width between precast kerbs, ready for the base course and surfacing.",
     image: "/images/project-formation.jpg",
     imageAlt: "Graded red laterite road formation running between white houses and precast kerbs, with trees ahead",
   },
@@ -532,10 +559,14 @@ const productLinks = products
 export const footerColumns = [
   {
     heading: "Infrastructure",
+    // "Rural Feeders" and "Earthworks & Grading" used to sit here pointing at
+    // /#rural-feeders and /#earthworks. Neither id has ever existed: the three
+    // divisions live inside one gallery panel with a single section id, so those
+    // two footer links ran nowhere. The section they described is still reachable
+    // through the first link below, so the labels are gone rather than aimed at
+    // something that would only half-answer them.
     links: [
-      { label: "Urban Highways", href: "/#divisions" },
-      { label: "Rural Feeders", href: "/#rural-feeders" },
-      { label: "Earthworks & Grading", href: "/#earthworks" },
+      { label: "Rural Feeder Roads", href: "/#divisions" },
       { label: "Drainage & Culverts", href: "/#products" },
     ],
   },
@@ -565,4 +596,4 @@ export const footerColumns = [
 ] as const;
 
 export const companyLine =
-  "Zeolf Infrastructure Ltd., Kigali. Roads, earthworks and construction materials.";
+  "Zeolf, Kigali. Roads, earthworks and construction materials.";

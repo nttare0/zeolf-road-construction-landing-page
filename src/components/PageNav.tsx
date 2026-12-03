@@ -60,19 +60,21 @@ export default function PageNav({
   }, [open]);
 
   /**
-   * Every link in this header is absolute, and "Products" points at this page:
-   * the homepage's "#products" is a teaser section in another document, and
-   * sending a buyer back to it from the catalogue would be a step backwards.
+   * Every link in this header is absolute. "Products" names the catalogue page
+   * itself, so on this page it goes to the catalogue rather than reloading the
+   * top; the other three are sections of the homepage, in another document.
    */
-  const links = nav.links.map((link) =>
-    link.href === "#products"
-      ? {
-          label: link.label,
-          href: `${asset("/products")}#catalogue`,
-          current: activePage === "products",
-        }
-      : { label: link.label, href: `${asset("/")}${link.href}`, current: false },
-  );
+  const links = nav.links.map((link) => {
+    if (link.href.startsWith("#")) {
+      return { label: link.label, href: `${asset("/")}${link.href}`, current: false };
+    }
+    const here = activePage === "products" && link.href.startsWith("/products");
+    return {
+      label: link.label,
+      href: `${asset(link.href)}${here ? "#catalogue" : ""}`,
+      current: here,
+    };
+  });
 
   return (
     <header

@@ -14,5 +14,9 @@ graphify-out/
 .playwright-mcp/
 .audit/
 
+# Cloudflare build leftovers (the mirror deploy, not the source)
+.wrangler/
+worker-configuration.d.ts
+
 # Raw image-search downloads (source material, not shipped)
 image-search/

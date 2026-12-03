@@ -19,9 +19,9 @@ export default function Footer() {
   // Every href in footerColumns is absolute from the root ("/#projects",
   // "/products#hma-polymer"), so the same footer works on the homepage and on
   // /products. It used to build hrefs from the link label, which produced
-  // "/#Urban Highways" — 16 footer links that could never resolve.
+  // "/#<link label>" — 16 footer links that could never resolve.
   return (
-    <footer className="bg-[#f5f5f7] px-4 pb-10 pt-14 sm:px-6">
+    <footer className="relative z-10 bg-[#f5f5f7] px-4 pb-10 pt-14 sm:px-6">
       <div className="mx-auto max-w-6xl">
         {/* No closing banner here. "Need a price on a load?" plus its blue
             Request a Quote button was the third instance of the same action on
@@ -31,9 +31,13 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-black/8 pt-10 md:grid-cols-4">
           {footerColumns.map((column) => (
             <nav key={column.heading} aria-label={column.heading}>
-              <h3 className="reveal-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e6e73]">
+              {/* h2, not h3. These four are top-level sections of the footer,
+                  and on a page with no h2 of its own — the 404 — an h3 after an
+                  h1 skips a level. axe flags exactly that, and it was the only
+                  violation left on the site. */}
+              <h2 className="reveal-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e6e73]">
                 {column.heading}
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
@@ -63,9 +67,29 @@ export default function Footer() {
               <span>{brand.address}</span>
             </address>
           </div>
-          <p className="shrink-0 text-[12px] text-[#6e6e73]">
-            © {new Date().getFullYear()} {brand.name}. All rights reserved.
-          </p>
+          <div className="flex shrink-0 flex-col items-end gap-2">
+            {/* Text, not a row of icons: three logo marks at 12px are guesses
+                at what they mean, and this footer is set in words. `rel="me"`
+                links the profiles to each other as the same organisation. */}
+            <ul className="flex items-center gap-4">
+              {brand.social.map((account) => (
+                <li key={account.label}>
+                  <a
+                    href={account.href}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    aria-label={`${brand.name} on ${account.label} (opens in a new tab)`}
+                    className="tap-row-link link-draw text-[12px] text-[#6e6e73] hover:text-[#1d1d1f]"
+                  >
+                    {account.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="text-[12px] text-[#6e6e73]">
+              © {new Date().getFullYear()} {brand.name}. All rights reserved.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

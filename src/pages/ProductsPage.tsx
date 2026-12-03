@@ -135,7 +135,9 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
         */}
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="lg:grid lg:grid-cols-[minmax(0,220px)_minmax(0,1fr)] lg:gap-12">
-            <aside className="hidden lg:block">
+            {/* pt-10 mirrors the filter bar's lg:pt-10, so "In this range"
+                sits on the same line as the first chip instead of 40px above it. */}
+            <aside className="hidden pt-10 lg:block">
               <div className="sticky top-24 pb-10">
                 <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#707070]">In this range</p>
                 <nav aria-label="Products on this page" className="mt-4 flex flex-col gap-1">
@@ -296,6 +298,14 @@ function Panel({ product }: { product: Product }) {
         // A photograph needs the wide crop on a phone; a panel that carries
         // only a label does not need 244px of empty grey above the title.
         product.image ? "max-md:aspect-[16/10]" : "max-md:h-28"
+      } ${
+        // A full-bleed column, not a mat. Pinned to the top, a 4:5 photograph
+        // left ~240px of bare grey under it on a card with a long spec table;
+        // centred, the same grey moved to the top and sat beside the first line
+        // of the text column. Either way the panel read as unfinished. The
+        // photograph now fills the column and is cropped to it, which is what
+        // the panel was for.
+        product.image ? "md:justify-start" : ""
       }`}
     >
       {product.image ? (
@@ -304,7 +314,7 @@ function Panel({ product }: { product: Product }) {
           srcSet={responsiveSrcSet(product.image)}
           sizes="(min-width: 1280px) 332px, (min-width: 768px) 288px, 100vw"
           alt={product.imageAlt}
-          className="h-full w-full object-cover transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:scale-[1.02] max-md:h-full md:aspect-[4/5] md:h-auto md:shrink-0"
+          className="h-full w-full object-cover object-center transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:scale-[1.02] max-md:aspect-[16/10] md:aspect-auto md:h-full md:min-h-[320px]"
           loading="lazy"
         />
       ) : (
@@ -457,26 +467,18 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
 }
 
 /**
- * The opening screen: what this page is, and the three facts a buyer checks
- * first.
+ * The opening screen: what this page is, and nothing else.
  *
- * Redesigned from a headline, a paragraph and three numbers floating to the
- * right of it. The numbers were the page's evidence, set as an ornament; they
- * now sit in a strip across the full measure under a single hairline, label
- * above value, ruled between columns — the header of a data sheet, which is
- * what this page is. Nothing here counts the range by hand: the line count and
- * the spec-row count are read from the catalogue, so the figures cannot fall
- * behind the list they describe.
+ * It carried three figures — product lines, spec rows published, answer time —
+ * set as the header of a data sheet. They are gone. Two of them counted the
+ * catalogue directly below them, which the reader was about to see anyway, and
+ * the third was a promise the quote block at the foot of the page already
+ * makes. A section that opens with its own summary is a section that says
+ * everything twice.
  */
 function Hero() {
-  const specRows = products.reduce((n, p) => n + p.specs.length, 0);
-  const facts = [
-    { label: "Product lines", value: String(products.length).padStart(2, "0") },
-    { label: "Spec rows published", value: String(specRows) },
-    { label: "Answer time", value: "1 day" },
-  ];
   return (
-    <section className="border-b border-black/8 px-4 pb-10 pt-12 sm:px-6 sm:pb-12 sm:pt-16">
+    <section className="border-b border-black/8 px-4 pb-12 pt-12 sm:px-6 sm:pb-14 sm:pt-16">
       <div className="mx-auto max-w-6xl">
         <h1 className="display-tight reveal-heading max-w-[19ch] text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#1d1d1f] sm:text-[58px]">
           Every material we sell, with the full specification.
@@ -485,24 +487,6 @@ function Hero() {
           What each line is and what it is used for, in plain words, with every published figure
           underneath. Priced on volume and distance from the Kigali plant.
         </p>
-        <dl className="mt-10 grid grid-cols-3 border-t border-black/8 pt-5 sm:mt-12 sm:pt-6">
-          {facts.map((fact, i) => (
-            <div
-              key={fact.label}
-              className={`pr-2 sm:pr-6 ${i > 0 ? "border-l border-black/8 pl-4 sm:pl-6" : ""}`}
-            >
-              {/* A fixed label height on a phone: "Spec rows published" takes
-                  two lines inside 110px, and without it the three values below
-                  sit at three different heights. */}
-              <dt className="min-h-[2.4em] text-[11px] uppercase leading-[1.35] tracking-[0.1em] text-[#707070] sm:min-h-0">
-                {fact.label}
-              </dt>
-              <dd className="tnum display-tight mt-2 text-[30px] font-semibold leading-none text-[#1d1d1f] sm:text-[38px]">
-                {fact.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

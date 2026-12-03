@@ -36,8 +36,10 @@ export const FAQ = config.faq;
 /**
  * The organisation, described the way a search engine wants it: a name, a
  * canonical URL, the address it actually works from, and the things it sells.
- * `sameAs` is deliberately absent — there are no verified profiles to point at,
- * and a wrong one sends both readers and crawlers somewhere else.
+ * `sameAs` was absent for as long as there were no verified profiles to point
+ * at; the three accounts are now real, opened and checked, so they are listed —
+ * it is how a crawler learns the X handle, the Instagram and the LinkedIn page
+ * are this business and not three strangers with the same name.
  */
 export function organisationSchema() {
   return {
@@ -47,8 +49,9 @@ export function organisationSchema() {
     name: brand.name,
     legalName: brand.legalName,
     url: `${ORIGIN}/`,
+    sameAs: brand.social.map((account) => account.href),
     description:
-      "Zeolf builds with advanced materials that connect communities: all-weather rural feeder roads and high-capacity urban highways, houses, sanitation and energy works, and the complex earth-derived materials they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and the HSP-12 waterproofing membrane — from Kigali across Rwanda and East Africa.",
+      "Zeolf builds with advanced materials that connect communities: all-weather rural feeder roads, asphalt hardstands and access works, houses, sanitation and energy works, and the complex earth-derived materials they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and the HSP-12 waterproofing membrane — from Kigali across Rwanda and East Africa.",
     email: brand.email,
     telephone: brand.phone,
     address: {

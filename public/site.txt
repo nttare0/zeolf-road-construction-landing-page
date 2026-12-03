@@ -1,8 +1,8 @@
 # Zeolf — Connecting Every Horizon.
 
-> Zeolf builds with advanced materials that connect communities — earth material turned into durable, high-end products for daily life: rural feeder roads and high-capacity urban highways, houses, sanitation and energy works, and the complex materials behind them. It supplies the earth-derived products they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and the HSP-12 waterproofing membrane — from Kigali across Rwanda and East Africa.
+> Zeolf builds with advanced materials that connect communities — earth material turned into durable, high-end products for daily life: rural feeder roads and asphalt works, houses, sanitation and energy works, and the complex materials behind them. It supplies the earth-derived products they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and the HSP-12 waterproofing membrane — from Kigali across Rwanda and East Africa.
 
-Registered as Zeolf Infrastructure Ltd. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
+Registered as Zeolf. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
 Contact: consult@zeolf.com or +250 791 566 545.
 
 Site: https://zeolf-road.vercel.app/
@@ -10,18 +10,18 @@ Catalogue: https://zeolf-road.vercel.app/products
 
 ## What this site contains
 
-- [Zeolf | Advanced Materials, Roads & Housing, Rwanda](https://zeolf-road.vercel.app/) — Zeolf builds with advanced materials that connect communities: rural feeder roads and urban highways, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.
+- [Zeolf | Advanced Materials, Roads & Housing, Rwanda](https://zeolf-road.vercel.app/) — Zeolf builds with advanced materials that connect communities: rural feeder roads and asphalt works, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.
 - [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-road.vercel.app/products) — What each Zeolf line is and what it is used for — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane — with the specifications in full.
 
 ## Divisions
 
-### Urban Highways & Arterials
+### Asphalt Works & Hardstands
 
-Multi-lane expressways, roundabouts and pedestrian-safe streetscapes, built to carry heavy axle loads for decades.
+Hot-mix asphalt over a compacted base: hardstands, yards, access roads and site entrances, edged into the surrounding surfacing.
 
-- Multi-lane expressways & interchanges
-- Roundabouts & pedestrian-safe streets
-- Stormwater drainage & solar LED lighting
+- Hardstands & yards
+- Access roads & site entrances
+- Hot-mix surfacing over a compacted base
 
 ### Rural Feeder Roads
 
@@ -173,15 +173,15 @@ Diagram and layer detail: https://zeolf-road.vercel.app/#anatomy
 
 ## Selected work
 
-- **Commercial hardstand in asphalt** (Asphalt works — surface asphalt, access gated, status in service) — The finished apron after dark, taking parked cars and foot traffic: hot-mix asphalt laid over a compacted base and edged into the gravel shoulders on both sides.
-- **Lime-stabilised subgrade** (Road formation — treatment lime, compaction roller, spread by hand) — Lateritic subgrade scarified, dressed with lime by hand and rolled in layers behind a walk-behind compactor before the base course goes down.
-- **Residential road formation** (Road formation — layer formation, edging kerb, status active) — A residential slope in Kigali brought to formation level across its full width between precast kerbs, ready for the base course and surfacing.
+- **Commercial hardstand in asphalt** (Asphalt works — surface asphalt, access gated, status in service) — Hot-mix asphalt laid over a compacted base as one continuous slab, edged into the gravel shoulders on both sides.
+- **Lime-stabilised subgrade** (Road formation — treatment lime, compaction roller, spread by hand) — Lateritic subgrade scarified, dressed with lime and compacted in layers with a roller, ready for the base course.
+- **Residential road formation** (Road formation — layer formation, edging kerb, status active) — A residential slope in Kigali cut and graded to formation level across its full width between precast kerbs, ready for the base course and surfacing.
 
 ## Questions people ask
 
 **What does Zeolf build?**
 
-All-weather rural feeder roads that connect farming communities, and the high-capacity urban highways that move their harvest and freight — plus houses, sanitation and energy works, and the complex materials they are built from. The same crews build all of it, to the same standard, from subgrade to wearing surface.
+All-weather rural feeder roads that connect farming communities, the asphalt hardstands and access roads that take their harvest and freight — plus houses, sanitation and energy works, and the complex materials they are built from. The same crews build all of it, to the same standard, from subgrade to wearing surface.
 
 **What does Zeolf supply?**
 
@@ -205,7 +205,7 @@ KK31 Ave, Kicukiro, Kigali, Rwanda. The asphalt plant, the bagging line and the 
 
 ## Contact
 
-- **Company:** Zeolf Infrastructure Ltd.
+- **Company:** Zeolf
 - **Email:** consult@zeolf.com
 - **Phone:** +250 791 566 545
 - **Address:** KK31 Ave, Kicukiro, Kigali, Rwanda
