@@ -214,8 +214,13 @@ def in_page_anchors() -> list:
             problems.append(f"zeolfConfig links to #{anchor[1]}, which is not a section on the homepage")
     for path in scanned:
         body = open(path, encoding="utf-8").read()
+        # Anchors a file defines itself. A page other than the homepage has its
+        # own sections (the "Skip to the catalogue" link on /products points at
+        # an id on that page, not at anything on /), and checking it against the
+        # homepage's ids would have called a working link broken.
+        own_ids = set(re.findall(r'id="([a-z][a-z0-9-]*)"', body))
         for anchor in re.findall(r'href="(#[a-z][a-z0-9-]*)"', body):
-            if anchor[1:] not in section_ids:
+            if anchor[1:] not in section_ids and anchor[1:] not in own_ids:
                 problems.append(f"{os.path.relpath(path, ROOT)} links to {anchor}, which is not a section on the homepage")
     return problems
 

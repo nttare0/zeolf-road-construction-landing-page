@@ -25,11 +25,26 @@ const PRODUCTS_REVEAL = [
 const LEAD_PRODUCTS = ["hma-polymer", "hsp-12"];
 
 /**
+ * The categories as a sentence: "Asphalt, chemicals & fuels, industrial
+ * minerals and humidity control".
+ *
+ * Built from the config rather than typed, because the sentence sits under a
+ * heading that used to count the range. A hand-typed roll-call goes stale the
+ * first time a line is added; this cannot.
+ */
+const categoryRun = (() => {
+  const names = productCategories.slice(1).map((c, i) => (i === 0 ? c : c.toLowerCase()));
+  if (names.length < 2) return names[0] ?? "";
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+})();
+
+/**
  * Products.
  *
- * Six identical cards: three across at xl, two at sm, one on a phone, each with
- * the same 4:3 photograph and the same title and summary budget, so the row
- * reads as one range rather than a hero plus a remainder. A wide lead card
+ * Uniform cards: three across at xl, two at sm, one on a phone, each with the
+ * same 4:3 photograph and the same title and summary budget, so the row reads as
+ * one range rather than a hero plus a remainder. The grid counts nothing, so a
+ * seventh line joins it without a layout decision. A wide lead card
  * made the first two products look like a different class of thing, and the
  * four behind them looked like footnotes.
  *
@@ -129,6 +144,35 @@ function ProductCard({
   );
 }
 
+/**
+ * The way out of the teaser and into the catalogue page.
+ *
+ * This used to be 13px blue text tucked into the corner of the filter row,
+ * where it read as one more filter chip — so the one control in the section
+ * whose job is to leave the page looked like the thing that changes it. It is
+ * now a bordered control at 48px with the destination written on it, because a
+ * customer should not have to spend a click finding out where the arrow goes.
+ */
+function CatalogueLink({ className = "" }: { className?: string }) {
+  return (
+    <a
+      href={asset("/products")}
+      className={`btn-press group/cat inline-flex min-h-12 items-center gap-2.5 rounded-full border border-black/15 bg-[#ffffff] px-4 text-[14px] font-medium text-[#1d1d1f] transition-colors duration-200 ease-[var(--ease-out)] hover:border-black/35 ${className}`}
+    >
+      <span>Full catalogue, every spec</span>
+      {/* The tag is the whole point: it names the destination before the click,
+          in the same word the site's own nav uses for that page. */}
+      <span className="rounded-full bg-[#f0f0f2] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#6e6e73]">
+        Products page
+      </span>
+      <ArrowUpRight
+        className="h-4 w-4 shrink-0 text-[#6e6e73] transition-transform duration-200 ease-[var(--ease-out)] group-hover/cat:-translate-y-0.5 group-hover/cat:translate-x-0.5"
+        aria-hidden="true"
+      />
+    </a>
+  );
+}
+
 export default function Products({
   onViewSpecs,
   onOrder,
@@ -173,15 +217,22 @@ export default function Products({
   return (
     <section id="products" className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px]">
       <div className="mx-auto max-w-6xl">
+        {/* The heading used to count the range ("Six lines"). A count in a
+            headline is a promise to edit the headline every time the range
+            grows, and it reads as a closed catalogue to a buyer who sells
+            something Zeolf could carry. The parallel — every line, every
+            specification — is the claim that stays true. */}
         <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
-          Six lines, every specification published.
+          Every line, every specification published.
         </h2>
+        {/* Also no longer a hand-typed roll-call of the six names: it is built
+            from the categories in the config, so a line added there cannot
+            leave this sentence claiming a range that no longer matches. */}
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          Hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane.
-          Made and bagged at a plant in Kicukiro, with the warehouse on the same site.
+          {categoryRun} — made and bagged at a plant in Kicukiro, with the warehouse on the same site.
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Product categories">
           {productCategories.map((cat) => {
             const active = cat === category;
@@ -202,13 +253,7 @@ export default function Products({
           })}
         </div>
 
-        <a
-          href={asset("/products")}
-          className="quiet-step inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
-        >
-          Full catalogue, every spec
-          <ArrowUpRight className="quiet-step__arrow h-3.5 w-3.5" aria-hidden="true" />
-        </a>
+        <CatalogueLink className="w-full justify-between sm:w-auto sm:justify-start" />
         </div>
 
         {/*
@@ -241,6 +286,18 @@ export default function Products({
               ))}
             </div>
           )}
+        </div>
+
+        {/* The second way out, for anyone who has scrolled the whole row of
+            cards and is now at the bottom of the section. Same control, same
+            destination, said the same way: one action repeated at both ends
+            rather than two different-looking links to the same page. */}
+        <div className="mt-8 flex flex-col gap-4 border-t border-black/8 pt-6 sm:mt-10 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-[48ch] text-[14px] leading-[1.55] text-[#6e6e73]">
+            Each line above is on the products page in full — what it is, where it is used, then
+            every published figure.
+          </p>
+          <CatalogueLink className="w-full justify-between sm:w-auto sm:justify-start" />
         </div>
       </div>
     </section>

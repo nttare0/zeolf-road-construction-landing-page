@@ -286,11 +286,14 @@ body {
     transform-origin: left;
     transition: transform 260ms var(--ease-out);
   }
+  /* [aria-current] rather than ="true": the homepage marks the section being
+     read ("true"), a page header marks itself ("page"). Both are the same
+     fact to a reader, so both draw the same underline. */
   .nav-link:hover::after,
-  .nav-link[aria-current="true"]::after {
+  .nav-link[aria-current]::after {
     transform: scaleX(1);
   }
-  .nav-link[aria-current="true"] {
+  .nav-link[aria-current] {
     color: #1d1d1f;
   }
 }
@@ -301,10 +304,10 @@ body {
   .nav-link {
     position: relative;
   }
-  .nav-link[aria-current="true"] {
+  .nav-link[aria-current] {
     color: #1d1d1f;
   }
-  .nav-link[aria-current="true"]::after {
+  .nav-link[aria-current]::after {
     content: "";
     position: absolute;
     left: 0;

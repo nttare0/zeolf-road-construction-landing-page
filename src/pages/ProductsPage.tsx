@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
@@ -16,8 +16,8 @@ import {
   faqSchema,
   breadcrumbSchema,
 } from "../lib/schema";
-import { ZeolfLockup, ZeolfMarkOnly } from "../components/ZeolfLogo";
 import SiteFooter from "../components/SiteFooter";
+import PageNav from "../components/PageNav";
 
 /**
  * /products — the catalogue, in full.
@@ -113,25 +113,15 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
 
   return (
     <div data-products-page className="min-h-screen bg-[#ffffff] text-[#1d1d1f]">
-      <header className="sticky top-0 z-40 border-b border-black/8 bg-[#ffffff]/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href={asset("/")} className="btn-press flex min-h-[44px] items-center text-[#1d1d1f]">
-            <span className="sr-only">Zeolf home</span>
-            <ZeolfLockup className="hidden h-[42px] w-auto sm:block" />
-            <ZeolfMarkOnly className="h-7 w-auto sm:hidden" />
-          </a>
-          <div className="flex items-center gap-4">
-            <a
-              href={asset("/")}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 text-[13px] text-[#1d1d1f]/80 hover:text-[#1d1d1f]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Back to main site</span>
-              <span className="sm:hidden">Main site</span>
-            </a>
-          </div>
-        </div>
-      </header>
+      <a
+        href="#catalogue"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-14 focus:z-[60] focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-full focus:bg-[#0071e3] focus:px-5 focus:text-sm focus:text-white"
+      >
+        Skip to the catalogue
+      </a>
+      {/* The site's own header: the four links the homepage carries, this page
+          marked as current, the quote action, and a labelled way back. */}
+      <PageNav onQuote={onQuote} />
 
       <main>
         <Hero />
@@ -460,33 +450,53 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
   );
 }
 
-/** The opening screen: what this page is, and the three facts a buyer checks first. */
+/**
+ * The opening screen: what this page is, and the three facts a buyer checks
+ * first.
+ *
+ * Redesigned from a headline, a paragraph and three numbers floating to the
+ * right of it. The numbers were the page's evidence, set as an ornament; they
+ * now sit in a strip across the full measure under a single hairline, label
+ * above value, ruled between columns — the header of a data sheet, which is
+ * what this page is. Nothing here counts the range by hand: the line count and
+ * the spec-row count are read from the catalogue, so the figures cannot fall
+ * behind the list they describe.
+ */
 function Hero() {
+  const specRows = products.reduce((n, p) => n + p.specs.length, 0);
   const facts = [
     { label: "Product lines", value: String(products.length).padStart(2, "0") },
-    { label: "Spec rows published", value: String(products.reduce((n, p) => n + p.specs.length, 0)) },
+    { label: "Spec rows published", value: String(specRows) },
     { label: "Answer time", value: "1 day" },
   ];
   return (
-    <section className="border-b border-black/8 px-4 pb-12 pt-12 sm:px-6 sm:pb-14 sm:pt-16">
+    <section className="border-b border-black/8 px-4 pb-10 pt-12 sm:px-6 sm:pb-12 sm:pt-16">
       <div className="mx-auto max-w-6xl">
-        <h1 className="display-tight reveal-heading max-w-[20ch] text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#1d1d1f] sm:text-[58px]">
-          Every material we sell, from asphalt to waterproofing membrane.
+        <h1 className="display-tight reveal-heading max-w-[19ch] text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#1d1d1f] sm:text-[58px]">
+          Every material we sell, with the full specification.
         </h1>
-        <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-[54ch] text-[16px] leading-[1.6] text-[#707070] sm:text-[18px]">
-            What each line is and what it is used for, in plain words, with the full specification underneath.
-            Priced on volume and distance from the Kigali plant.
-          </p>
-          <dl className="flex shrink-0 gap-10 border-t border-black/8 pt-5 sm:border-0 sm:border-l sm:border-black/8 sm:pl-10 sm:pt-0">
-            {facts.map((f) => (
-              <div key={f.label}>
-                <dd className="tnum display-tight text-[24px] font-semibold leading-none text-[#1d1d1f]">{f.value}</dd>
-                <dt className="mt-1.5 text-[11px] uppercase tracking-[0.1em] text-[#707070]">{f.label}</dt>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <p className="mt-5 max-w-[56ch] text-[16px] leading-[1.6] text-[#707070] sm:text-[18px]">
+          What each line is and what it is used for, in plain words, with every published figure
+          underneath. Priced on volume and distance from the Kigali plant.
+        </p>
+        <dl className="mt-10 grid grid-cols-3 border-t border-black/8 pt-5 sm:mt-12 sm:pt-6">
+          {facts.map((fact, i) => (
+            <div
+              key={fact.label}
+              className={`pr-2 sm:pr-6 ${i > 0 ? "border-l border-black/8 pl-4 sm:pl-6" : ""}`}
+            >
+              {/* A fixed label height on a phone: "Spec rows published" takes
+                  two lines inside 110px, and without it the three values below
+                  sit at three different heights. */}
+              <dt className="min-h-[2.4em] text-[11px] uppercase leading-[1.35] tracking-[0.1em] text-[#707070] sm:min-h-0">
+                {fact.label}
+              </dt>
+              <dd className="tnum display-tight mt-2 text-[30px] font-semibold leading-none text-[#1d1d1f] sm:text-[38px]">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
@@ -526,7 +536,7 @@ function Questions() {
             Before you ask
           </h2>
           <p className="mt-3 max-w-[34ch] text-[14px] leading-relaxed text-[#6e6e73]">
-            The six questions that reach estimating before an order does. Anything
+            The questions that reach estimating before an order does. Anything
             else, ask us directly.
           </p>
         </div>
