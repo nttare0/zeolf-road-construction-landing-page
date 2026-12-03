@@ -40,8 +40,15 @@ export const nav = {
   // Products lead the nav: this is a supplier's site that also builds, so the
   // catalogue is the first thing a buyer can reach. The divisions moved behind
   // "What we build", which is where they belong now that they are a second act.
+  //
+  // Products is the one entry that is a page, not a section: it points at
+  // /products, which carries every line and every published figure. The
+  // homepage still previews six of them, but a buyer who clicks "Products" is
+  // asking for the catalogue, not for the top of the homepage's short version
+  // of it. The other three stay in-page anchors, and only those feed the scroll
+  // spy.
   links: [
-    { label: "Products", href: "#products" },
+    { label: "Products", href: "/products" },
     { label: "What we build", href: "#divisions" },
     { label: "Projects", href: "#projects" },
     { label: "Materials quality", href: "#anatomy" },

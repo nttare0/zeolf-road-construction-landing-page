@@ -184,7 +184,9 @@ function CatalogueLink({ className = "" }: { className?: string }) {
         stack; from sm they sit side by side in the pill.
       */}
       <span className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
-        <span>Full catalogue, every spec</span>
+        {/* Two words, because the tag beside it already says which page this
+            leads to and the arrow says it leaves this one. */}
+        <span>Full catalogue</span>
         {/* The tag is the whole point: it names the destination before the click,
             in the same word the site's own nav uses for that page. 11px and
             #5c5c61: at 10px on #f0f0f2 this measured 4.46:1, four hundredths
@@ -314,18 +316,6 @@ export default function Products({
               ))}
             </div>
           )}
-        </div>
-
-        {/* The second way out, for anyone who has scrolled the whole row of
-            cards and is now at the bottom of the section. Same control, same
-            destination, said the same way: one action repeated at both ends
-            rather than two different-looking links to the same page. */}
-        <div className="mt-8 flex flex-col gap-4 border-t border-black/8 pt-6 sm:mt-10 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-[48ch] text-[14px] leading-[1.55] text-[#6e6e73]">
-            Each line above is on the products page in full — what it is, where it is used, then
-            every published figure.
-          </p>
-          <CatalogueLink />
         </div>
       </div>
     </section>
