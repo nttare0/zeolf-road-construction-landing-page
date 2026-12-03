@@ -5,11 +5,9 @@ import Divisions from "./components/Divisions";
 import Products from "./components/Products";
 import RoadAnatomy from "./components/RoadAnatomy";
 import Projects from "./components/Projects";
-import HorizontalStrip from "./components/HorizontalStrip";
 import Footer from "./components/Footer";
 import { QuoteDrawer, SpecDrawer } from "./components/Drawers";
 import { useScrollTriggerSync, useSmoothScroll } from "./hooks/useSmoothScroll";
-import { useSectionStack } from "./hooks/useSectionStack";
 import type { Product } from "./config/zeolfConfig";
 import ProductsPage from "./pages/ProductsPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -21,10 +19,11 @@ export default function App() {
   useSmoothScroll();
   useScrollTriggerSync();
 
-  // Every section of the homepage slides over the one before it. The hook does
-  // nothing on a phone or for a reader who asked for less motion.
+  // The homepage scrolls. Nothing on it is pinned, and no section ever passes
+  // over another: a section that covers the one above it is a section the
+  // reader has to scroll past twice to read once, and on this page the section
+  // being covered is often the one they were still reading.
   const mainRef = useRef<HTMLElement>(null);
-  useSectionStack(mainRef);
 
   const [specProduct, setSpecProduct] = useState<Product | null>(null);
   const [quoteOpen, setQuoteOpen] = useState(false);
@@ -168,17 +167,12 @@ export default function App() {
             carries the same links plus the quote action; the chapter list is
             the one that went. */}
         <Products onViewSpecs={setSpecProduct} onOrder={orderProduct} />
-        {/* The third and fourth sections are one strip: laid side by side, a
-            window wide each, and the fourth slid sideways over the third as the
-            page is scrolled. The third holds the window and never moves; the
-            fourth comes from the right until it covers it, so the screen is
-            never empty between them. On a phone, and for a reader who asked for
-            less motion, the strip is not there at all and these are two
-            ordinary stacked sections. */}
-        <HorizontalStrip>
-          <RoadAnatomy />
-          <Projects onQuote={openQuote} />
-        </HorizontalStrip>
+        {/* Third and fourth in the document order they always had, as two
+            ordinary sections. They used to be one strip that slid sideways; the
+            strip is gone with the rest of the sheet motion, so the reader meets
+            the pavement sample and then the projects, each in its own place. */}
+        <RoadAnatomy />
+        <Projects onQuote={openQuote} />
         <Divisions />
       </main>
       <Footer />
