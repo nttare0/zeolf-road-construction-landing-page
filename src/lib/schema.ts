@@ -51,7 +51,7 @@ export function organisationSchema() {
     url: `${ORIGIN}/`,
     sameAs: brand.social.map((account) => account.href),
     description:
-      "Zeolf builds with advanced materials that connect communities: all-weather rural feeder roads and high-capacity urban highways, houses, sanitation and energy works, and the complex earth-derived materials they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and the HSP-12 waterproofing membrane — from Kigali across Rwanda and East Africa.",
+      "Zeolf builds with advanced materials that connect communities: all-weather rural feeder roads, asphalt hardstands and access works, houses, sanitation and energy works, and the complex earth-derived materials they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and the HSP-12 waterproofing membrane — from Kigali across Rwanda and East Africa.",
     email: brand.email,
     telephone: brand.phone,
     address: {

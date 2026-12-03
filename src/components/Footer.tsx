@@ -19,7 +19,7 @@ export default function Footer() {
   // Every href in footerColumns is absolute from the root ("/#projects",
   // "/products#hma-polymer"), so the same footer works on the homepage and on
   // /products. It used to build hrefs from the link label, which produced
-  // "/#Urban Highways" — 16 footer links that could never resolve.
+  // "/#<link label>" — 16 footer links that could never resolve.
   return (
     <footer className="bg-[#f5f5f7] px-4 pb-10 pt-14 sm:px-6">
       <div className="mx-auto max-w-6xl">

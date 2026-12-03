@@ -28,8 +28,11 @@ export default function Divisions() {
   const items = useMemo<AccordionGalleryItem[]>(
     () => [
       {
+        // The photograph is an asphalt hardstand meeting block paving, not a
+        // highway. The label says what is in the frame and what the panel links
+        // to: the asphalt range.
         image: "/images/urban-highway.jpg",
-        label: "Urban highways",
+        label: "Asphalt works",
         alt: "New asphalt hardstand meeting hexagonal block paving at a flush edge",
         link: `${asset("/products")}?category=Asphalt#catalogue`,
       },
@@ -68,8 +71,8 @@ export default function Divisions() {
           What we build with it
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          One standard, from subgrade to finished surface: rural feeder roads, high-capacity urban highways and
-          the earthworks under both, plus the complex materials all of it is built from. The same crews build
+          One standard, from subgrade to finished surface: rural feeder roads, asphalt surfacing and the
+          earthworks under both, plus the complex materials all of it is built from. The same crews build
           every part of it.
         </p>
       </div>

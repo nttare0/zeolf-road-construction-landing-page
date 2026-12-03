@@ -33,7 +33,7 @@ export const brand = {
   // that makes them one company. Nothing here is a claim Zeolf cannot stand
   // behind — the roads, the asphalt, and the crews that do both.
   heroSub:
-    "Zeolf builds rural feeder roads and urban highways, and makes the asphalt they are laid with. The same crews work from subgrade to finished surface.",
+    "Zeolf builds rural feeder roads, and makes the asphalt they are laid with. The same crews work from subgrade to finished surface.",
 } as const;
 
 export const nav = {
@@ -102,14 +102,18 @@ export type Division = {
 
 export const divisions: Division[] = [
   {
-    id: "urban-highways",
-    title: "Urban Highways & Arterials",
+    // Was "Urban Highways & Arterials", a claim about multi-lane expressways
+    // and interchanges that the company's own photographs do not support: the
+    // asphalt it shows is a hardstand, a yard edge, a flush meeting with block
+    // paving. Renamed to what the work actually is.
+    id: "asphalt-works",
+    title: "Asphalt Works & Hardstands",
     summary:
-      "Multi-lane expressways, roundabouts and pedestrian-safe streetscapes, built to carry heavy axle loads for decades.",
+      "Hot-mix asphalt over a compacted base: hardstands, yards, access roads and site entrances, edged into the surrounding surfacing.",
     points: [
-      "Multi-lane expressways & interchanges",
-      "Roundabouts & pedestrian-safe streets",
-      "Stormwater drainage & solar LED lighting",
+      "Hardstands & yards",
+      "Access roads & site entrances",
+      "Hot-mix surfacing over a compacted base",
     ],
     image: "/images/urban-highway.jpg",
     imageAlt: "New asphalt hardstand at a Kigali venue, meeting hexagonal block paving at a flush edge",
@@ -559,10 +563,10 @@ export const footerColumns = [
     // /#rural-feeders and /#earthworks. Neither id has ever existed: the three
     // divisions live inside one gallery panel with a single section id, so those
     // two footer links ran nowhere. The section they described is still reachable
-    // through "Urban Highways" directly above them, so the labels are gone rather
-    // than aimed at something that would only half-answer them.
+    // through the first link below, so the labels are gone rather than aimed at
+    // something that would only half-answer them.
     links: [
-      { label: "Urban Highways", href: "/#divisions" },
+      { label: "Rural Feeder Roads", href: "/#divisions" },
       { label: "Drainage & Culverts", href: "/#products" },
     ],
   },
