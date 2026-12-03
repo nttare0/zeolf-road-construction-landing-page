@@ -598,13 +598,99 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   Sections scroll. Nothing is pinned and nothing is covered.
+   Section stack — every homepage section slides over the one before it.
 
-   There used to be two pieces of sheet motion here: every section parked and
-   the next one rose over it, and the third and fourth sections slid sideways
-   over each other. Both are removed at the source, not switched off — each one
-   had the reader scrolling past a section twice to read it once, and the run of
-   the page is the argument here: the catalogue, then the materials, then the
-   work, in order, each in its own place.
+   Reference: OH Architecture's services list, where a row parks and the next
+   one covers it. `top` is a negative value measured from each section's own
+   height (see useSectionStack), so a section parks with its last screen at the
+   foot of the viewport and the incoming section rises over it.
+
+   Sticky rather than a ScrollTrigger pin, deliberately: sticky keeps the section
+   in flow, so the page does not get longer, nothing is pushed around and there
+   is no spacer to fill. A pin reserves a viewport of empty space between two
+   sections; without the reserve, everything below jumps by a full screen.
+
+   Off below 1024px and off entirely for a reader who prefers reduced motion,
+   where the attribute is never set and the page is a plain document.
 --------------------------------------------------------------------------- */
+main > section[data-stacked="true"] {
+  position: sticky;
+  top: var(--stack-top, 0px);
+  /* Every sheet is at least one screen, so a short section still parks flush
+     and leaves no band of page background over the section it is covering. */
+  min-height: 100vh;
+  /* The page is shadowless by rule, but a sheet covering another sheet has to
+     say which is on top. One hairline, nothing more. */
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.07);
+  /* A jump from the nav should land the sheet flush, not 64px down with a
+     sliver of the section it is covering showing above it. This cancels the
+     html { scroll-padding-top: 64px } that exists for the fixed header. */
+  scroll-margin-top: -64px;
+}
 
+/* ---------------------------------------------------------------------------
+   The third and fourth sections: the fourth slides over the third sideways.
+
+   The shape of it: a region taller than the window, a track inside it that
+   sticks to the top, and the two sections laid across that track a window wide
+   each. Scrolling the region carries the fourth from its own slot on the right
+   until it lies exactly over the third, which never moves — the same sheet over
+   a sheet the sections above use, turned 90 degrees. Nothing is empty at any
+   point, because the piece underneath is a whole section, never a gap.
+
+   No styling reaches inside either section: they are the panels, and this is
+   only what carries them. Below 1024px and under `prefers-reduced-motion` the
+   region is `display: contents`, the track stops sticking, and the two sections
+   are the ordinary stacked sections they were before — no height, no transform,
+   no margin, nothing.
+--------------------------------------------------------------------------- */
+.h-strip {
+  display: contents;
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .h-strip {
+    display: block;
+    /* Above the section it covers, below the one after it. */
+    position: relative;
+    z-index: 3;
+    /* The height is the hook's: one window plus the distance the track covers.
+       `clip` rather than `hidden`: a clipping box that scrolls would become the
+       scrollport for the sticky track and take the pinning away from it. */
+    overflow-x: clip;
+  }
+
+  .h-strip__track {
+    position: sticky;
+    top: 0;
+    display: flex;
+    /* The track is as wide as the sections on it, and the second one sits in
+       its own slot a window to the right — off screen, clipped by the strip.
+       It is translated from there, over the first, rather than the track being
+       carried left: a moving track would take both sections with it. */
+    width: max-content;
+    height: 100vh;
+  }
+
+  /* A section is a panel on the strip: one window wide, one window tall, its own
+     background painting the whole of it. */
+  .h-strip > .h-strip__track > section {
+    flex: none;
+    /* Grid, not flex: a single centred row, so the section's own column keeps
+       exactly the width it has when the section stands on its own. */
+    display: grid;
+    align-content: center;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* The sheet that moves. It arrives from the right, so the depth is carried by
+     the shadow its leading (left) edge throws over the section it covers. The
+     strip clips at both ends of the travel, so the shadow only ever exists
+     while the two are actually overlapping. */
+  .h-strip > .h-strip__track > section[data-slide-over="true"] {
+    will-change: transform;
+    box-shadow: -36px 0 56px -18px rgb(0 0 0 / 0.22);
+  }
+}

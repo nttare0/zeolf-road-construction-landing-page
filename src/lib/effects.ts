@@ -4,8 +4,8 @@ import { useEffect, type RefObject } from "react";
  * The animation libraries, fetched after the first screen has painted.
  *
  * Nothing on this site draws its first frame with any of them. The page is
- * React and CSS until it is on screen; GSAP, its ScrollTrigger and anime.js
- * only ever move something that is already there. Bundling them into
+ * React and CSS until it is on screen; GSAP, its ScrollTrigger, Motion and
+ * anime.js only ever move something that is already there. Bundling them into
  * the entry chunk therefore made every reader download and parse 120 kB they
  * could not see the benefit of before anything appeared — on a slow connection
  * that is the difference between a page and a blank screen for a second or two.
@@ -22,26 +22,25 @@ import { useEffect, type RefObject } from "react";
  */
 export type GsapApi = typeof import("gsap").default;
 export type ScrollTriggerApi = typeof import("gsap/ScrollTrigger").ScrollTrigger;
+export type MotionAnimate = typeof import("./motion-entry").animate;
+export type MotionScroll = typeof import("./motion-entry").scroll;
 export type AnimeStagger = typeof import("./anime-entry").stagger;
 export type AnimeAnimate = typeof import("./anime-entry").animate;
 
 /**
  * Only the functions this site actually calls, named one by one.
  *
- * Handing the module namespace around instead (`anime.animate`, `anime.stagger`)
+ * Handing the module namespace around instead (`motion.animate`, `anime.stagger`)
  * reads the same but tells the bundler nothing about which half of each library
  * is used, so the whole thing ships: 66 kB gzipped of code no page ever runs.
- * These are the entry points the site touches, and nothing else is fetched.
- *
- * Motion left this list with the horizontal strip: `animate` and `scroll` were
- * fetched for that pin alone, and with the strip gone the fetch was 28 kB of
- * gzip for a library no effect called. (`motion/react` still powers two React
- * components, which import it directly — that is a different entry point and
- * has nothing to do with this deferred bundle.)
+ * These are the four entry points the site touches, and nothing else is fetched.
  */
 export type Effects = {
   gsap: GsapApi;
   ScrollTrigger: ScrollTriggerApi;
+  /** Motion's `animate` and `scroll` — the horizontal strip's pin. */
+  animate: MotionAnimate;
+  scroll: MotionScroll;
   /** anime.js's `animate` and `stagger` — the catalogue filter. */
   anime: AnimeAnimate;
   stagger: AnimeStagger;
@@ -55,9 +54,10 @@ export function loadEffects(): Promise<Effects> {
     pending = Promise.all([
       import("gsap"),
       import("gsap/ScrollTrigger"),
+      import("./motion-entry"),
       import("./anime-entry"),
     ]).then(
-      ([gsapModule, scrollTriggerModule, animeModule]) => {
+      ([gsapModule, scrollTriggerModule, motionModule, animeModule]) => {
         const gsap = (gsapModule.default ?? gsapModule) as GsapApi;
         const { ScrollTrigger } = scrollTriggerModule;
         // Registered once, before any caller can create a trigger, because a
@@ -66,6 +66,8 @@ export function loadEffects(): Promise<Effects> {
         return {
           gsap,
           ScrollTrigger,
+          animate: motionModule.animate,
+          scroll: motionModule.scroll,
           anime: animeModule.animate,
           stagger: animeModule.stagger,
         };
