@@ -67,7 +67,7 @@ export default function Footer() {
               <span>{brand.address}</span>
             </address>
           </div>
-          <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+          <div className="flex shrink-0 flex-col items-end gap-2">
             {/* Text, not a row of icons: three logo marks at 12px are guesses
                 at what they mean, and this footer is set in words. `rel="me"`
                 links the profiles to each other as the same organisation. */}

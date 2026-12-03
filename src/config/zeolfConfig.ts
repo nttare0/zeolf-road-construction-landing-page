@@ -6,7 +6,8 @@
 
 export const brand = {
   name: "Zeolf",
-  legalName: "Zeolf Infrastructure Ltd.",
+  // The client asked for the registered form to read as the brand alone.
+  legalName: "Zeolf",
   tagline: "Connecting Every Horizon.",
   focus: ["Construction", "Industrial Minerals", "Chemicals & Fuels", "Humidity Control"] as const,
   region: "Rwanda & East Africa",
@@ -584,4 +585,4 @@ export const footerColumns = [
 ] as const;
 
 export const companyLine =
-  "Zeolf Infrastructure Ltd., Kigali. Roads, earthworks and construction materials.";
+  "Zeolf, Kigali. Roads, earthworks and construction materials.";

@@ -2,7 +2,7 @@
 
 > Zeolf builds with advanced materials that connect communities — earth material turned into durable, high-end products for daily life: rural feeder roads and high-capacity urban highways, houses, sanitation and energy works, and the complex materials behind them. It supplies the earth-derived products they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and the HSP-12 waterproofing membrane — from Kigali across Rwanda and East Africa.
 
-Registered as Zeolf Infrastructure Ltd. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
+Registered as Zeolf. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
 Contact: consult@zeolf.com or +250 791 566 545.
 
 Site: https://zeolf-road.vercel.app/
@@ -205,7 +205,7 @@ KK31 Ave, Kicukiro, Kigali, Rwanda. The asphalt plant, the bagging line and the 
 
 ## Contact
 
-- **Company:** Zeolf Infrastructure Ltd.
+- **Company:** Zeolf
 - **Email:** consult@zeolf.com
 - **Phone:** +250 791 566 545
 - **Address:** KK31 Ave, Kicukiro, Kigali, Rwanda
