@@ -1,3 +1,5 @@
+import { leaveTo } from "./pageTransition";
+
 /**
  * Absolute-from-root URL for the deployed site.
  *
@@ -15,7 +17,12 @@ export const currentPath = () => {
   return p === "" ? "/" : p;
 };
 
-/** A real navigation: one page, one document, one history entry. */
+/**
+ * A real navigation: one page, one document, one history entry — through the
+ * blinds, which close first and let the next page arrive covered. Under reduced
+ * motion this is a plain assignment, because the transition is decoration and
+ * the navigation is not.
+ */
 export const goto = (path: string) => {
-  window.location.assign(asset(path));
+  leaveTo(asset(path));
 };

@@ -685,3 +685,52 @@ main > section[data-stacked="true"] {
     overflow: hidden;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   The blinds between pages.
+
+   Twelve vertical slats across the window, ink on the page. They close from the
+   top as the page is left and open upwards as the next one arrives, one after
+   another from the left, which is what makes them read as blinds rather than as
+   a wipe. The whole strip is one element in index.html; this only says what the
+   states are.
+
+   Hidden by default, and hidden again under reduced motion even if the flag is
+   somehow set: the animation is decoration, the navigation is not.
+--------------------------------------------------------------------------- */
+#page-blinds {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* While closing, and while an arriving page is still covered. */
+#page-blinds[data-on="true"],
+html[data-blinds="in"] #page-blinds {
+  display: flex;
+  pointer-events: auto;
+}
+
+#page-blinds > span {
+  flex: 1 1 0;
+  background: #1d1d1f;
+  transform: scaleY(0);
+  /* Grows down from the top, shrinks back up to it. */
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* Closed: the arriving page is covered before its first paint. */
+html[data-blinds="in"] #page-blinds > span {
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-blinds,
+  html[data-blinds="in"] #page-blinds {
+    display: none !important;
+  }
+}

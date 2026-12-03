@@ -54,6 +54,30 @@
       Structured data for the whole site. Per-page blocks (Product, FAQ,
       Breadcrumb) are added by src/lib/head.ts when a page mounts.
     -->
+    <!--
+      Arriving through the blinds.
+
+      A page change here is a real document load, so the blinds cannot be one
+      animation across two pages: the one leaving plays them across the screen,
+      and the one arriving must already be covered at its first paint or the new
+      page flashes before it is hidden. This runs before anything renders and
+      only shows the curtain when the page before this one said so — a stranger
+      landing on the site never sees it, and with scripting off the flag can
+      never be set, so the curtain can never be stuck shut. The timeout is the
+      belt to that brace: if the bundle fails to load, the curtain lifts itself.
+    -->
+    <script>
+      (function () {
+        try {
+          if (sessionStorage.getItem("zeolf:blinds") === "1") {
+            document.documentElement.setAttribute("data-blinds", "in");
+            window.setTimeout(function () {
+              document.documentElement.removeAttribute("data-blinds");
+            }, 3000);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script data-seo="jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -93,6 +117,15 @@
   </head>
   <body>
     <div id="root"></div>
+    <!--
+      Twelve vertical blinds, closed only by the stylesheet, opened and closed by
+      src/lib/pageTransition.ts. Decorative: it says nothing, so it is hidden
+      from assistive technology and never takes focus.
+    -->
+    <div id="page-blinds" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
     <!--
       The same facts the app renders, in the order a reader would want them, for
       crawlers and readers with scripting off. Kept short deliberately: a page of
