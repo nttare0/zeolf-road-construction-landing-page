@@ -3,7 +3,7 @@ import { ArrowRight, Layers } from "lucide-react";
 import { roadLayers } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { useScrollReveal } from "../hooks/useScrollReveal";
-import { loadEffects, useDeferredGSAP, type ScrollTriggerApi } from "../lib/effects";
+import { loadEffects, useDeferredGSAP } from "../lib/effects";
 
 type Mode = "urban" | "rural";
 
@@ -117,40 +117,28 @@ export default function RoadAnatomy() {
       };
 
       /**
-       * Where the section crosses the window, the sample no longer moves through
-       * the viewport — it is pinned a screen tall — so a trigger watching the
-       * sample's own position would sit at a fixed progress. There the scan is
-       * driven by the section instead: the line sweeps the core as the reader
-       * moves through it, over the same span the section travels.
+       * The line follows the sample through the window: it starts as the
+       * sample's top edge comes into the lower third of the screen and finishes
+       * before the section leaves, so the readout has settled by the time anyone
+       * is reading the list beside it.
+       *
+       * This used to need two modes. On the horizontal strip the section was a
+       * pinned panel a screen tall, its own position said nothing about
+       * progress, and the scan had to be driven by the strip instead. The strip
+       * is gone and the section scrolls like the rest of the page, so there is
+       * one trigger and no media query to rebuild it for.
        */
-      const travel = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
-      // The strip the section may be riding on: while it is, the section is a
-      // fixed panel and its own position says nothing about progress.
-      const strip = section.closest<HTMLElement>(".h-strip");
-      let trigger: InstanceType<ScrollTriggerApi> | null = null;
-
-      const build = () => {
-        trigger?.kill();
-        trigger = ScrollTrigger.create({
-          // Standing still: the line starts as the sample's top edge comes into
-          // the lower third of the screen and finishes before the section
-          // leaves, so the readout has settled by the time anyone is reading the
-          // list beside it.
-          trigger: travel.matches && strip ? strip : stack,
-          start: travel.matches && strip ? "top top" : "top 85%",
-          end: travel.matches && strip ? "bottom bottom" : "bottom 45%",
-          onUpdate: (self) => place(self.progress),
-          onRefresh: (self) => place(self.progress),
-        });
-        place(trigger.progress);
-      };
-
-      build();
-      travel.addEventListener("change", build);
+      const trigger = ScrollTrigger.create({
+        trigger: stack,
+        start: "top 85%",
+        end: "bottom 45%",
+        onUpdate: (self) => place(self.progress),
+        onRefresh: (self) => place(self.progress),
+      });
+      place(trigger.progress);
 
       return () => {
-        travel.removeEventListener("change", build);
-        trigger?.kill();
+        trigger.kill();
       };
     },
     { scope: sectionRef, dependencies: [mode, reduced] },
