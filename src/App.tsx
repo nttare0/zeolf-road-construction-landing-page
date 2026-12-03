@@ -14,7 +14,7 @@ import type { Product } from "./config/zeolfConfig";
 import ProductsPage from "./pages/ProductsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { currentPath, goto } from "./lib/base";
-import { applyHead } from "./lib/head";
+import { applyHead, OG_IMAGE, OG_IMAGE_ALT } from "./lib/head";
 import { ORIGIN, pageSeo, webPageSchema, organisationSchema, servicesSchema } from "./lib/schema";
 
 export default function App() {
@@ -53,7 +53,8 @@ export default function App() {
       title: page?.title ?? document.title,
       description: page?.description ?? "",
       canonical: `${ORIGIN}/`,
-      image: `${ORIGIN}/images/hero-road.webp`,
+      image: `${ORIGIN}${OG_IMAGE}`,
+      imageAlt: OG_IMAGE_ALT,
       // No FAQPage block here: the answers are published on /products, and
       // FAQ markup must describe text the page actually shows.
       // One script per block: a JSON-LD script must contain a single object, so
@@ -86,7 +87,8 @@ export default function App() {
       title: "Page not found | Zeolf",
       description: "That page is not on the Zeolf site. The catalogue, the divisions and the contact details are one click away.",
       canonical: `${ORIGIN}${path}`,
-      image: `${ORIGIN}/images/hero-road.webp`,
+      image: `${ORIGIN}${OG_IMAGE}`,
+      imageAlt: OG_IMAGE_ALT,
       jsonLd: [],
     });
     const robots = document.head.querySelector('meta[name="robots"]');

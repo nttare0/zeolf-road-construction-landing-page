@@ -5,7 +5,7 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { asset } from "../lib/base";
-import { applyHead } from "../lib/head";
+import { applyHead, OG_IMAGE, OG_IMAGE_ALT } from "../lib/head";
 import {
   ORIGIN,
   FAQ,
@@ -95,7 +95,8 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
       title: page?.title ?? document.title,
       description: page?.description ?? "",
       canonical: canonical("/products"),
-      image: `${ORIGIN}/images/coal-chemical.webp`,
+      image: `${ORIGIN}${OG_IMAGE}`,
+      imageAlt: OG_IMAGE_ALT,
       jsonLd: [
         webPageSchema("/products"),
         breadcrumbSchema("/products", "Products"),
