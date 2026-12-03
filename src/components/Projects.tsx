@@ -5,7 +5,6 @@ import { useGSAP } from "@gsap/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { projects } from "../config/zeolfConfig";
 import { useScrollReveal } from "../hooks/useScrollReveal";
-import { useHorizontalSection } from "../hooks/useHorizontalSection";
 import { useCardPhotoMotion } from "../hooks/useCardPhotoMotion";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
@@ -42,9 +41,6 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
   const [canPage, setCanPage] = useState(false);
   useScrollReveal(PROJECTS_REVEAL);
   useCardPhotoMotion(sectionRef);
-  // On a desktop the whole section travels sideways; sticky panel plus a
-  // scroll-linked transform, not a pin. See the hook.
-  useHorizontalSection(sectionRef);
   const trackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLSpanElement>(null);
@@ -145,16 +141,10 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
     <section
       ref={sectionRef}
       id="projects"
-      data-horizontal="true"
-      className="h-section bg-[#ffffff] px-4 py-16 sm:px-6 sm:py-[90px] lg:px-0 lg:py-0"
+      className="bg-[#ffffff] px-4 py-16 sm:px-6 sm:py-[90px] lg:py-8"
     >
-      <div className="h-panel">
-        <div className="h-track">
-      {/* First beat: what the section is, and the one action on it. On a desktop
-          the three cards are the rest of the track, so `lg:contents` on their
-          wrapper makes them items of this row without a second copy of them. */}
-      <div className="h-beat mx-auto w-full max-w-6xl" style={{ "--beat-w": "26rem" } as React.CSSProperties}>
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:flex-col lg:items-start lg:gap-6">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="reveal-heading display-tight max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] lg:text-[40px]">
               Featured projects
@@ -165,7 +155,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
             </p>
           </div>
 
-          <div className="mt-6 flex w-full items-center gap-3 lg:mt-8">
+          <div className="flex items-center gap-3">
             <div className={canPage ? "hidden items-center gap-2 md:flex" : "hidden"}>
               <button
                 type="button"
@@ -194,7 +184,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
             <button
               type="button"
               onClick={onQuote}
-              className={`${cta} w-fit shrink-0`}
+              className={`${cta} w-fit`}
             >
               <RollLabel>Price a supply</RollLabel>
             </button>
@@ -206,7 +196,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
             three cards are already in view, so an empty bar would imply
             progress that is not there. */}
         <div
-          className={`project-rail mt-6 h-[3px] w-full overflow-hidden rounded-full bg-black/8 ${canPage ? "" : "hidden"}`}
+          className={`project-rail mt-8 h-[3px] w-full overflow-hidden rounded-full bg-black/8 md:mt-10 lg:mt-2 ${canPage ? "" : "hidden"}`}
           aria-hidden="true"
         >
           <span ref={railRef} className="project-rail-fill" style={{ transform: "scaleX(0)" }} />
@@ -228,16 +218,16 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
         // role: it is a scroll container, not a landmark.
         tabIndex={0}
         aria-label="Projects, scroll sideways for more"
-        className="mt-8 overflow-x-auto px-4 pb-4 focus-visible:outline-offset-[-2px] [scrollbar-width:none] sm:px-6 h-flat"
+        className="mt-8 overflow-x-auto px-4 pb-4 focus-visible:outline-offset-[-2px] [scrollbar-width:none] sm:px-6 lg:mt-4 lg:pb-3 [&::-webkit-scrollbar]:hidden"
       >
         <div
           ref={trackRef}
-          className="h-flat mx-auto flex w-max snap-x snap-mandatory gap-5"
+          className="mx-auto flex w-max snap-x snap-mandatory gap-5 lg:max-w-6xl"
         >
           {projects.map((project) => (
             <article
               key={project.id}
-              className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px]" style={{ "--beat-w": "28rem" } as React.CSSProperties}
+              className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px] lg:w-[calc((min(72rem,100vw-3rem)-2.5rem)/3)] lg:max-w-[318px] xl:max-w-[336px]"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <div data-card-photo className="h-full w-full">
@@ -292,8 +282,6 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               </div>
             </article>
           ))}
-        </div>
-      </div>
         </div>
       </div>
     </section>

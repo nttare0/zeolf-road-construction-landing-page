@@ -6,7 +6,6 @@ import { ArrowRight, Layers } from "lucide-react";
 import { roadLayers } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { useScrollReveal } from "../hooks/useScrollReveal";
-import { useHorizontalSection } from "../hooks/useHorizontalSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,17 +56,7 @@ export default function RoadAnatomy() {
   // click does not have to tear the trigger down and rebuild it.
   const pickedRef = useRef<number | null>(null);
   useScrollReveal(ANATOMY_REVEAL);
-  // The whole section travels sideways on a desktop.
-  useHorizontalSection(sectionRef);
 
-  /**
-   * Where the panel pins and the track travels, the sample no longer moves
-   * through the viewport — it is pinned a screen tall — so a trigger watching
-   * the sample's own position would sit at a fixed progress. There the scan is
-   * driven by the section travelling instead: the line sweeps the core as the
-   * reader moves through it, the same reading of the same diagram, driven by
-   * the scroll that is actually happening.
-   */
   // One mm-to-pixel factor for the whole stack, so the drawing is to scale and
   // the total height stays inside the column it shares with the layer list.
   const bound = data.layers.reduce((sum, layer) => sum + layer.thickness, 0);
@@ -103,8 +92,7 @@ export default function RoadAnatomy() {
 
       const stack = stackRef.current;
       const scan = scanRef.current;
-      const section = sectionRef.current;
-      if (!stack || !scan || !section) return;
+      if (!stack || !scan) return;
 
       const bands = gsap.utils.toArray<HTMLElement>(".anatomy-layer", stack);
       if (!bands.length) return;
@@ -131,34 +119,20 @@ export default function RoadAnatomy() {
         }
       };
 
-      const travel = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
-      let trigger: ScrollTrigger | null = null;
+      const trigger = ScrollTrigger.create({
+        trigger: stack,
+        // The line starts as the sample's top edge comes into the lower third
+        // of the screen and finishes before the section leaves, so the readout
+        // has settled by the time anyone is reading the list beside it.
+        start: "top 85%",
+        end: "bottom 45%",
+        onUpdate: (self) => place(self.progress),
+        onRefresh: (self) => place(self.progress),
+      });
 
-      const build = () => {
-        trigger?.kill();
-        trigger = ScrollTrigger.create({
-          // Standing still: the line starts as the sample's top edge comes into
-          // the lower third of the screen and finishes before the section
-          // leaves, so the readout has settled by the time anyone is reading the
-          // list beside it. Travelling: the sample is pinned a screen tall, so
-          // the section's own length is the only distance there is to measure,
-          // and the line sweeps the core over the span the track travels.
-          trigger: travel.matches ? section : stack,
-          start: travel.matches ? "top top" : "top 85%",
-          end: travel.matches ? "bottom bottom" : "bottom 45%",
-          onUpdate: (self) => place(self.progress),
-          onRefresh: (self) => place(self.progress),
-        });
-        place(trigger.progress);
-      };
+      place(trigger.progress);
 
-      build();
-      travel.addEventListener("change", build);
-
-      return () => {
-        travel.removeEventListener("change", build);
-        trigger?.kill();
-      };
+      return () => trigger.kill();
     },
     { scope: sectionRef, dependencies: [mode, reduced] },
   );
@@ -182,15 +156,10 @@ export default function RoadAnatomy() {
     <section
       ref={sectionRef}
       id="anatomy"
-      data-horizontal="true"
-      className="h-section bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px] lg:px-0 lg:py-0"
+      className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px] xl:py-8"
     >
-      <div className="h-panel">
-        <div className="h-track">
-        {/* First beat: what the section is, the pavement switch, and the depth
-            note. The diagram and the list are the rest of the track. */}
-        <div className="h-beat mx-auto w-full max-w-6xl" style={{ "--beat-w": "26rem" } as React.CSSProperties}>
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:flex-col lg:items-start lg:gap-6">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="reveal-heading display-tight max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] xl:mt-2 xl:text-[40px]">
               Where the asphalt ends up
@@ -224,11 +193,9 @@ export default function RoadAnatomy() {
           </div>
         </div>
 
-        </div>
-
-        <div className="h-flat mt-10 grid grid-cols-1 gap-5 sm:gap-8">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:gap-8 lg:mt-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-center xl:mx-auto xl:mt-4 xl:w-full xl:max-w-[52rem] xl:gap-6">
           {/* Core sample — thickness in px is proportional to mm in the design */}
-          <div className="h-beat relative" style={{ "--beat-w": "30rem" } as React.CSSProperties}>
+          <div className="relative">
             <div className="relative overflow-hidden rounded-[28px] bg-[#1d1d1f] p-5 sm:p-6 xl:p-5">
               <div className="mb-4 flex items-center justify-between xl:mb-3">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#acacac]">
@@ -307,13 +274,8 @@ export default function RoadAnatomy() {
               </div>
             </div>
 
-          </div>
-
-          {/* Live readout for the layer the scan line is cutting. Its own beat:
-              it is the answer to the diagram, and on a desktop the two are
-              separated by the width of the screen rather than stacked. */}
-          <div className="h-beat" style={{ "--beat-w": "20rem" } as React.CSSProperties}>
-            <div className="rounded-[28px] border border-black/8 bg-white p-4 sm:p-5">
+            {/* Live readout for the layer the scan line is cutting */}
+            <div className="mt-4 rounded-[28px] border border-black/8 bg-white p-4 sm:p-5 xl:mt-3 xl:p-3.5">
               <div className="flex items-baseline gap-2">
                 <span className="tnum text-[12px] font-semibold text-[#0066cc]">
                   {String(active + 1).padStart(2, "0")}
@@ -324,7 +286,7 @@ export default function RoadAnatomy() {
             </div>
           </div>
 
-          <ol className="h-beat flex flex-col justify-center gap-2.5" style={{ "--beat-w": "34rem" } as React.CSSProperties}>
+          <ol className="flex flex-col justify-center gap-2.5 xl:gap-1.5">
             {data.layers.map((layer, i) => (
               <li
                 key={layer.name}
@@ -358,7 +320,6 @@ export default function RoadAnatomy() {
               Total bound pavement depth {bound} mm · {data.designLife}
             </li>
           </ol>
-        </div>
         </div>
       </div>
     </section>
