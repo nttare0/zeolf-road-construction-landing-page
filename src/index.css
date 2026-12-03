@@ -671,4 +671,16 @@ main > section[data-stacked="true"] {
     width: 100%;
     will-change: transform;
   }
+
+  /* The third hands over to the fourth directly. Without this the third's panel
+     unpins, scrolls a full screen out of its own box, and only then does the
+     fourth arrive — a screen of empty band, then a cut, then another screen
+     before the fourth's content is in. Pulling the fourth up by exactly that
+     screen means its panel is already pinned at the moment the third's travel
+     ends, so one sheet of content leaves to the left as the next arrives from
+     the right, with nothing in between. This is the only place it applies:
+     section four is the only horizontal section followed by another one. */
+  [data-horizontal="true"] + [data-horizontal="true"] {
+    margin-top: -100vh;
+  }
 }

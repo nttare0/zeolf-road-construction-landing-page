@@ -47,16 +47,21 @@ export function useSectionSlide(ref: RefObject<HTMLElement | null>) {
       clear();
       if (!wide.matches || calm.matches) return;
 
-      // From off the right edge to off the left one, measured on the block that
-      // actually carries something — the section's own content — so the empty
-      // band at each end is the width of the window and no more.
+      // A sliver of the block stays inside the window at both ends. Carrying it
+      // the whole way out leaves a screen of empty band on either side of every
+      // crossing, and four of those on the page read as blank space rather than
+      // as movement — the section is meant to look like a fixed sheet with the
+      // content sliding across it, so something has to be on the sheet.
       const content = (slide.firstElementChild as HTMLElement | null) ?? slide;
       const box = panel.getBoundingClientRect();
       const block = content.getBoundingClientRect();
       const shift = new DOMMatrixReadOnly(getComputedStyle(slide).transform || "none").m41 || 0;
       const left = block.left - box.left - shift;
-      const from = Math.round(panel.clientWidth - left);
-      const travel = Math.round(panel.clientWidth + block.width);
+      const vw = panel.clientWidth;
+      const sliver = Math.round(vw * 0.3);
+      const from = Math.round(vw - sliver - left);
+      const to = Math.round(sliver - left - block.width);
+      const travel = from - to;
       if (travel < 32) return;
 
       section.style.height = `${Math.round(window.innerHeight + travel)}px`;
