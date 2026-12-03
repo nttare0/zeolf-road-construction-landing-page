@@ -1,5 +1,3 @@
-import { leaveTo } from "./pageTransition";
-
 /**
  * Absolute-from-root URL for the deployed site.
  *
@@ -19,10 +17,14 @@ export const currentPath = () => {
 
 /**
  * A real navigation: one page, one document, one history entry — through the
- * blinds, which close first and let the next page arrive covered. Under reduced
- * motion this is a plain assignment, because the transition is decoration and
- * the navigation is not.
+ * blinds, which close first and let the next page arrive covered.
+ *
+ * The transition itself is the document's, not the bundle's (index.html), so
+ * this only asks for it; if that script is not there the reader still gets the
+ * page, just without the effect.
  */
 export const goto = (path: string) => {
-  leaveTo(asset(path));
+  const url = asset(path);
+  if (window.zeolfBlinds) window.zeolfBlinds.leave(url);
+  else window.location.assign(url);
 };

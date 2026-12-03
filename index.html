@@ -55,26 +55,256 @@
       Breadcrumb) are added by src/lib/head.ts when a page mounts.
     -->
     <!--
-      Arriving through the blinds.
+      The blinds that carry a reader from one page to the next.
 
-      A page change here is a real document load, so the blinds cannot be one
-      animation across two pages: the one leaving plays them across the screen,
-      and the one arriving must already be covered at its first paint or the new
-      page flashes before it is hidden. This runs before anything renders and
-      only shows the curtain when the page before this one said so — a stranger
-      landing on the site never sees it, and with scripting off the flag can
-      never be set, so the curtain can never be stuck shut. The timeout is the
-      belt to that brace: if the bundle fails to load, the curtain lifts itself.
+      All of it is inline, and none of it is in the bundle, because this is the
+      one thing on the site that must not wait for a 190 kB download: the slats
+      are closed by a click handler that exists from the moment this document is
+      parsed, and an arriving page is inked before its first paint by the flag
+      read right here. The app only ever tells it where to go.
+
+      Two halves, because two pages are two documents. This one closes the slats
+      and then navigates; the next one opens them as soon as it has something to
+      show. That last part is why the opening is driven by the document itself
+      rather than by a timer: a fixed timer is exactly how a slow connection ends
+      up with a black screen and no blinds at all, which is what it used to do.
     -->
+    <style>
+      /* Inline for the same reason. Sized a pixel past every edge of the window
+         rather than to it, and in 100vw so it reaches across a desktop scrollbar
+         gutter; every slat paints a pixel of its own ink outwards so that two
+         of them meeting on a fractional device pixel overlap in ink instead of
+         leaving a light seam between them. */
+      #page-blinds {
+        position: fixed;
+        top: -1px;
+        left: -1px;
+        width: calc(100vw + 2px);
+        height: calc(100vh + 2px);
+        height: calc(100dvh + 2px);
+        z-index: 320;
+        display: none;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      html[data-blinds="in"] #page-blinds,
+      #page-blinds[data-on="true"] {
+        display: flex;
+        pointer-events: auto;
+      }
+      #page-blinds > span {
+        flex: 1 1 0;
+        background: #1d1d1f;
+        transform: scaleY(0);
+        transform-origin: 50% 0;
+        will-change: transform;
+        box-shadow: 0 0 0 1px #1d1d1f;
+      }
+      html[data-blinds="in"] #page-blinds > span,
+      #page-blinds[data-on="true"] > span {
+        transform: scaleY(1);
+      }
+      /* The animation is decoration; the navigation is not. */
+      @media (prefers-reduced-motion: reduce) {
+        #page-blinds,
+        html[data-blinds="in"] #page-blinds {
+          display: none !important;
+        }
+      }
+    </style>
     <script>
       (function () {
+        var FLAG = "zeolf:blinds";
         /*
-          Refreshing a page starts it at the top. The browser's own scroll
-          restoration puts a reload back where the reader had scrolled to, which
-          is how a refresh of the products page could land halfway down the
-          catalogue with no heading in sight. It is turned off for reloads only:
-          coming back to a page with the back button is a different thing, and
-          there the reader should land where they left.
+          One slat travels a whole window height in eight tenths of a second, and
+          each one starts sixty milliseconds after the one before, so the twelve
+          fan across the window over about a second and a half. Shorten the
+          stagger and they move together and it reads as a wipe; take time off the
+          travel and the columns snap before the eye has followed one down.
+        */
+        var SLAT_MS = 800;
+        var STAGGER = 60;
+        var EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+        /* How long an opening may wait for the photographs already on screen. */
+        var PICTURE_WAIT_MS = 500;
+        /* And how long an arriving page may stay inked waiting for a bundle that
+           is not coming. Long, because the alternative is a page that never gets
+           its blinds at all; it only ever fires when something has gone wrong. */
+        var GIVE_UP_MS = 12000;
+
+        function curtain() {
+          return document.getElementById("page-blinds");
+        }
+        function slatsOf(el) {
+          return Array.prototype.slice.call(el.querySelectorAll(":scope > span"));
+        }
+        function motionAllowed() {
+          return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        }
+
+        /* One half of the effect: every slat from one scale to the other. */
+        function sweep(from, to) {
+          var el = curtain();
+          if (!el) return Promise.resolve();
+          return Promise.all(
+            slatsOf(el).map(function (slat, i) {
+              return slat
+                .animate([{ transform: "scaleY(" + from + ")" }, { transform: "scaleY(" + to + ")" }], {
+                  duration: SLAT_MS,
+                  delay: i * STAGGER,
+                  easing: EASE,
+                  fill: "both",
+                })
+                .finished.catch(function () {});
+            })
+          ).then(function () {});
+        }
+
+        /* Drop the curtain entirely rather than leave twelve slats held by a fill. */
+        function clear() {
+          document.documentElement.removeAttribute("data-blinds");
+          var el = curtain();
+          if (!el) return;
+          el.removeAttribute("data-on");
+          slatsOf(el).forEach(function (slat) {
+            slat.getAnimations().forEach(function (a) { a.cancel(); });
+          });
+        }
+
+        function cover() {
+          var el = curtain();
+          if (!el || !motionAllowed()) return Promise.resolve();
+          el.setAttribute("data-on", "true");
+          return sweep(0, 1);
+        }
+
+        /* The photographs on the first screen, decoded, so the opening does not
+           lift over empty boxes. Capped: a slow or broken one cannot hold it. */
+        function pictures() {
+          var wait = Array.prototype.slice.call(document.images)
+            .filter(function (img) {
+              var box = img.getBoundingClientRect();
+              return (
+                img.currentSrc !== "" &&
+                box.bottom > 0 &&
+                box.top < window.innerHeight &&
+                box.right > 0 &&
+                box.left < window.innerWidth
+              );
+            })
+            .map(function (img) { return img.decode ? img.decode().catch(function () {}) : Promise.resolve(); });
+          if (!wait.length) return Promise.resolve();
+          return Promise.race([
+            Promise.all(wait),
+            new Promise(function (resolve) { window.setTimeout(resolve, PICTURE_WAIT_MS); }),
+          ]);
+        }
+
+        function open() {
+          var el = curtain();
+          if (!el) return;
+          if (!motionAllowed()) { clear(); return; }
+          el.setAttribute("data-on", "true");
+          pictures()
+            .then(function () { return sweep(1, 0); })
+            .then(clear, clear);
+        }
+
+        function mark() {
+          try { sessionStorage.setItem(FLAG, "1"); } catch (e) {}
+        }
+
+        /* Close the slats, then go. Used by links and by the drawer's hand-back. */
+        function leave(url) {
+          if (!motionAllowed()) { window.location.assign(url); return; }
+          cover().then(function () {
+            mark();
+            window.location.assign(url);
+          });
+        }
+
+        /* Arriving: hold the ink until the document has something to show. The
+           app is the last thing to arrive, so we watch for it rather than guess
+           at a timer, and open the moment it lands. */
+        function arrive() {
+          if (!document.documentElement.hasAttribute("data-blinds")) return;
+          try { sessionStorage.removeItem(FLAG); } catch (e) {}
+          var started = false;
+          var begin = function () {
+            if (started) return;
+            started = true;
+            open();
+          };
+          var root = document.getElementById("root");
+          var since = Date.now();
+          (function poll() {
+            if (started) return;
+            if (root && root.childElementCount > 0) { window.requestAnimationFrame(begin); return; }
+            if (Date.now() - since > GIVE_UP_MS) { clear(); return; }
+            window.setTimeout(poll, 60);
+          })();
+        }
+
+        /* Back and forward cannot be intercepted, so this page marks itself on
+           the way out and plays the opening when the browser brings it back. */
+        window.addEventListener("pageshow", function (event) {
+          if (!event.persisted) return;
+          var flagged = false;
+          try { flagged = sessionStorage.getItem(FLAG) === "1"; } catch (e) {}
+          if (!flagged) return;
+          document.documentElement.setAttribute("data-blinds", "in");
+          arrive();
+        });
+        window.addEventListener("pagehide", function () {
+          if (motionAllowed()) mark();
+        });
+
+        /*
+          A link that changes page: intercepted, the slats are closed, and only
+          then does the browser navigate. Anything else is left completely alone
+          — another site, a file, a mail address, a new tab, a download, a
+          modified click, or a jump within the page you are already on.
+        */
+        document.addEventListener(
+          "click",
+          function (event) {
+            if (event.defaultPrevented || event.button !== 0) return;
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (!motionAllowed()) return;
+
+            var anchor = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+            if (!anchor || anchor.target || anchor.hasAttribute("download")) return;
+            if (anchor.hasAttribute("data-no-blinds")) return;
+
+            var url;
+            try { url = new URL(anchor.href, window.location.href); } catch (e) { return; }
+            if (url.origin !== window.location.origin) return;
+            if (/\.[a-z0-9]{2,5}$/i.test(url.pathname)) return;
+            if (url.pathname === window.location.pathname) return;
+
+            event.preventDefault();
+            leave(url.href);
+          },
+          true
+        );
+
+        /* What the app uses: the drawer sends a reader home through this. */
+        window.zeolfBlinds = { leave: leave, arrive: arrive };
+
+        /*
+          An arriving page is inked before this runs, so this is only ever the
+          reading, never the writing, of that state.
+        */
+        try {
+          if (sessionStorage.getItem(FLAG) === "1") {
+            document.documentElement.setAttribute("data-blinds", "in");
+          }
+        } catch (e) {}
+
+        /*
+          Refreshing starts at the top. Restoration is turned off for reloads
+          only — coming back with the back button is a different thing, and the
+          app hands the browser's own behaviour back once the page has loaded.
         */
         try {
           var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
@@ -82,12 +312,24 @@
           if (reloaded && "scrollRestoration" in history) history.scrollRestoration = "manual";
         } catch (e) {}
 
+        /*
+          The first photograph on the first screen, asked for before the app can
+          ask for it: without this the hero image only starts downloading once
+          the bundle has finished, which on a slow connection is the difference
+          between a page that looks loaded and a page that does not.
+        */
         try {
-          if (sessionStorage.getItem("zeolf:blinds") === "1") {
-            document.documentElement.setAttribute("data-blinds", "in");
-            window.setTimeout(function () {
-              document.documentElement.removeAttribute("data-blinds");
-            }, 4000);
+          if (window.location.pathname !== "/products") {
+            var preload = document.createElement("link");
+            preload.rel = "preload";
+            preload.as = "image";
+            preload.setAttribute("fetchpriority", "high");
+            preload.setAttribute("imagesizes", "(min-width: 1024px) 552px, 100vw");
+            preload.setAttribute(
+              "imagesrcset",
+              "/images/responsive/hero-subgrade-480.webp 480w, /images/responsive/hero-subgrade-810.webp 810w"
+            );
+            document.head.appendChild(preload);
           }
         } catch (e) {}
       })();
@@ -132,14 +374,15 @@
   <body>
     <div id="root"></div>
     <!--
-      Twelve vertical blinds, closed only by the stylesheet, opened and closed by
-      src/lib/pageTransition.ts. Decorative: it says nothing, so it is hidden
-      from assistive technology and never takes focus.
+      Twelve vertical blinds, opened and closed by the script in the head.
+      Decorative: it says nothing, so it is hidden from assistive technology and
+      never takes focus.
     -->
     <div id="page-blinds" aria-hidden="true">
       <span></span><span></span><span></span><span></span><span></span><span></span>
       <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
+    <script>window.zeolfBlinds && window.zeolfBlinds.arrive();</script>
     <!--
       The same facts the app renders, in the order a reader would want them, for
       crawlers and readers with scripting off. Kept short deliberately: a page of
