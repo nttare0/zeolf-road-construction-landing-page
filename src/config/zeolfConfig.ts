@@ -16,6 +16,15 @@ export const brand = {
   phone: "+250791566545",
   phoneDisplay: "+250 791 566 545",
   address: "KK31 Ave, Kicukiro, Kigali, Rwanda",
+  // The three accounts, opened and checked before they went in. LinkedIn's URL
+  // arrived with `?originalSubdomain=rw` on it; that is a tracking parameter,
+  // not part of the company, so the canonical form is what is published here
+  // and what the schema carries.
+  social: [
+    { label: "X", href: "https://x.com/zeolf_team" },
+    { label: "Instagram", href: "https://www.instagram.com/zeolf_team/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/zeolf" },
+  ],
   // Kept: it is the company's own line, and it still reads true for a supplier.
   heroHeadline: "Connecting Every Horizon.",
   // The company's own statement of what it is, cut to half its length so the

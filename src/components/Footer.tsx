@@ -67,9 +67,29 @@ export default function Footer() {
               <span>{brand.address}</span>
             </address>
           </div>
-          <p className="shrink-0 text-[12px] text-[#6e6e73]">
-            © {new Date().getFullYear()} {brand.name}. All rights reserved.
-          </p>
+          <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+            {/* Text, not a row of icons: three logo marks at 12px are guesses
+                at what they mean, and this footer is set in words. `rel="me"`
+                links the profiles to each other as the same organisation. */}
+            <ul className="flex items-center gap-4">
+              {brand.social.map((account) => (
+                <li key={account.label}>
+                  <a
+                    href={account.href}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    aria-label={`${brand.name} on ${account.label} (opens in a new tab)`}
+                    className="tap-row-link link-draw text-[12px] text-[#6e6e73] hover:text-[#1d1d1f]"
+                  >
+                    {account.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="text-[12px] text-[#6e6e73]">
+              © {new Date().getFullYear()} {brand.name}. All rights reserved.
+            </p>
+          </div>
         </div>
       </div>
     </footer>
