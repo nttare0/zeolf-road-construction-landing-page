@@ -16,17 +16,31 @@
 const FLAG = "zeolf:blinds";
 /*
  * One slat travels a whole window height, so it is given real time to do it:
- * a slat takes just over half a second, and each one after it starts a little
- * later, so the twelve of them fan across the screen over about a second.
+ * a slat takes eight tenths of a second, and each one after it starts a little
+ * later, so the twelve of them fan across the screen over about a second and a
+ * half. That is slow on purpose — it is the one moment on this site that is
+ * allowed to take its time, and at this speed each column is followed down by
+ * the eye instead of arriving as a flash.
  *
  * The two numbers carry the effect. Shorten the stagger and the twelve move
  * together and it becomes a wipe; shorten the travel and the columns snap. The
  * closing half is the one that matters most for reading them as blinds, because
  * it is the only half the reader sees the page through.
  */
-const SLAT_MS = 560;
-const SLAT_STAGGER = 36;
+const SLAT_MS = 800;
+const SLAT_STAGGER = 60;
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+/**
+ * How long the opening may wait for the photographs that are already on screen.
+ *
+ * The arriving page spends the whole of the opening behind ink, and a picture
+ * that has been requested but not decoded paints as an empty box for a frame or
+ * two once the slats lift. Waiting here spends the time the curtain is shut
+ * anyway, and the cap is the promise that a slow, broken or refused photograph
+ * can never hold the curtain closed.
+ */
+const PICTURE_WAIT_MS = 700;
 
 const curtain = () => document.getElementById("page-blinds");
 const slatsOf = (curtainEl: HTMLElement) => Array.from(curtainEl.querySelectorAll<HTMLElement>(":scope > span"));
@@ -35,6 +49,34 @@ const slatsOf = (curtainEl: HTMLElement) => Array.from(curtainEl.querySelectorAl
 export const leaveMs = () => SLAT_MS + SLAT_STAGGER * 11;
 
 const motionAllowed = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * Every picture that is on the first screen of this document, decoding.
+ *
+ * `decode()` on a picture that is already decoded resolves on the next tick, so
+ * the common case costs nothing; on one still in flight it resolves when the
+ * browser can paint it, which is exactly what we are waiting for.
+ */
+function picturesReady() {
+  const wait = Array.from(document.images)
+    .filter((img) => {
+      const box = img.getBoundingClientRect();
+      return (
+        img.currentSrc !== "" &&
+        box.bottom > 0 &&
+        box.top < window.innerHeight &&
+        box.right > 0 &&
+        box.left < window.innerWidth
+      );
+    })
+    .map((img) => img.decode().catch(() => undefined));
+
+  if (wait.length === 0) return Promise.resolve();
+  return Promise.race([
+    Promise.all(wait),
+    new Promise((resolve) => window.setTimeout(resolve, PICTURE_WAIT_MS)),
+  ]).then(() => undefined);
+}
 
 /**
  * Close the blinds over the page. Resolves when the last slat has landed, so the
@@ -62,19 +104,22 @@ export function coverScreen(): Promise<void> {
 }
 
 /** Open the blinds on the arriving page. Never leaves the screen covered. */
-export function revealScreen(): Promise<void> {
+export async function revealScreen(): Promise<void> {
   const el = curtain();
-  if (!el) return Promise.resolve();
+  if (!el) return;
 
   const html = document.documentElement;
 
   if (!motionAllowed()) {
     revealInstantly();
-    return Promise.resolve();
+    return;
   }
 
   el.dataset.on = "true";
   const slats = slatsOf(el);
+
+  // Let the first screen's photographs decode under cover before anything moves.
+  await picturesReady();
 
   return Promise.all(
     slats.map((slat, index) =>

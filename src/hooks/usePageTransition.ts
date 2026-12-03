@@ -16,6 +16,16 @@ import { consumeArrival, coverScreen, markLeaving, revealScreen } from "../lib/p
  */
 export function usePageTransition() {
   useEffect(() => {
+    // index.html turned restoration off so that a reload starts at the top. Now
+    // that this document has loaded where the reader wants it, hand the browser
+    // its own behaviour back: coming back here with the back button later should
+    // still land where they were scrolled to.
+    if ("scrollRestoration" in history && history.scrollRestoration === "manual") {
+      requestAnimationFrame(() => {
+        history.scrollRestoration = "auto";
+      });
+    }
+
     // Arriving: index.html has already covered the screen if this page was
     // reached from another one, so the first thing the app does is open it.
     if (consumeArrival()) void revealScreen();

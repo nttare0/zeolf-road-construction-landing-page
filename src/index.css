@@ -700,7 +700,17 @@ main > section[data-stacked="true"] {
 --------------------------------------------------------------------------- */
 #page-blinds {
   position: fixed;
-  inset: 0;
+  /* Sized to the window, a pixel past every edge of it, rather than `inset: 0`:
+     at exactly the edges a slat can land on a fractional device pixel and leave
+     a hairline of page showing, and on a desktop with a classic scrollbar the
+     gutter is outside the window a fixed box is placed in, which leaves a light
+     strip down the right edge of the screen while the blinds are shut. 100vw
+     reaches across the gutter; the extra pixel on each side is the overlap. */
+  top: -1px;
+  left: -1px;
+  width: calc(100vw + 2px);
+  height: calc(100vh + 2px);
+  height: calc(100dvh + 2px);
   z-index: 320;
   display: none;
   overflow: hidden;
@@ -721,10 +731,19 @@ html[data-blinds="in"] #page-blinds {
   /* Grows down from the top, shrinks back up to it. */
   transform-origin: 50% 0;
   will-change: transform;
+  /* Each slat paints a pixel of its own ink outwards. Every slat is promoted to
+     its own compositor layer while it moves, and two neighbouring layers meeting
+     on a fractional pixel leave a light seam between them: that hairline is what
+     shows up as a white line across the curtain in motion. The halo makes the
+     two neighbours overlap in ink instead, at no cost to the layout. */
+  box-shadow: 0 0 0 1px #1d1d1f;
 }
 
-/* Closed: the arriving page is covered before its first paint. */
-html[data-blinds="in"] #page-blinds > span {
+/* Closed: the arriving page is covered before its first paint. The `data-on`
+   case is the same state for a curtain that is being animated from script, so a
+   curtain that is shown at all is always shown shut, never open and invisible. */
+html[data-blinds="in"] #page-blinds > span,
+#page-blinds[data-on="true"] > span {
   transform: scaleY(1);
 }
 

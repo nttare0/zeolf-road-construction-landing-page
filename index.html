@@ -68,12 +68,26 @@
     -->
     <script>
       (function () {
+        /*
+          Refreshing a page starts it at the top. The browser's own scroll
+          restoration puts a reload back where the reader had scrolled to, which
+          is how a refresh of the products page could land halfway down the
+          catalogue with no heading in sight. It is turned off for reloads only:
+          coming back to a page with the back button is a different thing, and
+          there the reader should land where they left.
+        */
+        try {
+          var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+          var reloaded = nav ? nav.type === "reload" : !!(performance.navigation && performance.navigation.type === 1);
+          if (reloaded && "scrollRestoration" in history) history.scrollRestoration = "manual";
+        } catch (e) {}
+
         try {
           if (sessionStorage.getItem("zeolf:blinds") === "1") {
             document.documentElement.setAttribute("data-blinds", "in");
             window.setTimeout(function () {
               document.documentElement.removeAttribute("data-blinds");
-            }, 3000);
+            }, 4000);
           }
         } catch (e) {}
       })();
