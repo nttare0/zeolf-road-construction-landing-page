@@ -1,8 +1,5 @@
 import { useEffect, type RefObject } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { loadEffects, type GsapApi } from "../lib/effects";
 
 /**
  * Scroll-linked motion for the photographs inside cards.
@@ -35,37 +32,61 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export function useCardPhotoMotion(scope: RefObject<HTMLElement | null>, watch?: unknown) {
   useEffect(() => {
-    const mm = gsap.matchMedia();
+    let cancelled = false;
+    let mm: ReturnType<GsapApi["matchMedia"]> | null = null;
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const root = scope.current;
-      if (!root) return;
+    // A photograph already on screen when the libraries land must not visibly
+    // jump: the zoom below starts at 1.24, and the markup paints at resting
+    // crop, so the start of that tween is written here first — same values, same
+    // order gsap writes them — and the handover is invisible.
+    const root = scope.current;
+    if (root && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      root.querySelectorAll<HTMLElement>("[data-card-photo]").forEach((photo) => {
+        if (photo.style.transform) return;
+        photo.style.transformOrigin = "50% 45%";
+        photo.style.transform = "translate(0px, 3%) scale(1.24)";
+      });
+    }
 
-      const photos = gsap.utils.toArray<HTMLElement>("[data-card-photo]", root);
+    // Fetched after the first paint (src/lib/effects.ts): until then every
+    // photograph simply sits at the crop the markup gives it.
+    void loadEffects().then(({ gsap }) => {
+      if (cancelled) return;
+      mm = gsap.matchMedia();
 
-      photos.forEach((photo) => {
-        // The card is the trigger, not the photograph: the photo is inside an
-        // overflow box, so its own box may be taller than what is shown.
-        const card = photo.closest("article") ?? photo.parentElement ?? photo;
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const root = scope.current;
+        if (!root) return;
 
-        gsap.fromTo(
-          photo,
-          { scale: 1.24, yPercent: 3, transformOrigin: "50% 45%" },
-          {
-            scale: 1.08,
-            yPercent: -3,
-            ease: "none",
-            scrollTrigger: {
-              trigger: card,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.6,
+        const photos = gsap.utils.toArray<HTMLElement>("[data-card-photo]", root);
+
+        photos.forEach((photo) => {
+          // The card is the trigger, not the photograph: the photo is inside an
+          // overflow box, so its own box may be taller than what is shown.
+          const card = photo.closest("article") ?? photo.parentElement ?? photo;
+
+          gsap.fromTo(
+            photo,
+            { scale: 1.24, yPercent: 3, transformOrigin: "50% 45%" },
+            {
+              scale: 1.08,
+              yPercent: -3,
+              ease: "none",
+              scrollTrigger: {
+                trigger: card,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.6,
+              },
             },
-          },
-        );
+          );
+        });
       });
     });
 
-    return () => mm.revert();
+    return () => {
+      cancelled = true;
+      mm?.revert();
+    };
   }, [scope, watch]);
 }

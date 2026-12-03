@@ -1,6 +1,5 @@
 import { useEffect, type RefObject } from "react";
-import { animate, scroll } from "motion";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { loadEffects, type Effects } from "../lib/effects";
 
 /**
  * The third and fourth sections as one strip, slid sideways.
@@ -32,6 +31,11 @@ export function useHorizontalStrip(ref: RefObject<HTMLElement | null>) {
     const wide = window.matchMedia("(min-width: 1024px)");
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     let stop: VoidFunction | null = null;
+    // Motion and ScrollTrigger arrive after the first paint (src/lib/effects.ts).
+    // Until they do, `build` clears and does nothing, so the two sections stay
+    // the ordinary stacked sections they are on a narrow window.
+    let cancelled = false;
+    let libs: Effects | null = null;
 
     const clear = () => {
       stop?.();
@@ -44,7 +48,7 @@ export function useHorizontalStrip(ref: RefObject<HTMLElement | null>) {
 
     const build = () => {
       clear();
-      if (!wide.matches || calm.matches) return;
+      if (!libs || !wide.matches || calm.matches) return;
 
       // One section's worth of travel: the track is as wide as the sections on
       // it, and one window of it is already on screen.
@@ -64,17 +68,23 @@ export function useHorizontalStrip(ref: RefObject<HTMLElement | null>) {
       // the rest of the page has with the wheel. A spring here would either lag
       // behind the finger or overshoot past the last section, which opens the
       // empty edge this is built to close.
-      const controls = animate(track, { x: [0, -travel] }, { ease: "linear", duration: 1 });
-      stop = scroll(controls, { target: strip, offset: ["start start", "end end"] });
+      const controls = libs.animate(track, { x: [0, -travel] }, { ease: "linear", duration: 1 });
+      stop = libs.scroll(controls, { target: strip, offset: ["start start", "end end"] });
 
       // The strip just changed the length of the page, and the sections on it
       // are pinned panels now: every trigger below this point is measuring a
       // document that no longer exists. The scan line and the reveals are all
       // ScrollTrigger, so this is what keeps them honest.
-      ScrollTrigger.refresh();
+      libs.ScrollTrigger.refresh();
     };
 
     build();
+
+    void loadEffects().then((loaded) => {
+      if (cancelled) return;
+      libs = loaded;
+      build();
+    });
 
     const onResize = () => build();
     window.addEventListener("resize", onResize);
@@ -83,6 +93,7 @@ export function useHorizontalStrip(ref: RefObject<HTMLElement | null>) {
     document.fonts?.ready.then(build).catch(() => {});
 
     return () => {
+      cancelled = true;
       window.removeEventListener("resize", onResize);
       wide.removeEventListener("change", build);
       calm.removeEventListener("change", build);

@@ -58,16 +58,20 @@
       The blinds that carry a reader from one page to the next.
 
       All of it is inline, and none of it is in the bundle, because this is the
-      one thing on the site that must not wait for a 190 kB download: the slats
-      are closed by a click handler that exists from the moment this document is
-      parsed, and an arriving page is inked before its first paint by the flag
-      read right here. The app only ever tells it where to go.
+      one thing on the site that must not wait for the bundle: the slats are
+      closed by a click handler that exists from the moment this document is
+      parsed, and every arrival — the first visit to the site as much as a page
+      reached from another one — is inked before its first paint right here.
+      The app only ever tells it where to go.
 
       Two halves, because two pages are two documents. This one closes the slats
       and then navigates; the next one opens them as soon as it has something to
       show. That last part is why the opening is driven by the document itself
       rather than by a timer: a fixed timer is exactly how a slow connection ends
       up with a black screen and no blinds at all, which is what it used to do.
+
+      A first visit has nothing behind the slats yet — it is the visit that waits
+      longest — so the opening also waits for the app's stylesheet.
     -->
     <style>
       /* Inline for the same reason. Sized a pixel past every edge of the window
@@ -127,6 +131,9 @@
         var EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
         /* How long an opening may wait for the photographs already on screen. */
         var PICTURE_WAIT_MS = 500;
+        /* And for the stylesheet, which only ever has to be waited for on the
+           one visit where it has never been downloaded before. */
+        var STYLE_WAIT_MS = 1200;
         /* And how long an arriving page may stay inked waiting for a bundle that
            is not coming. Long, because the alternative is a page that never gets
            its blinds at all; it only ever fires when something has gone wrong. */
@@ -200,12 +207,38 @@
           ]);
         }
 
+        /*
+           The app's stylesheet, so the slats never lift onto unstyled markup.
+
+           A cold visit is both the visit this opening now happens on and the
+           only one where the CSS is not in the cache yet. Same cap as the
+           photographs: a link that never loads cannot hold the opening.
+        */
+        function styles() {
+          var waiting = Array.prototype.slice.call(document.querySelectorAll('link[rel="stylesheet"]'))
+            .filter(function (link) {
+              if (link.sheet) return false;
+              try { return new URL(link.href, window.location.href).origin === window.location.origin; } catch (e) { return false; }
+            })
+            .map(function (link) {
+              return new Promise(function (resolve) {
+                link.addEventListener("load", resolve, { once: true });
+                link.addEventListener("error", resolve, { once: true });
+              });
+            });
+          if (!waiting.length) return Promise.resolve();
+          return Promise.race([
+            Promise.all(waiting),
+            new Promise(function (resolve) { window.setTimeout(resolve, STYLE_WAIT_MS); }),
+          ]);
+        }
+
         function open() {
           var el = curtain();
           if (!el) return;
           if (!motionAllowed()) { clear(); return; }
           el.setAttribute("data-on", "true");
-          pictures()
+          Promise.all([styles(), pictures()])
             .then(function () { return sweep(1, 0); })
             .then(clear, clear);
         }
@@ -292,14 +325,25 @@
         window.zeolfBlinds = { leave: leave, arrive: arrive };
 
         /*
-          An arriving page is inked before this runs, so this is only ever the
-          reading, never the writing, of that state.
+          Every arrival is inked — not only the ones that came from another page
+          of this site.
+
+          It used to be only those, and the difference was invisible until it
+          was reported: a reader following a link watched the slats close and
+          open, while a reader who typed the address or opened a bookmark got
+          the page appearing with no blinds at all. On the same machine it read
+          as the animation working one minute and broken the next, because a
+          reload counted as an arrival — leaving the page had marked the flag —
+          and a first visit never had.
+
+          So it is set here, in the head, before anything paints, and the same
+          poll in arrive() lifts it the moment the app has something to show.
+          Nothing waits on a guess at how long a download takes, and a reader
+          who has asked for less motion still gets no curtain: the attribute is
+          never set for them.
         */
-        try {
-          if (sessionStorage.getItem(FLAG) === "1") {
-            document.documentElement.setAttribute("data-blinds", "in");
-          }
-        } catch (e) {}
+        try { sessionStorage.removeItem(FLAG); } catch (e) {}
+        if (motionAllowed()) document.documentElement.setAttribute("data-blinds", "in");
 
         /*
           Refreshing starts at the top. Restoration is turned off for reloads

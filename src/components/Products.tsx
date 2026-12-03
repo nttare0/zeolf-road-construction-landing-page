@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { animate, stagger } from "animejs";
+import { loadEffects } from "../lib/effects";
 import { ArrowUpRight } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
@@ -235,13 +235,25 @@ export default function Products({
     if (!grid || prefersReducedMotion()) return;
     const cards = grid.querySelectorAll(".product-card");
     if (cards.length === 0) return;
-    animate(cards, {
-      opacity: [0, 1],
-      translateY: [14, 0],
-      duration: 380,
-      delay: stagger(50),
-      easing: "outExpo",
+
+    // anime.js arrives after the first paint (src/lib/effects.ts). The cards are
+    // readable in the meantime — they are only ever animated *into* the state
+    // the markup already has.
+    let cancelled = false;
+    void loadEffects().then(({ anime, stagger }) => {
+      if (cancelled) return;
+      anime(cards, {
+        opacity: [0, 1],
+        translateY: [14, 0],
+        duration: 380,
+        delay: stagger(50),
+        easing: "outExpo",
+      });
     });
+
+    return () => {
+      cancelled = true;
+    };
   }, [category]);
 
   return (
