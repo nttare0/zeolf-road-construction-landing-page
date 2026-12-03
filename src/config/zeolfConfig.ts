@@ -28,12 +28,14 @@ export const brand = {
   ],
   // Kept: it is the company's own line, and it still reads true for a supplier.
   heroHeadline: "Connecting Every Horizon.",
-  // The company's own statement of what it is, cut to half its length so the
-  // hero is a claim rather than a paragraph: two concrete jobs and the thing
-  // that makes them one company. Nothing here is a claim Zeolf cannot stand
-  // behind — the roads, the asphalt, and the crews that do both.
+  // The company's own statement of what it is, edited for grammar and rhythm
+  // rather than replaced: advanced materials that connect communities, earth
+  // material turned into sustainable, high-end products. The four lines of work
+  // it names — houses, roads, sanitation, energy — stay, carry the "complex
+  // materials" claim as the thing underneath them, and are held to one sentence
+  // so the hero stays a claim.
   heroSub:
-    "Zeolf builds rural feeder roads, and makes the asphalt they are laid with. The same crews work from subgrade to finished surface.",
+    "Zeolf builds with advanced materials that connect communities — earth material turned into sustainable, high-end products for daily life: houses, rural roads, sanitation and energy works, and the complex materials behind them.",
 } as const;
 
 export const nav = {
@@ -115,7 +117,7 @@ export const divisions: Division[] = [
       "Access roads & site entrances",
       "Hot-mix surfacing over a compacted base",
     ],
-    image: "/images/urban-highway.jpg",
+    image: "/images/urban-highway.webp",
     imageAlt: "New asphalt hardstand at a Kigali venue, meeting hexagonal block paving at a flush edge",
     dark: true,
     spanLarge: true,
@@ -133,7 +135,7 @@ export const divisions: Division[] = [
       "Slope stabilisation & box culverts",
       "Erosion-resistant drainage systems",
     ],
-    image: "/images/rural-feeder.jpg",
+    image: "/images/rural-feeder.webp",
     imageAlt: "Laterite road formation between a precast kerb and a garden wall, with green hills beyond",
     dark: false,
     category: "Chemicals & Fuels",
@@ -506,7 +508,7 @@ export const projects: Project[] = [
     ],
     summary:
       "Hot-mix asphalt laid over a compacted base as one continuous slab, edged into the gravel shoulders on both sides.",
-    image: "/images/project-asphalt-hardstand.jpg",
+    image: "/images/project-asphalt-hardstand.webp",
     imageAlt: "Asphalt hardstand at night under gate lights, its finished edge running out into the gravel shoulder",
   },
   {
@@ -520,7 +522,7 @@ export const projects: Project[] = [
     ],
     summary:
       "Lateritic subgrade scarified, dressed with lime and compacted in layers with a roller, ready for the base course.",
-    image: "/images/project-lime-subgrade.jpg",
+    image: "/images/project-lime-subgrade.webp",
     imageAlt: "Workers spreading lime across red laterite subgrade while a small yellow roller compacts it beside a hedge",
   },
   {
@@ -534,7 +536,7 @@ export const projects: Project[] = [
     ],
     summary:
       "A residential slope in Kigali cut and graded to formation level across its full width between precast kerbs, ready for the base course and surfacing.",
-    image: "/images/project-formation.jpg",
+    image: "/images/project-formation.webp",
     imageAlt: "Graded red laterite road formation running between white houses and precast kerbs, with trees ahead",
   },
 ];

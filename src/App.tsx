@@ -53,7 +53,7 @@ export default function App() {
       title: page?.title ?? document.title,
       description: page?.description ?? "",
       canonical: `${ORIGIN}/`,
-      image: `${ORIGIN}/images/hero-road.jpg`,
+      image: `${ORIGIN}/images/hero-road.webp`,
       // No FAQPage block here: the answers are published on /products, and
       // FAQ markup must describe text the page actually shows.
       // One script per block: a JSON-LD script must contain a single object, so
@@ -86,7 +86,7 @@ export default function App() {
       title: "Page not found | Zeolf",
       description: "That page is not on the Zeolf site. The catalogue, the divisions and the contact details are one click away.",
       canonical: `${ORIGIN}${path}`,
-      image: `${ORIGIN}/images/hero-road.jpg`,
+      image: `${ORIGIN}/images/hero-road.webp`,
       jsonLd: [],
     });
     const robots = document.head.querySelector('meta[name="robots"]');
