@@ -14,7 +14,7 @@ const errors = [];
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)); });
 page.on('pageerror', (e) => errors.push('PAGEERROR: ' + e.message.slice(0, 200)));
 
-const url = process.argv[2] || 'https://zeolf-test-road.vercel.app/';
+const url = process.argv[2] || 'https://zeolf-road.vercel.app/';
 await page.goto(url + '?cb=' + Date.now(), { waitUntil: 'networkidle', timeout: 60000 });
 await page.waitForTimeout(1800);
 

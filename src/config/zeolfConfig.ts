@@ -199,9 +199,16 @@ export const productCategories: ProductCategory[] = [
 export const products: Product[] = [
   {
     id: "hma-polymer",
-    name: "Zeolf Hot-Mix Asphalt",
+    /*
+     * The product's own name, not the company's. "Zeolf Hot-Mix Asphalt" named
+     * the seller in the title slot, which a buyer reading a catalogue has no use
+     * for — every line here is Zeolf's — and it hid the two facts that identify
+     * the material: it is polymer-modified, and it is AC 14 / AC 20. Those moved
+     * into the badge, where the other lines carry their grade marks.
+     */
+    name: "Polymer-Modified Hot-Mix Asphalt",
     category: "Asphalt",
-    badge: "HMA & Polymer-Modified",
+    badge: "AC 14 / AC 20",
     summary:
       "Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.",
     image: "/images/hma-asphalt.webp",
