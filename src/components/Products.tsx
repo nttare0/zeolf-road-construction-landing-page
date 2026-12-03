@@ -216,11 +216,16 @@ export default function Products({
   const stacked = useMediaQuery("(max-width: 639px)");
   const gridRef = useRef<HTMLDivElement>(null);
   // `category` is passed as the watch value: filtering re-mounts the cards, so
-  // the triggers have to be rebuilt for the ones that just appeared.
-  useScrollReveal(PRODUCTS_REVEAL, category);
+  // the triggers have to be rebuilt for the ones that just appeared. The
+  // composition is in there too, because the two layouts measure differently —
+  // the stack is three times as tall as the grid, and a trigger built against
+  // one of them is wrong in the other. It flips once, after hydration, when the
+  // media query answers for the first time.
+  const watch = `${category}|${stacked ? "stack" : "grid"}`;
+  useScrollReveal(PRODUCTS_REVEAL, watch);
   // Same watch value: filtering swaps the cards, so the photograph triggers have
   // to be rebuilt for the ones that just mounted.
-  useCardPhotoMotion(gridRef, category);
+  useCardPhotoMotion(gridRef, watch);
 
   const visible = useMemo(() => {
     if (category !== "All Products") return products.filter((p) => p.category === category);

@@ -21,6 +21,12 @@
 export function inkIfShellMissedIt() {
   const root = document.documentElement;
   if (root.hasAttribute("data-blinds")) return;
+  // `data-blinds-done` means the opening already played and finished in this
+  // document — which, on a prerendered page, can happen before this bundle has
+  // finished downloading. Re-inking then would cover a page the reader is
+  // already looking at and play the whole opening a second time (index.html,
+  // `clear()`).
+  if (root.hasAttribute("data-blinds-done")) return;
   if (typeof window.zeolfBlinds?.arrive !== "function") return;
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 

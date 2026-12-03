@@ -14,6 +14,9 @@ graphify-out/
 .playwright-mcp/
 .audit/
 
+# The prerender bundle: built for Node, never shipped to a browser.
+.ssr/
+
 # Cloudflare build leftovers (the mirror deploy, not the source)
 .wrangler/
 worker-configuration.d.ts
