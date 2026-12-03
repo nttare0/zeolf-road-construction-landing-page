@@ -538,10 +538,14 @@ const productLinks = products
 export const footerColumns = [
   {
     heading: "Infrastructure",
+    // "Rural Feeders" and "Earthworks & Grading" used to sit here pointing at
+    // /#rural-feeders and /#earthworks. Neither id has ever existed: the three
+    // divisions live inside one gallery panel with a single section id, so those
+    // two footer links ran nowhere. The section they described is still reachable
+    // through "Urban Highways" directly above them, so the labels are gone rather
+    // than aimed at something that would only half-answer them.
     links: [
       { label: "Urban Highways", href: "/#divisions" },
-      { label: "Rural Feeders", href: "/#rural-feeders" },
-      { label: "Earthworks & Grading", href: "/#earthworks" },
       { label: "Drainage & Culverts", href: "/#products" },
     ],
   },
