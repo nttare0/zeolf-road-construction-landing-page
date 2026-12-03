@@ -9,8 +9,20 @@ export const BASE = "/";
 
 export const asset = (path: string) => BASE + path.replace(/^\//, "");
 
+/**
+ * The page the prerenderer is rendering, for the one place that has no address
+ * bar to ask. `scripts/prerender.mjs` sets it before rendering each document and
+ * nothing in the browser ever calls it.
+ */
+let buildPath = "/";
+
+export const setBuildPath = (path: string) => {
+  buildPath = path;
+};
+
 /** "/products" or "/products/" both resolve to the products page. */
 export const currentPath = () => {
+  if (typeof window === "undefined") return buildPath;
   const p = window.location.pathname.replace(/\/+$/, "");
   return p === "" ? "/" : p;
 };

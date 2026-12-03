@@ -170,6 +170,17 @@
         /* Drop the curtain entirely rather than leave twelve slats held by a fill. */
         function clear() {
           document.documentElement.removeAttribute("data-blinds");
+          /*
+            And say so, because the opening can now finish before the bundle has
+            even been downloaded: the document arrives with the first screen
+            already in it (scripts/prerender.mjs), so nothing waits for React.
+            The bundle's own second chance (src/lib/blinds-shell.ts) asks
+            whether the curtain was ever inked — and without this it would find
+            the attribute removed by a finished opening, read that as "this
+            shell never inked", and play the whole thing again over a page the
+            reader is already reading.
+          */
+          document.documentElement.setAttribute("data-blinds-done", "");
           var el = curtain();
           if (!el) return;
           el.removeAttribute("data-on");

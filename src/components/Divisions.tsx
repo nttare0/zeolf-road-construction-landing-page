@@ -19,11 +19,15 @@ import AccordionGallery, { type AccordionGalleryItem } from "./reactbits/Accordi
 const REVEAL = [{ selector: "#divisions .reveal-heading", y: 20 }];
 
 export default function Divisions() {
-  useScrollReveal(REVEAL);
   // Horizontal strips need room: below 1024 the closed panels get so narrow
   // that a two-word label wraps out of its own frame, so they stack instead.
   const stacked = useMediaQuery("(max-width: 1023px)");
   const wide = useMediaQuery("(min-width: 1280px)");
+  // Rebuilt when the layout swaps: the panels are a strip on a desktop and a
+  // stack on a phone, and the heading above them moves with that. The swap
+  // happens once, after hydration (see useMediaQuery), so without this the one
+  // reveal would be measured against the composition nobody is looking at.
+  useScrollReveal(REVEAL, `${stacked ? "stacked" : "strip"}|${wide ? "wide" : "narrow"}`);
 
   const items = useMemo<AccordionGalleryItem[]>(
     () => [
