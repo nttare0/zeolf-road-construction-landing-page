@@ -21,7 +21,7 @@ export default function Footer() {
   // /products. It used to build hrefs from the link label, which produced
   // "/#<link label>" — 16 footer links that could never resolve.
   return (
-    <footer className="bg-[#f5f5f7] px-4 pb-10 pt-14 sm:px-6">
+    <footer className="relative z-10 bg-[#f5f5f7] px-4 pb-10 pt-14 sm:px-6">
       <div className="mx-auto max-w-6xl">
         {/* No closing banner here. "Need a price on a load?" plus its blue
             Request a Quote button was the third instance of the same action on

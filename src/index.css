@@ -596,3 +596,34 @@ body {
     will-change: auto;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Section stack — every homepage section slides over the one before it.
+
+   Reference: OH Architecture's services list, where a row parks and the next
+   one covers it. `top` is a negative value measured from each section's own
+   height (see useSectionStack), so a section parks with its last screen at the
+   foot of the viewport and the incoming section rises over it.
+
+   Sticky rather than a ScrollTrigger pin, deliberately: sticky keeps the section
+   in flow, so the page does not get longer, nothing is pushed around and there
+   is no spacer to fill. A pin reserves a viewport of empty space between two
+   sections; without the reserve, everything below jumps by a full screen.
+
+   Off below 1024px and off entirely for a reader who prefers reduced motion,
+   where the attribute is never set and the page is a plain document.
+--------------------------------------------------------------------------- */
+main > section[data-stacked="true"] {
+  position: sticky;
+  top: var(--stack-top, 0px);
+  /* Every sheet is at least one screen, so a short section still parks flush
+     and leaves no band of page background over the section it is covering. */
+  min-height: 100vh;
+  /* The page is shadowless by rule, but a sheet covering another sheet has to
+     say which is on top. One hairline, nothing more. */
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.07);
+  /* A jump from the nav should land the sheet flush, not 64px down with a
+     sliver of the section it is covering showing above it. This cancels the
+     html { scroll-padding-top: 64px } that exists for the fixed header. */
+  scroll-margin-top: -64px;
+}

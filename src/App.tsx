@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Divisions from "./components/Divisions";
@@ -8,6 +8,7 @@ import Projects from "./components/Projects";
 import Footer from "./components/Footer";
 import { QuoteDrawer, SpecDrawer } from "./components/Drawers";
 import { useScrollTriggerSync, useSmoothScroll } from "./hooks/useSmoothScroll";
+import { useSectionStack } from "./hooks/useSectionStack";
 import type { Product } from "./config/zeolfConfig";
 import ProductsPage from "./pages/ProductsPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -18,6 +19,11 @@ import { ORIGIN, pageSeo, webPageSchema, organisationSchema, servicesSchema } fr
 export default function App() {
   useSmoothScroll();
   useScrollTriggerSync();
+
+  // Every section of the homepage slides over the one before it. The hook does
+  // nothing on a phone or for a reader who asked for less motion.
+  const mainRef = useRef<HTMLElement>(null);
+  useSectionStack(mainRef);
 
   const [specProduct, setSpecProduct] = useState<Product | null>(null);
   const [quoteOpen, setQuoteOpen] = useState(false);
@@ -151,7 +157,7 @@ export default function App() {
         /site.txt keeps its own order and is unaffected: it lists divisions
         before products because a text file has no hierarchy to lead with.
       */}
-      <main>
+      <main ref={mainRef}>
         <Hero />
         {/* No second nav bar here. The in-page chapter list that sat below the
             hero repeated the header's four links verbatim, one screen apart, so
