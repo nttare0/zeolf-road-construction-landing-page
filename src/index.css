@@ -629,14 +629,14 @@ main > section[data-stacked="true"] {
 }
 
 /* ---------------------------------------------------------------------------
-   The third and fourth sections are one strip, slid sideways.
+   The third and fourth sections: the fourth slides over the third sideways.
 
    The shape of it: a region taller than the window, a track inside it that
    sticks to the top, and the two sections laid across that track a window wide
-   each. Scrolling the region carries the track from the first section to the
-   last, so the fourth arrives from the right exactly as the third leaves at the
-   left. Nothing is empty at any point, because the pieces on the track are the
-   whole window — the band on screen is always a section, never a gap.
+   each. Scrolling the region carries the fourth from its own slot on the right
+   until it lies exactly over the third, which never moves — the same sheet over
+   a sheet the sections above use, turned 90 degrees. Nothing is empty at any
+   point, because the piece underneath is a whole section, never a gap.
 
    No styling reaches inside either section: they are the panels, and this is
    only what carries them. Below 1024px and under `prefers-reduced-motion` the
@@ -664,12 +664,12 @@ main > section[data-stacked="true"] {
     position: sticky;
     top: 0;
     display: flex;
-    /* The track is as wide as the sections on it. Sized to the window instead,
-       its own right edge would travel left with it and cut the second section
-       off at the halfway point. */
+    /* The track is as wide as the sections on it, and the second one sits in
+       its own slot a window to the right — off screen, clipped by the strip.
+       It is translated from there, over the first, rather than the track being
+       carried left: a moving track would take both sections with it. */
     width: max-content;
     height: 100vh;
-    will-change: transform;
   }
 
   /* A section is a panel on the strip: one window wide, one window tall, its own
@@ -683,5 +683,14 @@ main > section[data-stacked="true"] {
     width: 100vw;
     height: 100vh;
     overflow: hidden;
+  }
+
+  /* The sheet that moves. It arrives from the right, so the depth is carried by
+     the shadow its leading (left) edge throws over the section it covers. The
+     strip clips at both ends of the travel, so the shadow only ever exists
+     while the two are actually overlapping. */
+  .h-strip > .h-strip__track > section[data-slide-over="true"] {
+    will-change: transform;
+    box-shadow: -36px 0 56px -18px rgb(0 0 0 / 0.22);
   }
 }

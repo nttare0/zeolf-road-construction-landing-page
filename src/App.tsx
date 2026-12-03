@@ -169,11 +169,12 @@ export default function App() {
             the one that went. */}
         <Products onViewSpecs={setSpecProduct} onOrder={orderProduct} />
         {/* The third and fourth sections are one strip: laid side by side, a
-            window wide each, and slid across the window as the page is scrolled.
-            The fourth arrives from the right as the third leaves at the left, so
-            the screen is never empty between them. On a phone, and for a reader
-            who asked for less motion, the strip is not there at all and these
-            are two ordinary stacked sections. */}
+            window wide each, and the fourth slid sideways over the third as the
+            page is scrolled. The third holds the window and never moves; the
+            fourth comes from the right until it covers it, so the screen is
+            never empty between them. On a phone, and for a reader who asked for
+            less motion, the strip is not there at all and these are two
+            ordinary stacked sections. */}
         <HorizontalStrip>
           <RoadAnatomy />
           <Projects onQuote={openQuote} />
