@@ -170,7 +170,7 @@ Page: https://zeolf-road.vercel.app/products/laboratory-materials-consumables
 
 ## Selected work
 
-- **Commercial hardstand in asphalt** (Asphalt works, Surface: Asphalt, Access: Gated, Status: In service) — Hot-mix asphalt laid over a compacted base as one continuous slab, edged into the gravel shoulders on both sides.
+- **Commercial hardstand in asphalt** (Asphalt works, Surface: Asphalt, Access: Gated, Status: In service) — A paved entrance leading to a gated property, with gravel shoulders on either side.
 - **Lime-stabilised subgrade** (Road formation, Treatment: Lime, Compaction: Roller, Spread: By hand) — Lateritic subgrade scarified, dressed with lime and compacted in layers with a roller, ready for the base course.
 - **Residential road formation** (Road formation, Layer: Formation, Edging: Kerb, Status: Active) — A residential slope cut and graded to formation level across its full width between precast kerbs, ready for the base course and surfacing.
 

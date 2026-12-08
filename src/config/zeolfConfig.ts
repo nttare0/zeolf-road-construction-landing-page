@@ -350,9 +350,9 @@ export const projects: Project[] = [
       { label: "Status", value: "In service" },
     ],
     summary:
-      "Hot-mix asphalt laid over a compacted base as one continuous slab, edged into the gravel shoulders on both sides.",
-    image: "/images/project-asphalt-hardstand.webp",
-    imageAlt: "Asphalt hardstand at night under gate lights, its finished edge running out into the gravel shoulder",
+      "A paved entrance leading to a gated property, with gravel shoulders on either side.",
+    image: "/images/mosaic/entrance.webp",
+    imageAlt: "Paved entrance leading to a gate, with gravel shoulders and workers nearby",
   },
   {
     id: "lime-subgrade",
