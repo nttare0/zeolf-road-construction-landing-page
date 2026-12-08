@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { brand, divisions, productCategories, products, projects, type Product } from "./config/zeolfConfig";
 import { currentPath } from "./lib/base";
+import { imageSrcSet } from "./lib/responsiveImages";
 import { applyHead } from "./lib/head";
 import { ORIGIN, organisationSchema, pageSeo, servicesSchema, webPageSchema } from "./lib/schema";
 
@@ -48,7 +49,7 @@ function ProductCard({ product, categoryAnchor }: { product: Product; categoryAn
   return <article id={product.id} className="store-card scroll-mt-20">
     {categoryAnchor && <span id={categoryAnchor} className="store-category-anchor" />}
     <a href={`/products/${product.id}`} className="store-card-link" aria-label={`View ${product.name} details`}>
-      <div className="store-card-image">{product.tileImage ? <img src={product.tileImage} alt={product.imageAlt} loading="lazy" /> : <span className="store-card-placeholder" aria-hidden="true">{product.tileTitle}</span>}</div>
+      <div className="store-card-image">{product.tileImage ? <img src={product.tileImage} srcSet={imageSrcSet(product.tileImage)} sizes="(max-width: 420px) 100vw, (max-width: 767px) 50vw, 380px" alt={product.imageAlt} loading="lazy" decoding="async" /> : <span className="store-card-placeholder" aria-hidden="true">{product.tileTitle}</span>}</div>
       <div className="store-card-copy"><p className="store-card-category">{product.category}</p><h3>{product.tileTitle}</h3><p className="store-card-description">{product.tileDescription}</p><span className="store-card-action">Explore <span aria-hidden="true">›</span></span></div>
     </a>
   </article>;
@@ -58,32 +59,32 @@ function Home() {
   const visibleDivisions = divisions.filter((d) => !d.hiddenFromHomepage);
   return <main>
     <section id="top" aria-label="Discover Zeolf" className="home-mosaic">
-      <div className="mosaic-cell"><img src="/images/project-asphalt-hardstand.webp" alt="" fetchPriority="high" /></div>
-      <div className="mosaic-cell"><img src="/images/project-lime-subgrade.webp" alt="" fetchPriority="high" /></div>
-      <div className="mosaic-cell"><img src="/images/project-formation.webp" alt="" fetchPriority="high" /></div>
-      <div className="mosaic-cell"><img src="/images/supplied/paved-entrance.webp" alt="" fetchPriority="high" /></div>
-      <div className="mosaic-cell mosaic-bottom"><img src="/images/hero-road.webp" alt="" /></div>
+      <div className="mosaic-cell"><img src="/images/mosaic/asphalt.webp" srcSet={imageSrcSet("/images/mosaic/asphalt.webp")} sizes="(max-width: 639px) 50vw, 25vw" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell"><img src="/images/mosaic/lime-work.webp" srcSet={imageSrcSet("/images/mosaic/lime-work.webp")} sizes="(max-width: 639px) 50vw, 25vw" alt="" /></div>
+      <div className="mosaic-cell"><img src="/images/mosaic/formation.webp" srcSet={imageSrcSet("/images/mosaic/formation.webp")} sizes="(max-width: 639px) 50vw, 25vw" alt="" /></div>
+      <div className="mosaic-cell"><img src="/images/mosaic/entrance.webp" srcSet={imageSrcSet("/images/mosaic/entrance.webp")} sizes="(max-width: 639px) 50vw, 25vw" alt="" /></div>
+      <div className="mosaic-cell mosaic-bottom"><img src="/images/mosaic/road.webp" srcSet={imageSrcSet("/images/mosaic/road.webp")} sizes="25vw" alt="" loading="lazy" /></div>
       <div className="mosaic-copy">
         <h1>Roads, construction and materials.</h1>
         <p>Building roads and supplying materials that connect communities.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3"><a href="/divisions" className={pill}>What we build</a><a href="/products" className="mosaic-link">Explore materials <span aria-hidden="true">›</span></a></div>
       </div>
-      <div className="mosaic-cell mosaic-bottom"><img src="/images/hero-subgrade.webp" alt="" /></div>
+      <div className="mosaic-cell mosaic-bottom"><img src="/images/mosaic/subgrade.webp" srcSet={imageSrcSet("/images/mosaic/subgrade.webp")} sizes="25vw" alt="" loading="lazy" /></div>
     </section>
     <section id="products" className="asphalt-feature mt-3 bg-white px-6 pt-16 text-center">
       <h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[52px]">DIPA Ver101 for the roads ahead.</h2>
       <p className="mt-2 text-[18px] sm:text-[20px]">Dipa ver101 for roads and hardstands.</p>
       <a href="/products/dipa" className={`${pill} mt-6`}>Explore DIPA Ver101</a>
-      <img className="asphalt-cutout" src="/images/supplied/dipa-labelled-tank.webp" alt="Illustrative industrial tank labelled DIPA Ver101" />
+      <img className="asphalt-cutout" loading="lazy" decoding="async" src="/images/supplied/dipa-labelled-tank.webp" alt="Illustrative industrial tank labelled DIPA Ver101" />
     </section>
     <section aria-label="Explore our products" className="product-tiles mx-3 mt-3 grid gap-3 md:grid-cols-2">
       {products.filter((product) => product.id !== "hma-polymer").map((product) => <article key={product.id} className="product-tile">
         <div className="product-tile-copy"><p className="product-tile-category">{product.category}</p><h2>{product.tileTitle}</h2><p className="product-tile-summary">{product.tileDescription}</p><a href={`/products/${product.id}`} className={`${pill} mt-5`}>Learn more</a></div>
-        {product.tileImage && <div className="product-tile-image"><img src={product.tileImage} alt={product.imageAlt} loading="lazy" /></div>}
+        {product.tileImage && <div className="product-tile-image"><img src={product.tileImage} srcSet={imageSrcSet(product.tileImage)} sizes="(max-width: 767px) 100vw, 50vw" alt={product.imageAlt} loading="lazy" decoding="async" /></div>}
       </article>)}
     </section>
     <section id="projects" className="mt-3 bg-[#f5f5f7] px-6 py-20 text-center"><h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[48px]">Featured projects.</h2><p className="mt-2 text-[18px]">The roads behind our materials.</p>
-      <div className="mx-auto mt-9 grid max-w-6xl gap-3 md:grid-cols-3">{projects.map((project) => <article key={project.id} className="overflow-hidden rounded-[28px] bg-white pb-8"><img src={project.image} alt={project.imageAlt} loading="lazy" className="h-52 w-full object-cover" /><div className="px-6 pt-6"><p className="text-[13px] text-[#6e6e73]">{project.kind}</p><h3 className="mt-2 text-[22px] font-semibold">{project.title}</h3><p className="mt-3 text-[14px] text-[#6e6e73]">{project.stats.map((stat) => `${stat.label}: ${stat.value}`).join(" · ")}</p></div></article>)}</div>
+      <div className="mx-auto mt-9 grid max-w-6xl gap-3 md:grid-cols-3">{projects.map((project) => <article key={project.id} className="overflow-hidden rounded-[28px] bg-white pb-8"><img src={project.image} srcSet={imageSrcSet(project.image)} sizes="(max-width: 767px) 100vw, 380px" alt={project.imageAlt} loading="lazy" decoding="async" className="h-52 w-full object-cover" /><div className="px-6 pt-6"><p className="text-[13px] text-[#6e6e73]">{project.kind}</p><h3 className="mt-2 text-[22px] font-semibold">{project.title}</h3><p className="mt-3 text-[14px] text-[#6e6e73]">{project.stats.map((stat) => `${stat.label}: ${stat.value}`).join(" · ")}</p></div></article>)}</div>
       <a href="/projects" className={`${outline} mt-8`}>Explore projects</a>
     </section>
     <section id="divisions" className="mx-3 mt-3 grid gap-3 md:grid-cols-2">{visibleDivisions.map((division) => <article id={division.id} key={division.id} className="flex min-h-[320px] flex-col items-center justify-center bg-[#f5f5f7] px-6 py-14 text-center"><h2 className="text-[30px] font-semibold tracking-[-0.02em]">{division.title}</h2><p className="mt-3 max-w-[38ch] text-[16px] leading-relaxed text-[#6e6e73]">{division.summary}</p><a href="/divisions" className={`${outline} mt-6`}>Learn more</a></article>)}</section>
@@ -102,7 +103,7 @@ function Store() {
     <header className="store-intro"><h1>Store<span>. Materials for the work ahead.</span></h1><p>Explore the materials behind the work we do.</p></header>
     <nav aria-label="Product categories" className="store-categories">{categories.map((category) => {
       const representative = products.find((product) => product.category === category);
-      return <a key={category} href={categoryUrl(category)}>{representative?.tileImage && <img src={representative.tileImage} alt="" />}<span>{category}</span></a>;
+      return <a key={category} href={categoryUrl(category)}>{representative?.tileImage && <img src={representative.tileImage} srcSet={imageSrcSet(representative.tileImage)} sizes="108px" alt="" loading="lazy" decoding="async" />}<span>{category}</span></a>;
     })}</nav>
     <section id="catalogue" className="store-catalogue" aria-labelledby="store-range-title">
       <h2 id="store-range-title">The range. <span>Explore all {products.length} product lines.</span></h2>
@@ -114,7 +115,7 @@ function Store() {
 function ProductPage({ product }: { product: Product }) {
   return <main className="product-detail-page"><div className="product-detail-container">
     <a href={`/products#${product.id}`} className="product-back">‹ All products</a>
-    <div className="product-detail-hero"><div className="product-detail-image">{product.tileImage ? <img src={product.tileImage} alt={product.imageAlt} /> : <span>{product.tileTitle}</span>}</div>
+    <div className="product-detail-hero"><div className="product-detail-image">{product.tileImage ? <img src={product.tileImage} srcSet={imageSrcSet(product.tileImage)} sizes="(max-width: 767px) 100vw, 540px" alt={product.imageAlt} decoding="async" /> : <span>{product.tileTitle}</span>}</div>
       <div className="product-detail-intro"><p className="product-detail-category">{product.category}</p><h1>{product.name}</h1><p>{product.summary}</p><a href={`/contact?product=${encodeURIComponent(product.id)}#contact-form-heading`} className={`${pill} mt-7`}>I’m interested</a></div></div>
     <section className="product-specifications"><h2>Specifications.</h2>{product.specSource && <p className="product-spec-source">{product.specSource}</p>}
       <dl>{product.specs.map((spec) => <div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}</dl>
@@ -124,7 +125,7 @@ function ProductPage({ product }: { product: Product }) {
 }
 
 function ProjectsPage() {
-  return <main className="min-h-screen bg-[#f5f5f7] px-5 py-20 sm:px-8"><div className="mx-auto max-w-6xl"><h1 className="text-[44px] font-semibold tracking-[-0.03em] sm:text-[56px]">Projects<span className="text-[#6e6e73]">. Built to connect.</span></h1><div className="mt-12 grid gap-5 md:grid-cols-2">{projects.map((p) => <article id={p.id} key={p.id} className="overflow-hidden rounded-[28px] bg-white"><img src={p.image} alt={p.imageAlt} loading="lazy" className="h-64 w-full object-cover" /><div className="p-8 sm:p-10"><p className="text-[13px] text-[#6e6e73]">{p.kind}</p><h2 className="mt-3 text-[28px] font-semibold tracking-[-0.025em]">{p.title}</h2><p className="mt-4 text-[15px] leading-relaxed text-[#6e6e73]">{p.summary}</p><p className="mt-6 text-[14px]">{p.stats.map((stat) => `${stat.label}: ${stat.value}`).join(" · ")}</p></div></article>)}</div></div></main>;
+  return <main className="min-h-screen bg-[#f5f5f7] px-5 py-20 sm:px-8"><div className="mx-auto max-w-6xl"><h1 className="text-[44px] font-semibold tracking-[-0.03em] sm:text-[56px]">Projects<span className="text-[#6e6e73]">. Built to connect.</span></h1><div className="mt-12 grid gap-5 md:grid-cols-2">{projects.map((p) => <article id={p.id} key={p.id} className="overflow-hidden rounded-[28px] bg-white"><img src={p.image} srcSet={imageSrcSet(p.image)} sizes="(max-width: 767px) 100vw, 560px" alt={p.imageAlt} loading="lazy" decoding="async" className="h-64 w-full object-cover" /><div className="p-8 sm:p-10"><p className="text-[13px] text-[#6e6e73]">{p.kind}</p><h2 className="mt-3 text-[28px] font-semibold tracking-[-0.025em]">{p.title}</h2><p className="mt-4 text-[15px] leading-relaxed text-[#6e6e73]">{p.summary}</p><p className="mt-6 text-[14px]">{p.stats.map((stat) => `${stat.label}: ${stat.value}`).join(" · ")}</p></div></article>)}</div></div></main>;
 }
 
 function DivisionsPage() {
@@ -173,7 +174,7 @@ export default function App() {
   const category = categories.find((item) => `/products/${categorySlug(item)}` === path);
   const product = products.find((item) => `/products/${item.id}` === path);
   const known = !!product || path === "/" || path === "/products" || path === "/projects" || path === "/divisions" || path === "/contact" || !!category;
-  const title = product ? `${product.name} | Zeolf` : path === "/" ? "Zeolf | Materials and infrastructure" : category ? `${category} | Zeolf` : path === "/products" ? "Store | Zeolf" : path === "/projects" ? "Projects | Zeolf" : path === "/divisions" ? "What we build | Zeolf" : path === "/contact" ? "Contact | Zeolf" : "Page not found | Zeolf";
+  const title = product ? `${product.name} | Zeolf` : path === "/" ? "Zeolf | Materials and infrastructure" : category ? `${category} | Zeolf` : path === "/products" ? "Store | Zeolf" : path === "/projects" ? "Projects | Zeolf" : path === "/divisions" ? "What we build | Zeolf" : path === "/contact" ? pageSeo(path)!.title : "Page not found | Zeolf";
   useEffect(() => {
     const previousSoilProductPath = "/products/polymer-soil-stabilizers";
     if (path === previousSoilProductPath) {
@@ -186,7 +187,7 @@ export default function App() {
       window.location.replace(category && window.location.hash && window.location.hash !== "#catalogue" ? `/products${window.location.hash}` : categoryUrl(match));
       return;
     }
-    applyHead({ title, description: product?.tileDescription ?? pageSeo(path)?.description ?? (category ? `Explore ${category.toLowerCase()} products from Zeolf.` : "Explore Zeolf materials and infrastructure in Rwanda and East Africa."), canonical: `${ORIGIN}${path}`, jsonLd: path === "/" ? [organisationSchema(), webPageSchema("/"), ...servicesSchema()] : [] });
+    applyHead({ title, description: product?.tileDescription ?? pageSeo(path)?.description ?? (category ? `Explore ${category.toLowerCase()} products from Zeolf.` : "Explore Zeolf materials and infrastructure in Rwanda and East Africa."), canonical: `${ORIGIN}${path}`, ...(path === "/contact" ? { image: `${ORIGIN}/og-image.png`, imageAlt: "Zeolf contact information and a paved project entrance", imageWidth: 1200, imageHeight: 630 } : {}), jsonLd: path === "/" ? [organisationSchema(), webPageSchema("/"), ...servicesSchema()] : [] });
     if (!known) document.querySelector('meta[name="robots"]')?.setAttribute("content", "noindex, follow");
   }, [path, title, known, category, product]);
   let content;

@@ -11,7 +11,7 @@ not run JavaScript see very little of a single-page app.
 - [Products — Asphalt, Chemicals & Laboratory Supplies | Zeolf](https://zeolf-road.vercel.app/products): Explore hot-mix asphalt, kaolin clay, coal chemical, industrial chemicals, laboratory materials and consumables, and the HSP-12 waterproofing membrane, with specifications.
 - [Projects | Zeolf](https://zeolf-road.vercel.app/projects): Explore Zeolf road and infrastructure projects in Rwanda.
 - [What we build | Zeolf](https://zeolf-road.vercel.app/divisions): Explore Zeolf road construction and earthworks divisions.
-- [Contact | Zeolf](https://zeolf-road.vercel.app/contact): Contact Zeolf in Kigali, Rwanda.
+- [Contact Zeolf | Roads & Materials in Rwanda](https://zeolf-road.vercel.app/contact): Contact Zeolf in Kigali about road construction, infrastructure projects and materials in Rwanda and East Africa.
 
 ## Everything, in one file
 

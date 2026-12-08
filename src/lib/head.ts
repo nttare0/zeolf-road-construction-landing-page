@@ -22,6 +22,8 @@ type HeadSpec = {
   image?: string;
   /** What that image shows, for anyone who cannot see it. */
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   type?: "website" | "article";
   /** Structured data blocks. Null entries are skipped. */
   jsonLd?: (object | null)[];
@@ -74,6 +76,8 @@ export function applyHead({
   canonical,
   image,
   imageAlt,
+  imageWidth,
+  imageHeight,
   type = "website",
   jsonLd = [],
 }: HeadSpec) {
@@ -95,6 +99,8 @@ export function applyHead({
   setMeta("property", "og:locale", "en_RW");
   if (image) setMeta("property", "og:image", image);
   if (imageAlt) setMeta("property", "og:image:alt", imageAlt);
+  if (image && imageWidth) setMeta("property", "og:image:width", String(imageWidth));
+  if (image && imageHeight) setMeta("property", "og:image:height", String(imageHeight));
 
   setMeta("name", "twitter:card", image ? "summary_large_image" : "summary");
   setMeta("name", "twitter:title", title);
