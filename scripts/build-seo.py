@@ -104,7 +104,7 @@ def render_robots(cfg) -> str:
     for agent in agents:
         lines += [f"User-agent: {agent}", "Allow: /", ""]
     lines += [
-        "# The quote endpoint only accepts a POST from the form. Listed so a crawler",
+        "# Keep API paths out of crawler indexes.",
         "# does not spend a fetch discovering that.",
         "Disallow: /api/",
         "",
@@ -169,12 +169,8 @@ def in_page_anchors() -> list:
     product_ids = set(re.findall(r'^    id: "([a-z0-9-]+)"', cfg_src, re.M))
     # Section ids are markup-level; anything the homepage renders counts.
     section_ids = set()
-    for rel in ("src/App.tsx", "src/components/Hero.tsx", "src/components/Divisions.tsx",
-                "src/components/Products.tsx", "src/components/Projects.tsx",
-                "src/components/RoadAnatomy.tsx", "src/components/Footer.tsx",
-                "src/components/Navbar.tsx"):
-        body = open(os.path.join(ROOT, rel), encoding="utf-8").read()
-        section_ids |= set(re.findall(r'id="([a-z][a-z0-9-]*)"', body))
+    body = open(os.path.join(ROOT, "src/App.tsx"), encoding="utf-8").read()
+    section_ids |= set(re.findall(r'id="([a-z][a-z0-9-]*)"', body))
     # Divisions take their ids from the config, so those count as sections too —
     # but only the ones the homepage renders. An id belonging to a division
     # flagged `hiddenFromHomepage` is a real division and a real /site.txt
@@ -247,9 +243,7 @@ def retired_products_in_copy(cfg, cfg_src) -> list:
         "cold-mix repair": ("cold-mix", "cold mix"),
     }
     watched = [os.path.join(ROOT, "index.html"), os.path.join(ROOT, "public", "site.txt"),
-               os.path.join(ROOT, "src", "lib", "schema.ts"), os.path.join(ROOT, "src", "config", "seo.json"),
-               os.path.join(ROOT, "src", "pages", "ProductsPage.tsx"),
-               os.path.join(ROOT, "src", "components", "Products.tsx")]
+               os.path.join(ROOT, "src", "lib", "schema.ts"), os.path.join(ROOT, "src", "config", "seo.json")]
     problems = []
     for path in watched:
         if not os.path.exists(path):

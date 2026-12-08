@@ -29,43 +29,11 @@ export const brand = {
   heroSecondaryCta: { label: "See the projects", href: "#projects" },
 } as const;
 
-export const nav = {
-  // Products lead the nav: this is a supplier's site that also builds, so the
-  // catalogue is the first thing a buyer can reach. The divisions moved behind
-  // "What we build", which is where they belong now that they are a second act.
-  links: [
-    { label: "Products", href: "#products" },
-    { label: "What we build", href: "#divisions" },
-    { label: "Projects", href: "#projects" },
-    { label: "Materials quality", href: "#anatomy" },
-  ],
-  cta: { label: "Request a Quote" },
-} as const;
-
-export const narrative = {
-  lines: [
-    "From all-weather rural feeder corridors to multi-lane urban arteries.",
-    "Precision-graded foundations.",
-    "High-load asphalt mixes.",
-    "Engineered to connect communities and move commerce.",
-  ],
-  // Read by the hero. It used to be a copy nobody imported while Hero.tsx kept
-  // its own hand-typed array; two lists, one page, and only one of them edited.
-  // Ordered for the hero, which shows the first two beside the live product
-  // count. A buyer checks supply first, then proof, then standard.
-  metrics: [
-    { value: "24/7", unit: "", label: "Plant & dispatch" },
-    { value: "850+", unit: "km", label: "Roads built" },
-    { value: "99.4", unit: "%", label: "Compaction standard" },
-  ],
-} as const;
-
 export type Division = {
   id: string;
   title: string;
   summary: string;
   points: string[];
-  image: string;
   imageAlt: string;
   dark: boolean;
   spanLarge?: boolean;
@@ -80,7 +48,7 @@ export type Division = {
   specLabel: string;
   /**
    * Still offered, but not shown as a card on the homepage. Urban Highways is
-   * a real division — it stays in the nav, the footer, the quote form, the
+   * a real division — it stays on the divisions page, in the footer, the
    * structured data and /site.txt — it just no longer takes one of the three
    * panels in the Divisions section. The card is the only thing suppressed;
    * nothing that describes what the company does depends on it.
@@ -99,7 +67,6 @@ export const divisions: Division[] = [
       "Roundabouts & pedestrian-safe streets",
       "Stormwater drainage & solar LED lighting",
     ],
-    image: "/images/urban-highway.jpg",
     imageAlt: "Roundabout on a wide urban avenue in Kigali, with landscaped island, palms and motorcycles",
     dark: true,
     spanLarge: true,
@@ -117,7 +84,6 @@ export const divisions: Division[] = [
       "Slope stabilisation & box culverts",
       "Erosion-resistant drainage systems",
     ],
-    image: "/images/rural-feeder.jpg",
     imageAlt: "Rural feeder road winding along a ridge through terraced hills in Rwanda, with a motorcycle in the distance",
     dark: false,
     category: "Chemicals & Fuels",
@@ -133,7 +99,6 @@ export const divisions: Division[] = [
       "Vibratory rollers & compaction control",
       "Geotechnical soil stabilisation",
     ],
-    image: "/images/grader.webp",
     imageAlt: "Motor grader cutting a red laterite road formation through terraced hills in Rwanda",
     dark: false,
     specLabel: "See the full catalogue",
@@ -157,7 +122,6 @@ export type Product = {
   tileTitle: string;
   tileDescription: string;
   tileImage?: string;
-  image: string;
   imageAlt: string;
   specs: { label: string; value: string }[];
   delivery: string[];
@@ -201,7 +165,6 @@ export const products: Product[] = [
     category: "Chemicals & Fuels",
     badge: "Diisopropanolamine · CAS 110-97-4",
     summary: "Diisopropanolamine (DIPA) is an amino alcohol used in industrial applications, including pH adjustment and as an intermediate in chemical processing. Product specifications and suitability depend on the intended application.",
-    image: "/images/supplied/dipa-labelled-tank.webp",
     tileImage: "/images/supplied/dipa-labelled-tank.webp",
     imageAlt: "Illustrative industrial tank labelled DIPA Ver101",
     specs: [
@@ -223,7 +186,6 @@ export const products: Product[] = [
     badge: "HMA & Polymer-Modified",
     summary:
       "Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.",
-    image: "/images/hma-asphalt.webp",
     imageAlt: "Freshly laid hot-mix asphalt surface under a steel drum roller",
     specs: [
       { label: "Mix grades", value: "AC 14 / AC 20, polymer-modified" },
@@ -246,7 +208,6 @@ export const products: Product[] = [
     badge: "Liquid Membrane · Sodium Silicate",
     summary:
       "A high-performance liquid membrane of reactive sodium silicate and emulsified polymer. It penetrates concrete and masonry, crystallising inside the pores under a tough, flexible surface shield — stopping damp walls, leaks and humidity damage instead of sitting on the surface like a waterproof paint that peels.",
-    image: "/images/hsp-desiccant.webp",
     imageAlt: "Blue 40 kg HSP-12 drum of liquid sodium silicate and emulsified membrane coating solution on a timber pallet",
     specs: [
       { label: "Ideal for", value: "Foundations, roofs, bathrooms, basements, damp walls" },
@@ -273,7 +234,6 @@ export const products: Product[] = [
     // No photograph: there is nothing honest to photograph yet. The card falls
     // back to a typographic panel rather than borrowing a stock image of
     // somebody else's plant — see the `image === ""` branch in Products.tsx.
-    image: "/images/coal-chemical.webp",
     imageAlt: "Illustrative coal chemical products in laboratory glassware",
     specs: [
       { label: "Form", value: "Powder or briquette, to order" },
@@ -297,7 +257,6 @@ export const products: Product[] = [
     badge: "CAS 1332-58-7 · Hydrated Aluminium Silicate",
     summary:
       "Hydrated aluminium silicate for ceramics, paint, rubber, paper and construction fillers. Fine, soft, white and chemically inert.",
-    image: "/images/kaolin-clay.webp",
     imageAlt: "Fine white kaolin clay powder in a heap, illustrative product image",
     specs: [
       { label: "Formula", value: "Al₂Si₂O₅(OH)₄" },
@@ -320,7 +279,6 @@ export const products: Product[] = [
     category: "Chemicals & Fuels",
     badge: "Industrial chemicals",
     summary: "Hydrochloric acid (HCl), sulfuric acid (H₂SO₄) and ethanol are industrial chemicals used in a range of manufacturing and processing applications. Each is a distinct chemical; the appropriate grade, concentration and handling requirements depend on the intended use.",
-    image: "/images/supplied/chemical-drums.webp",
     tileImage: "/images/supplied/chemical-drums.webp",
     imageAlt: "Illustrative drums labelled hydrochloric acid, sulfuric acid and ethanol",
     specs: [
@@ -341,7 +299,6 @@ export const products: Product[] = [
     category: "Laboratory Supplies",
     badge: "Laboratory supplies",
     summary: "Laboratory materials and consumables support routine sample preparation, handling and testing. Selection depends on the laboratory procedure and its requirements.",
-    image: "/images/supplied/laboratory.webp",
     tileImage: "/images/supplied/laboratory.webp",
     imageAlt: "Illustrative laboratory bench with glassware and testing supplies",
     specs: [
@@ -355,101 +312,6 @@ export const products: Product[] = [
   },
 
 ];
-
-export const roadLayers = {
-  urban: {
-    title: "Urban Highway Cross-Section",
-    designLife: "20-year pavement design",
-    layers: [
-      {
-        name: "Wearing Surface",
-        spec: "50 mm AC 14 polymer-modified",
-        thickness: 50,
-        material: "Polymer-modified asphalt concrete",
-        purpose: "Rut-resistant riding surface carrying heavy axle loads in tropical heat.",
-        texture: "surface",
-      },
-      {
-        name: "Binder Course",
-        spec: "70 mm AC 20",
-        thickness: 70,
-        material: "AC 20 dense-graded asphalt",
-        purpose: "Spreads wheel loads into the base and resists fatigue cracking.",
-        texture: "binder",
-      },
-      {
-        name: "Crushed Base",
-        spec: "200 mm 0/31.5 mm, CBR ≥ 80%",
-        thickness: 200,
-        material: "Crushed granite base course",
-        purpose: "Carries the traffic. Graded, rolled and proof-tested to 99.4% compaction.",
-        texture: "base",
-      },
-      {
-        name: "Sub-Base",
-        spec: "150 mm 0/20 mm, CBR ≥ 30%",
-        thickness: 150,
-        material: "Natural gravel sub-base",
-        purpose: "Drainage layer and platform that keeps the base off the formation.",
-        texture: "subbase",
-      },
-      {
-        name: "Subgrade",
-        spec: "Compacted formation, ≥ 95% MDD",
-        thickness: 0,
-        material: "In-situ compacted formation",
-        purpose: "The ground itself, stripped, shaped and compacted before anything goes on top.",
-        texture: "subgrade",
-      },
-    ],
-  },
-  rural: {
-    title: "Rural Feeder Road Cross-Section",
-    designLife: "15-year rural design",
-    layers: [
-      {
-        name: "Chip-Seal Surface",
-        spec: "Double surface dressing, CRS-2",
-        thickness: 20,
-        material: "Double chip seal on CRS-2 emulsion",
-        purpose: "Seals the base against rain and gives grip at a fraction of asphalt cost.",
-        texture: "surface",
-      },
-      {
-        name: "Prime Coat",
-        spec: "MC-30 at 0.9 L/m²",
-        thickness: 0,
-        material: "MC-30 cutback prime",
-        purpose: "Bonds the seal to the base and stops the surface stripping.",
-        texture: "binder",
-      },
-      {
-        name: "Laterite Base",
-        spec: "150 mm, PI ≤ 25",
-        thickness: 150,
-        material: "Natural laterite base",
-        purpose: "Locally won laterite, shaped to camber so water leaves the road fast.",
-        texture: "base",
-      },
-      {
-        name: "Sub-Base",
-        spec: "150 mm gravel, CBR ≥ 25%",
-        thickness: 150,
-        material: "Natural gravel sub-base",
-        purpose: "Bridges soft spots across hilly terrain and carries the base evenly.",
-        texture: "subbase",
-      },
-      {
-        name: "Subgrade",
-        spec: "Shaped & compacted, cambered 4%",
-        thickness: 0,
-        material: "Shaped in-situ formation",
-        purpose: "Cambered at 4% so runoff reaches the side drains instead of the pavement.",
-        texture: "subgrade",
-      },
-    ],
-  },
-} as const;
 
 export type Project = {
   id: string;
@@ -529,53 +391,3 @@ export const projects: Project[] = [
  * typed out, so the footer cannot drift from the catalogue. Hot-mix asphalt
  * always leads because it is the line the company is known for.
  */
-const productLinks = products
-  .slice()
-  .sort((a, b) => Number(!!b.pavementLayer) - Number(!!a.pavementLayer))
-  .slice(0, 4)
-  .map((p) => ({
-    // The name carries its formula and CAS number in a footer link, which is
-    // noise at 13px: use the short form for the four that have one.
-    label: p.name.replace(/ \(.*\)$/, ""),
-    href: `/products#${p.id}`,
-  }));
-
-export const footerColumns = [
-  {
-    heading: "Infrastructure",
-    links: [
-      { label: "Urban Highways", href: "/#divisions" },
-      { label: "Rural Feeders", href: "/#rural-feeders" },
-      { label: "Earthworks & Grading", href: "/#earthworks" },
-      { label: "Drainage & Culverts", href: "/#products" },
-    ],
-  },
-  {
-    // These four were hand-written and outlived the products they pointed at.
-    // Every href is now derived from the catalogue itself, so deleting a product
-    // cannot leave a footer link to a page anchor that no longer exists.
-    heading: "Products",
-    links: productLinks,
-  },
-  {
-    heading: "Standards & Safety",
-    links: [
-      { label: "Construction quality", href: "/#anatomy" },
-      { label: "Compaction standard", href: "/#anatomy" },
-      { label: "Material Testing", href: "/#anatomy" },
-      { label: "Site Safety", href: "/#projects" },
-    ],
-  },
-  {
-    heading: "Zeolf Company",
-    links: [
-      { label: "About Zeolf", href: "/#top" },
-      { label: "Projects", href: "/#projects" },
-      { label: "Request a quote", href: "/#top" },
-      { label: "Contact", href: "/#contact" },
-    ],
-  },
-] as const;
-
-export const companyLine =
-  "Zeolf, Kigali. Roads, earthworks and construction materials.";
