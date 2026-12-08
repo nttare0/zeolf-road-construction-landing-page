@@ -15,6 +15,13 @@ const navLinks = [
   { label: "What we build", href: "/divisions" },
   { label: "Contact", href: "/contact" },
 ];
+// Illustrative cut-outs, not photographs of Zeolf's stock.
+const productArtwork: Record<string, string> = {
+  "hma-polymer": "/images/gallery/asphalt.webp",
+  "kaolin-clay": "/images/gallery/kaolin.webp",
+  "hsp-12": "/images/gallery/desiccant.webp",
+};
+
 const pill = "inline-flex min-h-10 items-center justify-center rounded-full bg-[#0071e3] px-5 text-[14px] font-medium text-white hover:bg-[#0077ed]";
 const outline = "inline-flex min-h-10 items-center justify-center rounded-full border border-[#0071e3] px-5 text-[14px] text-[#0066cc] hover:bg-[#0071e3] hover:text-white";
 
@@ -50,6 +57,7 @@ function ProductCard({ product }: { product: Product }) {
     <p className="text-[12px] font-medium text-[#6e6e73]">{product.category}</p>
     <h3 className="mt-3 text-[25px] font-semibold leading-tight tracking-[-0.025em]">{product.name}</h3>
     <p className="mt-3 text-[15px] leading-relaxed text-[#6e6e73]">{product.summary}</p>
+    {productArtwork[product.id] && <img src={productArtwork[product.id]} alt={`Illustration of ${product.name}`} loading="lazy" className="mx-auto my-5 h-44 w-full object-contain" />}
     <details className="mt-auto pt-6"><summary className="cursor-pointer text-[14px] font-medium text-[#0066cc]">View specifications</summary>
       {product.specSource && <p className="mt-4 text-[12px] leading-relaxed text-[#6e6e73]">{product.specSource}</p>}
       <dl className="mt-4 divide-y divide-black/10 border-t border-black/10">{product.specs.map((spec) => <div key={spec.label} className="flex justify-between gap-4 py-3 text-[13px]"><dt className="text-[#6e6e73]">{spec.label}</dt><dd className="text-right">{spec.value}</dd></div>)}</dl>
@@ -61,18 +69,26 @@ function ProductCard({ product }: { product: Product }) {
 function Home() {
   const visibleDivisions = divisions.filter((d) => !d.hiddenFromHomepage);
   return <main>
-    <section id="top" className="flex min-h-[490px] flex-col items-center justify-center bg-[#f5f5f7] px-6 py-24 text-center sm:min-h-[570px]">
-      <p className="text-[14px] text-[#6e6e73]">{brand.name} · {brand.region}</p>
-      <h1 className="mt-4 max-w-[18ch] text-[44px] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-[64px]">{brand.heroHeadline}</h1>
-      <p className="mt-4 max-w-[35ch] text-[20px] leading-[1.4] sm:text-[24px]">Materials for the work that moves us forward.</p>
-      <a href="/products" className={`${pill} mt-7`}>Explore the store</a>
+    <section id="top" aria-label="Discover Zeolf" className="home-mosaic">
+      <div className="mosaic-cell mosaic-asphalt" aria-hidden="true"><img src="/images/gallery/asphalt.webp" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell mosaic-mineral" aria-hidden="true"><img src="/images/gallery/kaolin.webp" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell mosaic-mark" aria-hidden="true"><span>z.</span></div>
+      <div className="mosaic-cell mosaic-pouch" aria-hidden="true"><img src="/images/gallery/desiccant.webp" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell mosaic-detail" aria-hidden="true"><span>Made for<br />what’s next.</span></div>
+      <div className="mosaic-copy">
+        <h1>{brand.heroHeadline}</h1>
+        <p>Materials for the work that moves us forward.</p>
+        <a href="/products" className={`${pill} mt-6`}>Explore the store</a>
+      </div>
+      <div className="mosaic-cell mosaic-last" aria-hidden="true"><img src="/images/gallery/asphalt.webp" alt="" /></div>
     </section>
-    <section id="products" className="mt-3 flex min-h-[390px] flex-col items-center justify-center bg-[#fafafa] px-6 py-20 text-center">
+    <section id="products" className="mt-3 flex min-h-[460px] flex-col items-center justify-center bg-[#f5f5f7] px-6 py-16 text-center">
       <h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[52px]">Materials for more.</h2><p className="mt-2 text-[20px]">{products.length} product lines. One place to start.</p>
       <a href="/products" className={`${pill} mt-6`}>Explore the range</a>
+      <img src="/images/gallery/desiccant.webp" alt="Illustrative desiccant pouch" loading="lazy" className="mt-8 h-56 w-full object-contain" />
     </section>
     <section id="projects" className="mt-3 bg-[#f5f5f7] px-6 py-20 text-center"><h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[48px]">Featured projects.</h2><p className="mt-2 text-[18px]">The roads behind our materials.</p>
-      <div className="mx-auto mt-9 grid max-w-6xl gap-3 md:grid-cols-3">{projects.map((project) => <article key={project.id} className="rounded-[28px] bg-white p-8"><p className="text-[13px] text-[#6e6e73]">{project.kind}</p><h3 className="mt-2 text-[22px] font-semibold">{project.title}</h3><p className="mt-3 text-[14px] text-[#6e6e73]">{project.length} · {project.completion}</p></article>)}</div>
+      <div className="mx-auto mt-9 grid max-w-6xl gap-3 md:grid-cols-3">{projects.map((project) => <article key={project.id} className="overflow-hidden rounded-[28px] bg-white pb-8"><img src={project.image} alt={`${project.imageAlt} (illustrative)`} loading="lazy" className="h-48 w-full object-cover" /><div className="px-6 pt-6"><p className="text-[13px] text-[#6e6e73]">{project.kind}</p><h3 className="mt-2 text-[22px] font-semibold">{project.title}</h3><p className="mt-3 text-[14px] text-[#6e6e73]">{project.length} · {project.completion}</p></div></article>)}</div>
       <a href="/projects" className={`${outline} mt-8`}>Explore projects</a>
     </section>
     <section id="divisions" className="mx-3 mt-3 grid gap-3 md:grid-cols-2">{visibleDivisions.map((division) => <article id={division.id} key={division.id} className="flex min-h-[320px] flex-col items-center justify-center bg-[#f5f5f7] px-6 py-14 text-center"><h2 className="text-[30px] font-semibold tracking-[-0.02em]">{division.title}</h2><p className="mt-3 max-w-[38ch] text-[16px] leading-relaxed text-[#6e6e73]">{division.summary}</p><a href="/divisions" className={`${outline} mt-6`}>Learn more</a></article>)}</section>
@@ -121,7 +137,7 @@ export default function App() {
     }
     applyHead({ title, description: pageSeo(path)?.description ?? (category ? `Explore ${category.toLowerCase()} products from Zeolf.` : "Explore Zeolf materials and infrastructure in Rwanda and East Africa."), canonical: `${ORIGIN}${path}`, jsonLd: path === "/" ? [organisationSchema(), webPageSchema("/"), ...servicesSchema()] : [] });
     if (!known) document.querySelector('meta[name="robots"]')?.setAttribute("content", "noindex, follow");
-  }, [path, title, known]);
+  }, [path, title, known, category]);
   let content;
   if (path === "/") content = <Home />;
   else if (path === "/products") content = <Store />;
