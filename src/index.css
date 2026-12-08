@@ -524,7 +524,7 @@ body {
 }
 
 /* Photo-led homepage mosaic */
-.home-mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(180px, 22vw) minmax(260px, 24vw); gap: 4px; background: white; }
+.home-mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: clamp(160px, 18vw, 270px) clamp(220px, 18vw, 270px); gap: 4px; background: white; }
 .mosaic-cell { overflow: hidden; background: #e6e7e5; }
 .mosaic-cell img { width: 100%; height: 100%; object-fit: cover; }
 .mosaic-copy { grid-column: span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f5f5f7; text-align: center; padding: 38px 24px; }
@@ -533,7 +533,7 @@ body {
 .mosaic-link { display: inline-flex; align-items: center; color: #0066cc; font-size: 14px; font-weight: 500; padding: 0 10px; }
 .mosaic-link:hover { text-decoration: underline; }
 .asphalt-feature { overflow: hidden; }
-.asphalt-cutout { display: block; width: min(760px, 85%); max-height: 300px; object-fit: contain; object-position: bottom; margin: 25px auto 0; }
+.asphalt-cutout { display: block; width: min(900px, 100%); max-height: 420px; object-fit: contain; object-position: bottom; margin: 25px auto 0; }
 .product-tile { min-height: 500px; display: flex; flex-direction: column; align-items: center; overflow: hidden; background: #f5f5f7; text-align: center; }
 .product-tile:not(:has(img)) { justify-content: center; background: #e8e8ed; }
 .product-tile-copy { position: relative; z-index: 1; padding: 42px 24px 24px; }
@@ -543,8 +543,8 @@ body {
 .product-tile-image { width: 100%; height: 300px; margin-top: auto; padding: 12px 28px 28px; display: flex; align-items: center; justify-content: center; }
 .product-tile-image img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 @media (max-width: 639px) {
-  .home-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 150px 150px auto; }
-  .mosaic-copy { min-height: 260px; grid-row: 3; }
+  .home-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 120px 120px auto; }
+  .mosaic-copy { min-height: 220px; grid-row: 3; }
   .mosaic-bottom { display: none; }
   .product-tile { min-height: 440px; }
 }

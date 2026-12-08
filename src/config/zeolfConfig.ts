@@ -139,6 +139,13 @@ export const divisions: Division[] = [
   },
 ];
 
+/** Homepage feature supplied separately from the configured catalogue. */
+export const homepageTankFeature = {
+  title: "GRT9000",
+  image: "/images/supplied/tank-two.webp",
+  imageAlt: "GRT9000 product tank",
+};
+
 export type ProductCategory =
   | "All Products"
   | "Asphalt"

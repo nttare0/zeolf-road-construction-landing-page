@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { brand, divisions, productCategories, products, projects, type Product } from "./config/zeolfConfig";
+import { brand, divisions, homepageTankFeature, productCategories, products, projects, type Product } from "./config/zeolfConfig";
 import { currentPath } from "./lib/base";
 import { applyHead } from "./lib/head";
 import { ORIGIN, organisationSchema, pageSeo, servicesSchema, webPageSchema } from "./lib/schema";
@@ -71,14 +71,18 @@ function Home() {
       </div>
       <div className="mosaic-cell mosaic-bottom"><img src="/images/hero-subgrade.webp" alt="" /></div>
     </section>
-    <section id="products" className="asphalt-feature mt-3 bg-[#f5f5f7] px-6 pt-16 text-center">
+    <section id="products" className="asphalt-feature mt-3 bg-white px-6 pt-16 text-center">
       <h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[52px]">Asphalt for the roads ahead.</h2>
       <p className="mt-2 text-[18px] sm:text-[20px]">Hot-mix asphalt for roads and hardstands.</p>
       <a href="/products/hma-polymer" className={`${pill} mt-6`}>Explore asphalt</a>
-      <img className="asphalt-cutout" src="/images/hma-asphalt-cutout.png" alt="Freshly laid hot-mix asphalt" />
+      <img className="asphalt-cutout" src="/images/supplied/roller.webp" alt="Road roller compacting a freshly laid asphalt surface" />
     </section>
     <section aria-label="Explore our products" className="product-tiles mx-3 mt-3 grid gap-3 md:grid-cols-2">
-      {products.map((product) => <article key={product.id} className="product-tile">
+      <article className="product-tile">
+        <div className="product-tile-copy"><h2>{homepageTankFeature.title}</h2><a href="/contact" className={`${pill} mt-5`}>Contact us</a></div>
+        <div className="product-tile-image"><img src={homepageTankFeature.image} alt={homepageTankFeature.imageAlt} loading="lazy" /></div>
+      </article>
+      {products.filter((product) => product.id !== "hma-polymer").map((product) => <article key={product.id} className="product-tile">
         <div className="product-tile-copy"><p className="product-tile-category">{product.category}</p><h2>{product.tileTitle}</h2><p className="product-tile-summary">{product.tileDescription}</p><a href={`/products/${product.id}`} className={`${pill} mt-5`}>Learn more</a></div>
         {product.tileImage && <div className="product-tile-image"><img src={product.tileImage} alt={product.imageAlt} loading="lazy" /></div>}
       </article>)}
