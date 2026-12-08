@@ -11,7 +11,7 @@ sitemap, the canonical tags and the structured data all follow.
    ```json
    {
      "path": "/contact",
-     "title": "Contact — Zeolf | Road Construction, Kigali",
+     "title": "Contact — Zeolf | Road Construction",
      "description": "One or two sentences. This is the snippet under the link.",
      "lastmod": "2026-12-02",
      "changefreq": "yearly",

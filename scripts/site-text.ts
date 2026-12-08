@@ -35,7 +35,7 @@ export function renderSiteText(): string {
   out.push(`# ${brand.name} — ${brand.tagline}`);
   out.push("");
   out.push(
-    `> ${brand.name} supplies hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.`,
+    `> ${brand.name} supplies hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane — and builds the feeder roads and urban highways they go into.`,
   );
   out.push("");
   // Deliberately duplication-free: an answer engine quoting this line should not
@@ -111,11 +111,10 @@ export function renderSiteText(): string {
   out.push(row("Email", brand.email));
   out.push(row("Phone", brand.phoneDisplay));
   out.push(row("Address", brand.address));
-  out.push(row("Region served", brand.region));
   out.push(row("Site", abs("/")));
   out.push("");
   out.push(
-    "Pricing is on volume and distance from the Kigali plant; the estimating team answers within one working day.",
+    "Pricing is on volume and delivery distance; the estimating team answers within one working day.",
   );
   out.push("");
   out.push("---");
@@ -133,7 +132,7 @@ export function renderLlmsTxt(): string {
   return [
     `# ${brand.name}`,
     "",
-    `> Road construction and infrastructure materials in Rwanda and East Africa.`,
+    `> Road construction and infrastructure materials.`,
     "",
     "This site publishes its full content as plain text, because crawlers that do",
     "not run JavaScript see very little of a single-page app.",
@@ -150,7 +149,6 @@ export function renderLlmsTxt(): string {
     "",
     "- Contact Zeolf for product information.",
     "- The catalogue lists every specification the company publishes for each line.",
-    "- Project entries describe work delivered in Rwanda and East Africa.",
     "",
   ].join("\n");
 }
