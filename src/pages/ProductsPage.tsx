@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Scale, Truck } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
-import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { asset } from "../lib/base";
 import { applyHead } from "../lib/head";
 import {
@@ -268,27 +267,7 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
       id={product.id}
       className="catalogue-card group scroll-mt-24 overflow-hidden rounded-[24px] border border-black/8 bg-[#ffffff] transition-colors hover:border-black/15"
     >
-      <div className="md:grid md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f5f5f7] md:m-4 md:aspect-[3/4] md:w-[calc(100%-2rem)] md:self-start md:rounded-[20px] xl:aspect-[4/5]">
-          {product.image ? (
-            <img
-              src={responsiveSrc(product.image)}
-              srcSet={responsiveSrcSet(product.image)}
-              sizes="(min-width: 1280px) 300px, (min-width: 768px) 260px, 100vw"
-              alt={product.imageAlt}
-              className="h-full w-full object-cover transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:scale-[1.03]"
-              loading="lazy"
-            />
-          ) : (
-            /* No photograph of this line exists, and a stock photograph of a
-               different company's stock would be a lie told in the most
-               convincing format available. The panel states the grade instead. */
-            <p className="grid h-full place-items-center bg-[#e8e8ed] px-6 text-center text-[15px] font-medium leading-snug tracking-[0.02em] text-[#5c5c61]">
-              {product.badge}
-            </p>
-          )}
-        </div>
-
+      <div>
         <div className="flex flex-col p-6 sm:p-7">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="tnum text-[11px] font-medium uppercase tracking-[0.1em] text-[#0066cc]">
