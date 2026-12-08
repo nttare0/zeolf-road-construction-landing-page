@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { brand, divisions, productCategories, products, projects, type Product } from "./config/zeolfConfig";
 import { currentPath } from "./lib/base";
@@ -71,10 +71,10 @@ function Home() {
       <div className="mosaic-cell mosaic-bottom"><img src="/images/hero-subgrade.webp" alt="" /></div>
     </section>
     <section id="products" className="asphalt-feature mt-3 bg-white px-6 pt-16 text-center">
-      <h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[52px]">Asphalt for the roads ahead.</h2>
-      <p className="mt-2 text-[18px] sm:text-[20px]">Hot-mix asphalt for roads and hardstands.</p>
-      <a href="/products/hma-polymer" className={`${pill} mt-6`}>Explore asphalt</a>
-      <img className="asphalt-cutout" src="/images/supplied/roller.webp" alt="Road roller compacting a freshly laid asphalt surface" />
+      <h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[52px]">DIPA Ver101 for the roads ahead.</h2>
+      <p className="mt-2 text-[18px] sm:text-[20px]">Dipa ver101 for roads and hardstands.</p>
+      <a href="/products/dipa" className={`${pill} mt-6`}>Explore DIPA Ver101</a>
+      <img className="asphalt-cutout" src="/images/supplied/dipa-tank.webp" alt="Illustrative DIPA Ver101 liquid storage tank" />
     </section>
     <section aria-label="Explore our products" className="product-tiles mx-3 mt-3 grid gap-3 md:grid-cols-2">
       {products.filter((product) => product.id !== "hma-polymer").map((product) => <article key={product.id} className="product-tile">
@@ -132,8 +132,27 @@ function DivisionsPage() {
 }
 
 function ContactPage() {
+  const openWhatsApp = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name") ?? "").trim();
+    const email = String(form.get("email") ?? "").trim();
+    const message = String(form.get("message") ?? "").trim();
+    if (!name || !email || !message) return;
+    const text = `Hello Zeolf,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+    window.location.assign(`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(text)}`);
+  };
   return <main className="contact-page"><div className="contact-container">
     <header className="contact-intro"><p>CONTACT ZEOLF</p><h1>Let’s get in touch<span>.</span></h1><p>Questions about our materials or projects? We’d be glad to hear from you.</p></header>
+    <section className="contact-form-section" aria-labelledby="contact-form-heading">
+      <div className="contact-form-intro"><h2 id="contact-form-heading">Send us a message.</h2><p>Tell us how we can help. We’ll open WhatsApp with your message ready to send.</p></div>
+      <form className="contact-form" onSubmit={openWhatsApp}>
+        <div className="contact-form-row"><label htmlFor="contact-name">Name<input id="contact-name" name="name" autoComplete="name" required maxLength={120} /></label><label htmlFor="contact-email">Email<input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} /></label></div>
+        <label htmlFor="contact-message">Message<textarea id="contact-message" name="message" rows={5} required maxLength={2000} /></label>
+        <button className={pill} type="submit">Continue to WhatsApp</button>
+        <p className="contact-form-note">WhatsApp will open so you can review and send your message.</p>
+      </form>
+    </section>
     <div className="contact-grid">
       <section className="contact-card"><div className="contact-icon"><Mail size={22} aria-hidden="true" /></div><h2>Email us</h2><p>Send us a message about your project or materials.</p><a href={`mailto:${brand.email}`}>{brand.email} <span aria-hidden="true">↗</span></a></section>
       <section className="contact-card"><div className="contact-icon"><Phone size={22} aria-hidden="true" /></div><h2>Call us</h2><p>Get in touch with the Zeolf team by phone.</p><a href={`tel:${brand.phone}`}>{brand.phoneDisplay} <span aria-hidden="true">↗</span></a></section>

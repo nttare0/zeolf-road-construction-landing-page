@@ -1,6 +1,6 @@
 # Zeolf — Connecting Every Horizon.
 
-> Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and HSP-12 waterproofing membrane from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.
+> Zeolf supplies hot-mix asphalt, kaolin clay, coal chemical, diisopropanolamine and HSP-12 waterproofing membrane from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.
 
 Registered as Zeolf. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
 Contact: consult@zeolf.com or +250 791 566 545.
@@ -11,7 +11,7 @@ Catalogue: https://zeolf-road.vercel.app/products
 ## What this site contains
 
 - [Zeolf | Advanced Materials, Roads & Housing, Rwanda](https://zeolf-road.vercel.app/) — Zeolf builds with advanced materials that connect communities: rural feeder roads and asphalt works, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.
-- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-road.vercel.app/products) — Explore hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane, with specifications.
+- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-road.vercel.app/products) — Explore hot-mix asphalt, kaolin clay, coal chemical, industrial chemicals, DIPA Ver101 and the HSP-12 waterproofing membrane, with specifications.
 - [Projects | Zeolf](https://zeolf-road.vercel.app/projects) — Explore Zeolf road and infrastructure projects in Rwanda.
 - [What we build | Zeolf](https://zeolf-road.vercel.app/divisions) — Explore Zeolf road construction and earthworks divisions.
 - [Contact | Zeolf](https://zeolf-road.vercel.app/contact) — Contact Zeolf in Kigali, Rwanda.
@@ -138,23 +138,20 @@ Delivery: 25 kg / 50 kg bags; 1 t bulk bags; Powder or micronised.
 
 Page: https://zeolf-road.vercel.app/products/kaolin-clay
 
-### Coal Fuel
+### Hydrochloric Acid, Sulfuric Acid & Ethanol
 
-*Chemicals & Fuels — Graded by Proximate Analysis. Sold by tons.*
+*Chemicals & Fuels — Industrial chemicals.*
 
-Thermal coal for kilns, boilers and industrial heating, graded on proximate analysis and gross calorific value and sampled before dispatch.
+Hydrochloric acid (HCl), sulfuric acid (H₂SO₄) and ethanol are industrial chemicals used in a range of manufacturing and processing applications. Each is a distinct chemical; the appropriate grade, concentration and handling requirements depend on the intended use.
 
 Specifications:
 
-- Grade: Thermal, selected to application
-- Gross calorific value: Stated per lot, ≥ 17 MJ/kg range
-- Ash (proximate): Stated per lot
-- Moisture (proximate): Stated per lot
-- Sizing: Lump or screened, to order
+- Hydrochloric acid: HCl
+- Sulfuric acid: H₂SO₄
+- Ethanol: C₂H₅OH
+- Grade and concentration: Depend on the product and intended use
 
-Delivery: Bulk tipper, 25–30 t; Bagged on request; Sampled and analysed per lot.
-
-Page: https://zeolf-road.vercel.app/products/coal-fuel
+Page: https://zeolf-road.vercel.app/products/industrial-chemicals
 
 ### DIPA Ver101
 

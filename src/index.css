@@ -619,3 +619,14 @@ body {
 .contact-card a { color: #0066cc; }
 .contact-card a:hover { text-decoration: underline; }
 @media (max-width: 767px) { .contact-page { padding: 65px 20px 80px; } .contact-grid { grid-template-columns: 1fr; margin-top: 45px; gap: 12px; } .contact-card { min-height: 215px; } }
+.contact-form-section { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; margin-top: 64px; padding: 40px; border-radius: 28px; background: #fff; }
+.contact-form-intro h2 { font-size: clamp(25px, 3vw, 32px); line-height: 1.15; font-weight: 600; letter-spacing: -.03em; }
+.contact-form-intro p { margin-top: 12px; max-width: 35ch; color: #6e6e73; font-size: 15px; line-height: 1.5; }
+.contact-form { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.contact-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+.contact-form label { display: flex; flex-direction: column; gap: 8px; width: 100%; color: #1d1d1f; font-size: 14px; font-weight: 600; }
+.contact-form input, .contact-form textarea { width: 100%; border: 1px solid #c7c7cc; border-radius: 12px; padding: 12px 14px; background: #fff; color: #1d1d1f; font-size: 16px; font-weight: 400; }
+.contact-form textarea { resize: vertical; min-height: 130px; }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible, .contact-form button:focus-visible { outline: 3px solid #0071e3; outline-offset: 2px; }
+.contact-form-note { color: #6e6e73; font-size: 12px; line-height: 1.5; }
+@media (max-width: 767px) { .contact-form-section { grid-template-columns: 1fr; gap: 28px; margin-top: 42px; padding: 28px; } .contact-form-row { grid-template-columns: 1fr; } }

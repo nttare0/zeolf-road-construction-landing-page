@@ -48,7 +48,7 @@ export function organisationSchema() {
     legalName: brand.legalName,
     url: `${ORIGIN}/`,
     description:
-      "Infrastructure materials supplied from Kigali across Rwanda and East Africa — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and HSP-12 waterproofing membrane — by the company that builds rural feeder roads and urban highways with them.",
+      "Infrastructure materials supplied from Kigali across Rwanda and East Africa — hot-mix asphalt, kaolin clay, coal chemical, diisopropanolamine and HSP-12 waterproofing membrane — by the company that builds rural feeder roads and urban highways with them.",
     email: brand.email,
     telephone: brand.phone,
     address: {
