@@ -35,7 +35,7 @@ export function renderSiteText(): string {
   out.push(`# ${brand.name} — ${brand.tagline}`);
   out.push("");
   out.push(
-    `> ${brand.name} supplies hot-mix asphalt, kaolin clay, coal chemical, diisopropanolamine and HSP-12 waterproofing membrane from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.`,
+    `> ${brand.name} supplies hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.`,
   );
   out.push("");
   // Deliberately duplication-free: an answer engine quoting this line should not

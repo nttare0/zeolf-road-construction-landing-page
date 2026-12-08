@@ -1,6 +1,6 @@
 # Zeolf — Connecting Every Horizon.
 
-> Zeolf supplies hot-mix asphalt, kaolin clay, coal chemical, diisopropanolamine and HSP-12 waterproofing membrane from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.
+> Zeolf supplies hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.
 
 Registered as Zeolf. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
 Contact: consult@zeolf.com or +250 791 566 545.
@@ -11,7 +11,7 @@ Catalogue: https://zeolf-road.vercel.app/products
 ## What this site contains
 
 - [Zeolf | Advanced Materials, Roads & Housing, Rwanda](https://zeolf-road.vercel.app/) — Zeolf builds with advanced materials that connect communities: rural feeder roads and asphalt works, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.
-- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-road.vercel.app/products) — Explore hot-mix asphalt, kaolin clay, coal chemical, industrial chemicals, DIPA Ver101 and the HSP-12 waterproofing membrane, with specifications.
+- [Products — Asphalt, Chemicals & Laboratory Supplies | Zeolf](https://zeolf-road.vercel.app/products) — Explore hot-mix asphalt, kaolin clay, coal chemical, industrial chemicals, laboratory materials and consumables, and the HSP-12 waterproofing membrane, with specifications.
 - [Projects | Zeolf](https://zeolf-road.vercel.app/projects) — Explore Zeolf road and infrastructure projects in Rwanda.
 - [What we build | Zeolf](https://zeolf-road.vercel.app/divisions) — Explore Zeolf road construction and earthworks divisions.
 - [Contact | Zeolf](https://zeolf-road.vercel.app/contact) — Contact Zeolf in Kigali, Rwanda.
@@ -19,6 +19,7 @@ Catalogue: https://zeolf-road.vercel.app/products
 - [Asphalt](https://zeolf-road.vercel.app/products#category-asphalt)
 - [Chemicals & Fuels](https://zeolf-road.vercel.app/products#category-chemicals-fuels)
 - [Industrial Minerals](https://zeolf-road.vercel.app/products#category-industrial-minerals)
+- [Laboratory Supplies](https://zeolf-road.vercel.app/products#category-laboratory-supplies)
 - [Humidity Control](https://zeolf-road.vercel.app/products#category-humidity-control)
 
 ## Divisions
@@ -49,21 +50,21 @@ GPS-guided graders, vibratory rollers and soil stabilisation. We grade the forma
 
 ## Products
 
-7 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Humidity Control. Explore the catalogue at https://zeolf-road.vercel.app/products.
+7 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Laboratory Supplies, Humidity Control. Explore the catalogue at https://zeolf-road.vercel.app/products.
 
-### Polymer Soil Stabilizers
+### DIPA Ver101
 
-*Chemicals & Fuels — Polymer-based soil treatment.*
+*Chemicals & Fuels — Diisopropanolamine · CAS 110-97-4.*
 
-Polymer soil stabilizers are materials applied to soil as part of ground preparation and road construction. They are used to help bind soil particles and improve the stability of unpaved surfaces. Product selection and application depend on the soil and project requirements.
+Diisopropanolamine (DIPA) is an amino alcohol used in industrial applications, including pH adjustment and as an intermediate in chemical processing. Product specifications and suitability depend on the intended application.
 
 Specifications:
 
-- Product type: Polymer soil stabilizer
-- Typical uses: Soil treatment and unpaved roads
-- Application: Determined by soil and project requirements
+- Chemical: Diisopropanolamine
+- Formula: C₆H₁₅NO₂
+- CAS number: 110-97-4
 
-Page: https://zeolf-road.vercel.app/products/polymer-soil-stabilizers
+Page: https://zeolf-road.vercel.app/products/dipa
 
 ### Polymer-Modified Hot-Mix Asphalt
 
@@ -153,24 +154,19 @@ Specifications:
 
 Page: https://zeolf-road.vercel.app/products/industrial-chemicals
 
-### DIPA Ver101
+### Laboratory Materials & Consumables
 
-*Chemicals & Fuels — Diisopropanolamine · CAS 110-97-4. Sold by drums.*
+*Laboratory Supplies — Laboratory supplies.*
 
-Diisopropanolamine (DIPA), a secondary amino alcohol used as a pH neutraliser, emulsifier and corrosion inhibitor, and as an intermediate for coatings, metalworking fluids and gas treatment.
+Laboratory materials and consumables support routine sample preparation, handling and testing. Selection depends on the laboratory procedure and its requirements.
 
 Specifications:
 
-- Chemical: Diisopropanolamine, C₆H₁₅NO₂
-- CAS number: 110-97-4
-- Assay: ≥ 99%
-- Appearance: White solid or pale yellow liquid above 42 °C
-- Molar mass: 133.19 g/mol
-- Flash point: 126 °C
+- Product type: Laboratory materials and consumables
+- Use: Sample preparation, handling and testing
+- Selection: Depends on the laboratory procedure
 
-Delivery: 210 kg drums; IBC containers; Cold storage, dry and ventilated.
-
-Page: https://zeolf-road.vercel.app/products/dipa
+Page: https://zeolf-road.vercel.app/products/laboratory-materials-consumables
 
 ## Selected work
 

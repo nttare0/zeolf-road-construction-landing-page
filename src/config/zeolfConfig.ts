@@ -145,6 +145,7 @@ export type ProductCategory =
   | "Asphalt"
   | "Chemicals & Fuels"
   | "Industrial Minerals"
+  | "Laboratory Supplies"
   | "Humidity Control";
 
 export type Product = {
@@ -187,29 +188,30 @@ export const productCategories: ProductCategory[] = [
   "Asphalt",
   "Chemicals & Fuels",
   "Industrial Minerals",
+  "Laboratory Supplies",
   "Humidity Control",
 ];
 
 export const products: Product[] = [
   {
-    id: "polymer-soil-stabilizers",
-    name: "Polymer Soil Stabilizers",
-    tileTitle: "Polymer Soil Stabilizers",
-    tileDescription: "For soil stabilization and road construction.",
+    id: "dipa",
+    name: "DIPA Ver101",
+    tileTitle: "DIPA Ver101",
+    tileDescription: "Diisopropanolamine for industrial applications.",
     category: "Chemicals & Fuels",
-    badge: "Polymer-based soil treatment",
-    summary: "Polymer soil stabilizers are materials applied to soil as part of ground preparation and road construction. They are used to help bind soil particles and improve the stability of unpaved surfaces. Product selection and application depend on the soil and project requirements.",
-    image: "/images/supplied/tank-two.webp",
-    tileImage: "/images/supplied/tank-two.webp",
-    imageAlt: "Product tank used to illustrate polymer soil stabilizers",
+    badge: "Diisopropanolamine · CAS 110-97-4",
+    summary: "Diisopropanolamine (DIPA) is an amino alcohol used in industrial applications, including pH adjustment and as an intermediate in chemical processing. Product specifications and suitability depend on the intended application.",
+    image: "/images/supplied/dipa-labelled-tank.webp",
+    tileImage: "/images/supplied/dipa-labelled-tank.webp",
+    imageAlt: "Illustrative industrial tank labelled DIPA Ver101",
     specs: [
-      { label: "Product type", value: "Polymer soil stabilizer" },
-      { label: "Typical uses", value: "Soil treatment and unpaved roads" },
-      { label: "Application", value: "Determined by soil and project requirements" },
+      { label: "Chemical", value: "Diisopropanolamine" },
+      { label: "Formula", value: "C₆H₁₅NO₂" },
+      { label: "CAS number", value: "110-97-4" },
     ],
     delivery: [],
     unit: "",
-    specSource: "General product information; formulation, application rates and performance depend on the product and site conditions.",
+    specSource: "General chemical identity; consult product documentation for grade and supply specifications.",
   },
   {
     id: "hma-polymer",
@@ -332,30 +334,26 @@ export const products: Product[] = [
     specSource: "General chemical information. Consult the applicable safety data sheet and product documentation for handling, storage and specification details.",
   },
   {
-    id: "dipa",
-    tileImage: "/images/cutouts/dipa-liquid.webp",
-    tileTitle: "DIPA Ver101",
-    tileDescription: "A versatile chemical for industrial applications.",
-    name: "DIPA Ver101",
-    category: "Chemicals & Fuels",
-    badge: "Diisopropanolamine · CAS 110-97-4",
-    summary:
-      "Diisopropanolamine (DIPA), a secondary amino alcohol used as a pH neutraliser, emulsifier and corrosion inhibitor, and as an intermediate for coatings, metalworking fluids and gas treatment.",
-    image: "/images/dipa-liquid.webp",
-    imageAlt: "Clear pale yellow diisopropanolamine liquid in an industrial drum, illustrative product image",
+    id: "laboratory-materials-consumables",
+    name: "Laboratory Materials & Consumables",
+    tileTitle: "Laboratory Materials & Consumables",
+    tileDescription: "Everyday materials for laboratory work.",
+    category: "Laboratory Supplies",
+    badge: "Laboratory supplies",
+    summary: "Laboratory materials and consumables support routine sample preparation, handling and testing. Selection depends on the laboratory procedure and its requirements.",
+    image: "/images/supplied/laboratory.webp",
+    tileImage: "/images/supplied/laboratory.webp",
+    imageAlt: "Illustrative laboratory bench with glassware and testing supplies",
     specs: [
-      { label: "Chemical", value: "Diisopropanolamine, C₆H₁₅NO₂" },
-      { label: "CAS number", value: "110-97-4" },
-      { label: "Assay", value: "≥ 99%" },
-      { label: "Appearance", value: "White solid or pale yellow liquid above 42 °C" },
-      { label: "Molar mass", value: "133.19 g/mol" },
-      { label: "Flash point", value: "126 °C" },
+      { label: "Product type", value: "Laboratory materials and consumables" },
+      { label: "Use", value: "Sample preparation, handling and testing" },
+      { label: "Selection", value: "Depends on the laboratory procedure" },
     ],
-    delivery: ["210 kg drums", "IBC containers", "Cold storage, dry and ventilated"],
-    unit: "drums",
-    specSource:
-      "Typical published values for diisopropanolamine, CAS 110-97-4. Certificate of analysis issued per batch.",
+    delivery: [],
+    unit: "",
+    specSource: "General information; availability and specifications vary by item.",
   },
+
 ];
 
 export const roadLayers = {

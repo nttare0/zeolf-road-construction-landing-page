@@ -61,7 +61,7 @@ function Home() {
       <div className="mosaic-cell"><img src="/images/project-asphalt-hardstand.webp" alt="" fetchPriority="high" /></div>
       <div className="mosaic-cell"><img src="/images/project-lime-subgrade.webp" alt="" fetchPriority="high" /></div>
       <div className="mosaic-cell"><img src="/images/project-formation.webp" alt="" fetchPriority="high" /></div>
-      <div className="mosaic-cell"><img src="/images/grader.webp" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell"><img src="/images/rural-corridor.jpg" alt="" fetchPriority="high" /></div>
       <div className="mosaic-cell mosaic-bottom"><img src="/images/hero-road.webp" alt="" /></div>
       <div className="mosaic-copy">
         <h1>Roads, construction and materials.</h1>
@@ -74,7 +74,7 @@ function Home() {
       <h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[52px]">DIPA Ver101 for the roads ahead.</h2>
       <p className="mt-2 text-[18px] sm:text-[20px]">Dipa ver101 for roads and hardstands.</p>
       <a href="/products/dipa" className={`${pill} mt-6`}>Explore DIPA Ver101</a>
-      <img className="asphalt-cutout" src="/images/supplied/dipa-tank.webp" alt="Illustrative DIPA Ver101 liquid storage tank" />
+      <img className="asphalt-cutout" src="/images/supplied/dipa-labelled-tank.webp" alt="Illustrative industrial tank labelled DIPA Ver101" />
     </section>
     <section aria-label="Explore our products" className="product-tiles mx-3 mt-3 grid gap-3 md:grid-cols-2">
       {products.filter((product) => product.id !== "hma-polymer").map((product) => <article key={product.id} className="product-tile">
@@ -115,7 +115,7 @@ function ProductPage({ product }: { product: Product }) {
   return <main className="product-detail-page"><div className="product-detail-container">
     <a href={`/products#${product.id}`} className="product-back">‹ All products</a>
     <div className="product-detail-hero"><div className="product-detail-image">{product.tileImage ? <img src={product.tileImage} alt={product.imageAlt} /> : <span>{product.tileTitle}</span>}</div>
-      <div className="product-detail-intro"><p className="product-detail-category">{product.category}</p><h1>{product.name}</h1><p>{product.summary}</p></div></div>
+      <div className="product-detail-intro"><p className="product-detail-category">{product.category}</p><h1>{product.name}</h1><p>{product.summary}</p><a href={`/contact?product=${encodeURIComponent(product.id)}#contact-form-heading`} className={`${pill} mt-7`}>I’m interested</a></div></div>
     <section className="product-specifications"><h2>Specifications.</h2>{product.specSource && <p className="product-spec-source">{product.specSource}</p>}
       <dl>{product.specs.map((spec) => <div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}</dl>
       {product.delivery.length > 0 && <div className="product-delivery"><h3>Delivery and packaging</h3><p>{product.delivery.join(" · ")}</p></div>}
@@ -132,6 +132,13 @@ function DivisionsPage() {
 }
 
 function ContactPage() {
+  const interestedProduct = products.find((product) => product.id === new URLSearchParams(window.location.search).get("product"));
+  const initialMessage = interestedProduct ? `Hello, I’m interested in ${interestedProduct.name}. Please share more information.` : "";
+  useEffect(() => {
+    if (window.location.hash !== "#contact-form-heading") return;
+    const frame = requestAnimationFrame(() => document.getElementById("contact-form-heading")?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const openWhatsApp = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -148,7 +155,7 @@ function ContactPage() {
       <div className="contact-form-intro"><h2 id="contact-form-heading">Send us a message.</h2><p>Tell us how we can help. We’ll open WhatsApp with your message ready to send.</p></div>
       <form className="contact-form" onSubmit={openWhatsApp}>
         <div className="contact-form-row"><label htmlFor="contact-name">Name<input id="contact-name" name="name" autoComplete="name" required maxLength={120} /></label><label htmlFor="contact-email">Email<input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} /></label></div>
-        <label htmlFor="contact-message">Message<textarea id="contact-message" name="message" rows={5} required maxLength={2000} /></label>
+        <label htmlFor="contact-message">Message<textarea id="contact-message" name="message" rows={5} required maxLength={2000} defaultValue={initialMessage} /></label>
         <button className={pill} type="submit">Continue to WhatsApp</button>
         <p className="contact-form-note">WhatsApp will open so you can review and send your message.</p>
       </form>
@@ -168,6 +175,11 @@ export default function App() {
   const known = !!product || path === "/" || path === "/products" || path === "/projects" || path === "/divisions" || path === "/contact" || !!category;
   const title = product ? `${product.name} | Zeolf` : path === "/" ? "Zeolf | Materials and infrastructure" : category ? `${category} | Zeolf` : path === "/products" ? "Store | Zeolf" : path === "/projects" ? "Projects | Zeolf" : path === "/divisions" ? "What we build | Zeolf" : path === "/contact" ? "Contact | Zeolf" : "Page not found | Zeolf";
   useEffect(() => {
+    const previousSoilProductPath = "/products/polymer-soil-stabilizers";
+    if (path === previousSoilProductPath) {
+      window.location.replace("/products/dipa");
+      return;
+    }
     const wanted = new URLSearchParams(window.location.search).get("category");
     const match = category ?? (path === "/products" ? categories.find((item) => item === wanted) : undefined);
     if (match) {
