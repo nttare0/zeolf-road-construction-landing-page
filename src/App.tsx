@@ -83,7 +83,7 @@ function Home() {
     <section aria-label="Explore our products" className="product-tiles mx-3 mt-3 grid gap-3 md:grid-cols-2">
       {products.map((product) => <article key={product.id} className="product-tile">
         <div className="product-tile-copy"><p className="product-tile-category">{product.category}</p><h2>{product.tileTitle}</h2><p className="product-tile-summary">{product.tileDescription}</p><a href={`/products#${product.id}`} className={`${pill} mt-5`}>Learn more</a></div>
-        {product.image && <img src={product.image} alt={product.imageAlt} loading="lazy" />}
+        {product.tileImage && <div className="product-tile-image"><img src={product.tileImage} alt={product.imageAlt} loading="lazy" /></div>}
       </article>)}
     </section>
     <section id="projects" className="mt-3 bg-[#f5f5f7] px-6 py-20 text-center"><h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[48px]">Featured projects.</h2><p className="mt-2 text-[18px]">The roads behind our materials.</p>

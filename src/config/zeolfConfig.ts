@@ -154,6 +154,7 @@ export type Product = {
   summary: string;
   tileTitle: string;
   tileDescription: string;
+  tileImage?: string;
   image: string;
   imageAlt: string;
   specs: { label: string; value: string }[];
@@ -191,6 +192,7 @@ export const productCategories: ProductCategory[] = [
 export const products: Product[] = [
   {
     id: "hma-polymer",
+    tileImage: "/images/hma-asphalt-cutout.png",
     tileTitle: "Hot-Mix Asphalt",
     tileDescription: "For roads and hardstands.",
     name: "Polymer-Modified Hot-Mix Asphalt",
@@ -213,6 +215,7 @@ export const products: Product[] = [
   },
   {
     id: "hsp-12",
+    tileImage: "/images/cutouts/hsp-desiccant.webp",
     tileTitle: "HSP-12",
     tileDescription: "Waterproofing for concrete and masonry.",
     name: "HSP-12 Advanced Humidity & Waterproofing Membrane",
@@ -236,6 +239,7 @@ export const products: Product[] = [
   },
   {
     id: "coal-chemical",
+    tileImage: "/images/cutouts/coal-chemical.webp",
     tileTitle: "Coal Chemical",
     tileDescription: "For industrial processing and fuel applications.",
     name: "Coal Chemical",
@@ -262,6 +266,7 @@ export const products: Product[] = [
   },
   {
     id: "kaolin-clay",
+    tileImage: "/images/cutouts/kaolin-clay.webp",
     tileTitle: "Kaolin Clay",
     tileDescription: "A mineral for ceramics, paints and fillers.",
     name: "Kaolin Clay (Al₂Si₂O₅(OH)₄)",
@@ -309,6 +314,7 @@ export const products: Product[] = [
   },
   {
     id: "dipa",
+    tileImage: "/images/cutouts/dipa-liquid.webp",
     tileTitle: "DIPA Ver101",
     tileDescription: "A versatile chemical for industrial applications.",
     name: "DIPA Ver101",
