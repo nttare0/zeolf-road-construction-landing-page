@@ -61,7 +61,7 @@ function Home() {
       <div className="mosaic-cell"><img src="/images/project-asphalt-hardstand.webp" alt="" fetchPriority="high" /></div>
       <div className="mosaic-cell"><img src="/images/project-lime-subgrade.webp" alt="" fetchPriority="high" /></div>
       <div className="mosaic-cell"><img src="/images/project-formation.webp" alt="" fetchPriority="high" /></div>
-      <div className="mosaic-cell"><img src="/images/rural-corridor.jpg" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell"><img src="/images/supplied/paved-entrance.webp" alt="" fetchPriority="high" /></div>
       <div className="mosaic-cell mosaic-bottom"><img src="/images/hero-road.webp" alt="" /></div>
       <div className="mosaic-copy">
         <h1>Roads, construction and materials.</h1>
