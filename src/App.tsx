@@ -8,7 +8,6 @@ import RoadAnatomy from "./components/RoadAnatomy";
 import Projects from "./components/Projects";
 import Footer from "./components/Footer";
 import { QuoteDrawer, SpecDrawer } from "./components/Drawers";
-import { useScrollTriggerSync, useSmoothScroll } from "./hooks/useSmoothScroll";
 import type { Product } from "./config/zeolfConfig";
 import ProductsPage from "./pages/ProductsPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -17,9 +16,6 @@ import { applyHead } from "./lib/head";
 import { ORIGIN, pageSeo, webPageSchema, organisationSchema, servicesSchema } from "./lib/schema";
 
 export default function App() {
-  useSmoothScroll();
-  useScrollTriggerSync();
-
   const [specProduct, setSpecProduct] = useState<Product | null>(null);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quoteProduct, setQuoteProduct] = useState<Product | null>(null);

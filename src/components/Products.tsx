@@ -3,15 +3,11 @@ import { animate, stagger } from "animejs";
 import { ArrowUpRight } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
 import { prefersReducedMotion } from "../hooks/useSmoothScroll";
-import { useScrollReveal } from "../hooks/useScrollReveal";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { asset } from "../lib/base";
 import { quiet, quietMuted } from "../lib/controls";
 
-const PRODUCTS_REVEAL = [
-  { selector: "#products .reveal-heading", y: 20 },
-  { selector: "#products .product-card", y: 22, stagger: 0.05 },
-];
+
 
 /** Which cards get the wide slot in the two-up top row. */
 /**
@@ -46,9 +42,6 @@ export default function Products({
 }) {
   const [category, setCategory] = useState<ProductCategory>("All Products");
   const gridRef = useRef<HTMLDivElement>(null);
-  // `category` is passed as the watch value: filtering re-mounts the cards, so
-  // the triggers have to be rebuilt for the ones that just appeared.
-  useScrollReveal(PRODUCTS_REVEAL, category);
 
   const visible = useMemo(() => {
     if (category !== "All Products") return products.filter((p) => p.category === category);

@@ -1,13 +1,6 @@
-import { useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useState } from "react";
 import { ArrowRight, Layers } from "lucide-react";
 import { roadLayers } from "../config/zeolfConfig";
-import { prefersReducedMotion } from "../hooks/useSmoothScroll";
-import { useScrollReveal } from "../hooks/useScrollReveal";
-
-gsap.registerPlugin(ScrollTrigger);
 
 type Mode = "urban" | "rural";
 
@@ -23,28 +16,13 @@ type Mode = "urban" | "rural";
  * own (prime coat, subgrade) are rendered as hatched interfaces instead of
  * being given fake bands.
  *
- * The only scroll-driven motion is one reveal per layer: each row's opacity,
- * transform and label colour changes once, when the row crosses the middle of
- * the viewport. No pin, no scrub, no per-frame work. In the base state every
- * layer is legible, so with JS or reduced motion the diagram is complete.
- *
- * Clicking a row pins that layer; clicking it again returns the stack to
- * following the scroll position.
+ * Selecting a row highlights that layer in the diagram.
  */
-const ANATOMY_REVEAL = [
-  { selector: "#anatomy .reveal-heading", y: 20 },
-  { selector: "#anatomy .anatomy-step", y: 14, stagger: 0.04 },
-];
-
 export default function RoadAnatomy() {
   const [mode, setMode] = useState<Mode>("urban");
-  const sectionRef = useRef<HTMLElement>(null);
-  const stackRef = useRef<HTMLDivElement>(null);
   const data = roadLayers[mode];
-  const reduced = prefersReducedMotion();
 
   const [picked, setPicked] = useState<number | null>(null);
-  useScrollReveal(ANATOMY_REVEAL);
 
   // One mm-to-pixel factor for the whole stack, so the drawing is to scale and
   // the total height stays inside the column it shares with the layer list.
@@ -53,42 +31,12 @@ export default function RoadAnatomy() {
   const scale = STACK_HEIGHT / Math.max(bound, 1);
   const resting = data.layers[picked ?? 0];
 
-  useGSAP(
-    () => {
-      if (reduced) return;
-
-      const layers = gsap.utils.toArray<HTMLElement>(".anatomy-layer");
-      const steps = gsap.utils.toArray<HTMLElement>(".anatomy-step");
-
-      // Base state is the finished state: everything visible and readable.
-      // `from` only describes where the reveal starts, so if this never runs
-      // the diagram is still correct.
-      const reveals = layers.map((layer, i) =>
-        gsap.fromTo(
-          layer,
-          { opacity: 0.45, y: 8 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            ease: "power2.out",
-            scrollTrigger: { trigger: steps[i] ?? layer, start: "top 88%", once: true },
-          },
-        ),
-      );
-
-      return () => reveals.forEach((tween) => tween.scrollTrigger?.kill());
-    },
-    { scope: sectionRef, dependencies: [mode, reduced] },
-  );
-
   const scrollToLayer = (index: number) => {
     setPicked((current) => (current === index ? null : index));
   };
 
   return (
     <section
-      ref={sectionRef}
       id="anatomy"
       className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px] xl:py-8"
     >
@@ -140,7 +88,7 @@ export default function RoadAnatomy() {
                 <span className="tnum text-[11px] text-[#a1a1a6]">{data.title}</span>
               </div>
 
-              <div ref={stackRef} className="relative flex flex-col overflow-hidden rounded-xl ring-1 ring-white/10">
+              <div className="relative flex flex-col overflow-hidden rounded-xl ring-1 ring-white/10">
                 {data.layers.map((layer, i) => {
                   const bare = layer.thickness === 0;
                   return (

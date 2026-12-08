@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Scale, Truck } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
-import { useScrollReveal } from "../hooks/useScrollReveal";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { asset } from "../lib/base";
 import { applyHead } from "../lib/head";
@@ -37,10 +36,7 @@ import SiteFooter from "../components/SiteFooter";
  * and the rewrite in vercel.json returns this document for /products.
  */
 
-const REVEAL = [
-  { selector: "[data-products-page] .reveal-heading", y: 18 },
-  { selector: "[data-products-page] .catalogue-card", y: 24, stagger: 0.05, maxStagger: 0.2 },
-];
+
 
 export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
   /**
@@ -68,7 +64,6 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
     window.history.replaceState(null, "", url.pathname + (url.hash || ""));
   }, []);
 
-  useScrollReveal(REVEAL, category);
 
   // Title, canonical, social card and structured data for this page. The shell
   // in index.html carries the homepage's; this replaces them on mount.

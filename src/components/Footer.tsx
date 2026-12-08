@@ -1,5 +1,4 @@
 import { brand, companyLine, footerColumns } from "../config/zeolfConfig";
-import { useScrollReveal } from "../hooks/useScrollReveal";
 import { cta } from "../lib/controls";
 import { RollLabel } from "./RollLabel";
 
@@ -14,10 +13,9 @@ import { RollLabel } from "./RollLabel";
  * The legal block is a single aligned row instead of two paragraphs straddling
  * a floating button: entity line left, copyright right, on one baseline.
  */
-const REVEAL = [{ selector: "footer .reveal-heading", y: 14, stagger: 0.05 }];
+
 
 export default function Footer({ onQuote, closing = true }: { onQuote: () => void; closing?: boolean }) {
-  useScrollReveal(REVEAL);
   // Every href in footerColumns is absolute from the root ("/#projects",
   // "/products#hma-polymer"), so the same footer works on the homepage and on
   // /products. It used to build hrefs from the link label, which produced

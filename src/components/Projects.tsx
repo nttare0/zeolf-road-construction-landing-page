@@ -1,92 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { projects } from "../config/zeolfConfig";
-import { useScrollReveal } from "../hooks/useScrollReveal";
-import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { cta, iconButton } from "../lib/controls";
 import { RollLabel } from "./RollLabel";
 
-gsap.registerPlugin(ScrollTrigger);
-
-/**
- * Featured Projects — horizontal showcase with depth.
- *
- * Desktop: the section pins and the track travels horizontally on scrub. Each
- * photo parallaxes on the cross axis (containerAnimation-triggered, transform
- * only) and each card eases from a slight offset + fade as it enters, so the
- * rail reads as a depth stack rather than a filmstrip. A progress bar tracks
- * scrub position and the arrows step the track natively.
- *
- * Mobile: native snap scroll, no pin, no scrub work.
- */
-const PROJECTS_REVEAL = [
-  { selector: "#projects .reveal-heading", y: 20 },
-  // The cards are NOT listed here. This component already reveals them with its
-  // own matchMedia-gated fromTo below, which owns the desktop/mobile split and
-  // the trigger point. Registering the same selector twice meant two tweens
-  // writing opacity and y on the same element.
-];
-
 export default function Projects({ onQuote }: { onQuote: () => void }) {
-  const sectionRef = useRef<HTMLElement>(null);
   const [counter, setCounter] = useState(1);
   // Three cards fit the desktop track exactly, so the arrows had nothing to do:
   // they looked live, moved 0px, and the counter never left 01. Only offer the
   // controls when there is somewhere to scroll.
   const [canPage, setCanPage] = useState(false);
-  useScrollReveal(PROJECTS_REVEAL);
-  const trackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLSpanElement>(null);
-
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return;
-
-      // No pin, no horizontal scrub: the showcase scrolls natively like every
-      // other section (pinning two other sections plus this one made the page
-      // feel stuck). Depth comes from a cheap one-shot reveal plus the CSS
-      // hover lift, and the rail tracks native scroll position.
-      const mm = gsap.matchMedia();
-
-      mm.add("(min-width: 768px)", () => {
-        gsap.fromTo(
-          ".project-card",
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.55,
-            ease: "power2.out",
-            stagger: 0.08,
-            scrollTrigger: { trigger: viewportRef.current, start: "top 85%", once: true },
-          },
-        );
-      });
-
-      mm.add("(max-width: 767px)", () => {
-        gsap.fromTo(
-          ".project-card",
-          { opacity: 0, y: 18 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            ease: "power2.out",
-            stagger: 0.06,
-            scrollTrigger: { trigger: viewportRef.current, start: "top 88%", once: true },
-          },
-        );
-      });
-
-      return () => mm.revert();
-    },
-    { scope: sectionRef },
-  );
 
   // Rail reflects native horizontal scroll through the track.
   useEffect(() => {
@@ -97,7 +23,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
       setCanPage(max > 1);
       // At rest the rail is empty and fills only as far as the track has moved.
       const progress = max > 0 ? viewport.scrollLeft / max : 0;
-      gsap.set(railRef.current, { scaleX: progress });
+      if (railRef.current) railRef.current.style.transform = `scaleX(${progress})`;
       const card = viewport.querySelector<HTMLElement>(".project-card");
       const step = card ? card.offsetWidth + 20 : viewport.clientWidth;
       setCounter(Math.min(projects.length, Math.max(1, Math.round(viewport.scrollLeft / step) + 1)));
@@ -111,17 +37,16 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
     };
   }, []);
 
-  // Native paging for the arrow buttons (works with or without the GSAP pin).
+  // Native paging for the arrow buttons.
   const step = (direction: -1 | 1) => {
     const viewport = viewportRef.current;
     if (!viewport) return;
     const card = viewport.querySelector<HTMLElement>(".project-card");
     const delta = card ? card.offsetWidth + 20 : viewport.clientWidth * 0.8;
-    viewport.scrollBy({ left: delta * direction, behavior: "smooth" });
+    viewport.scrollBy({ left: delta * direction, behavior: "instant" });
   };
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
       const viewport = viewportRef.current;
@@ -137,7 +62,6 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
 
   return (
     <section
-      ref={sectionRef}
       id="projects"
       className="bg-[#ffffff] px-4 py-16 sm:px-6 sm:py-[90px] lg:py-8"
     >
@@ -193,7 +117,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
           </div>
         </div>
 
-        {/* Rail: tracks how far through the showcase the scrub has travelled.
+        {/* Rail: tracks how far through the showcase the reader has scrolled.
             Only meaningful when the track can actually move — on desktop all
             three cards are already in view, so an empty bar would imply
             progress that is not there. */}
@@ -227,7 +151,6 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
         className="mt-8 overflow-x-auto px-4 pb-4 focus-visible:outline-offset-[-2px] [scrollbar-width:none] sm:px-6 lg:mt-4 lg:pb-3 [&::-webkit-scrollbar]:hidden"
       >
         <div
-          ref={trackRef}
           className="mx-auto flex w-max snap-x snap-mandatory gap-5 lg:max-w-6xl"
         >
           {projects.map((project) => (

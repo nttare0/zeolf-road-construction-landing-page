@@ -68,15 +68,6 @@ html {
   scroll-padding-top: 64px;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
 body {
   background: var(--color-gallery-white);
   color: var(--color-ink);

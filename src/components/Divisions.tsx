@@ -8,7 +8,6 @@ import { divisions } from "../config/zeolfConfig";
  * structured data and /site.txt entry — it just does not take a panel here.
  */
 const shown = divisions.filter((division) => !division.hiddenFromHomepage);
-import { useScrollReveal } from "../hooks/useScrollReveal";
 import { asset } from "../lib/base";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 
@@ -27,13 +26,9 @@ import { responsiveSrc, responsiveSrcSet } from "../lib/images";
  * The heading stays inside the normal measure, so the section reads as a
  * deliberate broadening rather than a mistake in the grid.
  */
-const REVEAL = [
-  { selector: "#divisions .reveal-heading", y: 20 },
-  { selector: "#divisions .spotlight-card", y: 24, stagger: 0.07 },
-];
+
 
 export default function Divisions() {
-  useScrollReveal(REVEAL);
   return (
     <section id="divisions" className="bg-[#f5f5f7] py-16 sm:py-20 lg:py-[90px]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">

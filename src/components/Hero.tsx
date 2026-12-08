@@ -1,46 +1,12 @@
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import BlurText from "./reactbits/BlurText";
 import { brand, productCategories, products } from "../config/zeolfConfig";
-import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { cta, cta2 } from "../lib/controls";
 import { RollLabel } from "./RollLabel";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const mediaRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return;
-      // A slow push-in on the frame: depth without moving the composition. The
-      // image starts oversized so the crop can only tighten, never letterbox.
-      gsap.fromTo(
-        mediaRef.current,
-        { scale: 1 },
-        {
-          scale: 1.06,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: 0.6,
-          },
-        },
-      );
-    },
-    { scope: sectionRef },
-  );
-
   return (
     <section
-      ref={sectionRef}
       id="top"
       // The gallery stage. Apple's launch hero is white, centred and contained —
       // the product render is the event and the type sits quietly above it. The
@@ -81,8 +47,7 @@ export default function Hero() {
       */}
       <div className="relative mx-auto mt-10 max-w-[1600px] sm:mt-14">
         <div
-          ref={mediaRef}
-          className="relative z-0 h-[clamp(260px,44svh,560px)] w-full overflow-hidden will-change-transform sm:h-[clamp(320px,52svh,640px)]"
+          className="relative z-0 h-[clamp(260px,44svh,560px)] w-full overflow-hidden sm:h-[clamp(320px,52svh,640px)]"
         >
           <img
             src="/images/responsive/interchange-aerial-1400.webp"
