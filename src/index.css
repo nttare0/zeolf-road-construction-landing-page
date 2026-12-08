@@ -201,3 +201,47 @@ body {
 .contact-form input:focus-visible, .contact-form textarea:focus-visible, .contact-form button:focus-visible { outline: 3px solid #0071e3; outline-offset: 2px; }
 .contact-form-note { color: #6e6e73; font-size: 12px; line-height: 1.5; }
 @media (max-width: 767px) { .contact-form-section { grid-template-columns: 1fr; gap: 28px; margin-top: 42px; padding: 28px; } .contact-form-row { grid-template-columns: 1fr; } }
+
+/* Project and capability pages */
+.work-page { background: #f5f5f7; padding: 88px 24px 110px; }
+.work-container { max-width: 1152px; margin: 0 auto; }
+.section-eyebrow { color: #6e6e73; font-size: 12px; font-weight: 600; letter-spacing: .09em; }
+.work-intro { max-width: 850px; }
+.work-intro h1 { margin-top: 16px; font-size: clamp(42px, 6vw, 64px); line-height: 1.08; letter-spacing: -.045em; font-weight: 600; }
+.work-intro h1 span { color: #86868b; }
+.work-intro > p:last-child { margin-top: 20px; color: #6e6e73; font-size: 19px; line-height: 1.5; }
+.project-list, .division-list { display: grid; gap: 20px; margin-top: 56px; }
+.project-feature { display: grid; grid-template-columns: 1.15fr 1fr; overflow: hidden; border-radius: 28px; background: #fff; scroll-margin-top: 70px; }
+.project-feature-image { display: flex; align-items: center; justify-content: center; background: #e9e9eb; }
+.project-feature-image img { display: block; width: 100%; height: auto; object-fit: contain; }
+.project-feature-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 4vw, 48px); }
+.project-label { display: flex; justify-content: space-between; gap: 16px; color: #6e6e73; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.project-feature h2, .division-card h2 { margin-top: 20px; font-size: clamp(26px, 3vw, 34px); line-height: 1.12; letter-spacing: -.035em; font-weight: 600; }
+.project-feature-copy > p, .division-card-heading > p { margin-top: 16px; color: #6e6e73; font-size: 15px; line-height: 1.6; }
+.project-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 32px; padding-top: 20px; border-top: 1px solid #e5e5e7; }
+.project-stats dt { color: #86868b; font-size: 12px; }
+.project-stats dd { margin-top: 5px; font-size: 14px; font-weight: 600; }
+.division-card { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: clamp(28px, 4vw, 48px); border-radius: 28px; background: #fff; scroll-margin-top: 70px; }
+.build-number { color: #b64400; font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.division-card-details { align-self: center; }
+.division-card-details ul { margin-top: 12px; border-top: 1px solid #e5e5e7; }
+.division-card-details li { padding: 12px 0; border-bottom: 1px solid #e5e5e7; font-size: 14px; line-height: 1.4; }
+.division-card-details a, .home-build-card a { display: inline-block; margin-top: 22px; color: #0066cc; font-size: 14px; font-weight: 500; }
+.division-card-details a:hover, .home-build-card a:hover { text-decoration: underline; }
+.home-build-section { margin: 12px 12px 0; padding: 80px 24px; background: #fff; }
+.home-build-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; max-width: 1152px; margin: 0 auto; }
+.home-build-heading h2 { margin-top: 10px; font-size: clamp(38px, 5vw, 48px); line-height: 1.1; letter-spacing: -.035em; font-weight: 600; }
+.home-build-heading h2 span { color: #86868b; }
+.home-build-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 1152px; margin: 32px auto 0; }
+.home-build-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 300px; padding: 32px; border-radius: 28px; background: #f5f5f7; }
+.home-build-card h3 { margin-top: 32px; font-size: 26px; line-height: 1.15; letter-spacing: -.03em; font-weight: 600; }
+.home-build-card p { max-width: 48ch; margin-top: 12px; color: #6e6e73; font-size: 15px; line-height: 1.55; }
+@media (max-width: 767px) {
+  .work-page { padding: 65px 20px 80px; }
+  .project-list, .division-list { margin-top: 40px; gap: 14px; }
+  .project-feature, .division-card, .home-build-grid { grid-template-columns: 1fr; }
+  .division-card { gap: 30px; }
+  .home-build-section { padding: 65px 12px; }
+  .home-build-heading { align-items: start; flex-direction: column; }
+  .home-build-card { min-height: 260px; padding: 28px; }
+}

@@ -85,10 +85,13 @@ function Home() {
       </article>)}
     </section>
     <section id="projects" className="mt-3 bg-[#f5f5f7] px-6 py-20 text-center"><h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[48px]">Featured projects.</h2><p className="mt-2 text-[18px]">The roads behind our materials.</p>
-      <div className="mx-auto mt-9 grid max-w-6xl gap-3 md:grid-cols-3">{projects.map((project) => <article key={project.id} className="overflow-hidden rounded-[28px] bg-white pb-8"><img src={project.image} srcSet={imageSrcSet(project.image)} sizes="(max-width: 767px) 100vw, 380px" alt={project.imageAlt} loading="lazy" decoding="async" className="h-52 w-full object-cover" /><div className="px-6 pt-6"><p className="text-[13px] text-[#6e6e73]">{project.kind}</p><h3 className="mt-2 text-[22px] font-semibold">{project.title}</h3><p className="mt-3 text-[14px] text-[#6e6e73]">{project.stats.map((stat) => `${stat.label}: ${stat.value}`).join(" · ")}</p></div></article>)}</div>
+      <div className="mx-auto mt-9 grid max-w-6xl gap-3 md:grid-cols-3">{projects.map((project) => <article key={project.id} className="overflow-hidden rounded-[28px] bg-white pb-8"><img src={project.image} srcSet={imageSrcSet(project.image)} sizes="(max-width: 767px) 100vw, 380px" alt={project.imageAlt} loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-[#e9e9eb] object-contain" /><div className="px-6 pt-6"><p className="text-[13px] text-[#6e6e73]">{project.kind}</p><h3 className="mt-2 text-[22px] font-semibold">{project.title}</h3><p className="mt-3 text-[14px] text-[#6e6e73]">{project.stats.map((stat) => `${stat.label}: ${stat.value}`).join(" · ")}</p></div></article>)}</div>
       <a href="/projects" className={`${outline} mt-8`}>Explore projects</a>
     </section>
-    <section id="divisions" className="mx-3 mt-3 grid gap-3 md:grid-cols-2">{visibleDivisions.map((division) => <article id={division.id} key={division.id} className="flex min-h-[320px] flex-col items-center justify-center bg-[#f5f5f7] px-6 py-14 text-center"><h2 className="text-[30px] font-semibold tracking-[-0.02em]">{division.title}</h2><p className="mt-3 max-w-[38ch] text-[16px] leading-relaxed text-[#6e6e73]">{division.summary}</p><a href="/divisions" className={`${outline} mt-6`}>Learn more</a></article>)}</section>
+    <section id="divisions" className="home-build-section">
+      <div className="home-build-heading"><div><p className="section-eyebrow">OUR CAPABILITIES</p><h2>What we build<span>.</span></h2></div><a href="/divisions" className="mosaic-link">Explore all capabilities <span aria-hidden="true">›</span></a></div>
+      <div className="home-build-grid">{visibleDivisions.map((division, index) => <article id={division.id} key={division.id} className="home-build-card"><span className="build-number">{String(index + 1).padStart(2, "0")}</span><div><h3>{division.title}</h3><p>{division.summary}</p><a href={`/divisions#${division.id}`}>Discover this capability <span aria-hidden="true">›</span></a></div></article>)}</div>
+    </section>
   </main>;
 }
 
@@ -126,11 +129,20 @@ function ProductPage({ product }: { product: Product }) {
 }
 
 function ProjectsPage() {
-  return <main className="min-h-screen bg-[#f5f5f7] px-5 py-20 sm:px-8"><div className="mx-auto max-w-6xl"><h1 className="text-[44px] font-semibold tracking-[-0.03em] sm:text-[56px]">Projects<span className="text-[#6e6e73]">. Built to connect.</span></h1><div className="mt-12 grid gap-5 md:grid-cols-2">{projects.map((p) => <article id={p.id} key={p.id} className="overflow-hidden rounded-[28px] bg-white"><img src={p.image} srcSet={imageSrcSet(p.image)} sizes="(max-width: 767px) 100vw, 560px" alt={p.imageAlt} loading="lazy" decoding="async" className="h-64 w-full object-cover" /><div className="p-8 sm:p-10"><p className="text-[13px] text-[#6e6e73]">{p.kind}</p><h2 className="mt-3 text-[28px] font-semibold tracking-[-0.025em]">{p.title}</h2><p className="mt-4 text-[15px] leading-relaxed text-[#6e6e73]">{p.summary}</p><p className="mt-6 text-[14px]">{p.stats.map((stat) => `${stat.label}: ${stat.value}`).join(" · ")}</p></div></article>)}</div></div></main>;
+  return <main className="work-page"><div className="work-container">
+    <header className="work-intro"><p className="section-eyebrow">OUR WORK</p><h1>Projects<span>. Built to connect.</span></h1><p>A closer look at the roads and surfaces behind our work.</p></header>
+    <div className="project-list">{projects.map((project, index) => <article id={project.id} key={project.id} className="project-feature">
+      <div className="project-feature-image"><img src={project.image} srcSet={imageSrcSet(project.image)} sizes="(max-width: 767px) 100vw, 650px" alt={project.imageAlt} loading="lazy" decoding="async" /></div>
+      <div className="project-feature-copy"><div className="project-label"><span>{project.kind}</span><span>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span></div><h2>{project.title}</h2><p>{project.summary}</p><dl className="project-stats">{project.stats.map((stat) => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl></div>
+    </article>)}</div>
+  </div></main>;
 }
 
 function DivisionsPage() {
-  return <main className="min-h-screen bg-[#f5f5f7] px-5 py-20 sm:px-8"><div className="mx-auto max-w-6xl"><h1 className="text-[44px] font-semibold tracking-[-0.03em] sm:text-[56px]">What we build<span className="text-[#6e6e73]">. Made to last.</span></h1><div className="mt-12 grid gap-5 md:grid-cols-2">{divisions.map((d) => <article id={d.id} key={d.id} className="scroll-mt-20 rounded-[28px] bg-white p-8 sm:p-10"><h2 className="text-[28px] font-semibold tracking-[-0.025em]">{d.title}</h2><p className="mt-4 text-[15px] leading-relaxed text-[#6e6e73]">{d.summary}</p><ul className="mt-5 space-y-2 text-[14px]">{d.points.map((point) => <li key={point}>{point}</li>)}</ul><a href={d.category ? categoryUrl(d.category) : "/products"} className="mt-6 inline-block text-[14px] text-[#0066cc] hover:underline">{d.specLabel} ›</a></article>)}</div></div></main>;
+  return <main className="work-page"><div className="work-container">
+    <header className="work-intro"><p className="section-eyebrow">OUR CAPABILITIES</p><h1>What we build<span>. Made to last.</span></h1><p>From road formation to finished surfaces, explore the work we do.</p></header>
+    <div className="division-list">{divisions.map((division, index) => <article id={division.id} key={division.id} className="division-card"><div className="division-card-heading"><span className="build-number">{String(index + 1).padStart(2, "0")}</span><h2>{division.title}</h2><p>{division.summary}</p></div><div className="division-card-details"><p className="section-eyebrow">CAPABILITIES</p><ul>{division.points.map((point) => <li key={point}>{point}</li>)}</ul><a href={division.category ? categoryUrl(division.category) : "/products"}>{division.specLabel} <span aria-hidden="true">›</span></a></div></article>)}</div>
+  </div></main>;
 }
 
 function ContactPage() {
