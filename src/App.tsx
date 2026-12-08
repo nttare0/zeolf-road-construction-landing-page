@@ -45,16 +45,13 @@ function Footer() {
   </div></footer>;
 }
 
-function ProductCard({ product }: { product: Product }) {
-  return <article id={product.id} className="scroll-mt-20 flex min-h-[300px] flex-col rounded-[28px] bg-white p-7 sm:p-8">
-    <p className="text-[12px] font-medium text-[#6e6e73]">{product.category}</p>
-    <h3 className="mt-3 text-[25px] font-semibold leading-tight tracking-[-0.025em]">{product.name}</h3>
-    <p className="mt-3 text-[15px] leading-relaxed text-[#6e6e73]">{product.summary}</p>
-    <details className="mt-auto pt-6"><summary className="cursor-pointer text-[14px] font-medium text-[#0066cc]">View specifications</summary>
-      {product.specSource && <p className="mt-4 text-[12px] leading-relaxed text-[#6e6e73]">{product.specSource}</p>}
-      <dl className="mt-4 divide-y divide-black/10 border-t border-black/10">{product.specs.map((spec) => <div key={spec.label} className="flex justify-between gap-4 py-3 text-[13px]"><dt className="text-[#6e6e73]">{spec.label}</dt><dd className="text-right">{spec.value}</dd></div>)}</dl>
-      <p className="mt-4 text-[13px] text-[#6e6e73]">{product.delivery.join(" · ")}</p>
-    </details>
+function ProductCard({ product, categoryAnchor }: { product: Product; categoryAnchor?: string }) {
+  return <article id={product.id} className="store-card scroll-mt-20">
+    {categoryAnchor && <span id={categoryAnchor} className="store-category-anchor" />}
+    <a href={`/products/${product.id}`} className="store-card-link" aria-label={`View ${product.name} details`}>
+      <div className="store-card-image">{product.tileImage ? <img src={product.tileImage} alt={product.imageAlt} loading="lazy" /> : <span className="store-card-placeholder" aria-hidden="true">{product.tileTitle}</span>}</div>
+      <div className="store-card-copy"><p className="store-card-category">{product.category}</p><h3>{product.tileTitle}</h3><p className="store-card-description">{product.tileDescription}</p><span className="store-card-action">Explore <span aria-hidden="true">›</span></span></div>
+    </a>
   </article>;
 }
 
@@ -77,12 +74,12 @@ function Home() {
     <section id="products" className="asphalt-feature mt-3 bg-[#f5f5f7] px-6 pt-16 text-center">
       <h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[52px]">Asphalt for the roads ahead.</h2>
       <p className="mt-2 text-[18px] sm:text-[20px]">Hot-mix asphalt for roads and hardstands.</p>
-      <a href="/products#hma-polymer" className={`${pill} mt-6`}>Explore asphalt</a>
+      <a href="/products/hma-polymer" className={`${pill} mt-6`}>Explore asphalt</a>
       <img className="asphalt-cutout" src="/images/hma-asphalt-cutout.png" alt="Freshly laid hot-mix asphalt" />
     </section>
     <section aria-label="Explore our products" className="product-tiles mx-3 mt-3 grid gap-3 md:grid-cols-2">
       {products.map((product) => <article key={product.id} className="product-tile">
-        <div className="product-tile-copy"><p className="product-tile-category">{product.category}</p><h2>{product.tileTitle}</h2><p className="product-tile-summary">{product.tileDescription}</p><a href={`/products#${product.id}`} className={`${pill} mt-5`}>Learn more</a></div>
+        <div className="product-tile-copy"><p className="product-tile-category">{product.category}</p><h2>{product.tileTitle}</h2><p className="product-tile-summary">{product.tileDescription}</p><a href={`/products/${product.id}`} className={`${pill} mt-5`}>Learn more</a></div>
         {product.tileImage && <div className="product-tile-image"><img src={product.tileImage} alt={product.imageAlt} loading="lazy" /></div>}
       </article>)}
     </section>
@@ -101,14 +98,28 @@ function Store() {
     const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
     return () => cancelAnimationFrame(frame);
   }, []);
-  return <main className="min-h-screen bg-[#f5f5f7] pb-24"><div className="mx-auto max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24">
-    <h1 className="text-[42px] font-semibold tracking-[-0.035em] sm:text-[52px]">Store<span className="text-[#6e6e73]">. Materials for the work ahead.</span></h1>
-    <nav aria-label="Product categories" className="mt-10 flex flex-wrap gap-x-6 gap-y-2">{categories.map((category) => <a key={category} href={categoryUrl(category)} className="py-2 text-[14px] font-medium hover:text-[#0066cc]">{category}</a>)}</nav>
-    <section id="catalogue" className="mt-16"><h2 className="text-[26px] font-semibold tracking-[-0.025em]">The range. <span className="text-[#6e6e73]">Explore all {products.length} product lines.</span></h2>
-      {categories.map((category) => <section id={`category-${categorySlug(category)}`} key={category} className="scroll-mt-20 mt-12" aria-labelledby={`heading-${categorySlug(category)}`}>
-        <h3 id={`heading-${categorySlug(category)}`} className="text-[22px] font-semibold tracking-[-0.02em]">{category}</h3>
-        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{products.filter((product) => product.category === category).map((product) => <ProductCard key={product.id} product={product} />)}</div>
-      </section>)}
+  const orderedProducts = categories.flatMap((category) => products.filter((product) => product.category === category));
+  return <main className="store-page"><div className="store-container">
+    <header className="store-intro"><h1>Store<span>. Materials for the work ahead.</span></h1><p>Explore the materials behind the work we do.</p></header>
+    <nav aria-label="Product categories" className="store-categories">{categories.map((category) => {
+      const representative = products.find((product) => product.category === category);
+      return <a key={category} href={categoryUrl(category)}>{representative?.tileImage && <img src={representative.tileImage} alt="" />}<span>{category}</span></a>;
+    })}</nav>
+    <section id="catalogue" className="store-catalogue" aria-labelledby="store-range-title">
+      <h2 id="store-range-title">The range. <span>Explore all {products.length} product lines.</span></h2>
+      <div className="store-grid">{orderedProducts.map((product, index) => <ProductCard key={product.id} product={product} categoryAnchor={index === 0 || orderedProducts[index - 1].category !== product.category ? `category-${categorySlug(product.category)}` : undefined} />)}</div>
+    </section>
+  </div></main>;
+}
+
+function ProductPage({ product }: { product: Product }) {
+  return <main className="product-detail-page"><div className="product-detail-container">
+    <a href={`/products#${product.id}`} className="product-back">‹ All products</a>
+    <div className="product-detail-hero"><div className="product-detail-image">{product.tileImage ? <img src={product.tileImage} alt={product.imageAlt} /> : <span>{product.tileTitle}</span>}</div>
+      <div className="product-detail-intro"><p className="product-detail-category">{product.category}</p><h1>{product.name}</h1><p>{product.summary}</p></div></div>
+    <section className="product-specifications"><h2>Specifications.</h2>{product.specSource && <p className="product-spec-source">{product.specSource}</p>}
+      <dl>{product.specs.map((spec) => <div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}</dl>
+      {product.delivery.length > 0 && <div className="product-delivery"><h3>Delivery and packaging</h3><p>{product.delivery.join(" · ")}</p></div>}
     </section>
   </div></main>;
 }
@@ -128,8 +139,9 @@ function ContactPage() {
 export default function App() {
   const path = currentPath();
   const category = categories.find((item) => `/products/${categorySlug(item)}` === path);
-  const known = path === "/" || path === "/products" || path === "/projects" || path === "/divisions" || path === "/contact" || !!category;
-  const title = path === "/" ? "Zeolf | Materials and infrastructure" : category ? `${category} | Zeolf` : path === "/products" ? "Store | Zeolf" : path === "/projects" ? "Projects | Zeolf" : path === "/divisions" ? "What we build | Zeolf" : path === "/contact" ? "Contact | Zeolf" : "Page not found | Zeolf";
+  const product = products.find((item) => `/products/${item.id}` === path);
+  const known = !!product || path === "/" || path === "/products" || path === "/projects" || path === "/divisions" || path === "/contact" || !!category;
+  const title = product ? `${product.name} | Zeolf` : path === "/" ? "Zeolf | Materials and infrastructure" : category ? `${category} | Zeolf` : path === "/products" ? "Store | Zeolf" : path === "/projects" ? "Projects | Zeolf" : path === "/divisions" ? "What we build | Zeolf" : path === "/contact" ? "Contact | Zeolf" : "Page not found | Zeolf";
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("category");
     const match = category ?? (path === "/products" ? categories.find((item) => item === wanted) : undefined);
@@ -137,12 +149,13 @@ export default function App() {
       window.location.replace(category && window.location.hash && window.location.hash !== "#catalogue" ? `/products${window.location.hash}` : categoryUrl(match));
       return;
     }
-    applyHead({ title, description: pageSeo(path)?.description ?? (category ? `Explore ${category.toLowerCase()} products from Zeolf.` : "Explore Zeolf materials and infrastructure in Rwanda and East Africa."), canonical: `${ORIGIN}${path}`, jsonLd: path === "/" ? [organisationSchema(), webPageSchema("/"), ...servicesSchema()] : [] });
+    applyHead({ title, description: product?.tileDescription ?? pageSeo(path)?.description ?? (category ? `Explore ${category.toLowerCase()} products from Zeolf.` : "Explore Zeolf materials and infrastructure in Rwanda and East Africa."), canonical: `${ORIGIN}${path}`, jsonLd: path === "/" ? [organisationSchema(), webPageSchema("/"), ...servicesSchema()] : [] });
     if (!known) document.querySelector('meta[name="robots"]')?.setAttribute("content", "noindex, follow");
-  }, [path, title, known, category]);
+  }, [path, title, known, category, product]);
   let content;
   if (path === "/") content = <Home />;
   else if (path === "/products") content = <Store />;
+  else if (product) content = <ProductPage product={product} />;
   else if (category) content = <Store />;
   else if (path === "/projects") content = <ProjectsPage />;
   else if (path === "/divisions") content = <DivisionsPage />;
