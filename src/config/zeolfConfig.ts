@@ -139,13 +139,6 @@ export const divisions: Division[] = [
   },
 ];
 
-/** Homepage feature supplied separately from the configured catalogue. */
-export const homepageTankFeature = {
-  title: "Polymer Soil Stabilizers",
-  image: "/images/supplied/tank-two.webp",
-  imageAlt: "Product tank used to illustrate polymer soil stabilizers",
-};
-
 export type ProductCategory =
   | "All Products"
   | "Asphalt"
@@ -197,6 +190,26 @@ export const productCategories: ProductCategory[] = [
 ];
 
 export const products: Product[] = [
+  {
+    id: "polymer-soil-stabilizers",
+    name: "Polymer Soil Stabilizers",
+    tileTitle: "Polymer Soil Stabilizers",
+    tileDescription: "For soil stabilization and road construction.",
+    category: "Chemicals & Fuels",
+    badge: "Polymer-based soil treatment",
+    summary: "Polymer soil stabilizers are materials applied to soil as part of ground preparation and road construction. They are used to help bind soil particles and improve the stability of unpaved surfaces. Product selection and application depend on the soil and project requirements.",
+    image: "/images/supplied/tank-two.webp",
+    tileImage: "/images/supplied/tank-two.webp",
+    imageAlt: "Product tank used to illustrate polymer soil stabilizers",
+    specs: [
+      { label: "Product type", value: "Polymer soil stabilizer" },
+      { label: "Typical uses", value: "Soil treatment and unpaved roads" },
+      { label: "Application", value: "Determined by soil and project requirements" },
+    ],
+    delivery: [],
+    unit: "",
+    specSource: "General product information; formulation, application rates and performance depend on the product and site conditions.",
+  },
   {
     id: "hma-polymer",
     tileImage: "/images/hma-asphalt-cutout.png",

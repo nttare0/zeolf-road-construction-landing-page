@@ -74,13 +74,13 @@ export function renderSiteText(): string {
   out.push("## Products");
   out.push("");
   out.push(
-    `${products.length} product lines across ${productCategories.slice(1).join(", ")}. Every line is listed with its specification sheet at ${abs("/products")}.`,
+    `${products.length} product lines across ${productCategories.slice(1).join(", ")}. Explore the catalogue at ${abs("/products")}.`,
   );
   out.push("");
   for (const p of products) {
     out.push(`### ${p.name}`);
     out.push("");
-    out.push(`*${p.category} — ${p.badge}. Sold by ${p.unit}.*`);
+    out.push(`*${p.category} — ${p.badge}${p.unit ? `. Sold by ${p.unit}` : ""}.*`);
     out.push("");
     out.push(p.summary);
     out.push("");
@@ -88,9 +88,11 @@ export function renderSiteText(): string {
     out.push("");
     for (const s of p.specs) out.push(`- ${s.label}: ${s.value}`);
     out.push("");
-    out.push(`Delivery: ${p.delivery.join("; ")}.`);
-    out.push("");
-    out.push(`Page: ${abs("/products")}#${p.id}`);
+    if (p.delivery.length) {
+      out.push(`Delivery: ${p.delivery.join("; ")}.`);
+      out.push("");
+    }
+    out.push(`Page: ${abs(`/products/${p.id}`)}`);
     out.push("");
   }
 

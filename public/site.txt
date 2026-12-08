@@ -49,7 +49,21 @@ GPS-guided graders, vibratory rollers and soil stabilisation. We grade the forma
 
 ## Products
 
-6 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Humidity Control. Every line is listed with its specification sheet at https://zeolf-road.vercel.app/products.
+7 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Humidity Control. Explore the catalogue at https://zeolf-road.vercel.app/products.
+
+### Polymer Soil Stabilizers
+
+*Chemicals & Fuels — Polymer-based soil treatment.*
+
+Polymer soil stabilizers are materials applied to soil as part of ground preparation and road construction. They are used to help bind soil particles and improve the stability of unpaved surfaces. Product selection and application depend on the soil and project requirements.
+
+Specifications:
+
+- Product type: Polymer soil stabilizer
+- Typical uses: Soil treatment and unpaved roads
+- Application: Determined by soil and project requirements
+
+Page: https://zeolf-road.vercel.app/products/polymer-soil-stabilizers
 
 ### Polymer-Modified Hot-Mix Asphalt
 
@@ -67,7 +81,7 @@ Specifications:
 
 Delivery: Hot-mix truck, 12–20 tons; Site silo discharge; Night-shift supply.
 
-Page: https://zeolf-road.vercel.app/products#hma-polymer
+Page: https://zeolf-road.vercel.app/products/hma-polymer
 
 ### HSP-12 Advanced Humidity & Waterproofing Membrane
 
@@ -85,7 +99,7 @@ Specifications:
 
 Delivery: 40 kg net drum.
 
-Page: https://zeolf-road.vercel.app/products#hsp-12
+Page: https://zeolf-road.vercel.app/products/hsp-12
 
 ### Coal Chemical
 
@@ -103,7 +117,7 @@ Specifications:
 
 Delivery: Bagged, 25 t per truck; Bulk tipper; Sample lots on request.
 
-Page: https://zeolf-road.vercel.app/products#coal-chemical
+Page: https://zeolf-road.vercel.app/products/coal-chemical
 
 ### Kaolin Clay (Al₂Si₂O₅(OH)₄)
 
@@ -122,7 +136,7 @@ Specifications:
 
 Delivery: 25 kg / 50 kg bags; 1 t bulk bags; Powder or micronised.
 
-Page: https://zeolf-road.vercel.app/products#kaolin-clay
+Page: https://zeolf-road.vercel.app/products/kaolin-clay
 
 ### Coal Fuel
 
@@ -140,7 +154,7 @@ Specifications:
 
 Delivery: Bulk tipper, 25–30 t; Bagged on request; Sampled and analysed per lot.
 
-Page: https://zeolf-road.vercel.app/products#coal-fuel
+Page: https://zeolf-road.vercel.app/products/coal-fuel
 
 ### DIPA Ver101
 
@@ -159,7 +173,7 @@ Specifications:
 
 Delivery: 210 kg drums; IBC containers; Cold storage, dry and ventilated.
 
-Page: https://zeolf-road.vercel.app/products#dipa
+Page: https://zeolf-road.vercel.app/products/dipa
 
 ## Selected work
 

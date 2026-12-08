@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { brand, divisions, homepageTankFeature, productCategories, products, projects, type Product } from "./config/zeolfConfig";
+import { Mail, MapPin, Menu, Phone, X } from "lucide-react";
+import { brand, divisions, productCategories, products, projects, type Product } from "./config/zeolfConfig";
 import { currentPath } from "./lib/base";
 import { applyHead } from "./lib/head";
 import { ORIGIN, organisationSchema, pageSeo, servicesSchema, webPageSchema } from "./lib/schema";
@@ -10,7 +10,6 @@ const categorySlug = (category: string) => category.toLowerCase().replace(/ & /g
 const categoryUrl = (category: string) => `/products#category-${categorySlug(category)}`;
 const navLinks = [
   { label: "Store", href: "/products" },
-  ...categories.map((category) => ({ label: category, href: categoryUrl(category) })),
   { label: "Projects", href: "/projects" },
   { label: "What we build", href: "/divisions" },
   { label: "Contact", href: "/contact" },
@@ -37,8 +36,8 @@ function Header() {
 function Footer() {
   return <footer className="bg-[#f5f5f7] px-6 py-12 text-[#6e6e73]"><div className="mx-auto max-w-6xl">
     <div className="grid grid-cols-2 gap-8 border-b border-black/10 pb-10 sm:grid-cols-3">
-      <div><h2 className="mb-3 text-[12px] font-semibold text-[#1d1d1f]">Explore</h2><ul className="space-y-2">{navLinks.slice(0, 5).map((l) => <li key={l.href}><a className="text-[12px] hover:underline" href={l.href}>{l.label}</a></li>)}</ul></div>
-      <div><h2 className="mb-3 text-[12px] font-semibold text-[#1d1d1f]">Zeolf</h2><ul className="space-y-2">{navLinks.slice(5).map((l) => <li key={l.href}><a className="text-[12px] hover:underline" href={l.href}>{l.label}</a></li>)}{divisions.map((d) => <li key={d.id}><a className="text-[12px] hover:underline" href={`/divisions#${d.id}`}>{d.title}</a></li>)}</ul></div>
+      <div><h2 className="mb-3 text-[12px] font-semibold text-[#1d1d1f]">Explore</h2><ul className="space-y-2">{navLinks.map((l) => <li key={l.href}><a className="text-[12px] hover:underline" href={l.href}>{l.label}</a></li>)}</ul></div>
+      <div><h2 className="mb-3 text-[12px] font-semibold text-[#1d1d1f]">Zeolf</h2><ul className="space-y-2">{divisions.map((d) => <li key={d.id}><a className="text-[12px] hover:underline" href={`/divisions#${d.id}`}>{d.title}</a></li>)}</ul></div>
       <div><h2 className="mb-3 text-[12px] font-semibold text-[#1d1d1f]">Contact</h2><p className="text-[12px]">{brand.address}</p><a className="mt-2 block text-[12px] hover:underline" href={`mailto:${brand.email}`}>{brand.email}</a><a className="mt-2 block text-[12px] hover:underline" href={`tel:${brand.phone}`}>{brand.phoneDisplay}</a></div>
     </div>
     <p className="pt-3 text-[12px]">© {new Date().getFullYear()} {brand.legalName}. All rights reserved.</p>
@@ -78,10 +77,6 @@ function Home() {
       <img className="asphalt-cutout" src="/images/supplied/roller.webp" alt="Road roller compacting a freshly laid asphalt surface" />
     </section>
     <section aria-label="Explore our products" className="product-tiles mx-3 mt-3 grid gap-3 md:grid-cols-2">
-      <article className="product-tile">
-        <div className="product-tile-copy"><h2>{homepageTankFeature.title}</h2><a href="/contact" className={`${pill} mt-5`}>Contact us</a></div>
-        <div className="product-tile-image"><img src={homepageTankFeature.image} alt={homepageTankFeature.imageAlt} loading="lazy" /></div>
-      </article>
       {products.filter((product) => product.id !== "hma-polymer").map((product) => <article key={product.id} className="product-tile">
         <div className="product-tile-copy"><p className="product-tile-category">{product.category}</p><h2>{product.tileTitle}</h2><p className="product-tile-summary">{product.tileDescription}</p><a href={`/products/${product.id}`} className={`${pill} mt-5`}>Learn more</a></div>
         {product.tileImage && <div className="product-tile-image"><img src={product.tileImage} alt={product.imageAlt} loading="lazy" /></div>}
@@ -137,7 +132,14 @@ function DivisionsPage() {
 }
 
 function ContactPage() {
-  return <main className="min-h-[65vh] bg-[#f5f5f7] px-6 py-24"><div className="mx-auto max-w-6xl"><h1 className="text-[44px] font-semibold tracking-[-0.03em] sm:text-[56px]">Contact<span className="text-[#6e6e73]">. Get in touch.</span></h1><div className="mt-12 max-w-xl rounded-[28px] bg-white p-8"><p className="text-[18px] font-semibold">{brand.name}</p><p className="mt-3 text-[15px] text-[#6e6e73]">{brand.address}</p><a href={`mailto:${brand.email}`} className="mt-4 block text-[15px] text-[#0066cc]">{brand.email}</a><a href={`tel:${brand.phone}`} className="mt-2 block text-[15px] text-[#0066cc]">{brand.phoneDisplay}</a></div></div></main>;
+  return <main className="contact-page"><div className="contact-container">
+    <header className="contact-intro"><p>CONTACT ZEOLF</p><h1>Let’s get in touch<span>.</span></h1><p>Questions about our materials or projects? We’d be glad to hear from you.</p></header>
+    <div className="contact-grid">
+      <section className="contact-card"><div className="contact-icon"><Mail size={22} aria-hidden="true" /></div><h2>Email us</h2><p>Send us a message about your project or materials.</p><a href={`mailto:${brand.email}`}>{brand.email} <span aria-hidden="true">↗</span></a></section>
+      <section className="contact-card"><div className="contact-icon"><Phone size={22} aria-hidden="true" /></div><h2>Call us</h2><p>Get in touch with the Zeolf team by phone.</p><a href={`tel:${brand.phone}`}>{brand.phoneDisplay} <span aria-hidden="true">↗</span></a></section>
+      <section className="contact-card"><div className="contact-icon"><MapPin size={22} aria-hidden="true" /></div><h2>Find us</h2><p>Our address</p><address>{brand.address}</address></section>
+    </div>
+  </div></main>;
 }
 
 export default function App() {
