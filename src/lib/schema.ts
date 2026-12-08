@@ -46,7 +46,7 @@ export function organisationSchema() {
     legalName: brand.legalName,
     url: `${ORIGIN}/`,
     description:
-      "Infrastructure materials supplied from Kigali across Rwanda and East Africa — hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane — by the company that builds rural feeder roads and urban highways with them.",
+      "Infrastructure materials including hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and waterproofing supplies, alongside road construction services.",
     email: brand.email,
     telephone: brand.phone,
     address: {
@@ -55,10 +55,6 @@ export function organisationSchema() {
       addressLocality: "Kigali",
       addressCountry: "RW",
     },
-    areaServed: [
-      { "@type": "Country", name: "Rwanda" },
-      { "@type": "Place", name: "East Africa" },
-    ],
     // Derived, not typed. The hand-written version of this list outlived three
     // products and told search engines the company works with materials it no
     // longer supplies.
@@ -106,10 +102,6 @@ export function servicesSchema() {
     description: d.summary,
     serviceType: d.title,
     provider: { "@id": `${ORIGIN}/#organisation` },
-    areaServed: [
-      { "@type": "Country", name: "Rwanda" },
-      { "@type": "Place", name: "East Africa" },
-    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: d.title,

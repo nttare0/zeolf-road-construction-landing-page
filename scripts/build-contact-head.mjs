@@ -35,14 +35,13 @@ const additions = [
   ["property", "og:image", image],
   ["property", "og:image:width", "1200"],
   ["property", "og:image:height", "630"],
-  ["property", "og:image:alt", "Zeolf contact information and a paved project entrance"],
+  ["property", "og:image:alt", "Illustration of a paved road winding through green hills"],
   ["name", "twitter:image", image],
-  ["name", "twitter:image:alt", "Zeolf contact information and a paved project entrance"],
+  ["name", "twitter:image:alt", "Illustration of a paved road winding through green hills"],
 ];
-for (const [attribute, key] of additions) {
-  if (new RegExp(`<meta\\b[^>]*\\b${attribute}="${key}"`).test(html)) throw new Error(`Duplicate ${key}`);
+for (const [attribute, key, value] of additions) {
+  const pattern = new RegExp(`<meta\\b[^>]*\\b${attribute}="${key}"[^>]*>`, "s");
+  replaceOne(pattern, `<meta data-seo ${attribute}="${key}" content="${esc(value)}" />`, key);
 }
-const extra = additions.map(([attribute, key, value]) => `    <meta data-seo ${attribute}="${key}" content="${esc(value)}" />`).join("\n");
-html = html.replace("</head>", `${extra}\n  </head>`);
 await writeFile("dist/contact.html", html);
 console.log("[seo] wrote dist/contact.html with contact-specific metadata");

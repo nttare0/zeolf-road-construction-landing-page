@@ -187,7 +187,7 @@ export default function App() {
       window.location.replace(category && window.location.hash && window.location.hash !== "#catalogue" ? `/products${window.location.hash}` : categoryUrl(match));
       return;
     }
-    applyHead({ title, description: product?.tileDescription ?? pageSeo(path)?.description ?? (category ? `Explore ${category.toLowerCase()} products from Zeolf.` : "Explore Zeolf materials and infrastructure in Rwanda and East Africa."), canonical: `${ORIGIN}${path}`, ...(path === "/contact" ? { image: `${ORIGIN}/og-image.png`, imageAlt: "Zeolf contact information and a paved project entrance", imageWidth: 1200, imageHeight: 630 } : {}), jsonLd: path === "/" ? [organisationSchema(), webPageSchema("/"), ...servicesSchema()] : [] });
+    applyHead({ title, description: product?.tileDescription ?? pageSeo(path)?.description ?? (category ? `Explore ${category.toLowerCase()} products from Zeolf.` : "Explore Zeolf materials and infrastructure."), canonical: `${ORIGIN}${path}`, image: `${ORIGIN}/og-image.png`, imageAlt: "Illustration of a paved road winding through green hills", imageWidth: 1200, imageHeight: 630, jsonLd: path === "/" ? [organisationSchema(), webPageSchema("/"), ...servicesSchema()] : [] });
     if (!known) document.querySelector('meta[name="robots"]')?.setAttribute("content", "noindex, follow");
   }, [path, title, known, category, product]);
   let content;

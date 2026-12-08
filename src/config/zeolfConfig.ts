@@ -1,7 +1,7 @@
 /**
  * Zeolf — single source of truth for all company info, products and metrics.
  * Edit everything here; components read from this file only.
- * Region context: Rwanda & East Africa — metric units (km, tons, mm, MPa).
+ * Metric units: km, tons, mm and MPa.
  */
 
 export const brand = {
@@ -9,7 +9,6 @@ export const brand = {
   legalName: "Zeolf",
   tagline: "Connecting Every Horizon.",
   focus: ["Construction", "Industrial Minerals", "Chemicals & Fuels", "Humidity Control"] as const,
-  region: "Rwanda & East Africa",
   // Real details, taken from the company's other live site (zeolf.vercel.app).
   email: "consult@zeolf.com",
   // `tel:` needs the exact dialable string; the display form can group digits.
@@ -24,7 +23,7 @@ export const brand = {
   // materials supplier that also builds. The products come first because that is
   // what a buyer arriving here is looking for.
   heroSub:
-    "Zeolf supplies asphalt, kaolin, coal, chemicals and waterproofing materials in Rwanda and East Africa.",
+    "Zeolf supplies asphalt, kaolin, coal, chemicals and waterproofing materials.",
   heroPrimaryCta: { label: "Browse the range", href: "#products" },
   heroSecondaryCta: { label: "See the projects", href: "#projects" },
 } as const;
@@ -67,7 +66,7 @@ export const divisions: Division[] = [
       "Roundabouts & pedestrian-safe streets",
       "Stormwater drainage & solar LED lighting",
     ],
-    imageAlt: "Roundabout on a wide urban avenue in Kigali, with landscaped island, palms and motorcycles",
+    imageAlt: "Roundabout on a wide urban avenue with landscaped island, palms and motorcycles",
     dark: true,
     spanLarge: true,
     hiddenFromHomepage: true,
@@ -84,7 +83,7 @@ export const divisions: Division[] = [
       "Slope stabilisation & box culverts",
       "Erosion-resistant drainage systems",
     ],
-    imageAlt: "Rural feeder road winding along a ridge through terraced hills in Rwanda, with a motorcycle in the distance",
+    imageAlt: "Rural feeder road winding along a ridge through terraced hills with a motorcycle in the distance",
     dark: false,
     category: "Chemicals & Fuels",
     specLabel: "See chemicals & fuels",
@@ -99,7 +98,7 @@ export const divisions: Division[] = [
       "Vibratory rollers & compaction control",
       "Geotechnical soil stabilisation",
     ],
-    imageAlt: "Motor grader cutting a red laterite road formation through terraced hills in Rwanda",
+    imageAlt: "Motor grader cutting a red laterite road formation through terraced hills",
     dark: false,
     specLabel: "See the full catalogue",
   },
@@ -379,7 +378,7 @@ export const projects: Project[] = [
       { label: "Status", value: "Active" },
     ],
     summary:
-      "A residential slope in Kigali cut and graded to formation level across its full width between precast kerbs, ready for the base course and surfacing.",
+      "A residential slope cut and graded to formation level across its full width between precast kerbs, ready for the base course and surfacing.",
     image: "/images/project-formation.webp",
     imageAlt: "Graded red laterite road formation running between white houses and precast kerbs, with trees ahead",
   },
