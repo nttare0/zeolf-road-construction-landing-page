@@ -20,10 +20,24 @@ type HeadSpec = {
   canonical: string;
   /** Absolute URL of a social preview image. */
   image?: string;
+  /** What that image shows, for anyone who cannot see it. */
+  imageAlt?: string;
   type?: "website" | "article";
   /** Structured data blocks. Null entries are skipped. */
   jsonLd?: (object | null)[];
 };
+
+/**
+ * The picture a link to this site shows before anyone opens it.
+ *
+ * A branded card rather than a photograph: a chat client renders it about
+ * 400 px wide next to somebody's message, where a road reads as an anonymous
+ * road and a product close-up as an anonymous product. The card is the mark
+ * and the name, drawn by scripts/make-og-image.py from the same geometry the
+ * navbar uses.
+ */
+export const OG_IMAGE = "/images/og-zeolf.png";
+export const OG_IMAGE_ALT = "The Zeolf mark above the name ZEOLF and the line Connecting Every Horizon";
 
 const marks = "data-seo";
 
@@ -66,7 +80,15 @@ function setLink(rel: string, href: string) {
   document.head.appendChild(el);
 }
 
-export function applyHead({ title, description, canonical, image, type = "website", jsonLd = [] }: HeadSpec) {
+export function applyHead({
+  title,
+  description,
+  canonical,
+  image,
+  imageAlt,
+  type = "website",
+  jsonLd = [],
+}: HeadSpec) {
   document.title = title;
   clearManaged();
 
@@ -78,17 +100,19 @@ export function applyHead({ title, description, canonical, image, type = "websit
   setLink("canonical", canonical);
 
   setMeta("property", "og:type", type);
-  setMeta("property", "og:site_name", "Zeolf Infrastructure");
+  setMeta("property", "og:site_name", "Zeolf");
   setMeta("property", "og:title", title);
   setMeta("property", "og:description", description);
   setMeta("property", "og:url", canonical);
   setMeta("property", "og:locale", "en_RW");
   if (image) setMeta("property", "og:image", image);
+  if (imageAlt) setMeta("property", "og:image:alt", imageAlt);
 
   setMeta("name", "twitter:card", image ? "summary_large_image" : "summary");
   setMeta("name", "twitter:title", title);
   setMeta("name", "twitter:description", description);
   if (image) setMeta("name", "twitter:image", image);
+  if (imageAlt) setMeta("name", "twitter:image:alt", imageAlt);
 
   for (const block of jsonLd) {
     if (!block) continue;
