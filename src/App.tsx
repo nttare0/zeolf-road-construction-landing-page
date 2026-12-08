@@ -3,6 +3,7 @@ import { Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { brand, divisions, productCategories, products, projects, type Product } from "./config/zeolfConfig";
 import { currentPath } from "./lib/base";
 import { imageSrcSet } from "./lib/responsiveImages";
+import { formatWhatsAppMessage } from "./lib/whatsapp";
 import { applyHead } from "./lib/head";
 import { ORIGIN, organisationSchema, pageSeo, servicesSchema, webPageSchema } from "./lib/schema";
 
@@ -134,7 +135,7 @@ function DivisionsPage() {
 
 function ContactPage() {
   const interestedProduct = products.find((product) => product.id === new URLSearchParams(window.location.search).get("product"));
-  const initialMessage = interestedProduct ? `Hello, I’m interested in ${interestedProduct.name}. Please share more information.` : "";
+  const initialMessage = interestedProduct ? `I’m interested in ${interestedProduct.name}. Please could you share more information about availability and pricing?` : "";
   useEffect(() => {
     if (window.location.hash !== "#contact-form-heading") return;
     const frame = requestAnimationFrame(() => document.getElementById("contact-form-heading")?.scrollIntoView());
@@ -147,7 +148,7 @@ function ContactPage() {
     const email = String(form.get("email") ?? "").trim();
     const message = String(form.get("message") ?? "").trim();
     if (!name || !email || !message) return;
-    const text = `Hello Zeolf,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+    const text = formatWhatsAppMessage(name, email, message);
     window.location.assign(`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(text)}`);
   };
   return <main className="contact-page"><div className="contact-container">
