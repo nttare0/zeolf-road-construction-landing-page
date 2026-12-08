@@ -27,18 +27,6 @@ type HeadSpec = {
   jsonLd?: (object | null)[];
 };
 
-/**
- * The picture a link to this site shows before anyone opens it.
- *
- * A branded card rather than a photograph: a chat client renders it about
- * 400 px wide next to somebody's message, where a road reads as an anonymous
- * road and a product close-up as an anonymous product. The card is the mark
- * and the name, drawn by scripts/make-og-image.py from the same geometry the
- * navbar uses.
- */
-export const OG_IMAGE = "/images/og-zeolf.png";
-export const OG_IMAGE_ALT = "The Zeolf mark above the name ZEOLF and the line Connecting Every Horizon";
-
 const marks = "data-seo";
 
 function clearManaged() {

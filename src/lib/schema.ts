@@ -30,8 +30,6 @@ export const pageSeo = (path: string): SeoPage | undefined =>
   config.pages.find((p) => p.path === path);
 
 export const ORIGIN = config.origin;
-export const SITE_NAME = config.siteName;
-export const FAQ = config.faq;
 
 /**
  * The organisation, described the way a search engine wants it: a name, a
@@ -98,54 +96,6 @@ export function webPageSchema(path: string) {
   };
 }
 
-/** Product line + the spec table, as structured data. */
-export function productSchema(id: string, path = "/products") {
-  const product = products.find((p) => p.id === id);
-  if (!product) return null;
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `${canonical(path)}#${product.id}`,
-    name: product.name,
-    description: product.summary,
-    category: product.category,
-    brand: { "@type": "Brand", name: brand.name },
-    manufacturer: { "@id": `${ORIGIN}/#organisation` },
-    image: `${ORIGIN}${product.image}`,
-    additionalProperty: product.specs.map((s) => ({
-      "@type": "PropertyValue",
-      name: s.label,
-      value: s.value,
-    })),
-    // No price and no currency: every line is quoted on volume and haulage, and
-    // publishing a number here would either be a guess or be contradicted by the
-    // page. Schema.org allows an offer without one; a wrong price is worse.
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      seller: { "@id": `${ORIGIN}/#organisation` },
-      url: `${canonical(path)}#${product.id}`,
-      priceSpecification: {
-        "@type": "PriceSpecification",
-        description: `Sold by ${product.unit}. Priced on volume and distance from the Kigali plant.`,
-      },
-    },
-  };
-}
-
-export function faqSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: config.faq.map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
-    })),
-  };
-}
-
-
 /** The three divisions, as services performed by the organisation. */
 export function servicesSchema() {
   return divisions.map((d) => ({
@@ -169,16 +119,4 @@ export function servicesSchema() {
       })),
     },
   }));
-}
-
-/** Breadcrumbs for a sub-page, starting at the homepage. */
-export function breadcrumbSchema(path: string, label: string) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: brand.name, item: `${ORIGIN}/` },
-      { "@type": "ListItem", position: 2, name: label, item: canonical(path) },
-    ],
-  };
 }

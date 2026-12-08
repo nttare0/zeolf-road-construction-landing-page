@@ -52,28 +52,3 @@ handshake against the loopback IP and the page never loads.
 `@sparticuz/chromium` runs the browser single-process, so create one page per
 browser and close the browser between runs. Reusing a single browser for several
 pages segfaults on the second `newPage()`.
-
-## Image variants
-
-`python3 scripts/optimise-images.py` regenerates `public/images/responsive/`.
-It reads the photographs in `public/images/` and writes sized WebP variants into
-a sibling directory — never alongside the sources, because the sources include
-names like `hma-asphalt.webp` that a naive `*-*.webp` glob will happily delete.
-
-`src/lib/images.ts` declares which widths exist. **Keep the two in sync:** if a
-width is declared but not generated, `vite preview` answers the request with the
-SPA fallback, so the browser receives `index.html` for an `<img>` and renders a
-broken-image icon rather than reporting a 404. Verify with:
-
-```bash
-python3 - <<'PY'
-import re, os
-from PIL import Image
-plan = dict(re.findall(r'"?([a-z-]+)"?:\s*\[([0-9,\s]+)\]', open('src/lib/images.ts').read()))
-for name, widths in plan.items():
-    for w in [x.strip() for x in widths.split(',')]:
-        p = f'public/images/responsive/{name}-{w}.webp'
-        im = Image.open(p); im.load()
-        print(('ok  ' if im.width == int(w) else 'BAD '), p, im.width)
-PY
-```

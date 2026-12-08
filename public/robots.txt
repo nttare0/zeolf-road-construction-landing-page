@@ -42,7 +42,7 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-# The quote endpoint only accepts a POST from the form. Listed so a crawler
+# Keep API paths out of crawler indexes.
 # does not spend a fetch discovering that.
 Disallow: /api/
 
