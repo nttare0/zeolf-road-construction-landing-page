@@ -141,9 +141,9 @@ export const divisions: Division[] = [
 
 /** Homepage feature supplied separately from the configured catalogue. */
 export const homepageTankFeature = {
-  title: "GRT9000",
+  title: "Polymer Soil Stabilizers",
   image: "/images/supplied/tank-two.webp",
-  imageAlt: "GRT9000 product tank",
+  imageAlt: "Product tank used to illustrate polymer soil stabilizers",
 };
 
 export type ProductCategory =
