@@ -35,7 +35,7 @@ export function renderSiteText(): string {
   out.push(`# ${brand.name} — ${brand.tagline}`);
   out.push("");
   out.push(
-    `> ${brand.name} supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.`,
+    `> ${brand.name} supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and HSP-12 waterproofing membrane from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.`,
   );
   out.push("");
   // Deliberately duplication-free: an answer engine quoting this line should not
@@ -94,20 +94,11 @@ export function renderSiteText(): string {
     out.push("");
   }
 
-  out.push("## How a road is built here");
-  out.push("");
-  out.push(
-    "The pavement cross-section the site publishes, wearing surface down to formation. Urban highway: 50 mm polymer-modified wearing surface, 70 mm binder course, 200 mm crushed base, 150 mm sub-base, then compacted subgrade — 470 mm of bound pavement on a 20-year design.",
-  );
-  out.push("");
-  out.push(`Diagram and layer detail: ${abs("/")}#anatomy`);
-  out.push("");
-
   out.push("## Selected work");
   out.push("");
   for (const p of projects) {
     out.push(
-      `- **${p.title}** (${p.kind}, ${p.length}, ${p.terrain}, completed ${p.completion}) — ${p.summary}`,
+      `- **${p.title}** (${p.kind}, ${p.stats.map((stat) => `${stat.label}: ${stat.value}`).join(", ")}) — ${p.summary}`,
     );
   }
   out.push("");

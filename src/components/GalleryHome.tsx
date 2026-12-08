@@ -66,10 +66,10 @@ export default function GalleryHome({ onViewSpecs, onOrder, onQuote }: {
         <div className="mx-auto mt-10 grid max-w-6xl gap-3 md:grid-cols-3">
           {projects.map((project) => (
             <article key={project.id} className="flex min-h-[280px] flex-col items-center justify-center bg-white px-6 py-10">
-              <p className="text-[13px] text-[#6e6e73]">{project.kind} · {project.completion}</p>
+              <p className="text-[13px] text-[#6e6e73]">{project.kind}</p>
               <h3 className="mt-3 text-[25px] font-semibold leading-tight tracking-[-0.02em]">{project.title}</h3>
               <p className="mt-3 max-w-[38ch] text-[14px] leading-relaxed text-[#6e6e73]">{project.summary}</p>
-              <p className="mt-5 text-[14px] font-medium">{project.length} · {project.terrain}</p>
+              <p className="mt-5 text-[14px] font-medium">{project.stats.map((stat) => `${stat.label}: ${stat.value}`).join(" · ")}</p>
             </article>
           ))}
         </div>

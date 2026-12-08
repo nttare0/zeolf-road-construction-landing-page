@@ -1,8 +1,8 @@
 # Zeolf — Connecting Every Horizon.
 
-> Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.
+> Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and HSP-12 waterproofing membrane from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.
 
-Registered as Zeolf Infrastructure Ltd. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
+Registered as Zeolf. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
 Contact: consult@zeolf.com or +250 791 566 545.
 
 Site: https://zeolf-road.vercel.app/
@@ -10,8 +10,8 @@ Catalogue: https://zeolf-road.vercel.app/products
 
 ## What this site contains
 
-- [Zeolf | Asphalt, Kaolin, Coal & Desiccants, Rwanda](https://zeolf-road.vercel.app/) — Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa — and builds the roads they go into.
-- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-road.vercel.app/products) — Specifications for the Zeolf range: hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and HSP 12 container desiccant. Delivery terms in full.
+- [Zeolf | Advanced Materials, Roads & Housing, Rwanda](https://zeolf-road.vercel.app/) — Zeolf builds with advanced materials that connect communities: rural feeder roads and asphalt works, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.
+- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-road.vercel.app/products) — Explore hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane, with specifications.
 - [Projects | Zeolf](https://zeolf-road.vercel.app/projects) — Explore Zeolf road and infrastructure projects in Rwanda.
 - [What we build | Zeolf](https://zeolf-road.vercel.app/divisions) — Explore Zeolf road construction and earthworks divisions.
 - [Contact | Zeolf](https://zeolf-road.vercel.app/contact) — Contact Zeolf in Kigali, Rwanda.
@@ -51,7 +51,7 @@ GPS-guided graders, vibratory rollers and soil stabilisation. We grade the forma
 
 6 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Humidity Control. Every line is listed with its specification sheet at https://zeolf-road.vercel.app/products.
 
-### Zeolf Hot-Mix Asphalt
+### Polymer-Modified Hot-Mix Asphalt
 
 *Asphalt — HMA & Polymer-Modified. Sold by tons.*
 
@@ -69,21 +69,21 @@ Delivery: Hot-mix truck, 12–20 tons; Site silo discharge; Night-shift supply.
 
 Page: https://zeolf-road.vercel.app/products#hma-polymer
 
-### Humidity Solution Product (HSP 12)
+### HSP-12 Advanced Humidity & Waterproofing Membrane
 
-*Humidity Control — Container Desiccant · DMF-Free. Sold by bags.*
+*Humidity Control — Liquid Membrane · Sodium Silicate. Sold by drums.*
 
-Calcium chloride container desiccant that pulls moisture out of the air inside a sealed container or warehouse before it condenses on cargo as container rain.
+A high-performance liquid membrane of reactive sodium silicate and emulsified polymer. It penetrates concrete and masonry, crystallising inside the pores under a tough, flexible surface shield — stopping damp walls, leaks and humidity damage instead of sitting on the surface like a waterproof paint that peels.
 
 Specifications:
 
-- Active ingredient: Calcium chloride (CaCl₂), ≥ 94%
-- Absorption capacity: 300–400% of own weight
-- Rated conditions: 35 °C, 95% RH
-- Forms: Hanging bags, blankets, sachets
-- Compliance: REACH, RoHS, DMF-free
+- Ideal for: Foundations, roofs, bathrooms, basements, damp walls
+- Application: Brush, roller or airless sprayer
+- Result: Long-lasting, breathable, zero-damp protection
+- Active ingredients: Reactive sodium silicate + emulsified polymer
+- Form: Liquid, 40 kg net drum
 
-Delivery: 12 bags per carton; Palletised, ex-Kigali; Bulk call-off for exporters.
+Delivery: 40 kg net drum.
 
 Page: https://zeolf-road.vercel.app/products#hsp-12
 
@@ -161,21 +161,15 @@ Delivery: 210 kg drums; IBC containers; Cold storage, dry and ventilated.
 
 Page: https://zeolf-road.vercel.app/products#dipa
 
-## How a road is built here
-
-The pavement cross-section the site publishes, wearing surface down to formation. Urban highway: 50 mm polymer-modified wearing surface, 70 mm binder course, 200 mm crushed base, 150 mm sub-base, then compacted subgrade — 470 mm of bound pavement on a 20-year design.
-
-Diagram and layer detail: https://zeolf-road.vercel.app/#anatomy
-
 ## Selected work
 
-- **Kigali Arterial Modernization** (Urban Highway Modernization, 42 km, Urban, 6 lanes, completed 2025) — Widened to six lanes with a polymer-modified wearing course, solar LED lighting along the corridor, and precast U-drains for stormwater.
-- **Northern Agricultural Feeder Network** (Rural Agricultural Feeder Network, 118 km, Hilly terrain, 14 catchments, completed 2024) — All-weather chip-seal feeders linking 14 farming catchments, with box culverts, slope stabilisation and drainage built to take the wet season.
-- **Interchange & Expressway Link** (Urban Highway Modernization, 18 km, Interchange, completed 2026) — A grade-separated interchange, graded by GPS and compacted to the same standard as everything else we build, with hot-mix running from our plant around the clock.
+- **Commercial hardstand in asphalt** (Asphalt works, Surface: Asphalt, Access: Gated, Status: In service) — Hot-mix asphalt laid over a compacted base as one continuous slab, edged into the gravel shoulders on both sides.
+- **Lime-stabilised subgrade** (Road formation, Treatment: Lime, Compaction: Roller, Spread: By hand) — Lateritic subgrade scarified, dressed with lime and compacted in layers with a roller, ready for the base course.
+- **Residential road formation** (Road formation, Layer: Formation, Edging: Kerb, Status: Active) — A residential slope in Kigali cut and graded to formation level across its full width between precast kerbs, ready for the base course and surfacing.
 
 ## Contact
 
-- **Company:** Zeolf Infrastructure Ltd.
+- **Company:** Zeolf
 - **Email:** consult@zeolf.com
 - **Phone:** +250 791 566 545
 - **Address:** KK31 Ave, Kicukiro, Kigali, Rwanda

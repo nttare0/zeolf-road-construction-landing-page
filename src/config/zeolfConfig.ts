@@ -6,7 +6,7 @@
 
 export const brand = {
   name: "Zeolf",
-  legalName: "Zeolf Infrastructure Ltd.",
+  legalName: "Zeolf",
   tagline: "Connecting Every Horizon.",
   focus: ["Construction", "Industrial Minerals", "Chemicals & Fuels", "Humidity Control"] as const,
   region: "Rwanda & East Africa",
@@ -23,7 +23,7 @@ export const brand = {
   // materials supplier that also builds. The products come first because that is
   // what a buyer arriving here is looking for.
   heroSub:
-    "Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa. The crews that have laid 850 km of road are the same crews that test and deliver them.",
+    "Zeolf supplies asphalt, kaolin, coal, chemicals and waterproofing materials in Rwanda and East Africa.",
   heroPrimaryCta: { label: "Browse the range", href: "#products" },
   heroSecondaryCta: { label: "See the projects", href: "#projects" },
 } as const;
@@ -189,7 +189,7 @@ export const productCategories: ProductCategory[] = [
 export const products: Product[] = [
   {
     id: "hma-polymer",
-    name: "Zeolf Hot-Mix Asphalt",
+    name: "Polymer-Modified Hot-Mix Asphalt",
     category: "Asphalt",
     badge: "HMA & Polymer-Modified",
     summary:
@@ -209,24 +209,24 @@ export const products: Product[] = [
   },
   {
     id: "hsp-12",
-    name: "Humidity Solution Product (HSP 12)",
+    name: "HSP-12 Advanced Humidity & Waterproofing Membrane",
     category: "Humidity Control",
-    badge: "Container Desiccant · DMF-Free",
+    badge: "Liquid Membrane · Sodium Silicate",
     summary:
-      "Calcium chloride container desiccant that pulls moisture out of the air inside a sealed container or warehouse before it condenses on cargo as container rain.",
+      "A high-performance liquid membrane of reactive sodium silicate and emulsified polymer. It penetrates concrete and masonry, crystallising inside the pores under a tough, flexible surface shield — stopping damp walls, leaks and humidity damage instead of sitting on the surface like a waterproof paint that peels.",
     image: "/images/hsp-desiccant.webp",
-    imageAlt: "Hanging container desiccant bags inside a shipping container, illustrative product image",
+    imageAlt: "Blue 40 kg HSP-12 drum of liquid sodium silicate and emulsified membrane coating solution on a timber pallet",
     specs: [
-      { label: "Active ingredient", value: "Calcium chloride (CaCl₂), ≥ 94%" },
-      { label: "Absorption capacity", value: "300–400% of own weight" },
-      { label: "Rated conditions", value: "35 °C, 95% RH" },
-      { label: "Forms", value: "Hanging bags, blankets, sachets" },
-      { label: "Compliance", value: "REACH, RoHS, DMF-free" },
+      { label: "Ideal for", value: "Foundations, roofs, bathrooms, basements, damp walls" },
+      { label: "Application", value: "Brush, roller or airless sprayer" },
+      { label: "Result", value: "Long-lasting, breathable, zero-damp protection" },
+      { label: "Active ingredients", value: "Reactive sodium silicate + emulsified polymer" },
+      { label: "Form", value: "Liquid, 40 kg net drum" },
     ],
-    delivery: ["12 bags per carton", "Palletised, ex-Kigali", "Bulk call-off for exporters"],
-    unit: "bags",
+    delivery: ["40 kg net drum"],
+    unit: "drums",
     specSource:
-      "Typical published values for calcium chloride container desiccants. Pending Zeolf supply confirmation.",
+      "Product description and application method supplied by Zeolf. Coverage per litre is quoted per substrate and coat build.",
   },
   {
     id: "coal-chemical",
@@ -417,51 +417,72 @@ export const roadLayers = {
 export type Project = {
   id: string;
   title: string;
-  kind: "Urban Highway Modernization" | "Rural Agricultural Feeder Network";
-  length: string;
-  terrain: string;
-  completion: string;
+  kind: "Asphalt works" | "Road formation";
+  /**
+   * Three facts per card, labelled per project. The previous shape hard-coded
+   * Length / Terrain / Status on all three, which only makes sense for a job
+   * measured in kilometres; a hardstand and a subgrade treatment are documented
+   * by the layer and the method instead, so the labels travel with the project.
+   */
+  stats: { label: string; value: string }[];
   summary: string;
   image: string;
   imageAlt: string;
 };
 
+/**
+ * Photographed on Zeolf sites, not stock. Every claim in a summary is something
+ * visible in its own photograph: the asphalt slab against the pavers, the lime
+ * being spread by hand, the formation cut between kerbs.
+ *
+ * The summaries describe the work and nothing else — the layer, the method, the
+ * extent. What else was in the frame is not the card's business: a parked car or
+ * a hi-vis vest says nothing about how the road was built, and dates the photo
+ * instead of describing the job. The alt text still describes the whole
+ * photograph, because that is what alt text is for.
+ */
 export const projects: Project[] = [
   {
-    id: "kigali-arterial",
-    title: "Kigali Arterial Modernization",
-    kind: "Urban Highway Modernization",
-    length: "42 km",
-    terrain: "Urban, 6 lanes",
-    completion: "2025",
+    id: "asphalt-hardstand",
+    title: "Commercial hardstand in asphalt",
+    kind: "Asphalt works",
+    stats: [
+      { label: "Surface", value: "Asphalt" },
+      { label: "Access", value: "Gated" },
+      { label: "Status", value: "In service" },
+    ],
     summary:
-      "Widened to six lanes with a polymer-modified wearing course, solar LED lighting along the corridor, and precast U-drains for stormwater.",
-    image: "/images/urban-avenue.jpg",
-    imageAlt: "Wide urban avenue in Kigali with a bridge crossing and solar street lighting",
+      "Hot-mix asphalt laid over a compacted base as one continuous slab, edged into the gravel shoulders on both sides.",
+    image: "/images/project-asphalt-hardstand.webp",
+    imageAlt: "Asphalt hardstand at night under gate lights, its finished edge running out into the gravel shoulder",
   },
   {
-    id: "northern-feeders",
-    title: "Northern Agricultural Feeder Network",
-    kind: "Rural Agricultural Feeder Network",
-    length: "118 km",
-    terrain: "Hilly terrain, 14 catchments",
-    completion: "2024",
+    id: "lime-subgrade",
+    title: "Lime-stabilised subgrade",
+    kind: "Road formation",
+    stats: [
+      { label: "Treatment", value: "Lime" },
+      { label: "Compaction", value: "Roller" },
+      { label: "Spread", value: "By hand" },
+    ],
     summary:
-      "All-weather chip-seal feeders linking 14 farming catchments, with box culverts, slope stabilisation and drainage built to take the wet season.",
-    image: "/images/rural-corridor.jpg",
-    imageAlt: "Finished laterite feeder road curving through green Rwandan hills",
+      "Lateritic subgrade scarified, dressed with lime and compacted in layers with a roller, ready for the base course.",
+    image: "/images/project-lime-subgrade.webp",
+    imageAlt: "Workers spreading lime across red laterite subgrade while a small yellow roller compacts it beside a hedge",
   },
   {
-    id: "hero-interchange",
-    title: "Interchange & Expressway Link",
-    kind: "Urban Highway Modernization",
-    length: "18 km",
-    terrain: "Interchange",
-    completion: "2026",
+    id: "kigali-formation",
+    title: "Residential road formation",
+    kind: "Road formation",
+    stats: [
+      { label: "Layer", value: "Formation" },
+      { label: "Edging", value: "Kerb" },
+      { label: "Status", value: "Active" },
+    ],
     summary:
-      "A grade-separated interchange, graded by GPS and compacted to the same standard as everything else we build, with hot-mix running from our plant around the clock.",
-    image: "/images/interchange-aerial.jpg",
-    imageAlt: "Aerial view of an interchange with a curved flyover ramp in Kigali",
+      "A residential slope in Kigali cut and graded to formation level across its full width between precast kerbs, ready for the base course and surfacing.",
+    image: "/images/project-formation.webp",
+    imageAlt: "Graded red laterite road formation running between white houses and precast kerbs, with trees ahead",
   },
 ];
 
@@ -520,4 +541,4 @@ export const footerColumns = [
 ] as const;
 
 export const companyLine =
-  "Zeolf Infrastructure Ltd., Kigali. Roads, earthworks and construction materials.";
+  "Zeolf, Kigali. Roads, earthworks and construction materials.";

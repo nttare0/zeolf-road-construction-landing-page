@@ -41,7 +41,6 @@ function Footer() {
       <div><h2 className="mb-3 text-[12px] font-semibold text-[#1d1d1f]">Zeolf</h2><ul className="space-y-2">{navLinks.slice(5).map((l) => <li key={l.href}><a className="text-[12px] hover:underline" href={l.href}>{l.label}</a></li>)}{divisions.map((d) => <li key={d.id}><a className="text-[12px] hover:underline" href={`/divisions#${d.id}`}>{d.title}</a></li>)}</ul></div>
       <div><h2 className="mb-3 text-[12px] font-semibold text-[#1d1d1f]">Contact</h2><p className="text-[12px]">{brand.address}</p><a className="mt-2 block text-[12px] hover:underline" href={`mailto:${brand.email}`}>{brand.email}</a><a className="mt-2 block text-[12px] hover:underline" href={`tel:${brand.phone}`}>{brand.phoneDisplay}</a></div>
     </div>
-    <p className="pt-5 text-[11px] leading-relaxed">Photographs: <a href="https://commons.wikimedia.org/wiki/File:Asphalt_base.jpg" className="underline">Estr4ng3d, asphalt base (Egypt), CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Berrigan_Yarrawonga_Road_Road_Construction_003.JPG" className="underline">Mattinbgn, roadworks (Australia), CC BY 3.0</a>. Resized reference photographs, not Zeolf projects. <a href="https://creativecommons.org/licenses/by-sa/3.0/" className="underline">CC BY-SA 3.0</a> · <a href="https://creativecommons.org/licenses/by/3.0/" className="underline">CC BY 3.0</a>.</p>
     <p className="pt-3 text-[12px]">© {new Date().getFullYear()} {brand.legalName}. All rights reserved.</p>
   </div></footer>;
 }
@@ -63,10 +62,10 @@ function Home() {
   const visibleDivisions = divisions.filter((d) => !d.hiddenFromHomepage);
   return <main>
     <section id="top" aria-label="Discover Zeolf" className="home-mosaic">
-      <div className="mosaic-cell mosaic-asphalt" aria-hidden="true"><img src="/images/photographs/asphalt-base.webp" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell mosaic-asphalt" aria-hidden="true"><img src="/images/project-asphalt-hardstand.webp" alt="" fetchPriority="high" /></div>
       <div className="mosaic-cell mosaic-mineral" aria-hidden="true"><span>Materials.<br />Made to move.</span></div>
       <div className="mosaic-cell mosaic-mark" aria-hidden="true"><span>z.</span></div>
-      <div className="mosaic-cell mosaic-pouch" aria-hidden="true"><img src="/images/photographs/roadworks.webp" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell mosaic-pouch" aria-hidden="true"><img src="/images/project-formation.webp" alt="" fetchPriority="high" /></div>
       <div className="mosaic-cell mosaic-detail" aria-hidden="true"><span>Made for<br />what’s next.</span></div>
       <div className="mosaic-copy">
         <h1>{brand.heroHeadline}</h1>
@@ -80,7 +79,7 @@ function Home() {
       <a href="/products" className={`${pill} mt-6`}>Explore the range</a>
     </section>
     <section id="projects" className="mt-3 bg-[#f5f5f7] px-6 py-20 text-center"><h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[48px]">Featured projects.</h2><p className="mt-2 text-[18px]">The roads behind our materials.</p>
-      <div className="mx-auto mt-9 grid max-w-6xl gap-3 md:grid-cols-3">{projects.map((project) => <article key={project.id} className="overflow-hidden rounded-[28px] bg-white pb-8"><div className="px-6 pt-6"><p className="text-[13px] text-[#6e6e73]">{project.kind}</p><h3 className="mt-2 text-[22px] font-semibold">{project.title}</h3><p className="mt-3 text-[14px] text-[#6e6e73]">{project.length} · {project.completion}</p></div></article>)}</div>
+      <div className="mx-auto mt-9 grid max-w-6xl gap-3 md:grid-cols-3">{projects.map((project) => <article key={project.id} className="overflow-hidden rounded-[28px] bg-white pb-8"><img src={project.image} alt={project.imageAlt} loading="lazy" className="h-52 w-full object-cover" /><div className="px-6 pt-6"><p className="text-[13px] text-[#6e6e73]">{project.kind}</p><h3 className="mt-2 text-[22px] font-semibold">{project.title}</h3><p className="mt-3 text-[14px] text-[#6e6e73]">{project.stats.map((stat) => `${stat.label}: ${stat.value}`).join(" · ")}</p></div></article>)}</div>
       <a href="/projects" className={`${outline} mt-8`}>Explore projects</a>
     </section>
     <section id="divisions" className="mx-3 mt-3 grid gap-3 md:grid-cols-2">{visibleDivisions.map((division) => <article id={division.id} key={division.id} className="flex min-h-[320px] flex-col items-center justify-center bg-[#f5f5f7] px-6 py-14 text-center"><h2 className="text-[30px] font-semibold tracking-[-0.02em]">{division.title}</h2><p className="mt-3 max-w-[38ch] text-[16px] leading-relaxed text-[#6e6e73]">{division.summary}</p><a href="/divisions" className={`${outline} mt-6`}>Learn more</a></article>)}</section>
@@ -107,7 +106,7 @@ function Store() {
 }
 
 function ProjectsPage() {
-  return <main className="min-h-screen bg-[#f5f5f7] px-5 py-20 sm:px-8"><div className="mx-auto max-w-6xl"><h1 className="text-[44px] font-semibold tracking-[-0.03em] sm:text-[56px]">Projects<span className="text-[#6e6e73]">. Built to connect.</span></h1><div className="mt-12 grid gap-5 md:grid-cols-2">{projects.map((p) => <article id={p.id} key={p.id} className="rounded-[28px] bg-white p-8 sm:p-10"><p className="text-[13px] text-[#6e6e73]">{p.kind}</p><h2 className="mt-3 text-[28px] font-semibold tracking-[-0.025em]">{p.title}</h2><p className="mt-4 text-[15px] leading-relaxed text-[#6e6e73]">{p.summary}</p><p className="mt-6 text-[14px]">{p.length} · {p.terrain} · {p.completion}</p></article>)}</div></div></main>;
+  return <main className="min-h-screen bg-[#f5f5f7] px-5 py-20 sm:px-8"><div className="mx-auto max-w-6xl"><h1 className="text-[44px] font-semibold tracking-[-0.03em] sm:text-[56px]">Projects<span className="text-[#6e6e73]">. Built to connect.</span></h1><div className="mt-12 grid gap-5 md:grid-cols-2">{projects.map((p) => <article id={p.id} key={p.id} className="overflow-hidden rounded-[28px] bg-white"><img src={p.image} alt={p.imageAlt} loading="lazy" className="h-64 w-full object-cover" /><div className="p-8 sm:p-10"><p className="text-[13px] text-[#6e6e73]">{p.kind}</p><h2 className="mt-3 text-[28px] font-semibold tracking-[-0.025em]">{p.title}</h2><p className="mt-4 text-[15px] leading-relaxed text-[#6e6e73]">{p.summary}</p><p className="mt-6 text-[14px]">{p.stats.map((stat) => `${stat.label}: ${stat.value}`).join(" · ")}</p></div></article>)}</div></div></main>;
 }
 
 function DivisionsPage() {

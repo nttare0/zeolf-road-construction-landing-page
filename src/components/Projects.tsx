@@ -185,18 +185,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                 </h3>
                 <p className="mt-2 text-[14px] leading-[1.55] text-[#707070] lg:text-[13px] lg:leading-[1.5]">{project.summary}</p>
                 <dl className="tnum mt-auto grid grid-cols-3 gap-2 border-t border-black/8 pt-4 text-center lg:gap-1.5 lg:pt-2">
-                  <div>
-                    <dt className="text-[11px] text-[#6e6e73]">Length</dt>
-                    <dd className="text-[15px] font-semibold text-[#1d1d1f]">{project.length}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] text-[#6e6e73]">Terrain</dt>
-                    <dd className="text-[13px] font-semibold text-[#1d1d1f] lg:text-[12px]">{project.terrain}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] text-[#6e6e73]">Status</dt>
-                    <dd className="text-[13px] font-semibold text-[#1d1d1f] lg:text-[12px]">{project.completion}</dd>
-                  </div>
+                  {project.stats.map((stat) => <div key={stat.label}><dt className="text-[11px] text-[#6e6e73]">{stat.label}</dt><dd className="text-[13px] font-semibold text-[#1d1d1f]">{stat.value}</dd></div>)}
                 </dl>
               </div>
             </article>

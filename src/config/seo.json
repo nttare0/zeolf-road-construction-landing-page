@@ -1,11 +1,11 @@
 {
   "origin": "https://zeolf-road.vercel.app",
-  "siteName": "Zeolf Infrastructure",
+  "siteName": "Zeolf",
   "pages": [
     {
       "path": "/",
-      "title": "Zeolf | Asphalt, Kaolin, Coal & Desiccants, Rwanda",
-      "description": "Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa — and builds the roads they go into.",
+      "title": "Zeolf | Advanced Materials, Roads & Housing, Rwanda",
+      "description": "Zeolf builds with advanced materials that connect communities: rural feeder roads and asphalt works, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.",
       "changefreq": "monthly",
       "priority": "1.0",
       "lastmod": "2026-11-30"
@@ -13,7 +13,7 @@
     {
       "path": "/products",
       "title": "Products — Asphalt, Kaolin, Coal & DIPA | Zeolf",
-      "description": "Specifications for the Zeolf range: hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and HSP 12 container desiccant. Delivery terms in full.",
+      "description": "Explore hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane, with specifications.",
       "changefreq": "monthly",
       "priority": "0.9",
       "lastmod": "2026-11-30"
@@ -46,7 +46,7 @@
   "faq": [
     {
       "question": "What does Zeolf supply?",
-      "answer": "Six product lines: Zeolf hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 (diisopropanolamine) and HSP 12 container desiccant. Each line is published with its specification sheet."
+      "answer": "Six product lines: Zeolf hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 (diisopropanolamine) and HSP-12 waterproofing membrane. Each line is published with its specification sheet."
     },
     {
       "question": "Where does Zeolf deliver?",
@@ -58,7 +58,7 @@
     },
     {
       "question": "Is there a minimum order?",
-      "answer": "Deliveries start at a single truckload — 12 to 20 tons of hot-mix, a tipper of coal, a pallet of kaolin bags, a drum of DIPA or a carton of HSP 12. Smaller site collections are arranged at the plant in Kicukiro."
+      "answer": "Deliveries start at a single truckload — 12 to 20 tons of hot-mix, a tipper of coal, a pallet of kaolin bags, a drum of DIPA or a drum of HSP-12. Smaller site collections are arranged at the plant in Kicukiro."
     },
     {
       "question": "Where is Zeolf based?",
