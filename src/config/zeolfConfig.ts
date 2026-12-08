@@ -152,6 +152,8 @@ export type Product = {
   category: Exclude<ProductCategory, "All Products">;
   badge: string;
   summary: string;
+  tileTitle: string;
+  tileDescription: string;
   image: string;
   imageAlt: string;
   specs: { label: string; value: string }[];
@@ -189,6 +191,8 @@ export const productCategories: ProductCategory[] = [
 export const products: Product[] = [
   {
     id: "hma-polymer",
+    tileTitle: "Hot-Mix Asphalt",
+    tileDescription: "For roads and hardstands.",
     name: "Polymer-Modified Hot-Mix Asphalt",
     category: "Asphalt",
     badge: "HMA & Polymer-Modified",
@@ -209,6 +213,8 @@ export const products: Product[] = [
   },
   {
     id: "hsp-12",
+    tileTitle: "HSP-12",
+    tileDescription: "Waterproofing for concrete and masonry.",
     name: "HSP-12 Advanced Humidity & Waterproofing Membrane",
     category: "Humidity Control",
     badge: "Liquid Membrane · Sodium Silicate",
@@ -230,6 +236,8 @@ export const products: Product[] = [
   },
   {
     id: "coal-chemical",
+    tileTitle: "Coal Chemical",
+    tileDescription: "For industrial processing and fuel applications.",
     name: "Coal Chemical",
     category: "Chemicals & Fuels",
     badge: "Formulated · Made to Order",
@@ -254,6 +262,8 @@ export const products: Product[] = [
   },
   {
     id: "kaolin-clay",
+    tileTitle: "Kaolin Clay",
+    tileDescription: "A mineral for ceramics, paints and fillers.",
     name: "Kaolin Clay (Al₂Si₂O₅(OH)₄)",
     category: "Industrial Minerals",
     badge: "CAS 1332-58-7 · Hydrated Aluminium Silicate",
@@ -276,6 +286,8 @@ export const products: Product[] = [
   },
   {
     id: "coal-fuel",
+    tileTitle: "Coal Fuel",
+    tileDescription: "For kilns, boilers and industrial heating.",
     name: "Coal Fuel",
     category: "Chemicals & Fuels",
     badge: "Graded by Proximate Analysis",
@@ -297,6 +309,8 @@ export const products: Product[] = [
   },
   {
     id: "dipa",
+    tileTitle: "DIPA Ver101",
+    tileDescription: "A versatile chemical for industrial applications.",
     name: "DIPA Ver101",
     category: "Chemicals & Fuels",
     badge: "Diisopropanolamine · CAS 110-97-4",

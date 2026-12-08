@@ -539,7 +539,7 @@ body {
 .product-tile-copy { position: relative; z-index: 1; padding: 42px 24px 24px; }
 .product-tile-category { color: #6e6e73; font-size: 12px; font-weight: 500; }
 .product-tile h2 { margin-top: 5px; font-size: clamp(27px, 3vw, 36px); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; }
-.product-tile-summary { max-width: 43ch; margin: 10px auto 0; font-size: 15px; line-height: 1.45; color: #515154; }
+.product-tile-summary { max-width: 32ch; margin: 8px auto 0; font-size: 18px; line-height: 1.3; color: #515154; }
 .product-tile img { width: 100%; min-height: 220px; height: 260px; object-fit: cover; object-position: center; margin-top: auto; }
 @media (max-width: 639px) {
   .home-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 150px 150px auto; }
