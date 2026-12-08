@@ -178,7 +178,7 @@ export const products: Product[] = [
   },
   {
     id: "hma-polymer",
-    tileImage: "/images/hma-asphalt-cutout.png",
+    tileImage: "/images/hma-asphalt-cutout.webp",
     tileTitle: "Hot-Mix Asphalt",
     tileDescription: "For roads and hardstands.",
     name: "Polymer-Modified Hot-Mix Asphalt",
