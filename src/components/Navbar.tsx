@@ -1,21 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { brand, nav } from "../config/zeolfConfig";
 import { useActiveSection } from "../hooks/useActiveSection";
-import { asset } from "../lib/base";
 import { ZeolfLockup, ZeolfMarkOnly } from "./ZeolfLogo";
 
-/** "#divisions" → "divisions", for the links that point at a section. */
-const sectionIds = (links: typeof nav.links) =>
-  links.filter((l) => l.href.startsWith("#")).map((l) => l.href.slice(1));
-
-/** "Products" goes to another page; the other three go down this one. */
-const isSection = (href: string) => href.startsWith("#");
+/** "#urban-highways" → "urban-highways". The ids the nav points at. */
+const sectionIds = (links: typeof nav.links) => links.map((l) => l.href.replace(/^#/, ""));
 
 export default function Navbar({ onQuote }: { onQuote: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // Memoised: a fresh array each render would re-subscribe the observer on
   // every scroll-driven state change, which is exactly when it must not.
@@ -28,19 +22,6 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // Escape closes the mobile menu and puts focus back on the toggle that opened
-  // it, so keyboard users are not dropped at the end of the document.
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      menuButtonRef.current?.focus();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
 
   return (
     <header
@@ -70,10 +51,10 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
           {nav.links.map((link) => (
             <li key={link.href + link.label}>
               <a
-                href={isSection(link.href) ? link.href : asset(link.href)}
+                href={link.href}
                 // aria-current is the state a screen reader announces; the
                 // underline is the same fact for everyone else. One source.
-                aria-current={isSection(link.href) && active === link.href.slice(1) ? "true" : undefined}
+                aria-current={active === link.href.slice(1) ? "true" : undefined}
                 className="nav-link tap-link text-[13px] font-normal text-[#1d1d1f]/70 transition-colors duration-200 ease-[var(--ease-out)] hover:text-[#1d1d1f]"
               >
                 {link.label}
@@ -83,28 +64,17 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
         </ul>
 
         <div className="flex items-center gap-2">
-          {/* The quote action is the site's one conversion, so it is on screen
-              at every width — shortened to "Quote" on a phone rather than
-              hidden behind the menu, where a buyer's first screen had nothing
-              to tap. The full wording stays for the accessible name. */}
           <button
             type="button"
             onClick={onQuote}
-            aria-label={nav.cta.label}
-            className="btn-press inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#0071e3] px-3.5 text-[13px] font-medium text-white hover:bg-[#0077ed] sm:px-4"
+            className="btn-press hidden min-h-[44px] items-center gap-1.5 rounded-full bg-[#0071e3] px-4 text-[13px] font-medium text-white hover:bg-[#0077ed] sm:inline-flex"
           >
-            <span aria-hidden="true" className="sm:hidden">
-              Quote
-            </span>
-            <span aria-hidden="true" className="hidden sm:inline">
-              {nav.cta.label}
-            </span>
+            {nav.cta.label}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
           <button
             type="button"
             className="btn-press inline-flex h-11 w-11 items-center justify-center rounded-full text-[#1d1d1f] md:hidden"
-            ref={menuButtonRef}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
@@ -125,11 +95,11 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
             {nav.links.map((link) => (
               <li key={link.href + link.label}>
                 <a
-                  href={isSection(link.href) ? link.href : asset(link.href)}
+                  href={link.href}
                   onClick={() => setOpen(false)}
-                  aria-current={isSection(link.href) && active === link.href.slice(1) ? "true" : undefined}
+                  aria-current={active === link.href.slice(1) ? "true" : undefined}
                   className={`flex min-h-11 items-center justify-between gap-3 text-[15px] transition-colors duration-200 ease-[var(--ease-out)] ${
-                    isSection(link.href) && active === link.href.slice(1) ? "font-medium text-[#1d1d1f]" : "text-[#1d1d1f]/80"
+                    active === link.href.slice(1) ? "font-medium text-[#1d1d1f]" : "text-[#1d1d1f]/80"
                   }`}
                 >
                   {link.label}
@@ -139,6 +109,18 @@ export default function Navbar({ onQuote }: { onQuote: () => void }) {
                 </a>
               </li>
             ))}
+            <li className="pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  onQuote();
+                }}
+                className="btn-press flex min-h-11 w-full items-center justify-center rounded-full bg-[#0071e3] px-4 text-[15px] font-medium text-white"
+              >
+                {nav.cta.label}
+              </button>
+            </li>
           </ul>
         </div>
       )}

@@ -1,6 +1,6 @@
 # Zeolf — Connecting Every Horizon.
 
-> Zeolf builds with advanced materials that connect communities — earth material turned into durable, high-end products for daily life: rural feeder roads and asphalt works, houses, sanitation and energy works, and the complex materials behind them. It supplies the earth-derived products they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and the HSP-12 waterproofing membrane — from Kigali across Rwanda and East Africa.
+> Zeolf supplies hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.
 
 Registered as Zeolf. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
 Contact: consult@zeolf.com or +250 791 566 545.
@@ -11,17 +11,26 @@ Catalogue: https://zeolf-road.vercel.app/products
 ## What this site contains
 
 - [Zeolf | Advanced Materials, Roads & Housing, Rwanda](https://zeolf-road.vercel.app/) — Zeolf builds with advanced materials that connect communities: rural feeder roads and asphalt works, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.
-- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-road.vercel.app/products) — What each Zeolf line is and what it is used for — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane — with the specifications in full.
+- [Products — Asphalt, Chemicals & Laboratory Supplies | Zeolf](https://zeolf-road.vercel.app/products) — Explore hot-mix asphalt, kaolin clay, coal chemical, industrial chemicals, laboratory materials and consumables, and the HSP-12 waterproofing membrane, with specifications.
+- [Projects | Zeolf](https://zeolf-road.vercel.app/projects) — Explore Zeolf road and infrastructure projects in Rwanda.
+- [What we build | Zeolf](https://zeolf-road.vercel.app/divisions) — Explore Zeolf road construction and earthworks divisions.
+- [Contact | Zeolf](https://zeolf-road.vercel.app/contact) — Contact Zeolf in Kigali, Rwanda.
+
+- [Asphalt](https://zeolf-road.vercel.app/products#category-asphalt)
+- [Chemicals & Fuels](https://zeolf-road.vercel.app/products#category-chemicals-fuels)
+- [Industrial Minerals](https://zeolf-road.vercel.app/products#category-industrial-minerals)
+- [Laboratory Supplies](https://zeolf-road.vercel.app/products#category-laboratory-supplies)
+- [Humidity Control](https://zeolf-road.vercel.app/products#category-humidity-control)
 
 ## Divisions
 
-### Asphalt Works & Hardstands
+### Urban Highways & Arterials
 
-Hot-mix asphalt over a compacted base: hardstands, yards, access roads and site entrances, edged into the surrounding surfacing.
+Multi-lane expressways, roundabouts and pedestrian-safe streetscapes, built to carry heavy axle loads for decades.
 
-- Hardstands & yards
-- Access roads & site entrances
-- Hot-mix surfacing over a compacted base
+- Multi-lane expressways & interchanges
+- Roundabouts & pedestrian-safe streets
+- Stormwater drainage & solar LED lighting
 
 ### Rural Feeder Roads
 
@@ -41,15 +50,25 @@ GPS-guided graders, vibratory rollers and soil stabilisation. We grade the forma
 
 ## Products
 
-6 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Humidity Control. Every line is listed with its specification sheet at https://zeolf-road.vercel.app/products.
+7 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Laboratory Supplies, Humidity Control. Explore the catalogue at https://zeolf-road.vercel.app/products.
+
+### DIPA Ver101
+
+*Chemicals & Fuels — Diisopropanolamine · CAS 110-97-4.*
+
+Diisopropanolamine (DIPA) is an amino alcohol used in industrial applications, including pH adjustment and as an intermediate in chemical processing. Product specifications and suitability depend on the intended application.
+
+Specifications:
+
+- Chemical: Diisopropanolamine
+- Formula: C₆H₁₅NO₂
+- CAS number: 110-97-4
+
+Page: https://zeolf-road.vercel.app/products/dipa
 
 ### Polymer-Modified Hot-Mix Asphalt
 
-*Asphalt — AC 14 / AC 20.*
-
-What it is: Asphalt mixed and laid hot: crushed stone and sand bound with bitumen, rolled while it is still warm.
-
-Where it is used: The top layer of a road or a hardstand that carries heavy traffic — the surface tyres run on.
+*Asphalt — HMA & Polymer-Modified. Sold by tons.*
 
 Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.
 
@@ -61,15 +80,13 @@ Specifications:
 - Laydown temperature: 150–165 °C
 - Compaction: ≥ 97% of Marshall density
 
-Page: https://zeolf-road.vercel.app/products#hma-polymer
+Delivery: Hot-mix truck, 12–20 tons; Site silo discharge; Night-shift supply.
+
+Page: https://zeolf-road.vercel.app/products/hma-polymer
 
 ### HSP-12 Advanced Humidity & Waterproofing Membrane
 
-*Humidity Control — Liquid Membrane · Sodium Silicate.*
-
-What it is: A liquid membrane of reactive sodium silicate and emulsified polymer. It soaks into concrete and masonry and sets inside the pores, under a flexible skin.
-
-Where it is used: Damp walls, foundations, basements, bathrooms and roofs — keeping water out of the wall instead of sitting on top of it.
+*Humidity Control — Liquid Membrane · Sodium Silicate. Sold by drums.*
 
 A high-performance liquid membrane of reactive sodium silicate and emulsified polymer. It penetrates concrete and masonry, crystallising inside the pores under a tough, flexible surface shield — stopping damp walls, leaks and humidity damage instead of sitting on the surface like a waterproof paint that peels.
 
@@ -81,15 +98,13 @@ Specifications:
 - Active ingredients: Reactive sodium silicate + emulsified polymer
 - Form: Liquid, 40 kg net drum
 
-Page: https://zeolf-road.vercel.app/products#hsp-12
+Delivery: 40 kg net drum.
+
+Page: https://zeolf-road.vercel.app/products/hsp-12
 
 ### Coal Chemical
 
-*Chemicals & Fuels — Formulated · Made to Order.*
-
-What it is: A coal-based chemical blended to the specification agreed with the buyer before the first load.
-
-Where it is used: Industrial processing and fuel applications, supplied as powder or briquettes to order.
+*Chemicals & Fuels — Formulated · Made to Order. Sold by tons.*
 
 Blended coal-based chemical for industrial processing and fuel applications, supplied to a specification agreed with the buyer before the first load.
 
@@ -101,15 +116,13 @@ Specifications:
 - Analysis: Proximate and ultimate, third-party lab
 - Origin: Sourced region stated per lot
 
-Page: https://zeolf-road.vercel.app/products#coal-chemical
+Delivery: Bagged, 25 t per truck; Bulk tipper; Sample lots on request.
+
+Page: https://zeolf-road.vercel.app/products/coal-chemical
 
 ### Kaolin Clay (Al₂Si₂O₅(OH)₄)
 
-*Industrial Minerals — CAS 1332-58-7 · Kaolinite.*
-
-What it is: A fine, soft, white clay — hydrated aluminium silicate, and chemically inert.
-
-Where it is used: Ceramics, paint, rubber, paper and construction fillers.
+*Industrial Minerals — CAS 1332-58-7 · Hydrated Aluminium Silicate. Sold by tons.*
 
 Hydrated aluminium silicate for ceramics, paint, rubber, paper and construction fillers. Fine, soft, white and chemically inert.
 
@@ -122,86 +135,44 @@ Specifications:
 - Moisture: ≤ 1.0%
 - pH (10% slurry): 4.0–6.0
 
-Page: https://zeolf-road.vercel.app/products#kaolin-clay
+Delivery: 25 kg / 50 kg bags; 1 t bulk bags; Powder or micronised.
 
-### Coal Fuel
+Page: https://zeolf-road.vercel.app/products/kaolin-clay
 
-*Chemicals & Fuels — Graded by Proximate Analysis.*
+### Hydrochloric Acid, Sulfuric Acid & Ethanol
 
-What it is: Thermal coal, graded on proximate analysis and gross calorific value and sampled before dispatch.
+*Chemicals & Fuels — Industrial chemicals.*
 
-Where it is used: Kilns, boilers and industrial heating.
-
-Thermal coal for kilns, boilers and industrial heating, graded on proximate analysis and gross calorific value and sampled before dispatch.
+Hydrochloric acid (HCl), sulfuric acid (H₂SO₄) and ethanol are industrial chemicals used in a range of manufacturing and processing applications. Each is a distinct chemical; the appropriate grade, concentration and handling requirements depend on the intended use.
 
 Specifications:
 
-- Grade: Thermal, selected to application
-- Gross calorific value: Stated per lot, ≥ 17 MJ/kg range
-- Ash (proximate): Stated per lot
-- Moisture (proximate): Stated per lot
-- Sizing: Lump or screened, to order
+- Hydrochloric acid: HCl
+- Sulfuric acid: H₂SO₄
+- Ethanol: C₂H₅OH
+- Grade and concentration: Depend on the product and intended use
 
-Page: https://zeolf-road.vercel.app/products#coal-fuel
+Page: https://zeolf-road.vercel.app/products/industrial-chemicals
 
-### DIPA Ver101
+### Laboratory Materials & Consumables
 
-*Chemicals & Fuels — Diisopropanolamine · CAS 110-97-4.*
+*Laboratory Supplies — Laboratory supplies.*
 
-What it is: Diisopropanolamine: a secondary amino alcohol, a white solid that becomes a pale liquid above 42 °C.
-
-Where it is used: Neutralising pH, emulsifying and inhibiting corrosion, and as a building block for coatings, metalworking fluids and gas treatment.
-
-Diisopropanolamine (DIPA), a secondary amino alcohol used as a pH neutraliser, emulsifier and corrosion inhibitor, and as an intermediate for coatings, metalworking fluids and gas treatment.
+Laboratory materials and consumables support routine sample preparation, handling and testing. Selection depends on the laboratory procedure and its requirements.
 
 Specifications:
 
-- Chemical: Diisopropanolamine, C₆H₁₅NO₂
-- CAS number: 110-97-4
-- Assay: ≥ 99%
-- Appearance: White solid or pale yellow liquid above 42 °C
-- Molar mass: 133.19 g/mol
-- Flash point: 126 °C
+- Product type: Laboratory materials and consumables
+- Use: Sample preparation, handling and testing
+- Selection: Depends on the laboratory procedure
 
-Page: https://zeolf-road.vercel.app/products#dipa
-
-## How a road is built here
-
-The pavement cross-section the site publishes, wearing surface down to formation. Urban highway: 50 mm polymer-modified wearing surface, 70 mm binder course, 200 mm crushed base, 150 mm sub-base, then compacted subgrade — 470 mm of bound pavement on a 20-year design.
-
-Diagram and layer detail: https://zeolf-road.vercel.app/#anatomy
+Page: https://zeolf-road.vercel.app/products/laboratory-materials-consumables
 
 ## Selected work
 
-- **Commercial hardstand in asphalt** (Asphalt works — surface asphalt, access gated, status in service) — Hot-mix asphalt laid over a compacted base as one continuous slab, edged into the gravel shoulders on both sides.
-- **Lime-stabilised subgrade** (Road formation — treatment lime, compaction roller, spread by hand) — Lateritic subgrade scarified, dressed with lime and compacted in layers with a roller, ready for the base course.
-- **Residential road formation** (Road formation — layer formation, edging kerb, status active) — A residential slope in Kigali cut and graded to formation level across its full width between precast kerbs, ready for the base course and surfacing.
-
-## Questions people ask
-
-**What does Zeolf build?**
-
-All-weather rural feeder roads that connect farming communities, the asphalt hardstands and access roads that take their harvest and freight — plus houses, sanitation and energy works, and the complex materials they are built from. The same crews build all of it, to the same standard, from subgrade to wearing surface.
-
-**What does Zeolf supply?**
-
-Polymer-modified hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 (diisopropanolamine) and the HSP-12 advanced humidity and waterproofing membrane. Every line we supply is listed on the products page with its specification sheet, and the list there is the current range.
-
-**Where does Zeolf deliver?**
-
-Rwanda and East Africa. Materials are priced on volume and on distance from the Kigali store, and haulage is quoted with the material rather than added afterwards.
-
-**How quickly will I get a price?**
-
-Within one working day. Send the product, the tonnage or litres, and the site; the estimating team replies in writing with the rate and the haulage.
-
-**Is there a minimum order?**
-
-Deliveries start at a single truckload — 12 to 20 tons of hot-mix, a tipper of coal, a pallet of kaolin bags, a drum of DIPA or a carton of HSP 12. Smaller site collections are arranged at the plant in Kicukiro.
-
-**Where is Zeolf based?**
-
-KK31 Ave, Kicukiro, Kigali, Rwanda. The asphalt plant, the bagging line and the warehouse are all on that site, which is why call-off schedules can be short.
+- **Commercial hardstand in asphalt** (Asphalt works, Surface: Asphalt, Access: Gated, Status: In service) — Hot-mix asphalt laid over a compacted base as one continuous slab, edged into the gravel shoulders on both sides.
+- **Lime-stabilised subgrade** (Road formation, Treatment: Lime, Compaction: Roller, Spread: By hand) — Lateritic subgrade scarified, dressed with lime and compacted in layers with a roller, ready for the base course.
+- **Residential road formation** (Road formation, Layer: Formation, Edging: Kerb, Status: Active) — A residential slope in Kigali cut and graded to formation level across its full width between precast kerbs, ready for the base course and surfacing.
 
 ## Contact
 

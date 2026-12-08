@@ -35,363 +35,22 @@
     <meta data-seo property="og:title" content="Zeolf | Advanced Materials, Roads &amp; Housing, Rwanda" />
     <meta data-seo
       property="og:description"
-      content="Earth material turned into durable products, and the crews that build with it: rural feeder roads, asphalt works, houses, sanitation, energy works and complex materials."
+      content="Hot-mix asphalt, kaolin clay, coal chemical, laboratory supplies and waterproofing materials supplied from Kigali — by the crews that build the roads they go into."
     />
     <meta data-seo property="og:url" content="https://zeolf-road.vercel.app/" />
     <meta data-seo property="og:locale" content="en_RW" />
-    <meta data-seo property="og:image" content="https://zeolf-road.vercel.app/images/og-zeolf.png" />
-    <meta data-seo property="og:image:width" content="1200" />
-    <meta data-seo property="og:image:height" content="630" />
-    <meta data-seo property="og:image:alt" content="The Zeolf mark above the name ZEOLF and the line Connecting Every Horizon" />
 
-    <meta data-seo name="twitter:card" content="summary_large_image" />
+    <meta data-seo name="twitter:card" content="summary" />
     <meta data-seo name="twitter:title" content="Zeolf — Connecting Every Horizon" />
     <meta data-seo
       name="twitter:description"
-      content="Advanced materials, roads, housing, sanitation and energy works in Rwanda and East Africa."
+      content="Road construction and infrastructure materials in Rwanda and East Africa."
     />
-    <meta data-seo name="twitter:image" content="https://zeolf-road.vercel.app/images/og-zeolf.png" />
-    <meta data-seo name="twitter:image:alt" content="The Zeolf mark above the name ZEOLF and the line Connecting Every Horizon" />
 
     <!--
       Structured data for the whole site. Per-page blocks (Product, FAQ,
       Breadcrumb) are added by src/lib/head.ts when a page mounts.
     -->
-    <!--
-      The blinds that carry a reader from one page to the next.
-
-      All of it is inline, and none of it is in the bundle, because this is the
-      one thing on the site that must not wait for the bundle: the slats are
-      closed by a click handler that exists from the moment this document is
-      parsed, and every arrival — the first visit to the site as much as a page
-      reached from another one — is inked before its first paint right here.
-      The app only ever tells it where to go.
-
-      Two halves, because two pages are two documents. This one closes the slats
-      and then navigates; the next one opens them as soon as it has something to
-      show. That last part is why the opening is driven by the document itself
-      rather than by a timer: a fixed timer is exactly how a slow connection ends
-      up with a black screen and no blinds at all, which is what it used to do.
-
-      A first visit has nothing behind the slats yet — it is the visit that waits
-      longest — so the opening also waits for the app's stylesheet.
-    -->
-    <style>
-      /* Inline for the same reason. Sized a pixel past every edge of the window
-         rather than to it, and in 100vw so it reaches across a desktop scrollbar
-         gutter; every slat paints a pixel of its own ink outwards so that two
-         of them meeting on a fractional device pixel overlap in ink instead of
-         leaving a light seam between them. */
-      #page-blinds {
-        position: fixed;
-        top: -1px;
-        left: -1px;
-        width: calc(100vw + 2px);
-        height: calc(100vh + 2px);
-        height: calc(100dvh + 2px);
-        z-index: 320;
-        display: none;
-        overflow: hidden;
-        pointer-events: none;
-      }
-      html[data-blinds="in"] #page-blinds,
-      #page-blinds[data-on="true"] {
-        display: flex;
-        pointer-events: auto;
-      }
-      #page-blinds > span {
-        flex: 1 1 0;
-        background: #1d1d1f;
-        transform: scaleY(0);
-        transform-origin: 50% 0;
-        will-change: transform;
-        box-shadow: 0 0 0 1px #1d1d1f;
-      }
-      html[data-blinds="in"] #page-blinds > span,
-      #page-blinds[data-on="true"] > span {
-        transform: scaleY(1);
-      }
-      /* The animation is decoration; the navigation is not. */
-      @media (prefers-reduced-motion: reduce) {
-        #page-blinds,
-        html[data-blinds="in"] #page-blinds {
-          display: none !important;
-        }
-      }
-    </style>
-    <script>
-      (function () {
-        var FLAG = "zeolf:blinds";
-        /*
-          One slat travels a whole window height in eight tenths of a second, and
-          each one starts sixty milliseconds after the one before, so the twelve
-          fan across the window over about a second and a half. Shorten the
-          stagger and they move together and it reads as a wipe; take time off the
-          travel and the columns snap before the eye has followed one down.
-        */
-        var SLAT_MS = 800;
-        var STAGGER = 60;
-        var EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
-        /* How long an opening may wait for the photographs already on screen. */
-        var PICTURE_WAIT_MS = 500;
-        /* And for the stylesheet, which only ever has to be waited for on the
-           one visit where it has never been downloaded before. */
-        var STYLE_WAIT_MS = 1200;
-        /* And how long an arriving page may stay inked waiting for a bundle that
-           is not coming. Long, because the alternative is a page that never gets
-           its blinds at all; it only ever fires when something has gone wrong. */
-        var GIVE_UP_MS = 12000;
-
-        function curtain() {
-          return document.getElementById("page-blinds");
-        }
-        function slatsOf(el) {
-          return Array.prototype.slice.call(el.querySelectorAll(":scope > span"));
-        }
-        function motionAllowed() {
-          return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        }
-
-        /* One half of the effect: every slat from one scale to the other. */
-        function sweep(from, to) {
-          var el = curtain();
-          if (!el) return Promise.resolve();
-          return Promise.all(
-            slatsOf(el).map(function (slat, i) {
-              return slat
-                .animate([{ transform: "scaleY(" + from + ")" }, { transform: "scaleY(" + to + ")" }], {
-                  duration: SLAT_MS,
-                  delay: i * STAGGER,
-                  easing: EASE,
-                  fill: "both",
-                })
-                .finished.catch(function () {});
-            })
-          ).then(function () {});
-        }
-
-        /* Drop the curtain entirely rather than leave twelve slats held by a fill. */
-        function clear() {
-          document.documentElement.removeAttribute("data-blinds");
-          /*
-            And say so, because the opening can now finish before the bundle has
-            even been downloaded: the document arrives with the first screen
-            already in it (scripts/prerender.mjs), so nothing waits for React.
-            The bundle's own second chance (src/lib/blinds-shell.ts) asks
-            whether the curtain was ever inked — and without this it would find
-            the attribute removed by a finished opening, read that as "this
-            shell never inked", and play the whole thing again over a page the
-            reader is already reading.
-          */
-          document.documentElement.setAttribute("data-blinds-done", "");
-          var el = curtain();
-          if (!el) return;
-          el.removeAttribute("data-on");
-          slatsOf(el).forEach(function (slat) {
-            slat.getAnimations().forEach(function (a) { a.cancel(); });
-          });
-        }
-
-        function cover() {
-          var el = curtain();
-          if (!el || !motionAllowed()) return Promise.resolve();
-          el.setAttribute("data-on", "true");
-          return sweep(0, 1);
-        }
-
-        /* The photographs on the first screen, decoded, so the opening does not
-           lift over empty boxes. Capped: a slow or broken one cannot hold it. */
-        function pictures() {
-          var wait = Array.prototype.slice.call(document.images)
-            .filter(function (img) {
-              var box = img.getBoundingClientRect();
-              return (
-                img.currentSrc !== "" &&
-                box.bottom > 0 &&
-                box.top < window.innerHeight &&
-                box.right > 0 &&
-                box.left < window.innerWidth
-              );
-            })
-            .map(function (img) { return img.decode ? img.decode().catch(function () {}) : Promise.resolve(); });
-          if (!wait.length) return Promise.resolve();
-          return Promise.race([
-            Promise.all(wait),
-            new Promise(function (resolve) { window.setTimeout(resolve, PICTURE_WAIT_MS); }),
-          ]);
-        }
-
-        /*
-           The app's stylesheet, so the slats never lift onto unstyled markup.
-
-           A cold visit is both the visit this opening now happens on and the
-           only one where the CSS is not in the cache yet. Same cap as the
-           photographs: a link that never loads cannot hold the opening.
-        */
-        function styles() {
-          var waiting = Array.prototype.slice.call(document.querySelectorAll('link[rel="stylesheet"]'))
-            .filter(function (link) {
-              if (link.sheet) return false;
-              try { return new URL(link.href, window.location.href).origin === window.location.origin; } catch (e) { return false; }
-            })
-            .map(function (link) {
-              return new Promise(function (resolve) {
-                link.addEventListener("load", resolve, { once: true });
-                link.addEventListener("error", resolve, { once: true });
-              });
-            });
-          if (!waiting.length) return Promise.resolve();
-          return Promise.race([
-            Promise.all(waiting),
-            new Promise(function (resolve) { window.setTimeout(resolve, STYLE_WAIT_MS); }),
-          ]);
-        }
-
-        function open() {
-          var el = curtain();
-          if (!el) return;
-          if (!motionAllowed()) { clear(); return; }
-          el.setAttribute("data-on", "true");
-          Promise.all([styles(), pictures()])
-            .then(function () { return sweep(1, 0); })
-            .then(clear, clear);
-        }
-
-        function mark() {
-          try { sessionStorage.setItem(FLAG, "1"); } catch (e) {}
-        }
-
-        /* Close the slats, then go. Used by links and by the drawer's hand-back. */
-        function leave(url) {
-          if (!motionAllowed()) { window.location.assign(url); return; }
-          cover().then(function () {
-            mark();
-            window.location.assign(url);
-          });
-        }
-
-        /* Arriving: hold the ink until the document has something to show. The
-           app is the last thing to arrive, so we watch for it rather than guess
-           at a timer, and open the moment it lands. */
-        function arrive() {
-          if (!document.documentElement.hasAttribute("data-blinds")) return;
-          try { sessionStorage.removeItem(FLAG); } catch (e) {}
-          var started = false;
-          var begin = function () {
-            if (started) return;
-            started = true;
-            open();
-          };
-          var root = document.getElementById("root");
-          var since = Date.now();
-          (function poll() {
-            if (started) return;
-            if (root && root.childElementCount > 0) { window.requestAnimationFrame(begin); return; }
-            if (Date.now() - since > GIVE_UP_MS) { clear(); return; }
-            window.setTimeout(poll, 60);
-          })();
-        }
-
-        /* Back and forward cannot be intercepted, so this page marks itself on
-           the way out and plays the opening when the browser brings it back. */
-        window.addEventListener("pageshow", function (event) {
-          if (!event.persisted) return;
-          var flagged = false;
-          try { flagged = sessionStorage.getItem(FLAG) === "1"; } catch (e) {}
-          if (!flagged) return;
-          document.documentElement.setAttribute("data-blinds", "in");
-          arrive();
-        });
-        window.addEventListener("pagehide", function () {
-          if (motionAllowed()) mark();
-        });
-
-        /*
-          A link that changes page: intercepted, the slats are closed, and only
-          then does the browser navigate. Anything else is left completely alone
-          — another site, a file, a mail address, a new tab, a download, a
-          modified click, or a jump within the page you are already on.
-        */
-        document.addEventListener(
-          "click",
-          function (event) {
-            if (event.defaultPrevented || event.button !== 0) return;
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            if (!motionAllowed()) return;
-
-            var anchor = event.target && event.target.closest ? event.target.closest("a[href]") : null;
-            if (!anchor || anchor.target || anchor.hasAttribute("download")) return;
-            if (anchor.hasAttribute("data-no-blinds")) return;
-
-            var url;
-            try { url = new URL(anchor.href, window.location.href); } catch (e) { return; }
-            if (url.origin !== window.location.origin) return;
-            if (/\.[a-z0-9]{2,5}$/i.test(url.pathname)) return;
-            if (url.pathname === window.location.pathname) return;
-
-            event.preventDefault();
-            leave(url.href);
-          },
-          true
-        );
-
-        /* What the app uses: the drawer sends a reader home through this. */
-        window.zeolfBlinds = { leave: leave, arrive: arrive };
-
-        /*
-          Every arrival is inked — not only the ones that came from another page
-          of this site.
-
-          It used to be only those, and the difference was invisible until it
-          was reported: a reader following a link watched the slats close and
-          open, while a reader who typed the address or opened a bookmark got
-          the page appearing with no blinds at all. On the same machine it read
-          as the animation working one minute and broken the next, because a
-          reload counted as an arrival — leaving the page had marked the flag —
-          and a first visit never had.
-
-          So it is set here, in the head, before anything paints, and the same
-          poll in arrive() lifts it the moment the app has something to show.
-          Nothing waits on a guess at how long a download takes, and a reader
-          who has asked for less motion still gets no curtain: the attribute is
-          never set for them.
-        */
-        try { sessionStorage.removeItem(FLAG); } catch (e) {}
-        if (motionAllowed()) document.documentElement.setAttribute("data-blinds", "in");
-
-        /*
-          Refreshing starts at the top. Restoration is turned off for reloads
-          only — coming back with the back button is a different thing, and the
-          app hands the browser's own behaviour back once the page has loaded.
-        */
-        try {
-          var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-          var reloaded = nav ? nav.type === "reload" : !!(performance.navigation && performance.navigation.type === 1);
-          if (reloaded && "scrollRestoration" in history) history.scrollRestoration = "manual";
-        } catch (e) {}
-
-        /*
-          The first photograph on the first screen, asked for before the app can
-          ask for it: without this the hero image only starts downloading once
-          the bundle has finished, which on a slow connection is the difference
-          between a page that looks loaded and a page that does not.
-        */
-        try {
-          if (window.location.pathname !== "/products") {
-            var preload = document.createElement("link");
-            preload.rel = "preload";
-            preload.as = "image";
-            preload.setAttribute("fetchpriority", "high");
-            preload.setAttribute("imagesizes", "(min-width: 1024px) 552px, 100vw");
-            preload.setAttribute(
-              "imagesrcset",
-              "/images/responsive/hero-subgrade-480.webp 480w, /images/responsive/hero-subgrade-810.webp 810w"
-            );
-            document.head.appendChild(preload);
-          }
-        } catch (e) {}
-      })();
-    </script>
     <script data-seo="jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -400,7 +59,7 @@
         "name": "Zeolf",
         "legalName": "Zeolf",
         "url": "https://zeolf-road.vercel.app/",
-        "description": "Road construction and infrastructure materials in Rwanda: rural feeder roads, asphalt works, houses, sanitation and energy works, hot-mix asphalt, kaolin clay, coal fuel, diisopropanolamine and the HSP-12 waterproofing membrane.",
+        "description": "Road construction and infrastructure materials in Rwanda: rural feeder roads, urban highways, hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and consumables, and waterproofing materials.",
         "email": "consult@zeolf.com",
         "telephone": "+250791566545",
         "address": {
@@ -421,26 +80,15 @@
     <link rel="alternate" type="text/plain" href="https://zeolf-road.vercel.app/llms.txt" title="Site index for language models" />
     <link rel="alternate" hreflang="en" href="https://zeolf-road.vercel.app/" />
     <link rel="alternate" hreflang="x-default" href="https://zeolf-road.vercel.app/" />
-    <!--
-      Inter is self-hosted, not fetched from Google: the third-party request was
-      a render-blocking hop to a host that is not reachable on every network
-      this site is read on, and the file behind it is the variable cut the
-      headline's weight-on-hover needs. One 73 kB latin subset, preloaded.
-    -->
-    <link rel="preload" href="/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>
-    <!--
-      Twelve vertical blinds, opened and closed by the script in the head.
-      Decorative: it says nothing, so it is hidden from assistive technology and
-      never takes focus.
-    -->
-    <div id="page-blinds" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <script>window.zeolfBlinds && window.zeolfBlinds.arrive();</script>
     <!--
       The same facts the app renders, in the order a reader would want them, for
       crawlers and readers with scripting off. Kept short deliberately: a page of
@@ -449,26 +97,26 @@
     <noscript>
       <h1>Zeolf — Connecting Every Horizon</h1>
       <p>
-        Zeolf builds with advanced materials that connect communities — earth material turned into
-        durable, high-end products for daily life: rural feeder roads and asphalt works,
-        houses, sanitation and energy works, and the complex materials behind them. The same crews take
-        every job from subgrade to finished surface, and they test and deliver the material as well.
+        Zeolf supplies hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and consumables, and
+        HSP-12 waterproofing membrane from Kigali, across Rwanda and East Africa. The crews that build the
+        all-weather feeder roads and urban highways are the same crews that test and deliver them.
       </p>
       <h2>Products</h2>
       <ul>
-        <li>Polymer-modified hot-mix asphalt, AC 14 and AC 20: stone and sand bound with bitumen, laid hot as the surface a road is driven on.</li>
-        <li>HSP-12 Advanced Humidity &amp; Waterproofing Membrane: a liquid sodium silicate and polymer membrane that penetrates concrete and masonry, crystallising in the pores under a flexible surface shield, for damp walls, foundations, basements, bathrooms and roofs.</li>
-        <li>Kaolin clay, Al<sub>2</sub>Si<sub>2</sub>O<sub>5</sub>(OH)<sub>4</sub>, CAS 1332-58-7: a fine white inert clay for ceramics, paint, rubber, paper and fillers.</li>
-        <li>Coal fuel and coal chemical, graded by proximate analysis and calorific value, for kilns, boilers and industrial heating.</li>
-        <li>DIPA Ver101, diisopropanolamine CAS 110-97-4: a pH neutraliser, emulsifier and corrosion inhibitor for coatings and metalworking fluids.</li>
+        <li>Zeolf hot-mix asphalt and polymer-modified mixes, sold by the ton.</li>
+        <li>HSP-12: a liquid waterproofing membrane for concrete and masonry, in a 40 kg drum.</li>
+        <li>Kaolin clay, Al<sub>2</sub>Si<sub>2</sub>O<sub>5</sub>(OH)<sub>4</sub>, CAS 1332-58-7, sold by the ton.</li>
+        <li>Coal chemical for industrial processing and fuel applications.</li>
+        <li>Hydrochloric acid (HCl), sulfuric acid (H₂SO₄) and ethanol for industrial applications.</li>
+        <li>Laboratory materials and consumables for sample preparation and testing.</li>
       </ul>
       <p>
-        Full specification sheets are on the
+        Full specification sheets and delivery terms are on the
         <a href="/products">products page</a>.
       </p>
       <h2>What we build</h2>
       <ul>
-        <li>Asphalt works and hardstands: hot-mix surfacing over a compacted base, edged into the surrounding shoulders.</li>
+        <li>Urban highways and arterials: multi-lane expressways, roundabouts and pedestrian-safe streetscapes.</li>
         <li>Rural feeder roads: all-weather laterite and chip-seal corridors with box culverts and slope stabilisation.</li>
         <li>Earthworks and precision grading: GPS-guided graders, vibratory rollers and soil stabilisation.</li>
       </ul>

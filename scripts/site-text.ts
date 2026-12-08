@@ -35,7 +35,7 @@ export function renderSiteText(): string {
   out.push(`# ${brand.name} — ${brand.tagline}`);
   out.push("");
   out.push(
-    `> ${brand.name} builds with advanced materials that connect communities — earth material turned into durable, high-end products for daily life: rural feeder roads and asphalt works, houses, sanitation and energy works, and the complex materials behind them. It supplies the earth-derived products they are built from — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and the HSP-12 waterproofing membrane — from Kigali across Rwanda and East Africa.`,
+    `> ${brand.name} supplies hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane from Kigali, across Rwanda and East Africa — and builds the feeder roads and urban highways they go into.`,
   );
   out.push("");
   // Deliberately duplication-free: an answer engine quoting this line should not
@@ -54,6 +54,12 @@ export function renderSiteText(): string {
   }
   out.push("");
 
+  for (const category of productCategories.filter((item) => item !== "All Products")) {
+    const slug = category.toLowerCase().replace(/ & /g, "-").replace(/\s+/g, "-");
+    out.push(`- [${category}](${abs(`/products#category-${slug}`)})`);
+  }
+  out.push("");
+
   out.push("## Divisions");
   out.push("");
   for (const d of divisions) {
@@ -68,17 +74,13 @@ export function renderSiteText(): string {
   out.push("## Products");
   out.push("");
   out.push(
-    `${products.length} product lines across ${productCategories.slice(1).join(", ")}. Every line is listed with its specification sheet at ${abs("/products")}.`,
+    `${products.length} product lines across ${productCategories.slice(1).join(", ")}. Explore the catalogue at ${abs("/products")}.`,
   );
   out.push("");
   for (const p of products) {
     out.push(`### ${p.name}`);
     out.push("");
-    out.push(`*${p.category} — ${p.badge}.*`);
-    out.push("");
-    out.push(`What it is: ${p.whatItIs}`);
-    out.push("");
-    out.push(`Where it is used: ${p.usedFor}`);
+    out.push(`*${p.category} — ${p.badge}${p.unit ? `. Sold by ${p.unit}` : ""}.*`);
     out.push("");
     out.push(p.summary);
     out.push("");
@@ -86,37 +88,22 @@ export function renderSiteText(): string {
     out.push("");
     for (const s of p.specs) out.push(`- ${s.label}: ${s.value}`);
     out.push("");
-    out.push(`Page: ${abs("/products")}#${p.id}`);
+    if (p.delivery.length) {
+      out.push(`Delivery: ${p.delivery.join("; ")}.`);
+      out.push("");
+    }
+    out.push(`Page: ${abs(`/products/${p.id}`)}`);
     out.push("");
   }
-
-  out.push("## How a road is built here");
-  out.push("");
-  out.push(
-    "The pavement cross-section the site publishes, wearing surface down to formation. Urban highway: 50 mm polymer-modified wearing surface, 70 mm binder course, 200 mm crushed base, 150 mm sub-base, then compacted subgrade — 470 mm of bound pavement on a 20-year design.",
-  );
-  out.push("");
-  out.push(`Diagram and layer detail: ${abs("/")}#anatomy`);
-  out.push("");
 
   out.push("## Selected work");
   out.push("");
   for (const p of projects) {
-    // The facts travel with the project (see Project.stats), so this line
-    // cannot print "undefined" when a project is not measured in kilometres.
-    const facts = p.stats.map((stat) => `${stat.label.toLowerCase()} ${stat.value.toLowerCase()}`).join(", ");
-    out.push(`- **${p.title}** (${p.kind} — ${facts}) — ${p.summary}`);
+    out.push(
+      `- **${p.title}** (${p.kind}, ${p.stats.map((stat) => `${stat.label}: ${stat.value}`).join(", ")}) — ${p.summary}`,
+    );
   }
   out.push("");
-
-  out.push("## Questions people ask");
-  out.push("");
-  for (const f of cfg.faq) {
-    out.push(`**${f.question}**`);
-    out.push("");
-    out.push(f.answer);
-    out.push("");
-  }
 
   out.push("## Contact");
   out.push("");
@@ -161,7 +148,7 @@ export function renderLlmsTxt(): string {
     "",
     "## Notes",
     "",
-    "- Products are quoted on volume and haulage from the Kigali plant; no price list is published.",
+    "- Contact Zeolf for product information.",
     "- The catalogue lists every specification the company publishes for each line.",
     "- Project entries describe work delivered in Rwanda and East Africa.",
     "",

@@ -2,24 +2,3 @@ node_modules/
 dist/
 .DS_Store
 *.local
-
-# Agent skills and their local runtimes — kept on this machine, never published.
-# This repository carries the site's code only.
-.claude/
-.mcp.json
-SKILLS-AUDIT.md
-scripts/skill-runtimes/
-graphify-out/
-.venv-skills/
-.playwright-mcp/
-.audit/
-
-# The prerender bundle: built for Node, never shipped to a browser.
-.ssr/
-
-# Cloudflare build leftovers (the mirror deploy, not the source)
-.wrangler/
-worker-configuration.d.ts
-
-# Raw image-search downloads (source material, not shipped)
-image-search/

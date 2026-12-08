@@ -40,7 +40,8 @@ def esc(s: str) -> str:
 
 def load():
     with open(CONFIG, encoding="utf-8") as f:
-        return json.load(f)
+        cfg = json.load(f)
+    return cfg
 
 
 def url_for(origin: str, path: str) -> str:
@@ -124,7 +125,7 @@ def routes_in_app() -> set:
     paths = {"/"}
     # Match the comparison, not the whole line: `if (currentPath() === "/products") {`
     # must yield "/products", not "/products") {".
-    for m in re.finditer(r'currentPath\(\)\s*===\s*["\']([^"\']+)["\']', src):
+    for m in re.finditer(r'(?:currentPath\(\)|path)\s*===\s*["\']([^"\']+)["\']', src):
         paths.add(m.group(1))
     return paths
 

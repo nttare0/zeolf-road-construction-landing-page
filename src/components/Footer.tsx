@@ -1,5 +1,6 @@
 import { brand, companyLine, footerColumns } from "../config/zeolfConfig";
-import { useScrollReveal } from "../hooks/useScrollReveal";
+import { cta } from "../lib/controls";
+import { RollLabel } from "./RollLabel";
 
 /**
  * Footer.
@@ -12,32 +13,35 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
  * The legal block is a single aligned row instead of two paragraphs straddling
  * a floating button: entity line left, copyright right, on one baseline.
  */
-const REVEAL = [{ selector: "footer .reveal-heading", y: 14, stagger: 0.05 }];
 
-export default function Footer() {
-  useScrollReveal(REVEAL);
+
+export default function Footer({ onQuote, closing = true }: { onQuote: () => void; closing?: boolean }) {
   // Every href in footerColumns is absolute from the root ("/#projects",
   // "/products#hma-polymer"), so the same footer works on the homepage and on
   // /products. It used to build hrefs from the link label, which produced
-  // "/#<link label>" — 16 footer links that could never resolve.
+  // "/#Urban Highways" — 16 footer links that could never resolve.
   return (
-    <footer className="relative z-10 bg-[#f5f5f7] px-4 pb-10 pt-14 sm:px-6">
+    <footer className="bg-[#f5f5f7] px-4 pb-10 pt-14 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        {/* No closing banner here. "Need a price on a load?" plus its blue
-            Request a Quote button was the third instance of the same action on
-            the homepage: the header pill, this band, and the text link in the
-            company column all asked for the same click. The header one is on
-            screen at every scroll position, so it is the one that stayed. */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-black/8 pt-10 md:grid-cols-4">
+        {/* Closing CTA: the last thing on the page earns one clear action,
+            unless the page already asked. */}
+        {closing ? (
+          <div className="flex flex-col gap-5 border-t border-black/8 pt-12 sm:flex-row sm:items-center sm:justify-between">
+            <p className="reveal-heading display-tight max-w-md text-[24px] font-semibold leading-tight text-[#1d1d1f] sm:text-[28px]">
+              Need a price on a load?
+            </p>
+            <button type="button" onClick={onQuote} className={`${cta} w-fit`}>
+              <RollLabel>Request a Quote</RollLabel>
+            </button>
+          </div>
+        ) : null}
+
+        <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
           {footerColumns.map((column) => (
             <nav key={column.heading} aria-label={column.heading}>
-              {/* h2, not h3. These four are top-level sections of the footer,
-                  and on a page with no h2 of its own — the 404 — an h3 after an
-                  h1 skips a level. axe flags exactly that, and it was the only
-                  violation left on the site. */}
-              <h2 className="reveal-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e6e73]">
+              <h3 className="reveal-heading text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e6e73]">
                 {column.heading}
-              </h2>
+              </h3>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
@@ -67,29 +71,9 @@ export default function Footer() {
               <span>{brand.address}</span>
             </address>
           </div>
-          <div className="flex shrink-0 flex-col items-end gap-2">
-            {/* Text, not a row of icons: three logo marks at 12px are guesses
-                at what they mean, and this footer is set in words. `rel="me"`
-                links the profiles to each other as the same organisation. */}
-            <ul className="flex items-center gap-4">
-              {brand.social.map((account) => (
-                <li key={account.label}>
-                  <a
-                    href={account.href}
-                    target="_blank"
-                    rel="me noopener noreferrer"
-                    aria-label={`${brand.name} on ${account.label} (opens in a new tab)`}
-                    className="tap-row-link link-draw text-[12px] text-[#6e6e73] hover:text-[#1d1d1f]"
-                  >
-                    {account.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="text-[12px] text-[#6e6e73]">
-              © {new Date().getFullYear()} {brand.name}. All rights reserved.
-            </p>
-          </div>
+          <p className="shrink-0 text-[12px] text-[#6e6e73]">
+            © {new Date().getFullYear()} {brand.name}. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

@@ -8,7 +8,10 @@ not run JavaScript see very little of a single-page app.
 ## Pages
 
 - [Zeolf | Advanced Materials, Roads & Housing, Rwanda](https://zeolf-road.vercel.app/): Zeolf builds with advanced materials that connect communities: rural feeder roads and asphalt works, houses, sanitation and energy works — and the asphalt, kaolin, coal and chemicals they are built from. Kigali, Rwanda and East Africa.
-- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-road.vercel.app/products): What each Zeolf line is and what it is used for — hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane — with the specifications in full.
+- [Products — Asphalt, Chemicals & Laboratory Supplies | Zeolf](https://zeolf-road.vercel.app/products): Explore hot-mix asphalt, kaolin clay, coal chemical, industrial chemicals, laboratory materials and consumables, and the HSP-12 waterproofing membrane, with specifications.
+- [Projects | Zeolf](https://zeolf-road.vercel.app/projects): Explore Zeolf road and infrastructure projects in Rwanda.
+- [What we build | Zeolf](https://zeolf-road.vercel.app/divisions): Explore Zeolf road construction and earthworks divisions.
+- [Contact | Zeolf](https://zeolf-road.vercel.app/contact): Contact Zeolf in Kigali, Rwanda.
 
 ## Everything, in one file
 
@@ -16,6 +19,6 @@ not run JavaScript see very little of a single-page app.
 
 ## Notes
 
-- Products are quoted on volume and haulage from the Kigali plant; no price list is published.
+- Contact Zeolf for product information.
 - The catalogue lists every specification the company publishes for each line.
 - Project entries describe work delivered in Rwanda and East Africa.

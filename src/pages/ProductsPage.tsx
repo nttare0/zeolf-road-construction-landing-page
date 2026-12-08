@@ -1,11 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Scale, Truck } from "lucide-react";
 import { productCategories, products, type Product, type ProductCategory } from "../config/zeolfConfig";
-import { useScrollReveal } from "../hooks/useScrollReveal";
-import { prefersReducedMotion } from "../hooks/useSmoothScroll";
-import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { asset } from "../lib/base";
-import { applyHead, OG_IMAGE, OG_IMAGE_ALT } from "../lib/head";
+import { applyHead } from "../lib/head";
 import {
   ORIGIN,
   FAQ,
@@ -16,16 +13,16 @@ import {
   faqSchema,
   breadcrumbSchema,
 } from "../lib/schema";
+import { ZeolfLockup, ZeolfMarkOnly } from "../components/ZeolfLogo";
 import SiteFooter from "../components/SiteFooter";
-import PageNav from "../components/PageNav";
 
 /**
  * /products — the catalogue, in full.
  *
  * The homepage section is a teaser. This page is where someone buying goes, so
  * it is built like a trade catalogue rather than a marketing page: the index is
- * always reachable, every spec is open, and each row says in plain words what
- * the material is and what it is used for before it gives a single number.
+ * always reachable, every spec is open, and each row states what it is sold by
+ * and how it arrives.
  *
  * The design decision worth naming is that the photograph is a *panel* on the
  * desktop layout, not a strip. A long vertical image column beside the spec
@@ -38,10 +35,7 @@ import PageNav from "../components/PageNav";
  * and the rewrite in vercel.json returns this document for /products.
  */
 
-const REVEAL = [
-  { selector: "[data-products-page] .reveal-heading", y: 18 },
-  { selector: "[data-products-page] .catalogue-card", y: 24, stagger: 0.05, maxStagger: 0.2 },
-];
+
 
 export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
   /**
@@ -62,22 +56,6 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
     return productCategories.find((c) => c === wanted) ?? "All Products";
   });
 
-  /**
-   * A line the index can point at but the open filter has hidden. Clicking it
-   * has to reopen the whole range first, and the scroll can only happen after
-   * that render — so the target is parked here and an effect moves to it once
-   * the card exists, instead of guessing at a frame count.
-   */
-  const [pendingJump, setPendingJump] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!pendingJump) return;
-    const card = document.getElementById(pendingJump);
-    if (!card) return;
-    card.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-    setPendingJump(null);
-  }, [pendingJump, category]);
-
   useEffect(() => {
     if (!window.location.search) return;
     const url = new URL(window.location.href);
@@ -85,7 +63,6 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
     window.history.replaceState(null, "", url.pathname + (url.hash || ""));
   }, []);
 
-  useScrollReveal(REVEAL, category);
 
   // Title, canonical, social card and structured data for this page. The shell
   // in index.html carries the homepage's; this replaces them on mount.
@@ -95,8 +72,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
       title: page?.title ?? document.title,
       description: page?.description ?? "",
       canonical: canonical("/products"),
-      image: `${ORIGIN}${OG_IMAGE}`,
-      imageAlt: OG_IMAGE_ALT,
+      image: `${ORIGIN}/images/kaolin-clay.webp`,
       jsonLd: [
         webPageSchema("/products"),
         breadcrumbSchema("/products", "Products"),
@@ -114,15 +90,33 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
 
   return (
     <div data-products-page className="min-h-screen bg-[#ffffff] text-[#1d1d1f]">
-      <a
-        href="#catalogue"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-14 focus:z-[60] focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-full focus:bg-[#0071e3] focus:px-5 focus:text-sm focus:text-white"
-      >
-        Skip to the catalogue
-      </a>
-      {/* The site's own header: the four links the homepage carries, this page
-          marked as current, the quote action, and a labelled way back. */}
-      <PageNav onQuote={onQuote} activePage="products" />
+      <header className="sticky top-0 z-40 border-b border-black/8 bg-[#ffffff]/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <a href={asset("/")} className="btn-press flex min-h-[44px] items-center text-[#1d1d1f]">
+            <span className="sr-only">Zeolf home</span>
+            <ZeolfLockup className="hidden h-[42px] w-auto sm:block" />
+            <ZeolfMarkOnly className="h-7 w-auto sm:hidden" />
+          </a>
+          <div className="flex items-center gap-4">
+            <a
+              href={asset("/")}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 text-[13px] text-[#1d1d1f]/80 hover:text-[#1d1d1f]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Back to main site</span>
+              <span className="sm:hidden">Main site</span>
+            </a>
+            <button
+              type="button"
+              onClick={onQuote}
+              className="btn-press inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#0071e3] px-4 text-[13px] font-medium text-white hover:bg-[#0077ed]"
+            >
+              Request a Quote
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </header>
 
       <main>
         <Hero />
@@ -136,9 +130,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
         */}
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="lg:grid lg:grid-cols-[minmax(0,220px)_minmax(0,1fr)] lg:gap-12">
-            {/* pt-10 mirrors the filter bar's lg:pt-10, so "In this range"
-                sits on the same line as the first chip instead of 40px above it. */}
-            <aside className="hidden pt-10 lg:block">
+            <aside className="hidden lg:block">
               <div className="sticky top-24 pb-10">
                 <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#707070]">In this range</p>
                 <nav aria-label="Products on this page" className="mt-4 flex flex-col gap-1">
@@ -146,28 +138,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
                     <a
                       key={p.id}
                       href={`#${p.id}`}
-                      onClick={(event) => {
-                        if (category === "All Products" || p.category === category) return;
-                        // The line is not on screen, so the anchor has nothing to
-                        // jump to. Open the whole range, then scroll to the card
-                        // that just mounted; leaving the filter alone would land
-                        // the reader at the top of the page with the URL changed.
-                        event.preventDefault();
-                        setCategory("All Products");
-                        setPendingJump(p.id);
-                      }}
-                      /* The index is the map of the whole range, so it keeps
-                         every line in view when a shelf is open — but the four
-                         that are not on screen step back. */
-                      className={`group flex min-h-[44px] items-start justify-between gap-3 rounded-lg py-3 text-[13px] leading-snug transition-colors hover:text-[#0066cc] ${
-                        category === "All Products" || p.category === category
-                          ? "text-[#1d1d1f]/75"
-                          : /* #6e6e73, not ink/35: 35% ink on white is 2.17:1 —
-                               a link the filter has pushed out of view was
-                               rendered as text nobody could read. Still steps
-                               back from the open shelf, at 5.07:1. */
-                            "text-[#6e6e73]"
-                      }`}
+                      className="group flex min-h-[44px] items-start justify-between gap-3 rounded-lg py-3 text-[13px] leading-snug text-[#1d1d1f]/75 transition-colors hover:text-[#0066cc]"
                     >
                       <span>{p.name}</span>
                       <ArrowUpRight
@@ -179,7 +150,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
                 </nav>
                 <div className="mt-8 border-t border-black/8 pt-6">
                   <p className="text-[12px] leading-relaxed text-[#707070]">
-                    Each line in plain words first: what it is, what it is used for, then every published figure.
+                    Sold by tonnage, litre or unit. Priced on volume and distance from the Kigali plant.
                   </p>
                   <button
                     type="button"
@@ -205,7 +176,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
                       <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-black/8 pb-3">
                         <h2
                           id={`group-${slug(group)}`}
-                          className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#1d1d1f]"
+                          className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#707070]"
                         >
                           {group}
                         </h2>
@@ -230,7 +201,7 @@ export default function ProductsPage({ onQuote }: { onQuote: () => void }) {
       <ClosingCta onQuote={onQuote} />
       </main>
 
-      <SiteFooter />
+      <SiteFooter onQuote={onQuote} closing={false} />
     </div>
   );
 }
@@ -259,10 +230,10 @@ function FilterBar({
               type="button"
               aria-pressed={active}
               onClick={() => setCategory(c)}
-              className={`inline-flex min-h-[44px] shrink-0 items-center rounded-full px-3.5 text-[13px] font-medium transition-colors ${
+              className={`inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 text-[13px] font-medium transition-colors ${
                 active
                   ? "bg-[#1d1d1f] text-white"
-                  : "text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f]"
+                  : "bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e6e6e8]"
               }`}
             >
               {c}
@@ -283,74 +254,12 @@ function FilterBar({
 }
 
 /**
- * The left panel of a catalogue row — the thing that gives the range a spine.
- *
- * A photograph where the line has one; where it does not, the product's own
- * grade marks set in the page's type, never a stand-in photograph. The panel
- * stays the surface grey all the way down to the card's edge, so on a card
- * whose text runs longer than a 4:5 frame the photograph sits in a mat rather
- * than over a white hole. On a phone it is the wide crop at the top: a tall
- * panel above the fold would push the specification off the screen.
- */
-function Panel({ product }: { product: Product }) {
-  return (
-    <div
-      className={`flex flex-col bg-[#f5f5f7] ${
-        // A photograph needs the wide crop on a phone; a panel that carries
-        // only a label does not need 244px of empty grey above the title.
-        product.image ? "max-md:aspect-[16/10]" : "max-md:h-28"
-      } ${
-        // A full-bleed column, not a mat. Pinned to the top, a 4:5 photograph
-        // left ~240px of bare grey under it on a card with a long spec table;
-        // centred, the same grey moved to the top and sat beside the first line
-        // of the text column. Either way the panel read as unfinished. The
-        // photograph now fills the column and is cropped to it, which is what
-        // the panel was for.
-        product.image ? "md:justify-start" : ""
-      }`}
-    >
-      {product.image ? (
-        <img
-          src={responsiveSrc(product.image)}
-          srcSet={responsiveSrcSet(product.image)}
-          sizes="(min-width: 1280px) 332px, (min-width: 768px) 288px, 100vw"
-          alt={product.imageAlt}
-          className="h-full w-full object-cover object-center transition-transform duration-[600ms] ease-[var(--ease-out)] group-hover:scale-[1.02] max-md:aspect-[16/10] md:aspect-auto md:h-full md:min-h-[320px]"
-          loading="lazy"
-        />
-      ) : (
-        <div className="grid flex-1 place-items-center px-8 py-12">
-          <span
-            aria-hidden="true"
-            className="select-none text-center text-[12px] font-medium uppercase leading-[1.9] tracking-[0.14em] text-[#6e6e73]"
-          >
-            {product.badge}
-          </span>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/**
  * One product.
  *
- * Reading order is the order a buyer asks the questions in: what is it, what
- * would I use it for, then the numbers. The card is a picture and a plain
- * sentence or two; the specification sits under a thin rule, one column, so a
- * value can be read without being broken across three lines.
- *
- * Three of the six lines have no photograph, and a stock picture of another
- * company's stock would be a lie told in the most convincing format available.
- * Those lines used to drop the picture column and run full width, which made
- * them read as a different class of thing from the four beside them in the
- * range. Every row now keeps the same left panel: a photograph where there is
- * one, the product's own grade marks set in the page's type where there is not.
- *
- * The panel is a full-height mat in the surface grey rather than a frame around
- * the picture. Cards whose text runs longer than a 4:5 photograph used to show
- * a white hole under the image — the panel now carries the grey down to the
- * card's own edge, so a short card and a long one look like the same object.
+ * Reading order is the order a buyer asks the questions in: what is it, what are
+ * its numbers, what does it come in, how do I get it. The spec table is open,
+ * two columns where there is room, and every row is label-left, value-right on a
+ * shared baseline so the column can be scanned rather than read.
  */
 function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => void }) {
   return (
@@ -358,76 +267,77 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
       id={product.id}
       className="catalogue-card group scroll-mt-24 overflow-hidden rounded-[24px] border border-black/8 bg-[#ffffff] transition-colors hover:border-black/15"
     >
-      <div className="md:grid md:grid-cols-[minmax(0,288px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,332px)_minmax(0,1fr)]">
-        <Panel product={product} />
-
-        <div className="flex flex-col p-6 sm:p-8">
-          {/* The grade marks live in the panel when there is no photograph, and
-              here when there is. Never both: the two lines without a picture
-              used to print the same label twice on one row. */}
+      <div>
+        <div className="flex flex-col p-6 sm:p-7">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            {product.image ? (
-              <span className="tnum text-[11px] font-medium uppercase tracking-[0.1em] text-[#0066cc]">
-                {product.badge}
-              </span>
-            ) : null}
+            <span className="tnum text-[11px] font-medium uppercase tracking-[0.1em] text-[#0066cc]">
+              {product.badge}
+            </span>
             <span className="text-[12px] text-[#707070]">{product.category}</span>
           </div>
 
           <h3 className="display-tight-sm mt-2.5 text-[22px] font-semibold leading-snug text-[#1d1d1f] sm:text-[25px]">
             {product.name}
           </h3>
-          {/* The card opens with the two questions a buyer actually arrives
-              with — what is this, and what would I use it for — in plain
-              words. Delivery terms and sold-by units used to sit at the foot of
-              the card; they answered a question no one had asked yet, and they
-              are gone. */}
-          <dl className="mt-4 space-y-3.5">
-            <div>
-              <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#707070]">What it is</dt>
-              <dd className="mt-1 max-w-[62ch] text-[15px] leading-[1.6] text-[#1d1d1f]">{product.whatItIs}</dd>
-            </div>
-            <div>
-              <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#707070]">Where it's used</dt>
-              <dd className="mt-1 max-w-[62ch] text-[15px] leading-[1.6] text-[#1d1d1f]">{product.usedFor}</dd>
-            </div>
-          </dl>
+          <p className="mt-2.5 max-w-[60ch] text-[14px] leading-[1.6] text-[#707070]">{product.summary}</p>
 
-          {/* The numbers are still here, one step quieter than the sentence
-              above them: whoever needs ⁄ 12 kN at 60 °C will scroll for it,
-              and nobody else has to read it. */}
-          <p className="mt-6 border-t border-black/8 pt-4 text-[11px] font-medium uppercase tracking-[0.1em] text-[#707070]">
-            Specifications
-          </p>
+          {/* Provenance sits above the table, outside it: a <p> is not allowed
+              as a child of <dl>, and the note qualifies every row below it. */}
           {product.specSource ? (
             /* #6e6e73, not #86868b: the lighter grey is 3.6:1 on white and this
                is body text, not a label. The note carries the honesty claim for
                every row below it, so it has to be readable. */
-            <p className="mt-2 text-[12px] leading-relaxed text-[#6e6e73]">{product.specSource}</p>
+            <p className="mt-5 text-[12px] leading-relaxed text-[#6e6e73]">{product.specSource}</p>
           ) : null}
-          <dl className={`${product.specSource ? "mt-3" : "mt-4"} border-t border-black/8`}>
+          <dl className={`grid gap-x-8 border-t border-black/8 sm:grid-cols-2 ${product.specSource ? "mt-2" : "mt-6"}`}>
             {product.specs.map((spec) => (
               <div
                 key={spec.label}
-                className="flex flex-col gap-0.5 border-b border-black/[0.06] py-2.5 last:border-b-0 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-4 sm:gap-y-0"
+                className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 border-b border-black/8 py-2.5"
               >
-                {/* One column, not two. Split in half, a value like "Reactive
-                    sodium silicate + emulsified polymer" wrapped to five lines
-                    beside an empty right margin; at full width it reads as one
-                    line. The label gets a fixed measure so the values still
-                    line up down the card. */}
-                {/* On a phone the label goes above its value. Side by side
-                    inside 358px, the fixed label column left "4.5–5.5% by mass"
-                    wrapping to two lines under a label that did not. */}
-                <dt className="text-[12px] leading-snug text-[#6e6e73] sm:w-[10.5rem] sm:shrink-0 sm:text-[13px]">
-                  {spec.label}
-                </dt>
-                <dd className="tnum min-w-0 flex-1 text-[14px] font-medium leading-snug text-[#1d1d1f] sm:text-[13px]">
+                {/* "Mix grades" was breaking across two lines while "AC 14 / AC 20,
+                    polymer-modified" broke at the slash. The label keeps one line
+                    where it fits; the value is allowed to wrap but never to
+                    hyphen-split a number. */}
+                <dt className="shrink-0 whitespace-nowrap text-[13px] text-[#707070]">{spec.label}</dt>
+                <dd className="tnum min-w-0 text-[13px] font-medium leading-snug text-[#1d1d1f]">
                   {holdUnits(spec.value)}
                 </dd>
               </div>
             ))}
           </dl>
+
+          {/*
+            Delivery is the question that follows the specs, and it was a run of
+            grey text with tick marks. It reads faster as labelled rows: what it
+            comes in, and how it is sold.
+          */}
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <div>
+              <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#707070]">
+                <Truck className="h-3.5 w-3.5" aria-hidden="true" />
+                Delivery
+              </p>
+              <ul className="mt-2 space-y-1.5">
+                {product.delivery.map((d) => (
+                  <li key={d} className="flex items-start gap-1.5 text-[13px] leading-snug text-[#1d1d1f]/85">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0066cc]" aria-hidden="true" />
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#707070]">
+                <Scale className="h-3.5 w-3.5" aria-hidden="true" />
+                Sold by
+              </p>
+              <p className="mt-2 text-[13px] text-[#1d1d1f]/85">{product.unit}</p>
+              <p className="mt-1 text-[12px] leading-relaxed text-[#707070]">
+                Priced on volume and distance from the plant.
+              </p>
+            </div>
+          </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-black/8 pt-5">
             <button
@@ -439,12 +349,11 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
             {/* Only for the line that is actually laid on a road. "See how it
-                is laid" was on every card, so a waterproofing membrane or a drum of
+                is laid" was on every card, so a container desiccant or a drum of
                 DIPA promised to show something that does not exist. */}
             {product.pavementLayer ? (
               <a
                 href={`${asset("/")}#anatomy`}
-                aria-label={`See how it is laid — ${product.name}`}
                 className="quiet-step inline-flex min-h-11 items-center text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
               >
                 See how it is laid
@@ -453,7 +362,6 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
             ) : (
               <a
                 href={`${asset("/")}#divisions`}
-                aria-label={`Where it is used — ${product.name}`}
                 className="quiet-step inline-flex min-h-11 items-center text-[13px] font-medium text-[#0066cc] hover:text-[#0071e3]"
               >
                 Where it is used
@@ -467,27 +375,34 @@ function CatalogueCard({ product, onQuote }: { product: Product; onQuote: () => 
   );
 }
 
-/**
- * The opening screen: what this page is, and nothing else.
- *
- * It carried three figures — product lines, spec rows published, answer time —
- * set as the header of a data sheet. They are gone. Two of them counted the
- * catalogue directly below them, which the reader was about to see anyway, and
- * the third was a promise the quote block at the foot of the page already
- * makes. A section that opens with its own summary is a section that says
- * everything twice.
- */
+/** The opening screen: what this page is, and the three facts a buyer checks first. */
 function Hero() {
+  const facts = [
+    { label: "Product lines", value: String(products.length).padStart(2, "0") },
+    { label: "Spec rows published", value: String(products.reduce((n, p) => n + p.specs.length, 0)) },
+    { label: "Answer time", value: "1 day" },
+  ];
   return (
     <section className="border-b border-black/8 px-4 pb-12 pt-12 sm:px-6 sm:pb-14 sm:pt-16">
       <div className="mx-auto max-w-6xl">
-        <h1 className="display-tight reveal-heading max-w-[19ch] text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#1d1d1f] sm:text-[58px]">
-          Every material we sell, with the full specification.
+        <p className="reveal-heading text-[11px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Products</p>
+        <h1 className="display-tight reveal-heading mt-4 max-w-[20ch] text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#1d1d1f] sm:text-[58px]">
+          Every material we sell, from asphalt to desiccant.
         </h1>
-        <p className="mt-5 max-w-[56ch] text-[16px] leading-[1.6] text-[#707070] sm:text-[18px]">
-          What each line is and what it is used for, in plain words, with every published figure
-          underneath. Priced on volume and distance from the Kigali plant.
-        </p>
+        <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <p className="max-w-[54ch] text-[16px] leading-[1.6] text-[#707070] sm:text-[18px]">
+            Specs, grades and delivery terms for all six lines, published in full. Priced on volume and distance from
+            the Kigali plant.
+          </p>
+          <dl className="flex shrink-0 gap-10 border-t border-black/8 pt-5 sm:border-0 sm:border-l sm:border-black/8 sm:pl-10 sm:pt-0">
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dd className="tnum display-tight text-[24px] font-semibold leading-none text-[#1d1d1f]">{f.value}</dd>
+                <dt className="mt-1.5 text-[11px] uppercase tracking-[0.1em] text-[#707070]">{f.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );
@@ -520,23 +435,15 @@ const NEXT_STEPS = [
  */
 function Questions() {
   return (
-    <section className="border-t border-black/8 px-4 py-16 sm:px-6">
-      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:gap-16">
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <h2 className="display-tight-sm text-[24px] font-semibold leading-tight tracking-[-0.02em] text-[#1d1d1f] sm:text-[28px]">
-            Before you ask
-          </h2>
-          <p className="mt-3 max-w-[34ch] text-[14px] leading-relaxed text-[#6e6e73]">
-            The questions that reach estimating before an order does. Anything
-            else, ask us directly.
-          </p>
-        </div>
+    <section className="border-t border-black/8 px-4 py-14 sm:px-6">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#707070]">
+          Before you ask
+        </h2>
         {/* A list, not a <dl>: a <dl> may only contain dt/dd pairs, and a
             <details> wrapping both is neither. That is a real axe failure, not
-            a technicality — screen readers announce dl contents as pairs.
-            The rules between rows are on the row, not the list, so the first
-            question does not start under a stray line. */}
-        <ul className="divide-y divide-black/8 border-t border-black/8">
+            a technicality — screen readers announce dl contents as pairs. */}
+        <ul className="mt-6 divide-y divide-black/8 border-y border-black/8">
           {FAQ.map((item) => (
             <li key={item.question}>
               <details className="group">
@@ -549,7 +456,7 @@ function Questions() {
                     +
                   </span>
                 </summary>
-                <p className="max-w-[68ch] pb-5 pr-8 pt-1 text-[15px] leading-relaxed text-[#6e6e73]">
+                <p className="max-w-[68ch] pb-4 pr-8 pt-1 text-[15px] leading-relaxed text-[#707070]">
                   {item.answer}
                 </p>
               </details>

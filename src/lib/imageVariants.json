@@ -1,11 +1,16 @@
 {
+  "interchange-aerial": [
+    640,
+    960,
+    1400
+  ],
   "urban-highway": [
     480,
-    960
+    512
   ],
   "rural-feeder": [
     480,
-    720
+    612
   ],
   "grader": [
     480,
@@ -16,36 +21,40 @@
     960,
     1200
   ],
+  "bitumen-drums": [
+    400,
+    900
+  ],
+  "aggregates-closeup": [
+    400,
+    800
+  ],
+  "precast-culverts": [
+    400,
+    800
+  ],
+  "urban-avenue": [
+    400,
+    800
+  ],
+  "road-marking": [
+    400,
+    500
+  ],
+  "rural-corridor": [
+    400,
+    500
+  ],
   "hsp-desiccant": [
+    400,
+    800
+  ],
+  "kaolin-clay": [
     400,
     800
   ],
   "dipa-liquid": [
     400,
     800
-  ],
-  "coal-chemical": [
-    400,
-    800
-  ],
-  "project-asphalt-hardstand": [
-    400,
-    800
-  ],
-  "project-lime-subgrade": [
-    400,
-    800
-  ],
-  "project-formation": [
-    400,
-    800
-  ],
-  "hero-subgrade": [
-    480,
-    810
-  ],
-  "hero-formation": [
-    480,
-    960
   ]
 }

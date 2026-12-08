@@ -12,21 +12,41 @@
     },
     {
       "path": "/products",
-      "title": "Products — Asphalt, Kaolin, Coal & DIPA | Zeolf",
-      "description": "What each Zeolf line is and what it is used for \u2014 hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and the HSP-12 waterproofing membrane \u2014 with the specifications in full.",
+      "title": "Products — Asphalt, Chemicals & Laboratory Supplies | Zeolf",
+      "description": "Explore hot-mix asphalt, kaolin clay, coal chemical, industrial chemicals, laboratory materials and consumables, and the HSP-12 waterproofing membrane, with specifications.",
       "changefreq": "monthly",
       "priority": "0.9",
+      "lastmod": "2026-11-30"
+    },
+    {
+      "path": "/projects",
+      "title": "Projects | Zeolf",
+      "description": "Explore Zeolf road and infrastructure projects in Rwanda.",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "lastmod": "2026-11-30"
+    },
+    {
+      "path": "/divisions",
+      "title": "What we build | Zeolf",
+      "description": "Explore Zeolf road construction and earthworks divisions.",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "lastmod": "2026-11-30"
+    },
+    {
+      "path": "/contact",
+      "title": "Contact | Zeolf",
+      "description": "Contact Zeolf in Kigali, Rwanda.",
+      "changefreq": "monthly",
+      "priority": "0.7",
       "lastmod": "2026-11-30"
     }
   ],
   "faq": [
     {
-      "question": "What does Zeolf build?",
-      "answer": "All-weather rural feeder roads that connect farming communities, the asphalt hardstands and access roads that take their harvest and freight — plus houses, sanitation and energy works, and the complex materials they are built from. The same crews build all of it, to the same standard, from subgrade to wearing surface."
-    },
-    {
       "question": "What does Zeolf supply?",
-      "answer": "Polymer-modified hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 (diisopropanolamine) and the HSP-12 advanced humidity and waterproofing membrane. Every line we supply is listed on the products page with its specification sheet, and the list there is the current range."
+      "answer": "Zeolf supplies hot-mix asphalt, DIPA Ver101, kaolin clay, coal chemical, hydrochloric acid, sulfuric acid, ethanol, laboratory materials and consumables, and HSP-12 waterproofing membrane."
     },
     {
       "question": "Where does Zeolf deliver?",
@@ -38,7 +58,7 @@
     },
     {
       "question": "Is there a minimum order?",
-      "answer": "Deliveries start at a single truckload — 12 to 20 tons of hot-mix, a tipper of coal, a pallet of kaolin bags, a drum of DIPA or a carton of HSP 12. Smaller site collections are arranged at the plant in Kicukiro."
+      "answer": "Deliveries start at a single truckload — 12 to 20 tons of hot-mix, a pallet of kaolin bags or a drum of HSP-12. Smaller site collections are arranged at the plant in Kicukiro."
     },
     {
       "question": "Where is Zeolf based?",

@@ -6,7 +6,6 @@
 
 export const brand = {
   name: "Zeolf",
-  // The client asked for the registered form to read as the brand alone.
   legalName: "Zeolf",
   tagline: "Connecting Every Horizon.",
   focus: ["Construction", "Industrial Minerals", "Chemicals & Fuels", "Humidity Control"] as const,
@@ -16,41 +15,26 @@ export const brand = {
   // `tel:` needs the exact dialable string; the display form can group digits.
   phone: "+250791566545",
   phoneDisplay: "+250 791 566 545",
+  whatsapp: "250787891175",
   address: "KK31 Ave, Kicukiro, Kigali, Rwanda",
-  // The three accounts, opened and checked before they went in. LinkedIn's URL
-  // arrived with `?originalSubdomain=rw` on it; that is a tracking parameter,
-  // not part of the company, so the canonical form is what is published here
-  // and what the schema carries.
-  social: [
-    { label: "X", href: "https://x.com/zeolf_team" },
-    { label: "Instagram", href: "https://www.instagram.com/zeolf_team/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/zeolf" },
-  ],
   // Kept: it is the company's own line, and it still reads true for a supplier.
   heroHeadline: "Connecting Every Horizon.",
-  // The company's own statement of what it is, edited for grammar and rhythm
-  // rather than replaced: advanced materials that connect communities, earth
-  // material turned into sustainable, high-end products. The four lines of work
-  // it names — houses, roads, sanitation, energy — stay, carry the "complex
-  // materials" claim as the thing underneath them, and are held to one sentence
-  // so the hero stays a claim.
+  // The order of the two sentences is the whole repositioning. This page used to
+  // introduce a contractor that also sold materials; it now introduces a
+  // materials supplier that also builds. The products come first because that is
+  // what a buyer arriving here is looking for.
   heroSub:
-    "Zeolf builds with advanced materials that connect communities — earth material turned into sustainable, high-end products for daily life: houses, rural roads, sanitation and energy works, and the complex materials behind them.",
+    "Zeolf supplies asphalt, kaolin, coal, chemicals and waterproofing materials in Rwanda and East Africa.",
+  heroPrimaryCta: { label: "Browse the range", href: "#products" },
+  heroSecondaryCta: { label: "See the projects", href: "#projects" },
 } as const;
 
 export const nav = {
   // Products lead the nav: this is a supplier's site that also builds, so the
   // catalogue is the first thing a buyer can reach. The divisions moved behind
   // "What we build", which is where they belong now that they are a second act.
-  //
-  // Products is the one entry that is a page, not a section: it points at
-  // /products, which carries every line and every published figure. The
-  // homepage still previews six of them, but a buyer who clicks "Products" is
-  // asking for the catalogue, not for the top of the homepage's short version
-  // of it. The other three stay in-page anchors, and only those feed the scroll
-  // spy.
   links: [
-    { label: "Products", href: "/products" },
+    { label: "Products", href: "#products" },
     { label: "What we build", href: "#divisions" },
     { label: "Projects", href: "#projects" },
     { label: "Materials quality", href: "#anatomy" },
@@ -95,30 +79,28 @@ export type Division = {
   category?: Exclude<ProductCategory, "All Products">;
   specLabel: string;
   /**
-   * Still offered, but not shown as a card in the Divisions section. The
-   * division keeps its nav entry, quote-form option, structured data and
-   * /site.txt entry — only the homepage panel is suppressed.
+   * Still offered, but not shown as a card on the homepage. Urban Highways is
+   * a real division — it stays in the nav, the footer, the quote form, the
+   * structured data and /site.txt — it just no longer takes one of the three
+   * panels in the Divisions section. The card is the only thing suppressed;
+   * nothing that describes what the company does depends on it.
    */
   hiddenFromHomepage?: boolean;
 };
 
 export const divisions: Division[] = [
   {
-    // Was "Urban Highways & Arterials", a claim about multi-lane expressways
-    // and interchanges that the company's own photographs do not support: the
-    // asphalt it shows is a hardstand, a yard edge, a flush meeting with block
-    // paving. Renamed to what the work actually is.
-    id: "asphalt-works",
-    title: "Asphalt Works & Hardstands",
+    id: "urban-highways",
+    title: "Urban Highways & Arterials",
     summary:
-      "Hot-mix asphalt over a compacted base: hardstands, yards, access roads and site entrances, edged into the surrounding surfacing.",
+      "Multi-lane expressways, roundabouts and pedestrian-safe streetscapes, built to carry heavy axle loads for decades.",
     points: [
-      "Hardstands & yards",
-      "Access roads & site entrances",
-      "Hot-mix surfacing over a compacted base",
+      "Multi-lane expressways & interchanges",
+      "Roundabouts & pedestrian-safe streets",
+      "Stormwater drainage & solar LED lighting",
     ],
-    image: "/images/urban-highway.webp",
-    imageAlt: "New asphalt hardstand at a Kigali venue, meeting hexagonal block paving at a flush edge",
+    image: "/images/urban-highway.jpg",
+    imageAlt: "Roundabout on a wide urban avenue in Kigali, with landscaped island, palms and motorcycles",
     dark: true,
     spanLarge: true,
     hiddenFromHomepage: true,
@@ -135,8 +117,8 @@ export const divisions: Division[] = [
       "Slope stabilisation & box culverts",
       "Erosion-resistant drainage systems",
     ],
-    image: "/images/rural-feeder.webp",
-    imageAlt: "Laterite road formation between a precast kerb and a garden wall, with green hills beyond",
+    image: "/images/rural-feeder.jpg",
+    imageAlt: "Rural feeder road winding along a ridge through terraced hills in Rwanda, with a motorcycle in the distance",
     dark: false,
     category: "Chemicals & Fuels",
     specLabel: "See chemicals & fuels",
@@ -152,7 +134,7 @@ export const divisions: Division[] = [
       "Geotechnical soil stabilisation",
     ],
     image: "/images/grader.webp",
-    imageAlt: "Crew shovelling and levelling a red laterite formation by hand, with a blue water hose on the ground",
+    imageAlt: "Motor grader cutting a red laterite road formation through terraced hills in Rwanda",
     dark: false,
     specLabel: "See the full catalogue",
   },
@@ -163,6 +145,7 @@ export type ProductCategory =
   | "Asphalt"
   | "Chemicals & Fuels"
   | "Industrial Minerals"
+  | "Laboratory Supplies"
   | "Humidity Control";
 
 export type Product = {
@@ -171,25 +154,14 @@ export type Product = {
   category: Exclude<ProductCategory, "All Products">;
   badge: string;
   summary: string;
-  /**
-   * The card's own teaser, where the catalogue paragraph is longer than the
-   * three lines a card gives it. Same claim, fewer words — the full summary
-   * stays on /products, so nothing is lost, and the card ends on a full stop
-   * instead of being cut mid-word by the line clamp.
-   */
-  cardSummary?: string;
+  tileTitle: string;
+  tileDescription: string;
+  tileImage?: string;
   image: string;
   imageAlt: string;
   specs: { label: string; value: string }[];
-  /**
-   * The catalogue in plain words: what the material is, and what it is used
-   * for. These two lines open a card, because most people arriving here are
-   * not comparing Marshall stabilities — they are asking "is this the thing I
-   * need?" The numbers are still printed underneath, and nothing is stated
-   * here that is not already in `specs` below.
-   */
-  whatItIs: string;
-  usedFor: string;
+  delivery: string[];
+  unit: string;
   /**
    * Where the specification numbers come from, when they are not Zeolf's own
    * test data. The four products below carry figures taken from published
@@ -216,27 +188,43 @@ export const productCategories: ProductCategory[] = [
   "Asphalt",
   "Chemicals & Fuels",
   "Industrial Minerals",
+  "Laboratory Supplies",
   "Humidity Control",
 ];
 
 export const products: Product[] = [
   {
+    id: "dipa",
+    name: "DIPA Ver101",
+    tileTitle: "DIPA Ver101",
+    tileDescription: "Diisopropanolamine for industrial applications.",
+    category: "Chemicals & Fuels",
+    badge: "Diisopropanolamine · CAS 110-97-4",
+    summary: "Diisopropanolamine (DIPA) is an amino alcohol used in industrial applications, including pH adjustment and as an intermediate in chemical processing. Product specifications and suitability depend on the intended application.",
+    image: "/images/supplied/dipa-labelled-tank.webp",
+    tileImage: "/images/supplied/dipa-labelled-tank.webp",
+    imageAlt: "Illustrative industrial tank labelled DIPA Ver101",
+    specs: [
+      { label: "Chemical", value: "Diisopropanolamine" },
+      { label: "Formula", value: "C₆H₁₅NO₂" },
+      { label: "CAS number", value: "110-97-4" },
+    ],
+    delivery: [],
+    unit: "",
+    specSource: "General chemical identity; consult product documentation for grade and supply specifications.",
+  },
+  {
     id: "hma-polymer",
-    /*
-     * The product's own name, not the company's. "Zeolf Hot-Mix Asphalt" named
-     * the seller in the title slot, which a buyer reading a catalogue has no use
-     * for — every line here is Zeolf's — and it hid the two facts that identify
-     * the material: it is polymer-modified, and it is AC 14 / AC 20. Those moved
-     * into the badge, where the other lines carry their grade marks.
-     */
+    tileImage: "/images/hma-asphalt-cutout.png",
+    tileTitle: "Hot-Mix Asphalt",
+    tileDescription: "For roads and hardstands.",
     name: "Polymer-Modified Hot-Mix Asphalt",
     category: "Asphalt",
-    badge: "AC 14 / AC 20",
+    badge: "HMA & Polymer-Modified",
     summary:
       "Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.",
     image: "/images/hma-asphalt.webp",
-    imageAlt:
-      "Freshly laid hot-mix asphalt, still black and coarse at its edge against the red laterite, with a roller working behind",
+    imageAlt: "Freshly laid hot-mix asphalt surface under a steel drum roller",
     specs: [
       { label: "Mix grades", value: "AC 14 / AC 20, polymer-modified" },
       { label: "Marshall stability", value: "≥ 12 kN at 60 °C" },
@@ -244,13 +232,15 @@ export const products: Product[] = [
       { label: "Laydown temperature", value: "150–165 °C" },
       { label: "Compaction", value: "≥ 97% of Marshall density" },
     ],
-    whatItIs:
-      "Asphalt mixed and laid hot: crushed stone and sand bound with bitumen, rolled while it is still warm.",
-    usedFor: "The top layer of a road or a hardstand that carries heavy traffic — the surface tyres run on.",
+    delivery: ["Hot-mix truck, 12–20 tons", "Site silo discharge", "Night-shift supply"],
+    unit: "tons",
     pavementLayer: true,
   },
   {
     id: "hsp-12",
+    tileImage: "/images/cutouts/hsp-desiccant.webp",
+    tileTitle: "HSP-12",
+    tileDescription: "Waterproofing for concrete and masonry.",
     name: "HSP-12 Advanced Humidity & Waterproofing Membrane",
     category: "Humidity Control",
     badge: "Liquid Membrane · Sodium Silicate",
@@ -265,27 +255,26 @@ export const products: Product[] = [
       { label: "Active ingredients", value: "Reactive sodium silicate + emulsified polymer" },
       { label: "Form", value: "Liquid, 40 kg net drum" },
     ],
-    whatItIs:
-      "A liquid membrane of reactive sodium silicate and emulsified polymer. It soaks into concrete and masonry and sets inside the pores, under a flexible skin.",
-    usedFor:
-      "Damp walls, foundations, basements, bathrooms and roofs — keeping water out of the wall instead of sitting on top of it.",
+    delivery: ["40 kg net drum"],
+    unit: "drums",
     specSource:
       "Product description and application method supplied by Zeolf. Coverage per litre is quoted per substrate and coat build.",
   },
   {
     id: "coal-chemical",
+    tileImage: "/images/cutouts/coal-chemical.webp",
+    tileTitle: "Coal Chemical",
+    tileDescription: "For industrial processing and fuel applications.",
     name: "Coal Chemical",
     category: "Chemicals & Fuels",
     badge: "Formulated · Made to Order",
     summary:
       "Blended coal-based chemical for industrial processing and fuel applications, supplied to a specification agreed with the buyer before the first load.",
-    cardSummary:
-      "Blended coal-based chemical for industrial processing and fuel applications, supplied to specification before the first load.",
-    // The laboratory shot of the coal-derived lines: coal tar, ammonium liquor
-    // and coke. Supplied by Zeolf; the other catalogue lines without a
-    // photograph still fall back to the typographic panel in Products.tsx.
+    // No photograph: there is nothing honest to photograph yet. The card falls
+    // back to a typographic panel rather than borrowing a stock image of
+    // somebody else's plant — see the `image === ""` branch in Products.tsx.
     image: "/images/coal-chemical.webp",
-    imageAlt: "Laboratory glassware holding coal tar, ammonium liquor and coke beside a distillation flask",
+    imageAlt: "Illustrative coal chemical products in laboratory glassware",
     specs: [
       { label: "Form", value: "Powder or briquette, to order" },
       { label: "Packaging", value: "25 kg / 50 kg bags, 1 t bags" },
@@ -293,23 +282,23 @@ export const products: Product[] = [
       { label: "Analysis", value: "Proximate and ultimate, third-party lab" },
       { label: "Origin", value: "Sourced region stated per lot" },
     ],
-    whatItIs:
-      "A coal-based chemical blended to the specification agreed with the buyer before the first load.",
-    usedFor: "Industrial processing and fuel applications, supplied as powder or briquettes to order.",
+    delivery: ["Bagged, 25 t per truck", "Bulk tipper", "Sample lots on request"],
+    unit: "tons",
     specSource:
       "No fixed grade is published: this line is blended to a buyer's specification, so the contract sets the figures.",
   },
   {
     id: "kaolin-clay",
+    tileImage: "/images/cutouts/kaolin-clay.webp",
+    tileTitle: "Kaolin Clay",
+    tileDescription: "A mineral for ceramics, paints and fillers.",
     name: "Kaolin Clay (Al₂Si₂O₅(OH)₄)",
     category: "Industrial Minerals",
-    badge: "CAS 1332-58-7 · Kaolinite",
+    badge: "CAS 1332-58-7 · Hydrated Aluminium Silicate",
     summary:
       "Hydrated aluminium silicate for ceramics, paint, rubber, paper and construction fillers. Fine, soft, white and chemically inert.",
-    // No photograph of the bagged product exists yet; the card falls back to
-    // its spec panel rather than borrowing a picture of something else.
-    image: "",
-    imageAlt: "",
+    image: "/images/kaolin-clay.webp",
+    imageAlt: "Fine white kaolin clay powder in a heap, illustrative product image",
     specs: [
       { label: "Formula", value: "Al₂Si₂O₅(OH)₄" },
       { label: "CAS number", value: "1332-58-7" },
@@ -318,61 +307,53 @@ export const products: Product[] = [
       { label: "Moisture", value: "≤ 1.0%" },
       { label: "pH (10% slurry)", value: "4.0–6.0" },
     ],
-    whatItIs: "A fine, soft, white clay — hydrated aluminium silicate, and chemically inert.",
-    usedFor: "Ceramics, paint, rubber, paper and construction fillers.",
+    delivery: ["25 kg / 50 kg bags", "1 t bulk bags", "Powder or micronised"],
+    unit: "tons",
     specSource:
       "Typical published values for industrial-grade kaolin. Grade certificates issued per lot.",
   },
   {
-    id: "coal-fuel",
-    name: "Coal Fuel",
+    id: "industrial-chemicals",
+    name: "Hydrochloric Acid, Sulfuric Acid & Ethanol",
+    tileTitle: "HCl, H₂SO₄ & Ethanol",
+    tileDescription: "Chemicals for industrial applications.",
     category: "Chemicals & Fuels",
-    badge: "Graded by Proximate Analysis",
-    summary:
-      "Thermal coal for kilns, boilers and industrial heating, graded on proximate analysis and gross calorific value and sampled before dispatch.",
-    cardSummary:
-      "Thermal coal for kilns, boilers and industrial heating, graded on proximate analysis and gross calorific value, sampled per lot.",
-    image: "",
-    imageAlt: "",
+    badge: "Industrial chemicals",
+    summary: "Hydrochloric acid (HCl), sulfuric acid (H₂SO₄) and ethanol are industrial chemicals used in a range of manufacturing and processing applications. Each is a distinct chemical; the appropriate grade, concentration and handling requirements depend on the intended use.",
+    image: "/images/supplied/chemical-drums.webp",
+    tileImage: "/images/supplied/chemical-drums.webp",
+    imageAlt: "Illustrative drums labelled hydrochloric acid, sulfuric acid and ethanol",
     specs: [
-      { label: "Grade", value: "Thermal, selected to application" },
-      { label: "Gross calorific value", value: "Stated per lot, ≥ 17 MJ/kg range" },
-      { label: "Ash (proximate)", value: "Stated per lot" },
-      { label: "Moisture (proximate)", value: "Stated per lot" },
-      { label: "Sizing", value: "Lump or screened, to order" },
+      { label: "Hydrochloric acid", value: "HCl" },
+      { label: "Sulfuric acid", value: "H₂SO₄" },
+      { label: "Ethanol", value: "C₂H₅OH" },
+      { label: "Grade and concentration", value: "Depend on the product and intended use" },
     ],
-    whatItIs:
-      "Thermal coal, graded on proximate analysis and gross calorific value and sampled before dispatch.",
-    usedFor: "Kilns, boilers and industrial heating.",
-    specSource:
-      "Grading follows ASTM proximate analysis and calorific testing; the lot analysis travels with the load.",
+    delivery: [],
+    unit: "",
+    specSource: "General chemical information. Consult the applicable safety data sheet and product documentation for handling, storage and specification details.",
   },
   {
-    id: "dipa",
-    name: "DIPA Ver101",
-    category: "Chemicals & Fuels",
-    badge: "Diisopropanolamine · CAS 110-97-4",
-    summary:
-      "Diisopropanolamine (DIPA), a secondary amino alcohol used as a pH neutraliser, emulsifier and corrosion inhibitor, and as an intermediate for coatings, metalworking fluids and gas treatment.",
-    cardSummary:
-      "A secondary amino alcohol used as a pH neutraliser, emulsifier and corrosion inhibitor, and as an intermediate for coatings.",
-    image: "/images/dipa-liquid.webp",
-    imageAlt: "Worker decanting pale liquid from a yellow jerrycan into white buckets on bare laterite",
+    id: "laboratory-materials-consumables",
+    name: "Laboratory Materials & Consumables",
+    tileTitle: "Laboratory Materials & Consumables",
+    tileDescription: "Everyday materials for laboratory work.",
+    category: "Laboratory Supplies",
+    badge: "Laboratory supplies",
+    summary: "Laboratory materials and consumables support routine sample preparation, handling and testing. Selection depends on the laboratory procedure and its requirements.",
+    image: "/images/supplied/laboratory.webp",
+    tileImage: "/images/supplied/laboratory.webp",
+    imageAlt: "Illustrative laboratory bench with glassware and testing supplies",
     specs: [
-      { label: "Chemical", value: "Diisopropanolamine, C₆H₁₅NO₂" },
-      { label: "CAS number", value: "110-97-4" },
-      { label: "Assay", value: "≥ 99%" },
-      { label: "Appearance", value: "White solid or pale yellow liquid above 42 °C" },
-      { label: "Molar mass", value: "133.19 g/mol" },
-      { label: "Flash point", value: "126 °C" },
+      { label: "Product type", value: "Laboratory materials and consumables" },
+      { label: "Use", value: "Sample preparation, handling and testing" },
+      { label: "Selection", value: "Depends on the laboratory procedure" },
     ],
-    whatItIs:
-      "Diisopropanolamine: a secondary amino alcohol, a white solid that becomes a pale liquid above 42 °C.",
-    usedFor:
-      "Neutralising pH, emulsifying and inhibiting corrosion, and as a building block for coatings, metalworking fluids and gas treatment.",
-    specSource:
-      "Typical published values for diisopropanolamine, CAS 110-97-4. Certificate of analysis issued per batch.",
+    delivery: [],
+    unit: "",
+    specSource: "General information; availability and specifications vary by item.",
   },
+
 ];
 
 export const roadLayers = {
@@ -562,14 +543,10 @@ const productLinks = products
 export const footerColumns = [
   {
     heading: "Infrastructure",
-    // "Rural Feeders" and "Earthworks & Grading" used to sit here pointing at
-    // /#rural-feeders and /#earthworks. Neither id has ever existed: the three
-    // divisions live inside one gallery panel with a single section id, so those
-    // two footer links ran nowhere. The section they described is still reachable
-    // through the first link below, so the labels are gone rather than aimed at
-    // something that would only half-answer them.
     links: [
-      { label: "Rural Feeder Roads", href: "/#divisions" },
+      { label: "Urban Highways", href: "/#divisions" },
+      { label: "Rural Feeders", href: "/#rural-feeders" },
+      { label: "Earthworks & Grading", href: "/#earthworks" },
       { label: "Drainage & Culverts", href: "/#products" },
     ],
   },
@@ -593,6 +570,8 @@ export const footerColumns = [
     heading: "Zeolf Company",
     links: [
       { label: "About Zeolf", href: "/#top" },
+      { label: "Projects", href: "/#projects" },
+      { label: "Request a quote", href: "/#top" },
       { label: "Contact", href: "/#contact" },
     ],
   },

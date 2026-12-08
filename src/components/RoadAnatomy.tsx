@@ -1,9 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowRight, Layers } from "lucide-react";
 import { roadLayers } from "../config/zeolfConfig";
-import { prefersReducedMotion } from "../hooks/useSmoothScroll";
-import { useScrollReveal } from "../hooks/useScrollReveal";
-import { loadEffects, useDeferredGSAP, type ScrollTriggerApi } from "../lib/effects";
 
 type Mode = "urban" | "rural";
 
@@ -19,168 +16,35 @@ type Mode = "urban" | "rural";
  * own (prime coat, subgrade) are rendered as hatched interfaces instead of
  * being given fake bands.
  *
- * The only scroll-driven motion is one reveal per layer: each row's opacity,
- * transform and label colour changes once, when the row crosses the middle of
- * the viewport. No pin, no scrub, no per-frame work. In the base state every
- * layer is legible, so with JS or reduced motion the diagram is complete.
- *
- * Clicking a row pins that layer; clicking it again returns the stack to
- * following the scroll position.
+ * Selecting a row highlights that layer in the diagram.
  */
-const ANATOMY_REVEAL = [
-  { selector: "#anatomy .reveal-heading", y: 20 },
-  { selector: "#anatomy .anatomy-step", y: 14, stagger: 0.04 },
-];
-
 export default function RoadAnatomy() {
   const [mode, setMode] = useState<Mode>("urban");
-  const sectionRef = useRef<HTMLElement>(null);
-  const stackRef = useRef<HTMLDivElement>(null);
   const data = roadLayers[mode];
-  const reduced = prefersReducedMotion();
 
   const [picked, setPicked] = useState<number | null>(null);
-  /**
-   * The band the scroll-driven scan line is currently cutting. The readout and
-   * the layer list follow it, so the core sample is being *logged* as the page
-   * scrolls rather than sitting there while a label happens to be highlighted.
-   * Picking a layer outranks the scan until it is clicked again.
-   */
-  const [scanned, setScanned] = useState(0);
-  const scanRef = useRef<HTMLSpanElement>(null);
-  // The scan is created once per mode; it reads the pin through a ref so a
-  // click does not have to tear the trigger down and rebuild it.
-  const pickedRef = useRef<number | null>(null);
-  useScrollReveal(ANATOMY_REVEAL);
 
   // One mm-to-pixel factor for the whole stack, so the drawing is to scale and
   // the total height stays inside the column it shares with the layer list.
   const bound = data.layers.reduce((sum, layer) => sum + layer.thickness, 0);
   const STACK_HEIGHT = 286;
   const scale = STACK_HEIGHT / Math.max(bound, 1);
-  const active = picked ?? scanned;
-  const resting = data.layers[active] ?? data.layers[0];
-
-  /**
-   * The one scroll-driven animation on the page that is doing work rather than
-   * decorating: a scan line travels the core sample as the section moves
-   * through the viewport, and the readout reports the band it is cutting.
-   *
-   * Why this and not something louder. Everything else here is already a reveal
-   * — the sections fade up once, the projects rail tracks native scroll, the
-   * hero headline reacts to the pointer. A second fade would be noise. What a
-   * pavement core sample actually does is get logged top to bottom, and the
-   * numbers to drive that are already on screen: band height is proportional to
-   * real millimetres, so the line's position is a depth in the design.
-   *
-   * It is scrubbed straight off scroll position rather than through a tween:
-   * Lenis is already smoothing the scroll, so a second easing layer would lag
-   * behind the finger. No pin, no per-frame React render — the line is one
-   * transform written directly, and state only changes when the band does.
-   *
-   * Reduced motion, or no JS at all, leaves the static diagram: the line is
-   * `display:none` under the media query and the readout sits on the first
-   * layer, exactly as before.
-   */
-  useDeferredGSAP(
-    ({ gsap, ScrollTrigger }) => {
-      if (reduced) return;
-
-      const stack = stackRef.current;
-      const scan = scanRef.current;
-      const section = sectionRef.current;
-      if (!stack || !scan || !section) return;
-
-      const bands = gsap.utils.toArray<HTMLElement>(".anatomy-layer", stack);
-      if (!bands.length) return;
-
-      let lastBand = -1;
-      const place = (progress: number) => {
-        // A pinned layer takes the line with it: the reader has said "this one",
-        // and leaving the line somewhere else on the sample would argue with the
-        // readout beside it.
-        const pinned = pickedRef.current;
-        const pinnedBand = pinned === null ? null : bands[pinned];
-        const y = pinnedBand
-          ? pinnedBand.offsetTop + pinnedBand.offsetHeight / 2
-          : // -1px so the line never sits on the last pixel and reports the
-            // layer below it once the sample is fully logged.
-            progress * Math.max(stack.offsetHeight - 1, 0);
-        gsap.set(scan, { y });
-
-        const index = bands.findIndex((band) => y < band.offsetTop + band.offsetHeight);
-        const band = index === -1 ? bands.length - 1 : index;
-        if (band !== lastBand) {
-          lastBand = band;
-          setScanned(band);
-        }
-      };
-
-      /**
-       * Where the section crosses the window, the sample no longer moves through
-       * the viewport — it is pinned a screen tall — so a trigger watching the
-       * sample's own position would sit at a fixed progress. There the scan is
-       * driven by the section instead: the line sweeps the core as the reader
-       * moves through it, over the same span the section travels.
-       */
-      const travel = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
-      // The strip the section may be riding on: while it is, the section is a
-      // fixed panel and its own position says nothing about progress.
-      const strip = section.closest<HTMLElement>(".h-strip");
-      let trigger: InstanceType<ScrollTriggerApi> | null = null;
-
-      const build = () => {
-        trigger?.kill();
-        trigger = ScrollTrigger.create({
-          // Standing still: the line starts as the sample's top edge comes into
-          // the lower third of the screen and finishes before the section
-          // leaves, so the readout has settled by the time anyone is reading the
-          // list beside it.
-          trigger: travel.matches && strip ? strip : stack,
-          start: travel.matches && strip ? "top top" : "top 85%",
-          end: travel.matches && strip ? "bottom bottom" : "bottom 45%",
-          onUpdate: (self) => place(self.progress),
-          onRefresh: (self) => place(self.progress),
-        });
-        place(trigger.progress);
-      };
-
-      build();
-      travel.addEventListener("change", build);
-
-      return () => {
-        travel.removeEventListener("change", build);
-        trigger?.kill();
-      };
-    },
-    { scope: sectionRef, dependencies: [mode, reduced] },
-  );
+  const resting = data.layers[picked ?? 0];
 
   const scrollToLayer = (index: number) => {
     setPicked((current) => (current === index ? null : index));
   };
 
-  /**
-   * Pin changes move the line, but they must not rebuild the trigger: recreating
-   * a ScrollTrigger mid-scroll is exactly the failure that made an earlier
-   * pinned layout feel stuck. The ref carries the pin into the existing trigger
-   * and one refresh re-places the line on it.
-   */
-  useEffect(() => {
-    pickedRef.current = picked;
-    void loadEffects().then(({ ScrollTrigger }) => ScrollTrigger.refresh());
-  }, [picked]);
-
   return (
     <section
-      ref={sectionRef}
       id="anatomy"
       className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px] xl:py-8"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="reveal-heading display-tight max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] xl:mt-2 xl:text-[40px]">
+            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Where it goes</p>
+            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] xl:mt-2 xl:text-[40px]">
               Where the asphalt ends up
             </h2>
             <p className="mt-4 max-w-lg text-[17px] leading-[1.6] text-[#707070] xl:mt-3 xl:text-[16px] xl:leading-[1.5]">
@@ -224,14 +88,7 @@ export default function RoadAnatomy() {
                 <span className="tnum text-[11px] text-[#a1a1a6]">{data.title}</span>
               </div>
 
-              <div ref={stackRef} className="relative flex flex-col overflow-hidden rounded-xl ring-1 ring-white/10">
-                {/* The scan line. One transform, no layout work; hidden under
-                    prefers-reduced-motion by the stylesheet. */}
-                <span
-                  ref={scanRef}
-                  aria-hidden="true"
-                  className="strata-scan pointer-events-none absolute inset-x-0 top-0 z-10 h-px"
-                />
+              <div className="relative flex flex-col overflow-hidden rounded-xl ring-1 ring-white/10">
                 {data.layers.map((layer, i) => {
                   const bare = layer.thickness === 0;
                   return (
@@ -297,7 +154,7 @@ export default function RoadAnatomy() {
             <div className="mt-4 rounded-[28px] border border-black/8 bg-white p-4 sm:p-5 xl:mt-3 xl:p-3.5">
               <div className="flex items-baseline gap-2">
                 <span className="tnum text-[12px] font-semibold text-[#0066cc]">
-                  {String(active + 1).padStart(2, "0")}
+                  {String((picked ?? 0) + 1).padStart(2, "0")}
                 </span>
                 <h3 className="display-tight-sm text-[16px] font-semibold text-[#1d1d1f] xl:text-[15px]">{resting.material}</h3>
               </div>
@@ -310,7 +167,7 @@ export default function RoadAnatomy() {
               <li
                 key={layer.name}
                 className={`anatomy-step rounded-2xl border-l-[3px] px-5 py-4 transition-colors xl:px-4 xl:py-2 ${
-                  active === i ? "border-[#0071e3] bg-white" : "border-transparent bg-white/60 hover:bg-white/80"
+                  picked === i ? "border-[#0071e3] bg-white" : "border-transparent bg-white/60 hover:bg-white/80"
                 }`}
               >
                 <button

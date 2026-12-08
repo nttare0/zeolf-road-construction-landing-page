@@ -1,91 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { projects } from "../config/zeolfConfig";
-import { useScrollReveal } from "../hooks/useScrollReveal";
-import { loadEffects, useDeferredGSAP } from "../lib/effects";
-import { useCardPhotoMotion } from "../hooks/useCardPhotoMotion";
-import { prefersReducedMotion } from "../hooks/useSmoothScroll";
 import { responsiveSrc, responsiveSrcSet } from "../lib/images";
 import { cta, iconButton } from "../lib/controls";
 import { RollLabel } from "./RollLabel";
 
-
-/**
- * Featured Projects — horizontal showcase with depth.
- *
- * Desktop: the section pins and the track travels horizontally on scrub. Each
- * photo parallaxes on the cross axis (containerAnimation-triggered, transform
- * only) and each card eases from a slight offset + fade as it enters, so the
- * rail reads as a depth stack rather than a filmstrip. A progress bar tracks
- * scrub position and the arrows step the track natively.
- *
- * Mobile: native snap scroll, no pin, no scrub work.
- */
-const PROJECTS_REVEAL = [
-  { selector: "#projects .reveal-heading", y: 20 },
-  // The cards are NOT listed here. This component already reveals them with its
-  // own matchMedia-gated fromTo below, which owns the desktop/mobile split and
-  // the trigger point. Registering the same selector twice meant two tweens
-  // writing opacity and y on the same element.
-];
-
 export default function Projects({ onQuote }: { onQuote: () => void }) {
-  const sectionRef = useRef<HTMLElement>(null);
   const [counter, setCounter] = useState(1);
   // Three cards fit the desktop track exactly, so the arrows had nothing to do:
   // they looked live, moved 0px, and the counter never left 01. Only offer the
   // controls when there is somewhere to scroll.
   const [canPage, setCanPage] = useState(false);
-  useScrollReveal(PROJECTS_REVEAL);
-  useCardPhotoMotion(sectionRef);
-  const trackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLSpanElement>(null);
-
-  useDeferredGSAP(
-    ({ gsap }) => {
-      if (prefersReducedMotion()) return;
-
-      // No pin, no horizontal scrub: the showcase scrolls natively like every
-      // other section (pinning two other sections plus this one made the page
-      // feel stuck). Depth comes from a cheap one-shot reveal plus the CSS
-      // hover lift, and the rail tracks native scroll position.
-      const mm = gsap.matchMedia();
-
-      mm.add("(min-width: 768px)", () => {
-        gsap.fromTo(
-          ".project-card",
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.55,
-            ease: "power2.out",
-            stagger: 0.08,
-            scrollTrigger: { trigger: viewportRef.current, start: "top 85%", once: true },
-          },
-        );
-      });
-
-      mm.add("(max-width: 767px)", () => {
-        gsap.fromTo(
-          ".project-card",
-          { opacity: 0, y: 18 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            ease: "power2.out",
-            stagger: 0.06,
-            scrollTrigger: { trigger: viewportRef.current, start: "top 88%", once: true },
-          },
-        );
-      });
-
-      return () => mm.revert();
-    },
-    { scope: sectionRef },
-  );
 
   // Rail reflects native horizontal scroll through the track.
   useEffect(() => {
@@ -96,9 +23,7 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
       setCanPage(max > 1);
       // At rest the rail is empty and fills only as far as the track has moved.
       const progress = max > 0 ? viewport.scrollLeft / max : 0;
-      void loadEffects().then(({ gsap }) => {
-        if (railRef.current) gsap.set(railRef.current, { scaleX: progress });
-      });
+      if (railRef.current) railRef.current.style.transform = `scaleX(${progress})`;
       const card = viewport.querySelector<HTMLElement>(".project-card");
       const step = card ? card.offsetWidth + 20 : viewport.clientWidth;
       setCounter(Math.min(projects.length, Math.max(1, Math.round(viewport.scrollLeft / step) + 1)));
@@ -112,17 +37,16 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
     };
   }, []);
 
-  // Native paging for the arrow buttons (works with or without the GSAP pin).
+  // Native paging for the arrow buttons.
   const step = (direction: -1 | 1) => {
     const viewport = viewportRef.current;
     if (!viewport) return;
     const card = viewport.querySelector<HTMLElement>(".project-card");
     const delta = card ? card.offsetWidth + 20 : viewport.clientWidth * 0.8;
-    viewport.scrollBy({ left: delta * direction, behavior: "smooth" });
+    viewport.scrollBy({ left: delta * direction, behavior: "instant" });
   };
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
       const viewport = viewportRef.current;
@@ -138,19 +62,19 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
 
   return (
     <section
-      ref={sectionRef}
       id="projects"
       className="bg-[#ffffff] px-4 py-16 sm:px-6 sm:py-[90px] lg:py-8"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="reveal-heading display-tight max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] lg:text-[40px]">
+            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#0066cc]">Where it has been used</p>
+            <h2 className="reveal-heading display-tight mt-3 max-w-xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px] lg:text-[40px]">
               Featured projects
             </h2>
             <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-[#707070] lg:mt-3 lg:text-[16px] lg:leading-[1.5]">
-              The asphalt on this page has a road behind it. Three of them, photographed on site — the layer, the
-              method, and where the work stands today.
+              The asphalt on this page has a road behind it. These are three of them — the material, the pavement it
+              went into, and how long it has carried traffic.
             </p>
           </div>
 
@@ -185,12 +109,15 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               onClick={onQuote}
               className={`${cta} w-fit`}
             >
-              <RollLabel>Price a supply</RollLabel>
+              <RollLabel>
+                Price a supply
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </RollLabel>
             </button>
           </div>
         </div>
 
-        {/* Rail: tracks how far through the showcase the scrub has travelled.
+        {/* Rail: tracks how far through the showcase the reader has scrolled.
             Only meaningful when the track can actually move — on desktop all
             three cards are already in view, so an empty bar would imply
             progress that is not there. */}
@@ -200,6 +127,10 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
         >
           <span ref={railRef} className="project-rail-fill" style={{ transform: "scaleX(0)" }} />
         </div>
+        <p className="mt-3 flex items-center gap-1.5 text-[12px] text-[#6e6e73] lg:mt-1">
+          <MapPin className="h-3 w-3" aria-hidden="true" />
+          All projects delivered in Rwanda &amp; East Africa
+        </p>
       </div>
 
       {/*
@@ -220,7 +151,6 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
         className="mt-8 overflow-x-auto px-4 pb-4 focus-visible:outline-offset-[-2px] [scrollbar-width:none] sm:px-6 lg:mt-4 lg:pb-3 [&::-webkit-scrollbar]:hidden"
       >
         <div
-          ref={trackRef}
           className="mx-auto flex w-max snap-x snap-mandatory gap-5 lg:max-w-6xl"
         >
           {projects.map((project) => (
@@ -229,28 +159,23 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
               className="project-card hover-lift flex w-[82vw] shrink-0 snap-center flex-col overflow-hidden rounded-[28px] bg-[#f5f5f7] sm:w-[calc((100vw-3rem-2.5rem)/3)] sm:max-w-[400px] lg:w-[calc((min(72rem,100vw-3rem)-2.5rem)/3)] lg:max-w-[318px] xl:max-w-[336px]"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
-                <div data-card-photo className="h-full w-full">
-                  <img
-                    src={responsiveSrc(project.image)}
-                    srcSet={responsiveSrcSet(project.image)}
-                    sizes="(min-width: 1024px) 373px, (min-width: 768px) 50vw, 82vw"
-                    alt={project.imageAlt}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.02]"
-                    loading="lazy"
-                  />
-                </div>
+                <img
+                  src={responsiveSrc(project.image)}
+                  srcSet={responsiveSrcSet(project.image)}
+                  sizes="(min-width: 1024px) 373px, (min-width: 768px) 50vw, 82vw"
+                  alt={project.imageAlt}
+                  className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.02]"
+                  loading="lazy"
+                />
                 <div
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent"
                   aria-hidden="true"
                 />
-                {/* The kind of job, set over the photograph. It used to share
-                    this row with a round arrow button that did nothing — the
-                    card is not a link — so the badge promised a click and
-                    delivered none. The label has the frame to itself now. */}
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
-                    {project.kind}
-                  </p>
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
+                  <p className="text-[13px] font-medium text-white">{project.kind}</p>
+                  <span className="btn-press inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/30">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
                 </div>
               </div>
 
@@ -259,24 +184,8 @@ export default function Projects({ onQuote }: { onQuote: () => void }) {
                   {project.title}
                 </h3>
                 <p className="mt-2 text-[14px] leading-[1.55] text-[#707070] lg:text-[13px] lg:leading-[1.5]">{project.summary}</p>
-                {/* Labels come from the project, not from this file: three
-                    facts still line up in three columns, but a hardstand is
-                    described by its edge and a formation by its kerb. */}
                 <dl className="tnum mt-auto grid grid-cols-3 gap-2 border-t border-black/8 pt-4 text-center lg:gap-1.5 lg:pt-2">
-                  {project.stats.map((stat, index) => (
-                    <div key={stat.label}>
-                      <dt className="text-[11px] text-[#6e6e73]">{stat.label}</dt>
-                      <dd
-                        className={
-                          index === 0
-                            ? "text-[15px] font-semibold text-[#1d1d1f]"
-                            : "text-[13px] font-semibold text-[#1d1d1f] lg:text-[12px]"
-                        }
-                      >
-                        {stat.value}
-                      </dd>
-                    </div>
-                  ))}
+                  {project.stats.map((stat) => <div key={stat.label}><dt className="text-[11px] text-[#6e6e73]">{stat.label}</dt><dd className="text-[13px] font-semibold text-[#1d1d1f]">{stat.value}</dd></div>)}
                 </dl>
               </div>
             </article>

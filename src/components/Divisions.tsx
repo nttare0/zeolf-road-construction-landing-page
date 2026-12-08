@@ -1,115 +1,108 @@
-import { useMemo } from "react";
-import { useScrollReveal } from "../hooks/useScrollReveal";
-import { useMediaQuery } from "../hooks/useMediaQuery";
-import { asset } from "../lib/base";
-import AccordionGallery, { type AccordionGalleryItem } from "./reactbits/AccordionGallery";
+import { ArrowUpRight, Check } from "lucide-react";
+import SpotlightCard from "./reactbits/SpotlightCard";
+import { divisions } from "../config/zeolfConfig";
 
 /**
- * What we build with it.
- *
- * The portfolio used to be a row of cards: a photograph, a paragraph and three
- * bullet points per division. On a page whose whole argument is that the same
- * crew does all of it, five sites seen side by side say that faster than any
- * card copy — so the section is now one accordion gallery, and the divisions it
- * shows are the ones this company actually photographs.
- *
- * Every panel links into the part of the site that explains it: the catalogue,
- * the cross-section that names each layer, the built work.
+ * The cards this page shows. A division marked `hiddenFromHomepage` is still a
+ * real division — it keeps its nav entry, footer link, quote-form option,
+ * structured data and /site.txt entry — it just does not take a panel here.
  */
-const REVEAL = [{ selector: "#divisions .reveal-heading", y: 20 }];
+const shown = divisions.filter((division) => !division.hiddenFromHomepage);
+import { asset } from "../lib/base";
+import { responsiveSrc, responsiveSrcSet } from "../lib/images";
+
+/**
+ * Core Infrastructure Divisions.
+ *
+ * The one wide moment on the page. Every other section sits inside max-w-6xl,
+ * so this one is built to run almost edge to edge: on large screens the three
+ * divisions become a single row of tall image-led panels, which gives the page
+ * a crescendo instead of six sections all at the same volume.
+ *
+ * Below xl it falls back to the 2-up bento rather than squeezing three columns
+ * into a narrow screen. The grid is sized from the cards that are actually
+ * shown, so removing a division narrows the row instead of leaving a gap.
+ *
+ * The heading stays inside the normal measure, so the section reads as a
+ * deliberate broadening rather than a mistake in the grid.
+ */
+
 
 export default function Divisions() {
-  // Horizontal strips need room: below 1024 the closed panels get so narrow
-  // that a two-word label wraps out of its own frame, so they stack instead.
-  const stacked = useMediaQuery("(max-width: 1023px)");
-  const wide = useMediaQuery("(min-width: 1280px)");
-  // Rebuilt when the layout swaps: the panels are a strip on a desktop and a
-  // stack on a phone, and the heading above them moves with that. The swap
-  // happens once, after hydration (see useMediaQuery), so without this the one
-  // reveal would be measured against the composition nobody is looking at.
-  useScrollReveal(REVEAL, `${stacked ? "stacked" : "strip"}|${wide ? "wide" : "narrow"}`);
-
-  const items = useMemo<AccordionGalleryItem[]>(
-    () => [
-      {
-        // The photograph is an asphalt hardstand meeting block paving, not a
-        // highway. The label says what is in the frame and what the panel links
-        // to: the asphalt range.
-        image: "/images/urban-highway.webp",
-        label: "Asphalt works",
-        alt: "New asphalt hardstand meeting hexagonal block paving at a flush edge",
-        link: `${asset("/products")}?category=Asphalt#catalogue`,
-      },
-      {
-        image: "/images/rural-feeder.webp",
-        label: "Rural feeders",
-        alt: "Laterite road formation between a precast kerb and a garden wall, green hills beyond",
-        link: `${asset("/products")}?category=Chemicals%20%26%20Fuels#catalogue`,
-      },
-      {
-        image: "/images/grader.webp",
-        label: "Earthworks",
-        alt: "Crew levelling a laterite formation by hand before the base course",
-        link: `${asset("/products")}#catalogue`,
-      },
-      {
-        image: "/images/project-formation.webp",
-        label: "Road formation",
-        alt: "Residential road brought to formation level between precast kerbs",
-        link: `${asset("/")}#projects`,
-      },
-      {
-        image: "/images/project-lime-subgrade.webp",
-        label: "Subgrade stabilisation",
-        alt: "Laterite subgrade being scarified and dressed with lime ahead of compaction",
-        link: `${asset("/")}#anatomy`,
-      },
-    ],
-    [],
-  );
-
   return (
-    <section id="divisions" className="bg-[#f5f5f7] px-4 py-16 sm:px-6 sm:py-[90px]">
-      <div className="mx-auto max-w-6xl">
+    <section id="divisions" className="bg-[#f5f5f7] py-16 sm:py-20 lg:py-[90px]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="reveal-heading display-tight max-w-2xl text-[36px] font-semibold leading-[1.08] text-[#1d1d1f] sm:text-[52px]">
           What we build with it
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-[1.6] text-[#707070]">
-          One standard, from subgrade to finished surface: rural feeder roads, asphalt surfacing and the
-          earthworks under both, plus the complex materials all of it is built from. The same crews build
-          every part of it.
+          {shown.length} divisions, one standard — the work the materials above go into. GPS-guided grading at the
+          bottom, the wearing surface at the top.
         </p>
       </div>
 
-      <div className={`mx-auto mt-10 sm:mt-12 ${stacked ? "max-w-[520px]" : "max-w-6xl"}`}>
-        <AccordionGallery
-          items={items}
-          defaultIndex={1}
-          expandRatio={stacked || wide ? 0.46 : 0.4}
-          trigger={stacked ? "click" : "hover"}
-          accentColor="#0071e3"
-          overlayColor="#1d1d1f"
-          textColor="#ffffff"
-          grayscale
-          showLabels
-          duration={0.6}
-          ease="power3.out"
-          parallax={0.5}
-          tilt={6}
-          stagger={0.05}
-          height={stacked ? 520 : 460}
-          gap={10}
-          radius={20}
-          orientation={stacked ? "vertical" : "horizontal"}
-        />
-        {/* One line under the strip: the panels open on hover or focus, and
-            nothing on the photograph says so. The wording follows the device,
-            because on a phone there is no hover to discover. */}
-        <p className="mt-4 text-[13px] leading-relaxed text-[#707070]">
-          {stacked
-            ? "Tap a panel to open it, then tap it again to go where it points."
-            : "Hover or focus a panel to open it; select it to see the work behind it."}
-        </p>
+      <div
+        className={`mt-10 grid grid-cols-1 gap-4 px-4 sm:mt-12 sm:px-6 xl:gap-5 xl:px-5 ${
+          shown.length === 2 ? "xl:grid-cols-2" : "xl:grid-cols-3"
+        }`}
+      >
+        {shown.map((division) => (
+          <SpotlightCard
+            key={division.id}
+            id={division.id}
+            theme="light"
+            elevation="flat"
+            spotlightColor="rgba(0,113,227,0.14)"
+            intensity={0.9}
+            className="card-lift flex flex-col overflow-hidden rounded-[28px] bg-[#ffffff] p-0 text-[#1d1d1f] md:last:col-span-2 xl:last:col-span-1 xl:min-h-[520px]"
+          >
+            {/* Photograph first and tall: this section leads with evidence,
+                unlike every card-only section above it. */}
+            <div className="photo-zoom order-1 overflow-hidden aspect-[16/10] xl:aspect-auto xl:h-[56%] xl:shrink-0">
+              <img
+                src={responsiveSrc(division.image)}
+                srcSet={responsiveSrcSet(division.image)}
+                sizes="(min-width: 1280px) 453px, 100vw"
+                alt={division.imageAlt}
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="order-2 flex flex-1 flex-col p-7 sm:p-9 xl:p-[28px]">
+              <h3 className="display-tight text-[26px] font-semibold leading-tight xl:text-[26px]">
+                {division.title}
+              </h3>
+              <p className="mt-3 text-[15px] leading-[1.6] text-[#707070]">
+                {division.summary}
+              </p>
+              <ul className="mt-4 space-y-2 xl:mt-5 xl:space-y-2.5">
+                {division.points.map((point) => (
+                  <li key={point} className="flex items-start gap-2.5 text-[14px]">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0066cc]" aria-hidden="true" />
+                    <span className="text-[#1d1d1f]">{point}</span>
+                  </li>
+                ))}
+              </ul>
+              {/* One link, and it goes somewhere specific: each division opens
+                  the catalogue filtered to the category it supplies. All three
+                  used to say "Explore division" and all three landed on the
+                  same unfiltered #products anchor, so the label promised a
+                  distinction the destination did not make. */}
+              <a
+                href={
+                  division.category
+                    ? `${asset("/products")}?category=${encodeURIComponent(division.category)}#catalogue`
+                    : `${asset("/products")}#catalogue`
+                }
+                className="quiet-step mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:text-[#0071e3] xl:mt-6"
+              >
+                {division.specLabel}
+                <ArrowUpRight className="quiet-step__arrow h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </SpotlightCard>
+        ))}
       </div>
     </section>
   );
