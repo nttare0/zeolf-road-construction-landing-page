@@ -5,13 +5,21 @@
 Registered as Zeolf Infrastructure Ltd. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
 Contact: consult@zeolf.com or +250 791 566 545.
 
-Site: https://zeolf-test-road.vercel.app/
-Catalogue: https://zeolf-test-road.vercel.app/products
+Site: https://zeolf-road.vercel.app/
+Catalogue: https://zeolf-road.vercel.app/products
 
 ## What this site contains
 
-- [Zeolf | Asphalt, Kaolin, Coal & Desiccants, Rwanda](https://zeolf-test-road.vercel.app/) — Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa — and builds the roads they go into.
-- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-test-road.vercel.app/products) — Specifications for the Zeolf range: hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and HSP 12 container desiccant. Delivery terms in full.
+- [Zeolf | Asphalt, Kaolin, Coal & Desiccants, Rwanda](https://zeolf-road.vercel.app/) — Zeolf supplies hot-mix asphalt, kaolin clay, coal fuel, coal chemical, diisopropanolamine and container desiccants from Kigali, across Rwanda and East Africa — and builds the roads they go into.
+- [Products — Asphalt, Kaolin, Coal & DIPA | Zeolf](https://zeolf-road.vercel.app/products) — Specifications for the Zeolf range: hot-mix asphalt, kaolin clay, coal fuel, coal chemical, DIPA Ver101 and HSP 12 container desiccant. Delivery terms in full.
+- [Projects | Zeolf](https://zeolf-road.vercel.app/projects) — Explore Zeolf road and infrastructure projects in Rwanda.
+- [What we build | Zeolf](https://zeolf-road.vercel.app/divisions) — Explore Zeolf road construction and earthworks divisions.
+- [Contact | Zeolf](https://zeolf-road.vercel.app/contact) — Contact Zeolf in Kigali, Rwanda.
+
+- [Asphalt](https://zeolf-road.vercel.app/products/asphalt)
+- [Chemicals & Fuels](https://zeolf-road.vercel.app/products/chemicals-fuels)
+- [Industrial Minerals](https://zeolf-road.vercel.app/products/industrial-minerals)
+- [Humidity Control](https://zeolf-road.vercel.app/products/humidity-control)
 
 ## Divisions
 
@@ -41,7 +49,7 @@ GPS-guided graders, vibratory rollers and soil stabilisation. We grade the forma
 
 ## Products
 
-6 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Humidity Control. Every line is listed with its specification sheet at https://zeolf-test-road.vercel.app/products.
+6 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Humidity Control. Every line is listed with its specification sheet at https://zeolf-road.vercel.app/products.
 
 ### Zeolf Hot-Mix Asphalt
 
@@ -59,7 +67,7 @@ Specifications:
 
 Delivery: Hot-mix truck, 12–20 tons; Site silo discharge; Night-shift supply.
 
-Page: https://zeolf-test-road.vercel.app/products#hma-polymer
+Page: https://zeolf-road.vercel.app/products#hma-polymer
 
 ### Humidity Solution Product (HSP 12)
 
@@ -77,7 +85,7 @@ Specifications:
 
 Delivery: 12 bags per carton; Palletised, ex-Kigali; Bulk call-off for exporters.
 
-Page: https://zeolf-test-road.vercel.app/products#hsp-12
+Page: https://zeolf-road.vercel.app/products#hsp-12
 
 ### Coal Chemical
 
@@ -95,7 +103,7 @@ Specifications:
 
 Delivery: Bagged, 25 t per truck; Bulk tipper; Sample lots on request.
 
-Page: https://zeolf-test-road.vercel.app/products#coal-chemical
+Page: https://zeolf-road.vercel.app/products#coal-chemical
 
 ### Kaolin Clay (Al₂Si₂O₅(OH)₄)
 
@@ -114,7 +122,7 @@ Specifications:
 
 Delivery: 25 kg / 50 kg bags; 1 t bulk bags; Powder or micronised.
 
-Page: https://zeolf-test-road.vercel.app/products#kaolin-clay
+Page: https://zeolf-road.vercel.app/products#kaolin-clay
 
 ### Coal Fuel
 
@@ -132,7 +140,7 @@ Specifications:
 
 Delivery: Bulk tipper, 25–30 t; Bagged on request; Sampled and analysed per lot.
 
-Page: https://zeolf-test-road.vercel.app/products#coal-fuel
+Page: https://zeolf-road.vercel.app/products#coal-fuel
 
 ### DIPA Ver101
 
@@ -151,41 +159,19 @@ Specifications:
 
 Delivery: 210 kg drums; IBC containers; Cold storage, dry and ventilated.
 
-Page: https://zeolf-test-road.vercel.app/products#dipa
+Page: https://zeolf-road.vercel.app/products#dipa
 
 ## How a road is built here
 
 The pavement cross-section the site publishes, wearing surface down to formation. Urban highway: 50 mm polymer-modified wearing surface, 70 mm binder course, 200 mm crushed base, 150 mm sub-base, then compacted subgrade — 470 mm of bound pavement on a 20-year design.
 
-Diagram and layer detail: https://zeolf-test-road.vercel.app/#anatomy
+Diagram and layer detail: https://zeolf-road.vercel.app/#anatomy
 
 ## Selected work
 
 - **Kigali Arterial Modernization** (Urban Highway Modernization, 42 km, Urban, 6 lanes, completed 2025) — Widened to six lanes with a polymer-modified wearing course, solar LED lighting along the corridor, and precast U-drains for stormwater.
 - **Northern Agricultural Feeder Network** (Rural Agricultural Feeder Network, 118 km, Hilly terrain, 14 catchments, completed 2024) — All-weather chip-seal feeders linking 14 farming catchments, with box culverts, slope stabilisation and drainage built to take the wet season.
 - **Interchange & Expressway Link** (Urban Highway Modernization, 18 km, Interchange, completed 2026) — A grade-separated interchange, graded by GPS and compacted to the same standard as everything else we build, with hot-mix running from our plant around the clock.
-
-## Questions people ask
-
-**What does Zeolf supply?**
-
-Six product lines: Zeolf hot-mix asphalt, kaolin clay, coal fuel and coal chemical, DIPA Ver101 (diisopropanolamine) and HSP 12 container desiccant. Each line is published with its specification sheet.
-
-**Where does Zeolf deliver?**
-
-Rwanda and East Africa. Materials are priced on volume and on distance from the Kigali store, and haulage is quoted with the material rather than added afterwards.
-
-**How quickly will I get a price?**
-
-Within one working day. Send the product, the tonnage or litres, and the site; the estimating team replies in writing with the rate and the haulage.
-
-**Is there a minimum order?**
-
-Deliveries start at a single truckload — 12 to 20 tons of hot-mix, a tipper of coal, a pallet of kaolin bags, a drum of DIPA or a carton of HSP 12. Smaller site collections are arranged at the plant in Kicukiro.
-
-**Where is Zeolf based?**
-
-KK31 Ave, Kicukiro, Kigali, Rwanda. The asphalt plant, the bagging line and the warehouse are all on that site, which is why call-off schedules can be short.
 
 ## Contact
 
@@ -194,7 +180,7 @@ KK31 Ave, Kicukiro, Kigali, Rwanda. The asphalt plant, the bagging line and the 
 - **Phone:** +250 791 566 545
 - **Address:** KK31 Ave, Kicukiro, Kigali, Rwanda
 - **Region served:** Rwanda & East Africa
-- **Site:** https://zeolf-test-road.vercel.app/
+- **Site:** https://zeolf-road.vercel.app/
 
 Pricing is on volume and distance from the Kigali plant; the estimating team answers within one working day.
 

@@ -54,6 +54,12 @@ export function renderSiteText(): string {
   }
   out.push("");
 
+  for (const category of productCategories.filter((item) => item !== "All Products")) {
+    const slug = category.toLowerCase().replace(/ & /g, "-").replace(/\s+/g, "-");
+    out.push(`- [${category}](${abs(`/products/${slug}`)})`);
+  }
+  out.push("");
+
   out.push("## Divisions");
   out.push("");
   for (const d of divisions) {
@@ -106,15 +112,6 @@ export function renderSiteText(): string {
   }
   out.push("");
 
-  out.push("## Questions people ask");
-  out.push("");
-  for (const f of cfg.faq) {
-    out.push(`**${f.question}**`);
-    out.push("");
-    out.push(f.answer);
-    out.push("");
-  }
-
   out.push("## Contact");
   out.push("");
   out.push(row("Company", brand.legalName));
@@ -158,7 +155,7 @@ export function renderLlmsTxt(): string {
     "",
     "## Notes",
     "",
-    "- Products are quoted on volume and haulage from the Kigali plant; no price list is published.",
+    "- Contact Zeolf for product information.",
     "- The catalogue lists every specification the company publishes for each line.",
     "- Project entries describe work delivered in Rwanda and East Africa.",
     "",

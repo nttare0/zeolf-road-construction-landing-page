@@ -40,7 +40,20 @@ def esc(s: str) -> str:
 
 def load():
     with open(CONFIG, encoding="utf-8") as f:
-        return json.load(f)
+        cfg = json.load(f)
+    # The catalogue categories and their routes come from the same config as
+    # the Store navigation, not a second hand-maintained product list.
+    with open(os.path.join(ROOT, "src", "config", "zeolfConfig.ts"), encoding="utf-8") as f:
+        source = f.read()
+    match = re.search(r'export const productCategories: ProductCategory\[\] = \[(.*?)\];', source, re.S)
+    if not match:
+        raise ValueError("Cannot find product categories")
+    for category in re.findall(r'"([^"\n]+)"', match.group(1)):
+        if category == "All Products":
+            continue
+        slug = re.sub(r'\s+', '-', category.lower().replace(' & ', '-'))
+        cfg["pages"].append({"path": f"/products/{slug}", "title": f"{category} | Zeolf", "description": f"Explore {category.lower()} products from Zeolf.", "changefreq": "monthly", "priority": "0.8", "lastmod": "2026-11-30"})
+    return cfg
 
 
 def url_for(origin: str, path: str) -> str:
@@ -124,8 +137,11 @@ def routes_in_app() -> set:
     paths = {"/"}
     # Match the comparison, not the whole line: `if (currentPath() === "/products") {`
     # must yield "/products", not "/products") {".
-    for m in re.finditer(r'currentPath\(\)\s*===\s*["\']([^"\']+)["\']', src):
+    for m in re.finditer(r'(?:currentPath\(\)|path)\s*===\s*["\']([^"\']+)["\']', src):
         paths.add(m.group(1))
+    # Category pages are resolved dynamically from productCategories.
+    cfg = load()
+    paths.update(page["path"] for page in cfg["pages"] if page["path"].startswith("/products/"))
     return paths
 
 
