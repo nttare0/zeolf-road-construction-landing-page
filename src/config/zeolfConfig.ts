@@ -238,8 +238,8 @@ export const products: Product[] = [
     // No photograph: there is nothing honest to photograph yet. The card falls
     // back to a typographic panel rather than borrowing a stock image of
     // somebody else's plant — see the `image === ""` branch in Products.tsx.
-    image: "",
-    imageAlt: "",
+    image: "/images/coal-chemical.webp",
+    imageAlt: "Illustrative coal chemical products in laboratory glassware",
     specs: [
       { label: "Form", value: "Powder or briquette, to order" },
       { label: "Packaging", value: "25 kg / 50 kg bags, 1 t bags" },

@@ -62,21 +62,29 @@ function Home() {
   const visibleDivisions = divisions.filter((d) => !d.hiddenFromHomepage);
   return <main>
     <section id="top" aria-label="Discover Zeolf" className="home-mosaic">
-      <div className="mosaic-cell mosaic-asphalt" aria-hidden="true"><img src="/images/project-asphalt-hardstand.webp" alt="" fetchPriority="high" /></div>
-      <div className="mosaic-cell mosaic-mineral" aria-hidden="true"><span>Materials.<br />Made to move.</span></div>
-      <div className="mosaic-cell mosaic-mark" aria-hidden="true"><span>z.</span></div>
-      <div className="mosaic-cell mosaic-pouch" aria-hidden="true"><img src="/images/project-formation.webp" alt="" fetchPriority="high" /></div>
-      <div className="mosaic-cell mosaic-detail" aria-hidden="true"><span>Made for<br />what’s next.</span></div>
+      <div className="mosaic-cell"><img src="/images/project-asphalt-hardstand.webp" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell"><img src="/images/project-lime-subgrade.webp" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell"><img src="/images/project-formation.webp" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell"><img src="/images/grader.webp" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell mosaic-bottom"><img src="/images/hero-road.webp" alt="" /></div>
       <div className="mosaic-copy">
-        <h1>{brand.heroHeadline}</h1>
-        <p>Materials for the work that moves us forward.</p>
-        <a href="/products" className={`${pill} mt-6`}>Explore the store</a>
+        <h1>Roads, construction and materials.</h1>
+        <p>Building infrastructure and supplying materials in Rwanda and East Africa.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3"><a href="/divisions" className={pill}>What we build</a><a href="/products" className="mosaic-link">Explore materials <span aria-hidden="true">›</span></a></div>
       </div>
-      <div className="mosaic-cell mosaic-last" aria-hidden="true"><span>Built for<br />tomorrow.</span></div>
+      <div className="mosaic-cell mosaic-bottom"><img src="/images/hero-subgrade.webp" alt="" /></div>
     </section>
-    <section id="products" className="mt-3 flex min-h-[460px] flex-col items-center justify-center bg-[#f5f5f7] px-6 py-16 text-center">
-      <h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[52px]">Materials for more.</h2><p className="mt-2 text-[20px]">{products.length} product lines. One place to start.</p>
-      <a href="/products" className={`${pill} mt-6`}>Explore the range</a>
+    <section id="products" className="asphalt-feature mt-3 bg-[#f5f5f7] px-6 pt-16 text-center">
+      <h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[52px]">Asphalt for the roads ahead.</h2>
+      <p className="mt-2 text-[18px] sm:text-[20px]">Hot-mix asphalt for roads and hardstands.</p>
+      <a href="/products#hma-polymer" className={`${pill} mt-6`}>Explore asphalt</a>
+      <img className="asphalt-cutout" src="/images/hma-asphalt-cutout.png" alt="Freshly laid hot-mix asphalt" />
+    </section>
+    <section aria-label="Explore our products" className="product-tiles mx-3 mt-3 grid gap-3 md:grid-cols-2">
+      {products.map((product) => <article key={product.id} className="product-tile">
+        <div className="product-tile-copy"><p className="product-tile-category">{product.category}</p><h2>{product.name}</h2><p className="product-tile-summary">{product.summary}</p><a href={`/products#${product.id}`} className={`${pill} mt-5`}>Learn more</a></div>
+        {product.image && <img src={product.image} alt={product.imageAlt} loading="lazy" />}
+      </article>)}
     </section>
     <section id="projects" className="mt-3 bg-[#f5f5f7] px-6 py-20 text-center"><h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[48px]">Featured projects.</h2><p className="mt-2 text-[18px]">The roads behind our materials.</p>
       <div className="mx-auto mt-9 grid max-w-6xl gap-3 md:grid-cols-3">{projects.map((project) => <article key={project.id} className="overflow-hidden rounded-[28px] bg-white pb-8"><img src={project.image} alt={project.imageAlt} loading="lazy" className="h-52 w-full object-cover" /><div className="px-6 pt-6"><p className="text-[13px] text-[#6e6e73]">{project.kind}</p><h3 className="mt-2 text-[22px] font-semibold">{project.title}</h3><p className="mt-3 text-[14px] text-[#6e6e73]">{project.stats.map((stat) => `${stat.label}: ${stat.value}`).join(" · ")}</p></div></article>)}</div>
