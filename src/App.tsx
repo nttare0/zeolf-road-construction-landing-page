@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X, ChevronRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { brand, divisions, productCategories, products, projects, type Product } from "./config/zeolfConfig";
 import { currentPath } from "./lib/base";
 import { applyHead } from "./lib/head";
@@ -7,7 +7,7 @@ import { ORIGIN, organisationSchema, pageSeo, servicesSchema, webPageSchema } fr
 
 const categories = productCategories.filter((category) => category !== "All Products");
 const categorySlug = (category: string) => category.toLowerCase().replace(/ & /g, "-").replace(/\s+/g, "-");
-const categoryUrl = (category: string) => `/products/${categorySlug(category)}`;
+const categoryUrl = (category: string) => `/products#category-${categorySlug(category)}`;
 const navLinks = [
   { label: "Store", href: "/products" },
   ...categories.map((category) => ({ label: category, href: categoryUrl(category) })),
@@ -15,13 +15,6 @@ const navLinks = [
   { label: "What we build", href: "/divisions" },
   { label: "Contact", href: "/contact" },
 ];
-// Illustrative cut-outs, not photographs of Zeolf's stock.
-const productArtwork: Record<string, string> = {
-  "hma-polymer": "/images/gallery/asphalt.webp",
-  "kaolin-clay": "/images/gallery/kaolin.webp",
-  "hsp-12": "/images/gallery/desiccant.webp",
-};
-
 const pill = "inline-flex min-h-10 items-center justify-center rounded-full bg-[#0071e3] px-5 text-[14px] font-medium text-white hover:bg-[#0077ed]";
 const outline = "inline-flex min-h-10 items-center justify-center rounded-full border border-[#0071e3] px-5 text-[14px] text-[#0066cc] hover:bg-[#0071e3] hover:text-white";
 
@@ -48,7 +41,8 @@ function Footer() {
       <div><h2 className="mb-3 text-[12px] font-semibold text-[#1d1d1f]">Zeolf</h2><ul className="space-y-2">{navLinks.slice(5).map((l) => <li key={l.href}><a className="text-[12px] hover:underline" href={l.href}>{l.label}</a></li>)}{divisions.map((d) => <li key={d.id}><a className="text-[12px] hover:underline" href={`/divisions#${d.id}`}>{d.title}</a></li>)}</ul></div>
       <div><h2 className="mb-3 text-[12px] font-semibold text-[#1d1d1f]">Contact</h2><p className="text-[12px]">{brand.address}</p><a className="mt-2 block text-[12px] hover:underline" href={`mailto:${brand.email}`}>{brand.email}</a><a className="mt-2 block text-[12px] hover:underline" href={`tel:${brand.phone}`}>{brand.phoneDisplay}</a></div>
     </div>
-    <p className="pt-5 text-[12px]">© {new Date().getFullYear()} {brand.legalName}. All rights reserved.</p>
+    <p className="pt-5 text-[11px] leading-relaxed">Photographs: <a href="https://commons.wikimedia.org/wiki/File:Asphalt_base.jpg" className="underline">Estr4ng3d, asphalt base (Egypt), CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Berrigan_Yarrawonga_Road_Road_Construction_003.JPG" className="underline">Mattinbgn, roadworks (Australia), CC BY 3.0</a>. Resized reference photographs, not Zeolf projects. <a href="https://creativecommons.org/licenses/by-sa/3.0/" className="underline">CC BY-SA 3.0</a> · <a href="https://creativecommons.org/licenses/by/3.0/" className="underline">CC BY 3.0</a>.</p>
+    <p className="pt-3 text-[12px]">© {new Date().getFullYear()} {brand.legalName}. All rights reserved.</p>
   </div></footer>;
 }
 
@@ -57,7 +51,6 @@ function ProductCard({ product }: { product: Product }) {
     <p className="text-[12px] font-medium text-[#6e6e73]">{product.category}</p>
     <h3 className="mt-3 text-[25px] font-semibold leading-tight tracking-[-0.025em]">{product.name}</h3>
     <p className="mt-3 text-[15px] leading-relaxed text-[#6e6e73]">{product.summary}</p>
-    {productArtwork[product.id] && <img src={productArtwork[product.id]} alt={`Illustration of ${product.name}`} loading="lazy" className="mx-auto my-5 h-44 w-full object-contain" />}
     <details className="mt-auto pt-6"><summary className="cursor-pointer text-[14px] font-medium text-[#0066cc]">View specifications</summary>
       {product.specSource && <p className="mt-4 text-[12px] leading-relaxed text-[#6e6e73]">{product.specSource}</p>}
       <dl className="mt-4 divide-y divide-black/10 border-t border-black/10">{product.specs.map((spec) => <div key={spec.label} className="flex justify-between gap-4 py-3 text-[13px]"><dt className="text-[#6e6e73]">{spec.label}</dt><dd className="text-right">{spec.value}</dd></div>)}</dl>
@@ -70,25 +63,24 @@ function Home() {
   const visibleDivisions = divisions.filter((d) => !d.hiddenFromHomepage);
   return <main>
     <section id="top" aria-label="Discover Zeolf" className="home-mosaic">
-      <div className="mosaic-cell mosaic-asphalt" aria-hidden="true"><img src="/images/gallery/asphalt.webp" alt="" fetchPriority="high" /></div>
-      <div className="mosaic-cell mosaic-mineral" aria-hidden="true"><img src="/images/gallery/kaolin.webp" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell mosaic-asphalt" aria-hidden="true"><img src="/images/photographs/asphalt-base.webp" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell mosaic-mineral" aria-hidden="true"><span>Materials.<br />Made to move.</span></div>
       <div className="mosaic-cell mosaic-mark" aria-hidden="true"><span>z.</span></div>
-      <div className="mosaic-cell mosaic-pouch" aria-hidden="true"><img src="/images/gallery/desiccant.webp" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell mosaic-pouch" aria-hidden="true"><img src="/images/photographs/roadworks.webp" alt="" fetchPriority="high" /></div>
       <div className="mosaic-cell mosaic-detail" aria-hidden="true"><span>Made for<br />what’s next.</span></div>
       <div className="mosaic-copy">
         <h1>{brand.heroHeadline}</h1>
         <p>Materials for the work that moves us forward.</p>
         <a href="/products" className={`${pill} mt-6`}>Explore the store</a>
       </div>
-      <div className="mosaic-cell mosaic-last" aria-hidden="true"><img src="/images/gallery/asphalt.webp" alt="" /></div>
+      <div className="mosaic-cell mosaic-last" aria-hidden="true"><span>Built for<br />tomorrow.</span></div>
     </section>
     <section id="products" className="mt-3 flex min-h-[460px] flex-col items-center justify-center bg-[#f5f5f7] px-6 py-16 text-center">
       <h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[52px]">Materials for more.</h2><p className="mt-2 text-[20px]">{products.length} product lines. One place to start.</p>
       <a href="/products" className={`${pill} mt-6`}>Explore the range</a>
-      <img src="/images/gallery/desiccant.webp" alt="Illustrative desiccant pouch" loading="lazy" className="mt-8 h-56 w-full object-contain" />
     </section>
     <section id="projects" className="mt-3 bg-[#f5f5f7] px-6 py-20 text-center"><h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[48px]">Featured projects.</h2><p className="mt-2 text-[18px]">The roads behind our materials.</p>
-      <div className="mx-auto mt-9 grid max-w-6xl gap-3 md:grid-cols-3">{projects.map((project) => <article key={project.id} className="overflow-hidden rounded-[28px] bg-white pb-8"><img src={project.image} alt={`${project.imageAlt} (illustrative)`} loading="lazy" className="h-48 w-full object-cover" /><div className="px-6 pt-6"><p className="text-[13px] text-[#6e6e73]">{project.kind}</p><h3 className="mt-2 text-[22px] font-semibold">{project.title}</h3><p className="mt-3 text-[14px] text-[#6e6e73]">{project.length} · {project.completion}</p></div></article>)}</div>
+      <div className="mx-auto mt-9 grid max-w-6xl gap-3 md:grid-cols-3">{projects.map((project) => <article key={project.id} className="overflow-hidden rounded-[28px] bg-white pb-8"><div className="px-6 pt-6"><p className="text-[13px] text-[#6e6e73]">{project.kind}</p><h3 className="mt-2 text-[22px] font-semibold">{project.title}</h3><p className="mt-3 text-[14px] text-[#6e6e73]">{project.length} · {project.completion}</p></div></article>)}</div>
       <a href="/projects" className={`${outline} mt-8`}>Explore projects</a>
     </section>
     <section id="divisions" className="mx-3 mt-3 grid gap-3 md:grid-cols-2">{visibleDivisions.map((division) => <article id={division.id} key={division.id} className="flex min-h-[320px] flex-col items-center justify-center bg-[#f5f5f7] px-6 py-14 text-center"><h2 className="text-[30px] font-semibold tracking-[-0.02em]">{division.title}</h2><p className="mt-3 max-w-[38ch] text-[16px] leading-relaxed text-[#6e6e73]">{division.summary}</p><a href="/divisions" className={`${outline} mt-6`}>Learn more</a></article>)}</section>
@@ -96,17 +88,22 @@ function Home() {
 }
 
 function Store() {
+  useEffect(() => {
+    if (!window.location.hash) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, []);
   return <main className="min-h-screen bg-[#f5f5f7] pb-24"><div className="mx-auto max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24">
     <h1 className="text-[42px] font-semibold tracking-[-0.035em] sm:text-[52px]">Store<span className="text-[#6e6e73]">. Materials for the work ahead.</span></h1>
     <nav aria-label="Product categories" className="mt-10 flex flex-wrap gap-x-6 gap-y-2">{categories.map((category) => <a key={category} href={categoryUrl(category)} className="py-2 text-[14px] font-medium hover:text-[#0066cc]">{category}</a>)}</nav>
-    <section id="catalogue" className="mt-16"><h2 className="text-[26px] font-semibold tracking-[-0.025em]">The range. <span className="text-[#6e6e73]">Explore all {products.length} product lines.</span></h2><div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{products.map((product) => <ProductCard key={product.id} product={product} />)}</div></section>
-    <section className="mt-20"><h2 className="text-[26px] font-semibold tracking-[-0.025em]">Shop by category. <span className="text-[#6e6e73]">Find what you need.</span></h2><div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{categories.map((category) => <a key={category} href={categoryUrl(category)} className="flex min-h-[160px] flex-col justify-between rounded-[28px] bg-white p-7 hover:text-[#0066cc]"><span className="text-[21px] font-semibold">{category}</span><ChevronRight size={20} aria-hidden="true" /></a>)}</div></section>
+    <section id="catalogue" className="mt-16"><h2 className="text-[26px] font-semibold tracking-[-0.025em]">The range. <span className="text-[#6e6e73]">Explore all {products.length} product lines.</span></h2>
+      {categories.map((category) => <section id={`category-${categorySlug(category)}`} key={category} className="scroll-mt-20 mt-12" aria-labelledby={`heading-${categorySlug(category)}`}>
+        <h3 id={`heading-${categorySlug(category)}`} className="text-[22px] font-semibold tracking-[-0.02em]">{category}</h3>
+        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{products.filter((product) => product.category === category).map((product) => <ProductCard key={product.id} product={product} />)}</div>
+      </section>)}
+    </section>
   </div></main>;
-}
-
-function CategoryPage({ category }: { category: string }) {
-  const shown = products.filter((product) => product.category === category);
-  return <main id="catalogue" className="min-h-screen bg-[#f5f5f7] px-5 pb-24 pt-16 sm:px-8 sm:pt-24"><div className="mx-auto max-w-6xl"><a href="/products" className="text-[14px] text-[#0066cc] hover:underline">‹ Store</a><h1 className="mt-6 text-[42px] font-semibold tracking-[-0.035em] sm:text-[52px]">{category}<span className="text-[#6e6e73]">. Explore the range.</span></h1><p className="mt-4 text-[16px] text-[#6e6e73]">{shown.length} {shown.length === 1 ? "product" : "products"}</p><div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{shown.map((product) => <ProductCard key={product.id} product={product} />)}</div></div></main>;
 }
 
 function ProjectsPage() {
@@ -123,17 +120,15 @@ function ContactPage() {
 
 export default function App() {
   const path = currentPath();
-  const category = categories.find((item) => categoryUrl(item) === path);
+  const category = categories.find((item) => `/products/${categorySlug(item)}` === path);
   const known = path === "/" || path === "/products" || path === "/projects" || path === "/divisions" || path === "/contact" || !!category;
   const title = path === "/" ? "Zeolf | Materials and infrastructure" : category ? `${category} | Zeolf` : path === "/products" ? "Store | Zeolf" : path === "/projects" ? "Projects | Zeolf" : path === "/divisions" ? "What we build | Zeolf" : path === "/contact" ? "Contact | Zeolf" : "Page not found | Zeolf";
   useEffect(() => {
-    if (path === "/products") {
-      const wanted = new URLSearchParams(window.location.search).get("category");
-      const match = categories.find((item) => item === wanted);
-      if (match) {
-        window.location.replace(categoryUrl(match) + window.location.hash);
-        return;
-      }
+    const wanted = new URLSearchParams(window.location.search).get("category");
+    const match = category ?? (path === "/products" ? categories.find((item) => item === wanted) : undefined);
+    if (match) {
+      window.location.replace(category && window.location.hash && window.location.hash !== "#catalogue" ? `/products${window.location.hash}` : categoryUrl(match));
+      return;
     }
     applyHead({ title, description: pageSeo(path)?.description ?? (category ? `Explore ${category.toLowerCase()} products from Zeolf.` : "Explore Zeolf materials and infrastructure in Rwanda and East Africa."), canonical: `${ORIGIN}${path}`, jsonLd: path === "/" ? [organisationSchema(), webPageSchema("/"), ...servicesSchema()] : [] });
     if (!known) document.querySelector('meta[name="robots"]')?.setAttribute("content", "noindex, follow");
@@ -141,7 +136,7 @@ export default function App() {
   let content;
   if (path === "/") content = <Home />;
   else if (path === "/products") content = <Store />;
-  else if (category) content = <CategoryPage category={category} />;
+  else if (category) content = <Store />;
   else if (path === "/projects") content = <ProjectsPage />;
   else if (path === "/divisions") content = <DivisionsPage />;
   else if (path === "/contact") content = <ContactPage />;

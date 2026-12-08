@@ -56,7 +56,7 @@ export function renderSiteText(): string {
 
   for (const category of productCategories.filter((item) => item !== "All Products")) {
     const slug = category.toLowerCase().replace(/ & /g, "-").replace(/\s+/g, "-");
-    out.push(`- [${category}](${abs(`/products/${slug}`)})`);
+    out.push(`- [${category}](${abs(`/products#category-${slug}`)})`);
   }
   out.push("");
 

@@ -16,10 +16,10 @@ Catalogue: https://zeolf-road.vercel.app/products
 - [What we build | Zeolf](https://zeolf-road.vercel.app/divisions) — Explore Zeolf road construction and earthworks divisions.
 - [Contact | Zeolf](https://zeolf-road.vercel.app/contact) — Contact Zeolf in Kigali, Rwanda.
 
-- [Asphalt](https://zeolf-road.vercel.app/products/asphalt)
-- [Chemicals & Fuels](https://zeolf-road.vercel.app/products/chemicals-fuels)
-- [Industrial Minerals](https://zeolf-road.vercel.app/products/industrial-minerals)
-- [Humidity Control](https://zeolf-road.vercel.app/products/humidity-control)
+- [Asphalt](https://zeolf-road.vercel.app/products#category-asphalt)
+- [Chemicals & Fuels](https://zeolf-road.vercel.app/products#category-chemicals-fuels)
+- [Industrial Minerals](https://zeolf-road.vercel.app/products#category-industrial-minerals)
+- [Humidity Control](https://zeolf-road.vercel.app/products#category-humidity-control)
 
 ## Divisions
 
