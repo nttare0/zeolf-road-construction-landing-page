@@ -66,7 +66,7 @@ function Home() {
       <div className="mosaic-cell mosaic-bottom"><img src="/images/hero-road.webp" alt="" /></div>
       <div className="mosaic-copy">
         <h1>Roads, construction and materials.</h1>
-        <p>Building infrastructure and supplying materials in Rwanda and East Africa.</p>
+        <p>Building roads and supplying materials that connect communities.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3"><a href="/divisions" className={pill}>What we build</a><a href="/products" className="mosaic-link">Explore materials <span aria-hidden="true">›</span></a></div>
       </div>
       <div className="mosaic-cell mosaic-bottom"><img src="/images/hero-subgrade.webp" alt="" /></div>
