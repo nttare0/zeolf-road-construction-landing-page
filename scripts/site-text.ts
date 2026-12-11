@@ -35,7 +35,7 @@ export function renderSiteText(): string {
   out.push(`# ${brand.name} — ${brand.tagline}`);
   out.push("");
   out.push(
-    `> ${brand.name} supplies hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane — and builds the feeder roads and urban highways they go into.`,
+    `> ${brand.name} supplies industrial chemicals, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane — and builds roads and infrastructure.`,
   );
   out.push("");
   // Deliberately duplication-free: an answer engine quoting this line should not

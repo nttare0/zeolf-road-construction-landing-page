@@ -8,7 +8,7 @@ export const brand = {
   name: "Zeolf",
   legalName: "Zeolf",
   tagline: "Connecting Every Horizon.",
-  focus: ["Construction", "Industrial Minerals", "Chemicals & Fuels", "Humidity Control"] as const,
+  focus: ["Construction", "Industrial Minerals", "Chemical & Polymer", "Humidity Control"] as const,
   // Real details, taken from the company's other live site (zeolf.vercel.app).
   email: "consult@zeolf.com",
   // `tel:` needs the exact dialable string; the display form can group digits.
@@ -23,7 +23,7 @@ export const brand = {
   // materials supplier that also builds. The products come first because that is
   // what a buyer arriving here is looking for.
   heroSub:
-    "Zeolf supplies asphalt, kaolin, coal, chemicals and waterproofing materials.",
+    "Zeolf supplies kaolin, coal, chemicals and waterproofing materials.",
   heroPrimaryCta: { label: "Browse the range", href: "#products" },
   heroSecondaryCta: { label: "See the projects", href: "#projects" },
 } as const;
@@ -45,48 +45,39 @@ export type Division = {
    */
   category?: Exclude<ProductCategory, "All Products">;
   specLabel: string;
-  /**
-   * Still offered, but not shown as a card on the homepage. Urban Highways is
-   * a real division — it stays on the divisions page, in the footer, the
-   * structured data and /site.txt — it just no longer takes one of the three
-   * panels in the Divisions section. The card is the only thing suppressed;
-   * nothing that describes what the company does depends on it.
-   */
+  /** Whether to omit this division from homepage cards. */
   hiddenFromHomepage?: boolean;
 };
 
 export const divisions: Division[] = [
   {
-    id: "urban-highways",
-    title: "Urban Highways & Arterials",
-    summary:
-      "Multi-lane expressways, roundabouts and pedestrian-safe streetscapes, built to carry heavy axle loads for decades.",
-    points: [
-      "Multi-lane expressways & interchanges",
-      "Roundabouts & pedestrian-safe streets",
-      "Stormwater drainage & solar LED lighting",
-    ],
-    imageAlt: "Roundabout on a wide urban avenue with landscaped island, palms and motorcycles",
-    dark: true,
-    spanLarge: true,
-    hiddenFromHomepage: true,
-    category: "Asphalt",
-    specLabel: "See the asphalt range",
-  },
-  {
     id: "rural-feeders",
     title: "Rural Feeder Roads",
     summary:
-      "All-weather laterite and chip-seal roads through hilly farmland, with drainage, box culverts and slope stabilisation that hold up through the rainy season.",
+      "All-weather laterite and chip-seal roads, with drainage, box culverts and slope stabilisation.",
     points: [
       "All-weather laterite & chip-seal corridors",
       "Slope stabilisation & box culverts",
       "Erosion-resistant drainage systems",
     ],
-    imageAlt: "Rural feeder road winding along a ridge through terraced hills with a motorcycle in the distance",
+    imageAlt: "Rural feeder road winding along a ridge",
     dark: false,
-    category: "Chemicals & Fuels",
-    specLabel: "See chemicals & fuels",
+    category: "Chemical & Polymer",
+    specLabel: "See chemical & polymer products",
+  },
+  {
+    id: "trenches-drainage",
+    title: "Trenches & Drainage",
+    summary:
+      "Trench and drainage works to help manage water alongside roads and infrastructure.",
+    points: [
+      "Drainage trenches",
+      "Roadside drainage",
+      "Culverts & water management",
+    ],
+    imageAlt: "Roadside drainage works",
+    dark: false,
+    specLabel: "See the full catalogue",
   },
   {
     id: "earthworks",
@@ -106,8 +97,7 @@ export const divisions: Division[] = [
 
 export type ProductCategory =
   | "All Products"
-  | "Asphalt"
-  | "Chemicals & Fuels"
+  | "Chemical & Polymer"
   | "Industrial Minerals"
   | "Laboratory Supplies"
   | "Humidity Control";
@@ -143,13 +133,11 @@ export type Product = {
 
 /**
  * Display order matters twice: this is the order of the filter chips, and it is
- * the order the "All Products" view groups its shelves in. Asphalt leads because
- * it is the flagship line and the one this company is known for.
+ * the order the "All Products" view groups its shelves in.
  */
 export const productCategories: ProductCategory[] = [
   "All Products",
-  "Asphalt",
-  "Chemicals & Fuels",
+  "Chemical & Polymer",
   "Industrial Minerals",
   "Laboratory Supplies",
   "Humidity Control",
@@ -161,7 +149,7 @@ export const products: Product[] = [
     name: "DIPA Ver101",
     tileTitle: "DIPA Ver101",
     tileDescription: "Diisopropanolamine for industrial applications.",
-    category: "Chemicals & Fuels",
+    category: "Chemical & Polymer",
     badge: "Diisopropanolamine · CAS 110-97-4",
     summary: "Diisopropanolamine (DIPA) is an amino alcohol used in industrial applications, including pH adjustment and as an intermediate in chemical processing. Product specifications and suitability depend on the intended application.",
     tileImage: "/images/supplied/dipa-labelled-tank.webp",
@@ -174,28 +162,6 @@ export const products: Product[] = [
     delivery: [],
     unit: "",
     specSource: "General chemical identity; consult product documentation for grade and supply specifications.",
-  },
-  {
-    id: "hma-polymer",
-    tileImage: "/images/hma-asphalt-cutout.webp",
-    tileTitle: "Hot-Mix Asphalt",
-    tileDescription: "For roads and hardstands.",
-    name: "Polymer-Modified Hot-Mix Asphalt",
-    category: "Asphalt",
-    badge: "HMA & Polymer-Modified",
-    summary:
-      "Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.",
-    imageAlt: "Freshly laid hot-mix asphalt surface under a steel drum roller",
-    specs: [
-      { label: "Mix grades", value: "AC 14 / AC 20, polymer-modified" },
-      { label: "Marshall stability", value: "≥ 12 kN at 60 °C" },
-      { label: "Binder content", value: "4.5–5.5% by mass" },
-      { label: "Laydown temperature", value: "150–165 °C" },
-      { label: "Compaction", value: "≥ 97% of Marshall density" },
-    ],
-    delivery: ["Hot-mix truck, 12–20 tons", "Site silo discharge", "Night-shift supply"],
-    unit: "tons",
-    pavementLayer: true,
   },
   {
     id: "hsp-12",
@@ -226,7 +192,7 @@ export const products: Product[] = [
     tileTitle: "Coal Chemical",
     tileDescription: "For industrial processing and fuel applications.",
     name: "Coal Chemical",
-    category: "Chemicals & Fuels",
+    category: "Chemical & Polymer",
     badge: "Formulated · Made to Order",
     summary:
       "Blended coal-based chemical for industrial processing and fuel applications, supplied to a specification agreed with the buyer before the first load.",
@@ -275,7 +241,7 @@ export const products: Product[] = [
     name: "Hydrochloric Acid, Sulfuric Acid & Ethanol",
     tileTitle: "HCl, H₂SO₄ & Ethanol",
     tileDescription: "Chemicals for industrial applications.",
-    category: "Chemicals & Fuels",
+    category: "Chemical & Polymer",
     badge: "Industrial chemicals",
     summary: "Hydrochloric acid (HCl), sulfuric acid (H₂SO₄) and ethanol are industrial chemicals used in a range of manufacturing and processing applications. Each is a distinct chemical; the appropriate grade, concentration and handling requirements depend on the intended use.",
     tileImage: "/images/supplied/chemical-drums.webp",
@@ -387,6 +353,5 @@ export const projects: Project[] = [
 /** Each footer link carries its own target: a label is not an href. */
 /**
  * The flagship lines, as footer links. Derived from `products` rather than
- * typed out, so the footer cannot drift from the catalogue. Hot-mix asphalt
- * always leads because it is the line the company is known for.
+ * typed out, so the footer cannot drift from the catalogue.
  */

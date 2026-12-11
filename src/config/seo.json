@@ -12,8 +12,8 @@
     },
     {
       "path": "/products",
-      "title": "Products — Asphalt, Chemicals & Laboratory Supplies | Zeolf",
-      "description": "Explore hot-mix asphalt, kaolin clay, coal chemical, industrial chemicals, laboratory materials and consumables, and the HSP-12 waterproofing membrane, with specifications.",
+      "title": "Products | Chemicals, Minerals & Laboratory Supplies | Zeolf",
+      "description": "Explore industrial chemicals, kaolin clay, laboratory materials and waterproofing products from Zeolf.",
       "changefreq": "monthly",
       "priority": "0.9",
       "lastmod": "2026-11-30"
@@ -46,7 +46,7 @@
   "faq": [
     {
       "question": "What does Zeolf supply?",
-      "answer": "Zeolf supplies hot-mix asphalt, DIPA Ver101, kaolin clay, coal chemical, hydrochloric acid, sulfuric acid, ethanol, laboratory materials and consumables, and HSP-12 waterproofing membrane."
+      "answer": "Zeolf supplies DIPA Ver101, kaolin clay, coal chemical, hydrochloric acid, sulfuric acid, ethanol, laboratory materials and consumables, and HSP-12 waterproofing membrane."
     },
     {
       "question": "Where does Zeolf deliver?",
@@ -58,11 +58,11 @@
     },
     {
       "question": "Is there a minimum order?",
-      "answer": "Deliveries start at a single truckload — 12 to 20 tons of hot-mix, a pallet of kaolin bags or a drum of HSP-12. Smaller site collections are arranged at the plant in Kicukiro."
+      "answer": "Contact Zeolf to discuss minimum orders and available delivery options."
     },
     {
       "question": "Where is Zeolf based?",
-      "answer": "KK31 Ave, Kicukiro, Kigali, Rwanda. The asphalt plant, the bagging line and the warehouse are all on that site, which is why call-off schedules can be short."
+      "answer": "KK31 Ave, Kicukiro, Kigali, Rwanda."
     }
   ]
 }

@@ -46,7 +46,7 @@ export function organisationSchema() {
     legalName: brand.legalName,
     url: `${ORIGIN}/`,
     description:
-      "Infrastructure materials including hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and waterproofing supplies, alongside road construction services.",
+      "Infrastructure materials including industrial chemicals, kaolin clay, coal chemical, laboratory materials and waterproofing supplies, alongside road construction services.",
     email: brand.email,
     telephone: brand.phone,
     address: {

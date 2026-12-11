@@ -1,6 +1,6 @@
 # Zeolf — Connecting Every Horizon.
 
-> Zeolf supplies hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane — and builds the feeder roads and urban highways they go into.
+> Zeolf supplies industrial chemicals, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane — and builds roads and infrastructure.
 
 Registered as Zeolf. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
 Contact: consult@zeolf.com or +250 791 566 545.
@@ -11,34 +11,33 @@ Catalogue: https://zeolf-road.vercel.app/products
 ## What this site contains
 
 - [Zeolf | Roads, Construction & Materials](https://zeolf-road.vercel.app/) — Zeolf supplies construction materials and builds roads and infrastructure that connect communities.
-- [Products — Asphalt, Chemicals & Laboratory Supplies | Zeolf](https://zeolf-road.vercel.app/products) — Explore hot-mix asphalt, kaolin clay, coal chemical, industrial chemicals, laboratory materials and consumables, and the HSP-12 waterproofing membrane, with specifications.
+- [Products | Chemicals, Minerals & Laboratory Supplies | Zeolf](https://zeolf-road.vercel.app/products) — Explore industrial chemicals, kaolin clay, laboratory materials and waterproofing products from Zeolf.
 - [Projects | Zeolf](https://zeolf-road.vercel.app/projects) — Explore Zeolf road construction and infrastructure projects.
 - [What we build | Zeolf](https://zeolf-road.vercel.app/divisions) — Explore Zeolf road construction and earthworks divisions.
 - [Contact Zeolf | Roads & Materials](https://zeolf-road.vercel.app/contact) — Contact Zeolf about road construction, infrastructure projects, industrial materials and product information.
 
-- [Asphalt](https://zeolf-road.vercel.app/products#category-asphalt)
-- [Chemicals & Fuels](https://zeolf-road.vercel.app/products#category-chemicals-fuels)
+- [Chemical & Polymer](https://zeolf-road.vercel.app/products#category-chemical-polymer)
 - [Industrial Minerals](https://zeolf-road.vercel.app/products#category-industrial-minerals)
 - [Laboratory Supplies](https://zeolf-road.vercel.app/products#category-laboratory-supplies)
 - [Humidity Control](https://zeolf-road.vercel.app/products#category-humidity-control)
 
 ## Divisions
 
-### Urban Highways & Arterials
-
-Multi-lane expressways, roundabouts and pedestrian-safe streetscapes, built to carry heavy axle loads for decades.
-
-- Multi-lane expressways & interchanges
-- Roundabouts & pedestrian-safe streets
-- Stormwater drainage & solar LED lighting
-
 ### Rural Feeder Roads
 
-All-weather laterite and chip-seal roads through hilly farmland, with drainage, box culverts and slope stabilisation that hold up through the rainy season.
+All-weather laterite and chip-seal roads, with drainage, box culverts and slope stabilisation.
 
 - All-weather laterite & chip-seal corridors
 - Slope stabilisation & box culverts
 - Erosion-resistant drainage systems
+
+### Trenches & Drainage
+
+Trench and drainage works to help manage water alongside roads and infrastructure.
+
+- Drainage trenches
+- Roadside drainage
+- Culverts & water management
 
 ### Earthworks & Precision Grading
 
@@ -50,11 +49,11 @@ GPS-guided graders, vibratory rollers and soil stabilisation. We grade the forma
 
 ## Products
 
-7 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Laboratory Supplies, Humidity Control. Explore the catalogue at https://zeolf-road.vercel.app/products.
+6 product lines across Chemical & Polymer, Industrial Minerals, Laboratory Supplies, Humidity Control. Explore the catalogue at https://zeolf-road.vercel.app/products.
 
 ### DIPA Ver101
 
-*Chemicals & Fuels — Diisopropanolamine · CAS 110-97-4.*
+*Chemical & Polymer — Diisopropanolamine · CAS 110-97-4.*
 
 Diisopropanolamine (DIPA) is an amino alcohol used in industrial applications, including pH adjustment and as an intermediate in chemical processing. Product specifications and suitability depend on the intended application.
 
@@ -65,24 +64,6 @@ Specifications:
 - CAS number: 110-97-4
 
 Page: https://zeolf-road.vercel.app/products/dipa
-
-### Polymer-Modified Hot-Mix Asphalt
-
-*Asphalt — HMA & Polymer-Modified. Sold by tons.*
-
-Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.
-
-Specifications:
-
-- Mix grades: AC 14 / AC 20, polymer-modified
-- Marshall stability: ≥ 12 kN at 60 °C
-- Binder content: 4.5–5.5% by mass
-- Laydown temperature: 150–165 °C
-- Compaction: ≥ 97% of Marshall density
-
-Delivery: Hot-mix truck, 12–20 tons; Site silo discharge; Night-shift supply.
-
-Page: https://zeolf-road.vercel.app/products/hma-polymer
 
 ### HSP-12 Advanced Humidity & Waterproofing Membrane
 
@@ -104,7 +85,7 @@ Page: https://zeolf-road.vercel.app/products/hsp-12
 
 ### Coal Chemical
 
-*Chemicals & Fuels — Formulated · Made to Order. Sold by tons.*
+*Chemical & Polymer — Formulated · Made to Order. Sold by tons.*
 
 Blended coal-based chemical for industrial processing and fuel applications, supplied to a specification agreed with the buyer before the first load.
 
@@ -141,7 +122,7 @@ Page: https://zeolf-road.vercel.app/products/kaolin-clay
 
 ### Hydrochloric Acid, Sulfuric Acid & Ethanol
 
-*Chemicals & Fuels — Industrial chemicals.*
+*Chemical & Polymer — Industrial chemicals.*
 
 Hydrochloric acid (HCl), sulfuric acid (H₂SO₄) and ethanol are industrial chemicals used in a range of manufacturing and processing applications. Each is a distinct chemical; the appropriate grade, concentration and handling requirements depend on the intended use.
 
