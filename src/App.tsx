@@ -72,11 +72,11 @@ function Home() {
       </div>
       <div className="mosaic-cell mosaic-bottom"><img src="/images/mosaic/subgrade.webp" srcSet={imageSrcSet("/images/mosaic/subgrade.webp")} sizes="25vw" alt="" loading="lazy" /></div>
     </section>
-    <section id="products" className="asphalt-feature mt-3 bg-white px-6 pt-16 text-center">
+    <section id="products" className="dipa-feature mt-3 bg-white px-6 pt-16 text-center">
       <h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[52px]">DIPA Ver101 for the roads ahead.</h2>
       <p className="mt-2 text-[18px] sm:text-[20px]">A soil stabilisation concept in development.</p>
       <a href="/products/dipa" className={`${pill} mt-6`}>Explore DIPA Ver101</a>
-      <img className="asphalt-cutout" loading="lazy" decoding="async" src="/images/supplied/dipa-labelled-tank.webp" alt="Illustrative industrial tank labelled DIPA Ver101" />
+      <img className="dipa-cutout" loading="lazy" decoding="async" src="/images/supplied/dipa-labelled-tank.webp" alt="Illustrative industrial tank labelled DIPA Ver101" />
     </section>
     <section aria-label="Explore our products" className="product-tiles mx-3 mt-3 grid gap-3 md:grid-cols-2">
       {products.map((product) => <article key={product.id} className="product-tile">
