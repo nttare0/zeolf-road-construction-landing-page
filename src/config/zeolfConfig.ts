@@ -315,7 +315,7 @@ export const products: Product[] = [
 export type Project = {
   id: string;
   title: string;
-  kind: "Asphalt works" | "Road formation";
+  kind: "Soil stabilisation" | "Road formation";
   /**
    * Three facts per card, labelled per project. The previous shape hard-coded
    * Length / Terrain / Status on all three, which only makes sense for a job
@@ -330,8 +330,8 @@ export type Project = {
 
 /**
  * Photographed on Zeolf sites, not stock. Every claim in a summary is something
- * visible in its own photograph: the asphalt slab against the pavers, the lime
- * being spread by hand, the formation cut between kerbs.
+ * visible in its own photograph: the paved entrance, the lime being spread by
+ * hand, and the formation cut between kerbs.
  *
  * The summaries describe the work and nothing else — the layer, the method, the
  * extent. What else was in the frame is not the card's business: a parked car or
@@ -342,15 +342,15 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "asphalt-hardstand",
-    title: "Commercial hardstand in asphalt",
-    kind: "Asphalt works",
+    title: "Commercial hardstand with DIPA Ver101",
+    kind: "Soil stabilisation",
     stats: [
-      { label: "Surface", value: "Asphalt" },
+      { label: "Product", value: "DIPA Ver101" },
       { label: "Access", value: "Gated" },
       { label: "Status", value: "In service" },
     ],
     summary:
-      "A paved entrance leading to a gated property, with gravel shoulders on either side.",
+      "A paved entrance to a gated property, using DIPA Ver101, with gravel shoulders on either side.",
     image: "/images/mosaic/entrance.webp",
     imageAlt: "Paved entrance leading to a gate, with gravel shoulders and workers nearby",
   },

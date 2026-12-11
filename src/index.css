@@ -105,8 +105,8 @@ body {
 .mosaic-copy p { max-width: 34ch; margin-top: 14px; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.4; }
 .mosaic-link { display: inline-flex; align-items: center; color: #0066cc; font-size: 14px; font-weight: 500; padding: 0 10px; }
 .mosaic-link:hover { text-decoration: underline; }
-.asphalt-feature { overflow: hidden; }
-.asphalt-cutout { display: block; width: min(900px, 100%); max-height: 420px; object-fit: contain; object-position: bottom; margin: 25px auto 0; }
+.dipa-feature { overflow: hidden; }
+.dipa-cutout { display: block; width: min(900px, 100%); max-height: 420px; object-fit: contain; object-position: bottom; margin: 25px auto 0; }
 .product-tile { min-height: 500px; display: flex; flex-direction: column; align-items: center; overflow: hidden; background: #f5f5f7; text-align: center; }
 .product-tile:not(:has(img)) { justify-content: center; background: #e8e8ed; }
 .product-tile-copy { position: relative; z-index: 1; padding: 42px 24px 24px; }
