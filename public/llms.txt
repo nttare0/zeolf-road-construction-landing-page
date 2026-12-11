@@ -8,7 +8,7 @@ not run JavaScript see very little of a single-page app.
 ## Pages
 
 - [Zeolf | Roads, Construction & Materials](https://zeolf-road.vercel.app/): Zeolf supplies construction materials and builds roads and infrastructure that connect communities.
-- [Products — Asphalt, Chemicals & Laboratory Supplies | Zeolf](https://zeolf-road.vercel.app/products): Explore hot-mix asphalt, kaolin clay, coal chemical, industrial chemicals, laboratory materials and consumables, and the HSP-12 waterproofing membrane, with specifications.
+- [Products | Chemicals, Minerals & Laboratory Supplies | Zeolf](https://zeolf-road.vercel.app/products): Explore industrial chemicals, kaolin clay, laboratory materials and waterproofing products from Zeolf.
 - [Projects | Zeolf](https://zeolf-road.vercel.app/projects): Explore Zeolf road construction and infrastructure projects.
 - [What we build | Zeolf](https://zeolf-road.vercel.app/divisions): Explore Zeolf road construction and earthworks divisions.
 - [Contact Zeolf | Roads & Materials](https://zeolf-road.vercel.app/contact): Contact Zeolf about road construction, infrastructure projects, industrial materials and product information.

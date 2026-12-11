@@ -35,7 +35,7 @@ export function renderSiteText(): string {
   out.push(`# ${brand.name} — ${brand.tagline}`);
   out.push("");
   out.push(
-    `> ${brand.name} supplies hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane — and builds the feeder roads and urban highways they go into.`,
+    `> ${brand.name} supplies industrial chemicals, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane — and builds roads and infrastructure.`,
   );
   out.push("");
   // Deliberately duplication-free: an answer engine quoting this line should not
@@ -84,10 +84,22 @@ export function renderSiteText(): string {
     out.push("");
     out.push(p.summary);
     out.push("");
-    out.push("Specifications:");
+    out.push(p.id === "dipa" ? "Product overview:" : "Specifications:");
+    if (p.specSource) {
+      out.push("");
+      out.push(p.specSource);
+    }
     out.push("");
     for (const s of p.specs) out.push(`- ${s.label}: ${s.value}`);
     out.push("");
+    if (p.details) {
+      for (const detail of p.details) {
+        out.push(`#### ${detail.title}`);
+        out.push("");
+        out.push(detail.text);
+        out.push("");
+      }
+    }
     if (p.delivery.length) {
       out.push(`Delivery: ${p.delivery.join("; ")}.`);
       out.push("");

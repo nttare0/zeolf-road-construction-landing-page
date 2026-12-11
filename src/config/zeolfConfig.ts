@@ -8,7 +8,7 @@ export const brand = {
   name: "Zeolf",
   legalName: "Zeolf",
   tagline: "Connecting Every Horizon.",
-  focus: ["Construction", "Industrial Minerals", "Chemicals & Fuels", "Humidity Control"] as const,
+  focus: ["Construction", "Industrial Minerals", "Chemical & Polymer", "Humidity Control"] as const,
   // Real details, taken from the company's other live site (zeolf.vercel.app).
   email: "consult@zeolf.com",
   // `tel:` needs the exact dialable string; the display form can group digits.
@@ -23,7 +23,7 @@ export const brand = {
   // materials supplier that also builds. The products come first because that is
   // what a buyer arriving here is looking for.
   heroSub:
-    "Zeolf supplies asphalt, kaolin, coal, chemicals and waterproofing materials.",
+    "Zeolf supplies kaolin, coal, chemicals and waterproofing materials.",
   heroPrimaryCta: { label: "Browse the range", href: "#products" },
   heroSecondaryCta: { label: "See the projects", href: "#projects" },
 } as const;
@@ -45,48 +45,39 @@ export type Division = {
    */
   category?: Exclude<ProductCategory, "All Products">;
   specLabel: string;
-  /**
-   * Still offered, but not shown as a card on the homepage. Urban Highways is
-   * a real division — it stays on the divisions page, in the footer, the
-   * structured data and /site.txt — it just no longer takes one of the three
-   * panels in the Divisions section. The card is the only thing suppressed;
-   * nothing that describes what the company does depends on it.
-   */
+  /** Whether to omit this division from homepage cards. */
   hiddenFromHomepage?: boolean;
 };
 
 export const divisions: Division[] = [
   {
-    id: "urban-highways",
-    title: "Urban Highways & Arterials",
-    summary:
-      "Multi-lane expressways, roundabouts and pedestrian-safe streetscapes, built to carry heavy axle loads for decades.",
-    points: [
-      "Multi-lane expressways & interchanges",
-      "Roundabouts & pedestrian-safe streets",
-      "Stormwater drainage & solar LED lighting",
-    ],
-    imageAlt: "Roundabout on a wide urban avenue with landscaped island, palms and motorcycles",
-    dark: true,
-    spanLarge: true,
-    hiddenFromHomepage: true,
-    category: "Asphalt",
-    specLabel: "See the asphalt range",
-  },
-  {
     id: "rural-feeders",
     title: "Rural Feeder Roads",
     summary:
-      "All-weather laterite and chip-seal roads through hilly farmland, with drainage, box culverts and slope stabilisation that hold up through the rainy season.",
+      "All-weather laterite and chip-seal roads, with drainage, box culverts and slope stabilisation.",
     points: [
       "All-weather laterite & chip-seal corridors",
       "Slope stabilisation & box culverts",
       "Erosion-resistant drainage systems",
     ],
-    imageAlt: "Rural feeder road winding along a ridge through terraced hills with a motorcycle in the distance",
+    imageAlt: "Rural feeder road winding along a ridge",
     dark: false,
-    category: "Chemicals & Fuels",
-    specLabel: "See chemicals & fuels",
+    category: "Chemical & Polymer",
+    specLabel: "See chemical & polymer products",
+  },
+  {
+    id: "trenches-drainage",
+    title: "Trenches & Drainage",
+    summary:
+      "Trench and drainage works to help manage water alongside roads and infrastructure.",
+    points: [
+      "Drainage trenches",
+      "Roadside drainage",
+      "Culverts & water management",
+    ],
+    imageAlt: "Roadside drainage works",
+    dark: false,
+    specLabel: "See the full catalogue",
   },
   {
     id: "earthworks",
@@ -106,8 +97,7 @@ export const divisions: Division[] = [
 
 export type ProductCategory =
   | "All Products"
-  | "Asphalt"
-  | "Chemicals & Fuels"
+  | "Chemical & Polymer"
   | "Industrial Minerals"
   | "Laboratory Supplies"
   | "Humidity Control";
@@ -123,6 +113,7 @@ export type Product = {
   tileImage?: string;
   imageAlt: string;
   specs: { label: string; value: string }[];
+  details?: { title: string; text: string }[];
   delivery: string[];
   unit: string;
   /**
@@ -143,13 +134,11 @@ export type Product = {
 
 /**
  * Display order matters twice: this is the order of the filter chips, and it is
- * the order the "All Products" view groups its shelves in. Asphalt leads because
- * it is the flagship line and the one this company is known for.
+ * the order the "All Products" view groups its shelves in.
  */
 export const productCategories: ProductCategory[] = [
   "All Products",
-  "Asphalt",
-  "Chemicals & Fuels",
+  "Chemical & Polymer",
   "Industrial Minerals",
   "Laboratory Supplies",
   "Humidity Control",
@@ -160,42 +149,28 @@ export const products: Product[] = [
     id: "dipa",
     name: "DIPA Ver101",
     tileTitle: "DIPA Ver101",
-    tileDescription: "Diisopropanolamine for industrial applications.",
-    category: "Chemicals & Fuels",
-    badge: "Diisopropanolamine · CAS 110-97-4",
-    summary: "Diisopropanolamine (DIPA) is an amino alcohol used in industrial applications, including pH adjustment and as an intermediate in chemical processing. Product specifications and suitability depend on the intended application.",
+    tileDescription: "A soil stabilisation concept for roads and civil works.",
+    category: "Chemical & Polymer",
+    badge: "Polymer-based soil stabilisation · In development",
+    summary: "DIPA Ver101 is a polymer-based soil stabilisation formulation in development for road construction and civil engineering. The concept explores combining complementary polymers to support soil binding and improve stabilisation. Performance and suitability are subject to formulation and testing.",
     tileImage: "/images/supplied/dipa-labelled-tank.webp",
     imageAlt: "Illustrative industrial tank labelled DIPA Ver101",
     specs: [
-      { label: "Chemical", value: "Diisopropanolamine" },
-      { label: "Formula", value: "C₆H₁₅NO₂" },
-      { label: "CAS number", value: "110-97-4" },
+      { label: "Status", value: "Product development concept" },
+      { label: "Technology", value: "Proposed two-polymer soil stabilisation system" },
+      { label: "Intended applications", value: "Rural roads, subgrade, road base and industrial access roads" },
+      { label: "Proposed variants", value: "Red, green and black for product identification" },
     ],
     delivery: [],
     unit: "",
-    specSource: "General chemical identity; consult product documentation for grade and supply specifications.",
-  },
-  {
-    id: "hma-polymer",
-    tileImage: "/images/hma-asphalt-cutout.webp",
-    tileTitle: "Hot-Mix Asphalt",
-    tileDescription: "For roads and hardstands.",
-    name: "Polymer-Modified Hot-Mix Asphalt",
-    category: "Asphalt",
-    badge: "HMA & Polymer-Modified",
-    summary:
-      "Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.",
-    imageAlt: "Freshly laid hot-mix asphalt surface under a steel drum roller",
-    specs: [
-      { label: "Mix grades", value: "AC 14 / AC 20, polymer-modified" },
-      { label: "Marshall stability", value: "≥ 12 kN at 60 °C" },
-      { label: "Binder content", value: "4.5–5.5% by mass" },
-      { label: "Laydown temperature", value: "150–165 °C" },
-      { label: "Compaction", value: "≥ 97% of Marshall density" },
+    specSource: "Development concept only. Polymer compatibility, formulation and performance require evaluation. Colours do not imply different performance levels.",
+    details: [
+      { title: "The formulation concept", text: "DIPA Ver101 is being developed as a polymer-based soil stabilisation formulation. The concept combines polymer components, water, colourants and selected chemical solutions. Its intended role is to support soil binding and stabilisation for road construction and other civil works." },
+      { title: "How the two-polymer concept works", text: "The proposed approach combines polymers with complementary roles: one may contribute to soil particle adhesion and cohesion, while the other may support film formation, flexibility or water resistance. A combined system is intended to work together, but improved performance cannot be assumed without testing." },
+      { title: "Intended applications", text: "Potential applications include rural road stabilisation, road subgrade improvement, road base and sub-base, and industrial access roads. Suitability depends on the soil, formulation and project conditions and must be evaluated for each use." },
+      { title: "Colour variants", text: "Red (R), green (G) and black (B) are proposed as product identification variants. Their colours do not establish different performance levels; any differences must be supported by formulation data and test results." },
+      { title: "Development and testing", text: "Mixing two polymers does not automatically produce a stronger system. Compatibility, molecular interactions, pH, ionic strength, concentration and curing conditions need evaluation. Performance, specifications and availability have not been established by this concept." },
     ],
-    delivery: ["Hot-mix truck, 12–20 tons", "Site silo discharge", "Night-shift supply"],
-    unit: "tons",
-    pavementLayer: true,
   },
   {
     id: "hsp-12",
@@ -219,6 +194,11 @@ export const products: Product[] = [
     unit: "drums",
     specSource:
       "Product description and application method supplied by Zeolf. Coverage per litre is quoted per substrate and coat build.",
+    details: [
+      { title: "Where it can be used", text: "HSP-12 is described for concrete and masonry applications including foundations, roofs, bathrooms, basements and damp walls. Confirm the substrate, exposure and suitability for your project before use." },
+      { title: "Application and coverage", text: "The stated application methods include brush, roller and airless sprayer. Coverage depends on the substrate and coat build; request the current product instructions and project-specific guidance before application." },
+      { title: "Product information", text: "The product is described as a liquid containing sodium silicate and emulsified polymer. Ask for the current technical and safety documentation, packaging and availability before ordering." },
+    ],
   },
   {
     id: "coal-chemical",
@@ -226,7 +206,7 @@ export const products: Product[] = [
     tileTitle: "Coal Chemical",
     tileDescription: "For industrial processing and fuel applications.",
     name: "Coal Chemical",
-    category: "Chemicals & Fuels",
+    category: "Chemical & Polymer",
     badge: "Formulated · Made to Order",
     summary:
       "Blended coal-based chemical for industrial processing and fuel applications, supplied to a specification agreed with the buyer before the first load.",
@@ -245,6 +225,11 @@ export const products: Product[] = [
     unit: "tons",
     specSource:
       "No fixed grade is published: this line is blended to a buyer's specification, so the contract sets the figures.",
+    details: [
+      { title: "Industrial applications", text: "Coal-based materials may be used in fuel and industrial processing applications. The appropriate material depends on the customer's process, feedstock and technical requirements." },
+      { title: "Development concept", text: "Zeolf is developing a coal-chemical platform to explore coal-derived materials and chemical intermediates. Potential processing pathways include carbonisation, gasification, pyrolysis, extraction and separation; these are development pathways, not a guarantee of current production capacity." },
+      { title: "Specifications and enquiries", text: "Product specifications should be agreed for each order. Discuss the intended use, required analysis, quantity, packaging and availability with Zeolf before purchase." },
+    ],
   },
   {
     id: "kaolin-clay",
@@ -269,13 +254,18 @@ export const products: Product[] = [
     unit: "tons",
     specSource:
       "Typical published values for industrial-grade kaolin. Grade certificates issued per lot.",
+    details: [
+      { title: "About kaolin", text: "Kaolin is a clay mineral used in applications such as ceramics, paints, paper, rubber and fillers. Requirements for whiteness, particle size and other properties vary by application and grade." },
+      { title: "Grade and specifications", text: "The listed values are typical published reference figures, not a guarantee for a particular Zeolf lot. Request the available grade documentation and a lot-specific certificate before selecting a material." },
+      { title: "Packaging and enquiries", text: "Discuss the required grade, quantity, packaging and delivery arrangements with Zeolf; availability and terms should be confirmed for each order." },
+    ],
   },
   {
     id: "industrial-chemicals",
     name: "Hydrochloric Acid, Sulfuric Acid & Ethanol",
     tileTitle: "HCl, H₂SO₄ & Ethanol",
     tileDescription: "Chemicals for industrial applications.",
-    category: "Chemicals & Fuels",
+    category: "Chemical & Polymer",
     badge: "Industrial chemicals",
     summary: "Hydrochloric acid (HCl), sulfuric acid (H₂SO₄) and ethanol are industrial chemicals used in a range of manufacturing and processing applications. Each is a distinct chemical; the appropriate grade, concentration and handling requirements depend on the intended use.",
     tileImage: "/images/supplied/chemical-drums.webp",
@@ -289,6 +279,11 @@ export const products: Product[] = [
     delivery: [],
     unit: "",
     specSource: "General chemical information. Consult the applicable safety data sheet and product documentation for handling, storage and specification details.",
+    details: [
+      { title: "Understanding the range", text: "Hydrochloric acid, sulfuric acid and ethanol are distinct chemicals. The appropriate product, grade and concentration depend on the process and intended use." },
+      { title: "Handling and storage", text: "Each chemical has its own hazards and handling requirements. Consult the applicable safety data sheet and follow local requirements for storage, handling and transport." },
+      { title: "Request product information", text: "When enquiring, specify the chemical, intended application, required grade or concentration, quantity and packaging. Confirm availability and documentation with Zeolf." },
+    ],
   },
   {
     id: "laboratory-materials-consumables",
@@ -308,6 +303,11 @@ export const products: Product[] = [
     delivery: [],
     unit: "",
     specSource: "General information; availability and specifications vary by item.",
+    details: [
+      { title: "Intended use", text: "Laboratory materials and consumables support activities such as sample preparation, handling and testing. The appropriate items depend on the procedure and the laboratory's requirements." },
+      { title: "Selecting supplies", text: "Consider compatibility with samples and methods, required dimensions, material and any applicable quality requirements. Specifications vary by item." },
+      { title: "Availability and enquiries", text: "Contact Zeolf with the item names, specifications and quantities needed. Availability, documentation and packaging should be confirmed for each enquiry." },
+    ],
   },
 
 ];
@@ -387,6 +387,5 @@ export const projects: Project[] = [
 /** Each footer link carries its own target: a label is not an href. */
 /**
  * The flagship lines, as footer links. Derived from `products` rather than
- * typed out, so the footer cannot drift from the catalogue. Hot-mix asphalt
- * always leads because it is the line the company is known for.
+ * typed out, so the footer cannot drift from the catalogue.
  */

@@ -1,6 +1,6 @@
 # Zeolf — Connecting Every Horizon.
 
-> Zeolf supplies hot-mix asphalt, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane — and builds the feeder roads and urban highways they go into.
+> Zeolf supplies industrial chemicals, kaolin clay, coal chemical, laboratory materials and consumables, and HSP-12 waterproofing membrane — and builds roads and infrastructure.
 
 Registered as Zeolf. Based at KK31 Ave, Kicukiro, Kigali, Rwanda.
 Contact: consult@zeolf.com or +250 791 566 545.
@@ -11,34 +11,33 @@ Catalogue: https://zeolf-road.vercel.app/products
 ## What this site contains
 
 - [Zeolf | Roads, Construction & Materials](https://zeolf-road.vercel.app/) — Zeolf supplies construction materials and builds roads and infrastructure that connect communities.
-- [Products — Asphalt, Chemicals & Laboratory Supplies | Zeolf](https://zeolf-road.vercel.app/products) — Explore hot-mix asphalt, kaolin clay, coal chemical, industrial chemicals, laboratory materials and consumables, and the HSP-12 waterproofing membrane, with specifications.
+- [Products | Chemicals, Minerals & Laboratory Supplies | Zeolf](https://zeolf-road.vercel.app/products) — Explore industrial chemicals, kaolin clay, laboratory materials and waterproofing products from Zeolf.
 - [Projects | Zeolf](https://zeolf-road.vercel.app/projects) — Explore Zeolf road construction and infrastructure projects.
 - [What we build | Zeolf](https://zeolf-road.vercel.app/divisions) — Explore Zeolf road construction and earthworks divisions.
 - [Contact Zeolf | Roads & Materials](https://zeolf-road.vercel.app/contact) — Contact Zeolf about road construction, infrastructure projects, industrial materials and product information.
 
-- [Asphalt](https://zeolf-road.vercel.app/products#category-asphalt)
-- [Chemicals & Fuels](https://zeolf-road.vercel.app/products#category-chemicals-fuels)
+- [Chemical & Polymer](https://zeolf-road.vercel.app/products#category-chemical-polymer)
 - [Industrial Minerals](https://zeolf-road.vercel.app/products#category-industrial-minerals)
 - [Laboratory Supplies](https://zeolf-road.vercel.app/products#category-laboratory-supplies)
 - [Humidity Control](https://zeolf-road.vercel.app/products#category-humidity-control)
 
 ## Divisions
 
-### Urban Highways & Arterials
-
-Multi-lane expressways, roundabouts and pedestrian-safe streetscapes, built to carry heavy axle loads for decades.
-
-- Multi-lane expressways & interchanges
-- Roundabouts & pedestrian-safe streets
-- Stormwater drainage & solar LED lighting
-
 ### Rural Feeder Roads
 
-All-weather laterite and chip-seal roads through hilly farmland, with drainage, box culverts and slope stabilisation that hold up through the rainy season.
+All-weather laterite and chip-seal roads, with drainage, box culverts and slope stabilisation.
 
 - All-weather laterite & chip-seal corridors
 - Slope stabilisation & box culverts
 - Erosion-resistant drainage systems
+
+### Trenches & Drainage
+
+Trench and drainage works to help manage water alongside roads and infrastructure.
+
+- Drainage trenches
+- Roadside drainage
+- Culverts & water management
 
 ### Earthworks & Precision Grading
 
@@ -50,39 +49,44 @@ GPS-guided graders, vibratory rollers and soil stabilisation. We grade the forma
 
 ## Products
 
-7 product lines across Asphalt, Chemicals & Fuels, Industrial Minerals, Laboratory Supplies, Humidity Control. Explore the catalogue at https://zeolf-road.vercel.app/products.
+6 product lines across Chemical & Polymer, Industrial Minerals, Laboratory Supplies, Humidity Control. Explore the catalogue at https://zeolf-road.vercel.app/products.
 
 ### DIPA Ver101
 
-*Chemicals & Fuels — Diisopropanolamine · CAS 110-97-4.*
+*Chemical & Polymer — Polymer-based soil stabilisation · In development.*
 
-Diisopropanolamine (DIPA) is an amino alcohol used in industrial applications, including pH adjustment and as an intermediate in chemical processing. Product specifications and suitability depend on the intended application.
+DIPA Ver101 is a polymer-based soil stabilisation formulation in development for road construction and civil engineering. The concept explores combining complementary polymers to support soil binding and improve stabilisation. Performance and suitability are subject to formulation and testing.
 
-Specifications:
+Product overview:
 
-- Chemical: Diisopropanolamine
-- Formula: C₆H₁₅NO₂
-- CAS number: 110-97-4
+Development concept only. Polymer compatibility, formulation and performance require evaluation. Colours do not imply different performance levels.
+
+- Status: Product development concept
+- Technology: Proposed two-polymer soil stabilisation system
+- Intended applications: Rural roads, subgrade, road base and industrial access roads
+- Proposed variants: Red, green and black for product identification
+
+#### The formulation concept
+
+DIPA Ver101 is being developed as a polymer-based soil stabilisation formulation. The concept combines polymer components, water, colourants and selected chemical solutions. Its intended role is to support soil binding and stabilisation for road construction and other civil works.
+
+#### How the two-polymer concept works
+
+The proposed approach combines polymers with complementary roles: one may contribute to soil particle adhesion and cohesion, while the other may support film formation, flexibility or water resistance. A combined system is intended to work together, but improved performance cannot be assumed without testing.
+
+#### Intended applications
+
+Potential applications include rural road stabilisation, road subgrade improvement, road base and sub-base, and industrial access roads. Suitability depends on the soil, formulation and project conditions and must be evaluated for each use.
+
+#### Colour variants
+
+Red (R), green (G) and black (B) are proposed as product identification variants. Their colours do not establish different performance levels; any differences must be supported by formulation data and test results.
+
+#### Development and testing
+
+Mixing two polymers does not automatically produce a stronger system. Compatibility, molecular interactions, pH, ionic strength, concentration and curing conditions need evaluation. Performance, specifications and availability have not been established by this concept.
 
 Page: https://zeolf-road.vercel.app/products/dipa
-
-### Polymer-Modified Hot-Mix Asphalt
-
-*Asphalt — HMA & Polymer-Modified. Sold by tons.*
-
-Wearing course and binder mixes that resist rutting under heavy urban axle loads. Marshall stability tested for tropical heat.
-
-Specifications:
-
-- Mix grades: AC 14 / AC 20, polymer-modified
-- Marshall stability: ≥ 12 kN at 60 °C
-- Binder content: 4.5–5.5% by mass
-- Laydown temperature: 150–165 °C
-- Compaction: ≥ 97% of Marshall density
-
-Delivery: Hot-mix truck, 12–20 tons; Site silo discharge; Night-shift supply.
-
-Page: https://zeolf-road.vercel.app/products/hma-polymer
 
 ### HSP-12 Advanced Humidity & Waterproofing Membrane
 
@@ -92,11 +96,25 @@ A high-performance liquid membrane of reactive sodium silicate and emulsified po
 
 Specifications:
 
+Product description and application method supplied by Zeolf. Coverage per litre is quoted per substrate and coat build.
+
 - Ideal for: Foundations, roofs, bathrooms, basements, damp walls
 - Application: Brush, roller or airless sprayer
 - Result: Long-lasting, breathable, zero-damp protection
 - Active ingredients: Reactive sodium silicate + emulsified polymer
 - Form: Liquid, 40 kg net drum
+
+#### Where it can be used
+
+HSP-12 is described for concrete and masonry applications including foundations, roofs, bathrooms, basements and damp walls. Confirm the substrate, exposure and suitability for your project before use.
+
+#### Application and coverage
+
+The stated application methods include brush, roller and airless sprayer. Coverage depends on the substrate and coat build; request the current product instructions and project-specific guidance before application.
+
+#### Product information
+
+The product is described as a liquid containing sodium silicate and emulsified polymer. Ask for the current technical and safety documentation, packaging and availability before ordering.
 
 Delivery: 40 kg net drum.
 
@@ -104,17 +122,31 @@ Page: https://zeolf-road.vercel.app/products/hsp-12
 
 ### Coal Chemical
 
-*Chemicals & Fuels — Formulated · Made to Order. Sold by tons.*
+*Chemical & Polymer — Formulated · Made to Order. Sold by tons.*
 
 Blended coal-based chemical for industrial processing and fuel applications, supplied to a specification agreed with the buyer before the first load.
 
 Specifications:
+
+No fixed grade is published: this line is blended to a buyer's specification, so the contract sets the figures.
 
 - Form: Powder or briquette, to order
 - Packaging: 25 kg / 50 kg bags, 1 t bags
 - Specification: Agreed per contract
 - Analysis: Proximate and ultimate, third-party lab
 - Origin: Sourced region stated per lot
+
+#### Industrial applications
+
+Coal-based materials may be used in fuel and industrial processing applications. The appropriate material depends on the customer's process, feedstock and technical requirements.
+
+#### Development concept
+
+Zeolf is developing a coal-chemical platform to explore coal-derived materials and chemical intermediates. Potential processing pathways include carbonisation, gasification, pyrolysis, extraction and separation; these are development pathways, not a guarantee of current production capacity.
+
+#### Specifications and enquiries
+
+Product specifications should be agreed for each order. Discuss the intended use, required analysis, quantity, packaging and availability with Zeolf before purchase.
 
 Delivery: Bagged, 25 t per truck; Bulk tipper; Sample lots on request.
 
@@ -128,6 +160,8 @@ Hydrated aluminium silicate for ceramics, paint, rubber, paper and construction 
 
 Specifications:
 
+Typical published values for industrial-grade kaolin. Grade certificates issued per lot.
+
 - Formula: Al₂Si₂O₅(OH)₄
 - CAS number: 1332-58-7
 - Whiteness: ≥ 88 ISO, typical
@@ -135,22 +169,48 @@ Specifications:
 - Moisture: ≤ 1.0%
 - pH (10% slurry): 4.0–6.0
 
+#### About kaolin
+
+Kaolin is a clay mineral used in applications such as ceramics, paints, paper, rubber and fillers. Requirements for whiteness, particle size and other properties vary by application and grade.
+
+#### Grade and specifications
+
+The listed values are typical published reference figures, not a guarantee for a particular Zeolf lot. Request the available grade documentation and a lot-specific certificate before selecting a material.
+
+#### Packaging and enquiries
+
+Discuss the required grade, quantity, packaging and delivery arrangements with Zeolf; availability and terms should be confirmed for each order.
+
 Delivery: 25 kg / 50 kg bags; 1 t bulk bags; Powder or micronised.
 
 Page: https://zeolf-road.vercel.app/products/kaolin-clay
 
 ### Hydrochloric Acid, Sulfuric Acid & Ethanol
 
-*Chemicals & Fuels — Industrial chemicals.*
+*Chemical & Polymer — Industrial chemicals.*
 
 Hydrochloric acid (HCl), sulfuric acid (H₂SO₄) and ethanol are industrial chemicals used in a range of manufacturing and processing applications. Each is a distinct chemical; the appropriate grade, concentration and handling requirements depend on the intended use.
 
 Specifications:
 
+General chemical information. Consult the applicable safety data sheet and product documentation for handling, storage and specification details.
+
 - Hydrochloric acid: HCl
 - Sulfuric acid: H₂SO₄
 - Ethanol: C₂H₅OH
 - Grade and concentration: Depend on the product and intended use
+
+#### Understanding the range
+
+Hydrochloric acid, sulfuric acid and ethanol are distinct chemicals. The appropriate product, grade and concentration depend on the process and intended use.
+
+#### Handling and storage
+
+Each chemical has its own hazards and handling requirements. Consult the applicable safety data sheet and follow local requirements for storage, handling and transport.
+
+#### Request product information
+
+When enquiring, specify the chemical, intended application, required grade or concentration, quantity and packaging. Confirm availability and documentation with Zeolf.
 
 Page: https://zeolf-road.vercel.app/products/industrial-chemicals
 
@@ -162,9 +222,23 @@ Laboratory materials and consumables support routine sample preparation, handlin
 
 Specifications:
 
+General information; availability and specifications vary by item.
+
 - Product type: Laboratory materials and consumables
 - Use: Sample preparation, handling and testing
 - Selection: Depends on the laboratory procedure
+
+#### Intended use
+
+Laboratory materials and consumables support activities such as sample preparation, handling and testing. The appropriate items depend on the procedure and the laboratory's requirements.
+
+#### Selecting supplies
+
+Consider compatibility with samples and methods, required dimensions, material and any applicable quality requirements. Specifications vary by item.
+
+#### Availability and enquiries
+
+Contact Zeolf with the item names, specifications and quantities needed. Availability, documentation and packaging should be confirmed for each enquiry.
 
 Page: https://zeolf-road.vercel.app/products/laboratory-materials-consumables
 

@@ -60,9 +60,9 @@ function Home() {
   const visibleDivisions = divisions.filter((d) => !d.hiddenFromHomepage);
   return <main>
     <section id="top" aria-label="Discover Zeolf" className="home-mosaic">
-      <div className="mosaic-cell"><img src="/images/mosaic/asphalt.webp" srcSet={imageSrcSet("/images/mosaic/asphalt.webp")} sizes="(max-width: 639px) 50vw, 25vw" alt="" fetchPriority="high" /></div>
+      <div className="mosaic-cell mosaic-equipment"><img src="/images/mosaic/process-equipment-1.jpg" alt="Rendering of industrial processing equipment" fetchPriority="high" /></div>
       <div className="mosaic-cell"><img src="/images/mosaic/lime-work.webp" srcSet={imageSrcSet("/images/mosaic/lime-work.webp")} sizes="(max-width: 639px) 50vw, 25vw" alt="" /></div>
-      <div className="mosaic-cell"><img src="/images/mosaic/formation.webp" srcSet={imageSrcSet("/images/mosaic/formation.webp")} sizes="(max-width: 639px) 50vw, 25vw" alt="" /></div>
+      <div className="mosaic-cell mosaic-equipment"><img src="/images/mosaic/process-equipment-2.jpg" alt="Rendering of an industrial processing setup with tanks and piping" /></div>
       <div className="mosaic-cell"><img src="/images/mosaic/entrance.webp" srcSet={imageSrcSet("/images/mosaic/entrance.webp")} sizes="(max-width: 639px) 50vw, 25vw" alt="" /></div>
       <div className="mosaic-cell mosaic-bottom"><img src="/images/mosaic/road.webp" srcSet={imageSrcSet("/images/mosaic/road.webp")} sizes="25vw" alt="" loading="lazy" /></div>
       <div className="mosaic-copy">
@@ -74,12 +74,12 @@ function Home() {
     </section>
     <section id="products" className="asphalt-feature mt-3 bg-white px-6 pt-16 text-center">
       <h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[52px]">DIPA Ver101 for the roads ahead.</h2>
-      <p className="mt-2 text-[18px] sm:text-[20px]">Dipa ver101 for roads and hardstands.</p>
+      <p className="mt-2 text-[18px] sm:text-[20px]">A soil stabilisation concept in development.</p>
       <a href="/products/dipa" className={`${pill} mt-6`}>Explore DIPA Ver101</a>
       <img className="asphalt-cutout" loading="lazy" decoding="async" src="/images/supplied/dipa-labelled-tank.webp" alt="Illustrative industrial tank labelled DIPA Ver101" />
     </section>
     <section aria-label="Explore our products" className="product-tiles mx-3 mt-3 grid gap-3 md:grid-cols-2">
-      {products.filter((product) => product.id !== "hma-polymer").map((product) => <article key={product.id} className="product-tile">
+      {products.map((product) => <article key={product.id} className="product-tile">
         <div className="product-tile-copy"><p className="product-tile-category">{product.category}</p><h2>{product.tileTitle}</h2><p className="product-tile-summary">{product.tileDescription}</p><a href={`/products/${product.id}`} className={`${pill} mt-5`}>Learn more</a></div>
         {product.tileImage && <div className="product-tile-image"><img src={product.tileImage} srcSet={imageSrcSet(product.tileImage)} sizes="(max-width: 767px) 100vw, 50vw" alt={product.imageAlt} loading="lazy" decoding="async" /></div>}
       </article>)}
@@ -98,7 +98,8 @@ function Home() {
 function Store() {
   useEffect(() => {
     if (!window.location.hash) return;
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    const id = hash === "category-chemicals-fuels" ? "category-chemical-polymer" : hash;
     const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
     return () => cancelAnimationFrame(frame);
   }, []);
@@ -121,9 +122,10 @@ function ProductPage({ product }: { product: Product }) {
     <a href={`/products#${product.id}`} className="product-back">‹ All products</a>
     <div className="product-detail-hero"><div className="product-detail-image">{product.tileImage ? <img src={product.tileImage} srcSet={imageSrcSet(product.tileImage)} sizes="(max-width: 767px) 100vw, 540px" alt={product.imageAlt} decoding="async" /> : <span>{product.tileTitle}</span>}</div>
       <div className="product-detail-intro"><p className="product-detail-category">{product.category}</p><h1>{product.name}</h1><p>{product.summary}</p><a href={`/contact?product=${encodeURIComponent(product.id)}#contact-form-heading`} className={`${pill} mt-7`}>I’m interested</a></div></div>
-    <section className="product-specifications"><h2>Specifications.</h2>{product.specSource && <p className="product-spec-source">{product.specSource}</p>}
+    <section className="product-specifications"><h2>{product.id === "dipa" ? "Product overview." : "Specifications."}</h2>{product.specSource && <p className="product-spec-source">{product.specSource}</p>}
       <dl>{product.specs.map((spec) => <div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}</dl>
       {product.delivery.length > 0 && <div className="product-delivery"><h3>Delivery and packaging</h3><p>{product.delivery.join(" · ")}</p></div>}
+      {product.details && <section className="product-more-details" aria-labelledby="more-details-heading"><h2 id="more-details-heading">Explore the details.</h2><p>Open a topic to learn more.</p><div className="product-detail-accordion">{product.details.map((detail) => <details key={detail.title}><summary>{detail.title}<span aria-hidden="true" /></summary><p>{detail.text}</p></details>)}</div></section>}
     </section>
   </div></main>;
 }
@@ -141,7 +143,7 @@ function ProjectsPage() {
 function DivisionsPage() {
   return <main className="work-page"><div className="work-container">
     <header className="work-intro"><p className="section-eyebrow">OUR CAPABILITIES</p><h1>What we build<span>. Made to last.</span></h1><p>From road formation to finished surfaces, explore the work we do.</p></header>
-    <div className="division-list">{divisions.map((division, index) => <article id={division.id} key={division.id} className="division-card"><div className="division-card-heading"><span className="build-number">{String(index + 1).padStart(2, "0")}</span><h2>{division.title}</h2><p>{division.summary}</p></div><div className="division-card-details"><p className="section-eyebrow">CAPABILITIES</p><ul>{division.points.map((point) => <li key={point}>{point}</li>)}</ul><a href={division.category ? categoryUrl(division.category) : "/products"}>{division.specLabel} <span aria-hidden="true">›</span></a></div></article>)}</div>
+    <div className="division-list">{divisions.map((division, index) => <article id={division.id} key={division.id} className="division-card">{division.id === "rural-feeders" && <span id="urban-highways" className="division-legacy-anchor" aria-hidden="true" />}<div className="division-card-heading"><span className="build-number">{String(index + 1).padStart(2, "0")}</span><h2>{division.title}</h2><p>{division.summary}</p></div><div className="division-card-details"><p className="section-eyebrow">CAPABILITIES</p><ul>{division.points.map((point) => <li key={point}>{point}</li>)}</ul><a href={division.category ? categoryUrl(division.category) : "/products"}>{division.specLabel} <span aria-hidden="true">›</span></a></div></article>)}</div>
   </div></main>;
 }
 
