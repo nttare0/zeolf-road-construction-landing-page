@@ -250,3 +250,15 @@ body {
 }
 
 .division-legacy-anchor { position: absolute; top: 0; scroll-margin-top: 70px; }
+
+.product-more-details { margin-top: 72px; }
+.product-more-details > p { margin-top: 10px; color: #6e6e73; font-size: 15px; }
+.product-detail-accordion { margin-top: 24px; border-top: 1px solid #d2d2d7; }
+.product-detail-accordion details { border-bottom: 1px solid #d2d2d7; }
+.product-detail-accordion summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; cursor: pointer; list-style: none; font-size: 17px; font-weight: 600; }
+.product-detail-accordion summary::-webkit-details-marker { display: none; }
+.product-detail-accordion summary span { position: relative; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: #e8e8ed; }
+.product-detail-accordion summary span::before, .product-detail-accordion summary span::after { content: ""; position: absolute; top: 13px; left: 8px; width: 12px; height: 2px; background: #1d1d1f; }
+.product-detail-accordion summary span::after { transform: rotate(90deg); }
+.product-detail-accordion details[open] summary span::after { transform: none; }
+.product-detail-accordion details > p { max-width: 65ch; padding: 0 38px 24px 0; color: #6e6e73; font-size: 15px; line-height: 1.65; }

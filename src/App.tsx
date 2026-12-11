@@ -74,7 +74,7 @@ function Home() {
     </section>
     <section id="products" className="asphalt-feature mt-3 bg-white px-6 pt-16 text-center">
       <h2 className="text-[38px] font-semibold tracking-[-0.03em] sm:text-[52px]">DIPA Ver101 for the roads ahead.</h2>
-      <p className="mt-2 text-[18px] sm:text-[20px]">Dipa ver101 for roads and hardstands.</p>
+      <p className="mt-2 text-[18px] sm:text-[20px]">A soil stabilisation concept in development.</p>
       <a href="/products/dipa" className={`${pill} mt-6`}>Explore DIPA Ver101</a>
       <img className="asphalt-cutout" loading="lazy" decoding="async" src="/images/supplied/dipa-labelled-tank.webp" alt="Illustrative industrial tank labelled DIPA Ver101" />
     </section>
@@ -122,9 +122,10 @@ function ProductPage({ product }: { product: Product }) {
     <a href={`/products#${product.id}`} className="product-back">‹ All products</a>
     <div className="product-detail-hero"><div className="product-detail-image">{product.tileImage ? <img src={product.tileImage} srcSet={imageSrcSet(product.tileImage)} sizes="(max-width: 767px) 100vw, 540px" alt={product.imageAlt} decoding="async" /> : <span>{product.tileTitle}</span>}</div>
       <div className="product-detail-intro"><p className="product-detail-category">{product.category}</p><h1>{product.name}</h1><p>{product.summary}</p><a href={`/contact?product=${encodeURIComponent(product.id)}#contact-form-heading`} className={`${pill} mt-7`}>I’m interested</a></div></div>
-    <section className="product-specifications"><h2>Specifications.</h2>{product.specSource && <p className="product-spec-source">{product.specSource}</p>}
+    <section className="product-specifications"><h2>{product.id === "dipa" ? "Product overview." : "Specifications."}</h2>{product.specSource && <p className="product-spec-source">{product.specSource}</p>}
       <dl>{product.specs.map((spec) => <div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}</dl>
       {product.delivery.length > 0 && <div className="product-delivery"><h3>Delivery and packaging</h3><p>{product.delivery.join(" · ")}</p></div>}
+      {product.details && <section className="product-more-details" aria-labelledby="more-details-heading"><h2 id="more-details-heading">Explore the details.</h2><p>Open a topic to learn more.</p><div className="product-detail-accordion">{product.details.map((detail) => <details key={detail.title}><summary>{detail.title}<span aria-hidden="true" /></summary><p>{detail.text}</p></details>)}</div></section>}
     </section>
   </div></main>;
 }

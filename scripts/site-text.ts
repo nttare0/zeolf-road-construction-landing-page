@@ -84,10 +84,22 @@ export function renderSiteText(): string {
     out.push("");
     out.push(p.summary);
     out.push("");
-    out.push("Specifications:");
+    out.push(p.id === "dipa" ? "Product overview:" : "Specifications:");
+    if (p.specSource) {
+      out.push("");
+      out.push(p.specSource);
+    }
     out.push("");
     for (const s of p.specs) out.push(`- ${s.label}: ${s.value}`);
     out.push("");
+    if (p.details) {
+      for (const detail of p.details) {
+        out.push(`#### ${detail.title}`);
+        out.push("");
+        out.push(detail.text);
+        out.push("");
+      }
+    }
     if (p.delivery.length) {
       out.push(`Delivery: ${p.delivery.join("; ")}.`);
       out.push("");

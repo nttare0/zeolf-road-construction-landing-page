@@ -113,6 +113,7 @@ export type Product = {
   tileImage?: string;
   imageAlt: string;
   specs: { label: string; value: string }[];
+  details?: { title: string; text: string }[];
   delivery: string[];
   unit: string;
   /**
@@ -148,20 +149,28 @@ export const products: Product[] = [
     id: "dipa",
     name: "DIPA Ver101",
     tileTitle: "DIPA Ver101",
-    tileDescription: "Diisopropanolamine for industrial applications.",
+    tileDescription: "A soil stabilisation concept for roads and civil works.",
     category: "Chemical & Polymer",
-    badge: "Diisopropanolamine · CAS 110-97-4",
-    summary: "Diisopropanolamine (DIPA) is an amino alcohol used in industrial applications, including pH adjustment and as an intermediate in chemical processing. Product specifications and suitability depend on the intended application.",
+    badge: "Polymer-based soil stabilisation · In development",
+    summary: "DIPA Ver101 is a polymer-based soil stabilisation formulation in development for road construction and civil engineering. The concept explores combining complementary polymers to support soil binding and improve stabilisation. Performance and suitability are subject to formulation and testing.",
     tileImage: "/images/supplied/dipa-labelled-tank.webp",
     imageAlt: "Illustrative industrial tank labelled DIPA Ver101",
     specs: [
-      { label: "Chemical", value: "Diisopropanolamine" },
-      { label: "Formula", value: "C₆H₁₅NO₂" },
-      { label: "CAS number", value: "110-97-4" },
+      { label: "Status", value: "Product development concept" },
+      { label: "Technology", value: "Proposed two-polymer soil stabilisation system" },
+      { label: "Intended applications", value: "Rural roads, subgrade, road base and industrial access roads" },
+      { label: "Proposed variants", value: "Red, green and black for product identification" },
     ],
     delivery: [],
     unit: "",
-    specSource: "General chemical identity; consult product documentation for grade and supply specifications.",
+    specSource: "Development concept only. Polymer compatibility, formulation and performance require evaluation. Colours do not imply different performance levels.",
+    details: [
+      { title: "The formulation concept", text: "DIPA Ver101 is being developed as a polymer-based soil stabilisation formulation. The concept combines polymer components, water, colourants and selected chemical solutions. Its intended role is to support soil binding and stabilisation for road construction and other civil works." },
+      { title: "How the two-polymer concept works", text: "The proposed approach combines polymers with complementary roles: one may contribute to soil particle adhesion and cohesion, while the other may support film formation, flexibility or water resistance. A combined system is intended to work together, but improved performance cannot be assumed without testing." },
+      { title: "Intended applications", text: "Potential applications include rural road stabilisation, road subgrade improvement, road base and sub-base, and industrial access roads. Suitability depends on the soil, formulation and project conditions and must be evaluated for each use." },
+      { title: "Colour variants", text: "Red (R), green (G) and black (B) are proposed as product identification variants. Their colours do not establish different performance levels; any differences must be supported by formulation data and test results." },
+      { title: "Development and testing", text: "Mixing two polymers does not automatically produce a stronger system. Compatibility, molecular interactions, pH, ionic strength, concentration and curing conditions need evaluation. Performance, specifications and availability have not been established by this concept." },
+    ],
   },
   {
     id: "hsp-12",
@@ -185,6 +194,11 @@ export const products: Product[] = [
     unit: "drums",
     specSource:
       "Product description and application method supplied by Zeolf. Coverage per litre is quoted per substrate and coat build.",
+    details: [
+      { title: "Where it can be used", text: "HSP-12 is described for concrete and masonry applications including foundations, roofs, bathrooms, basements and damp walls. Confirm the substrate, exposure and suitability for your project before use." },
+      { title: "Application and coverage", text: "The stated application methods include brush, roller and airless sprayer. Coverage depends on the substrate and coat build; request the current product instructions and project-specific guidance before application." },
+      { title: "Product information", text: "The product is described as a liquid containing sodium silicate and emulsified polymer. Ask for the current technical and safety documentation, packaging and availability before ordering." },
+    ],
   },
   {
     id: "coal-chemical",
@@ -211,6 +225,11 @@ export const products: Product[] = [
     unit: "tons",
     specSource:
       "No fixed grade is published: this line is blended to a buyer's specification, so the contract sets the figures.",
+    details: [
+      { title: "Industrial applications", text: "Coal-based materials may be used in fuel and industrial processing applications. The appropriate material depends on the customer's process, feedstock and technical requirements." },
+      { title: "Development concept", text: "Zeolf is developing a coal-chemical platform to explore coal-derived materials and chemical intermediates. Potential processing pathways include carbonisation, gasification, pyrolysis, extraction and separation; these are development pathways, not a guarantee of current production capacity." },
+      { title: "Specifications and enquiries", text: "Product specifications should be agreed for each order. Discuss the intended use, required analysis, quantity, packaging and availability with Zeolf before purchase." },
+    ],
   },
   {
     id: "kaolin-clay",
@@ -235,6 +254,11 @@ export const products: Product[] = [
     unit: "tons",
     specSource:
       "Typical published values for industrial-grade kaolin. Grade certificates issued per lot.",
+    details: [
+      { title: "About kaolin", text: "Kaolin is a clay mineral used in applications such as ceramics, paints, paper, rubber and fillers. Requirements for whiteness, particle size and other properties vary by application and grade." },
+      { title: "Grade and specifications", text: "The listed values are typical published reference figures, not a guarantee for a particular Zeolf lot. Request the available grade documentation and a lot-specific certificate before selecting a material." },
+      { title: "Packaging and enquiries", text: "Discuss the required grade, quantity, packaging and delivery arrangements with Zeolf; availability and terms should be confirmed for each order." },
+    ],
   },
   {
     id: "industrial-chemicals",
@@ -255,6 +279,11 @@ export const products: Product[] = [
     delivery: [],
     unit: "",
     specSource: "General chemical information. Consult the applicable safety data sheet and product documentation for handling, storage and specification details.",
+    details: [
+      { title: "Understanding the range", text: "Hydrochloric acid, sulfuric acid and ethanol are distinct chemicals. The appropriate product, grade and concentration depend on the process and intended use." },
+      { title: "Handling and storage", text: "Each chemical has its own hazards and handling requirements. Consult the applicable safety data sheet and follow local requirements for storage, handling and transport." },
+      { title: "Request product information", text: "When enquiring, specify the chemical, intended application, required grade or concentration, quantity and packaging. Confirm availability and documentation with Zeolf." },
+    ],
   },
   {
     id: "laboratory-materials-consumables",
@@ -274,6 +303,11 @@ export const products: Product[] = [
     delivery: [],
     unit: "",
     specSource: "General information; availability and specifications vary by item.",
+    details: [
+      { title: "Intended use", text: "Laboratory materials and consumables support activities such as sample preparation, handling and testing. The appropriate items depend on the procedure and the laboratory's requirements." },
+      { title: "Selecting supplies", text: "Consider compatibility with samples and methods, required dimensions, material and any applicable quality requirements. Specifications vary by item." },
+      { title: "Availability and enquiries", text: "Contact Zeolf with the item names, specifications and quantities needed. Availability, documentation and packaging should be confirmed for each enquiry." },
+    ],
   },
 
 ];
